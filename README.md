@@ -9,7 +9,7 @@
 quiz-app/
 ├── index.html              # アプリ本体（単一HTML・軽量・noindex設定）
 ├── data/
-│   └── questions.json      # 問題データベース（全54問の初期データ入り）
+│   └── questions.json      # 問題データベース（唯一の正解データ）
 ├── gas/
 │   └── Code.gs             # 第2弾用：Google スプレッドシート追記スクリプト雛形
 ├── review_notes/           # 非公開：問題抽出時の検品サマリー（.gitignore 対象）
