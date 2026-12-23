@@ -151,9 +151,145 @@
       color: #713f12;
       border: 1px solid #facc15;
     }
+    .badge-group {
+      background: #e0e7ff;
+      color: #3730a3;
+    }
+    .badge-reverse {
+      background: #f3e8ff;
+      color: #6b21a8;
+      border: 1px solid #d8b4fe;
+    }
     .badge-status-ok { background: var(--ok-bg); color: var(--ok-text); }
     .badge-status-mid { background: var(--mid-bg); color: var(--mid-text); }
     .badge-status-ng { background: var(--ng-bg); color: var(--ng-text); }
+
+    .today-review-btn {
+      width: 100%;
+      margin-bottom: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1.5px solid #fda4af;
+      background: linear-gradient(135deg, #fff1f2 0%, #fff7ed 100%);
+      color: #9f1239;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      box-shadow: 0 2px 10px rgba(225, 29, 72, 0.08);
+    }
+    .today-review-btn:hover {
+      background: linear-gradient(135deg, #ffe4e6 0%, #ffedd5 100%);
+    }
+    .today-review-btn.active {
+      background: linear-gradient(135deg, #be123c 0%, #c2410c 100%);
+      border-color: #9f1239;
+      color: #fff;
+    }
+    .today-review-main {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .today-review-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+    }
+    .today-review-sub {
+      font-size: 0.78rem;
+      opacity: 0.9;
+    }
+    .today-review-pill {
+      flex-shrink: 0;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: rgba(190, 18, 60, 0.12);
+      color: #9f1239;
+    }
+    .today-review-btn.active .today-review-pill {
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+    }
+
+    .mode-row {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+    .mode-btn {
+      font-size: 0.82rem;
+      padding: 5px 10px;
+    }
+    .mode-btn.on {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border-color: #93c5fd;
+      font-weight: 600;
+    }
+    .mode-btn.reverse-on {
+      background: #f3e8ff;
+      color: #6b21a8;
+      border-color: #c084fc;
+      font-weight: 600;
+    }
+
+    .flag-toggle {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid #d1d5db;
+      background: #fff;
+      color: #6b7280;
+    }
+    .flag-toggle:hover {
+      background: #f9fafb;
+    }
+    .flag-toggle.flagged {
+      background: #ffe4e6;
+      border-color: #fb7185;
+      color: #be123c;
+    }
+
+    .reading-guide {
+      margin: -8px 0 14px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: #eff6ff;
+      color: #1e40af;
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: inline-block;
+    }
+    .hint-box {
+      margin: 0 0 12px;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      color: #0c4a6e;
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+    .hint-box .hint-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #0369a1;
+      margin-right: 6px;
+    }
+    .btn-hint {
+      width: 100%;
+      padding: 13px;
+      font-size: 1rem;
+      font-weight: 700;
+      background: #f0f9ff;
+      border-color: #7dd3fc;
+      color: #0369a1;
+    }
+    .btn-hint:hover { background: #e0f2fe; }
 
     .q {
       font-size: 1.22rem;
@@ -289,6 +425,14 @@
   </header>
   <div class="bar"><div id="prog" style="width:0%"></div></div>
 
+  <button type="button" class="today-review-btn" id="todayReviewBtn" aria-pressed="false">
+    <span class="today-review-main">
+      <span class="today-review-title">📌 今日の復習（印つきのみ）</span>
+      <span class="today-review-sub" id="todayReviewSub">印つき問題を読み込み中…</span>
+    </span>
+    <span class="today-review-pill" id="todayReviewPill">絞り込む</span>
+  </button>
+
   <section class="panel" id="weakPanel">
     <div class="panel-title">
       <span>もっとも苦手で残っている単元トップ3</span>
@@ -313,12 +457,16 @@
       </select>
     </div>
     <div class="row" id="statusFilters"></div>
+    <div class="row mode-row">
+      <button type="button" id="twoStepBtn" class="mode-btn">💡 2段階めくり：ON</button>
+      <button type="button" id="reverseVocabBtn" class="mode-btn">🔄 語句：意味→語句</button>
+    </div>
   </section>
 
   <main class="card" id="card">
     <div class="q">問題データを読み込んでいます…</div>
   </main>
-  <div class="shortcut-hint">PCショートカット：Space/Enter で答え表示、1=バッチリ / 2=あやふや / 3=もう一回</div>
+  <div class="shortcut-hint">PCショートカット：Space/Enter でヒント・答え表示、1=バッチリ / 2=あやふや / 3=もう一回、F=要復習マーク</div>
 
   <details class="settings">
     <summary>設定・データ管理・同期</summary>
@@ -363,8 +511,11 @@
 <script>
 (() => {
   const PROGRESS_KEY = "quiz_progress_v1";
+  const PREFS_KEY = "quiz_prefs_v1";
   const SYNC_QUEUE_KEY = "quiz_sync_queue_v1";
   const SYNC_CONFIG_KEY = "quiz_sync_config_v1";
+
+  const FLAG_TAGS = new Set(["テスト間違い", "要復習", "印つき"]);
 
   const SUBJECT_LABELS = {
     all: "すべて",
@@ -390,23 +541,28 @@
 
   let allQuestions = [];
   let progress = loadProgress();
+  let prefs = loadPrefs();
   let syncQueue = loadJson(SYNC_QUEUE_KEY, []);
   let syncConfig = loadJson(SYNC_CONFIG_KEY, { url: "", token: "", deviceLabel: detectDeviceLabel() });
 
   let subjectFilter = "all";
   let unitFilter = "all";
   let statusFilter = "review";
+  let flaggedOnly = false;
   let setSize = "5";
   let sortMode = "weak";
 
   let sessionIds = [];
   let sessionIdx = 0;
   let sessionResults = []; // { id, status }
-  let showAns = false;
+  let revealStep = 0; // 0: 問題のみ, 1: ヒント表示, 2: 正解全表示
   let isSyncing = false;
 
   const statsEl = document.getElementById("stats");
   const progEl = document.getElementById("prog");
+  const todayReviewBtnEl = document.getElementById("todayReviewBtn");
+  const todayReviewSubEl = document.getElementById("todayReviewSub");
+  const todayReviewPillEl = document.getElementById("todayReviewPill");
   const weakListEl = document.getElementById("weakList");
   const unseenNoteEl = document.getElementById("unseenNote");
   const subjectFiltersEl = document.getElementById("subjectFilters");
@@ -414,6 +570,8 @@
   const setSizeSelectEl = document.getElementById("setSizeSelect");
   const sortSelectEl = document.getElementById("sortSelect");
   const statusFiltersEl = document.getElementById("statusFilters");
+  const twoStepBtnEl = document.getElementById("twoStepBtn");
+  const reverseVocabBtnEl = document.getElementById("reverseVocabBtn");
   const cardEl = document.getElementById("card");
   const dataToastEl = document.getElementById("dataToast");
   const syncToastEl = document.getElementById("syncToast");
@@ -434,9 +592,24 @@
   function loadProgress() {
     const data = loadJson(PROGRESS_KEY, null);
     if (!data || typeof data !== "object" || typeof data.records !== "object") {
-      return { version: 1, updated_at: "", records: {} };
+      return { version: 1, updated_at: "", records: {}, flags: {} };
+    }
+    if (!data.flags || typeof data.flags !== "object" || Array.isArray(data.flags)) {
+      data.flags = {};
     }
     return data;
+  }
+
+  function loadPrefs() {
+    const data = loadJson(PREFS_KEY, null);
+    return {
+      twoStepReveal: data && typeof data.twoStepReveal === "boolean" ? data.twoStepReveal : true,
+      reverseVocab: data && typeof data.reverseVocab === "boolean" ? data.reverseVocab : false
+    };
+  }
+
+  function savePrefs() {
+    localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
   }
 
   function saveProgress() {
@@ -492,14 +665,128 @@
     return progress.records[id] || null;
   }
 
+  function isDataFlagged(q) {
+    if (q.flagged === true) return true;
+    return Array.isArray(q.tags) && q.tags.some((t) => FLAG_TAGS.has(t));
+  }
+
+  function isFlagged(q) {
+    if (progress.flags && typeof progress.flags[q.id] === "boolean") {
+      return progress.flags[q.id];
+    }
+    return isDataFlagged(q);
+  }
+
+  function toggleFlag(id) {
+    const q = getQuestionById(id);
+    if (!q) return;
+    if (!progress.flags || typeof progress.flags !== "object") {
+      progress.flags = {};
+    }
+    progress.flags[id] = !isFlagged(q);
+    saveProgress();
+    renderStats();
+    renderTodayReviewBar();
+    renderWeakUnits();
+    renderCard();
+  }
+
+  function hiraToKata(str) {
+    return String(str ?? "").replace(/[\u3041-\u3096]/g, (ch) =>
+      String.fromCharCode(ch.charCodeAt(0) + 0x60)
+    );
+  }
+
+  function buildCardView(q) {
+    const isVocabLike = q.category === "idiom" || q.category === "vocab";
+    const isReverseActive = isVocabLike && prefs.reverseVocab;
+
+    let promptText = q.question || "";
+    let answerMain = q.answer || "";
+    let answerReading = q.reading || "";
+    let answerMeaning = q.meaning || "";
+
+    const vocabMatch =
+      q.category === "vocab"
+        ? String(q.question || "").match(/^『(.+?)』(?:（(.+?)）)?とはどんな意味[？?]?$/)
+        : null;
+
+    if (vocabMatch) {
+      const headword = vocabMatch[1];
+      const paren = vocabMatch[2] || "";
+      const term = paren ? `${headword}（${paren}）` : headword;
+      const def = q.answer || "";
+      const extra = q.meaning || "";
+
+      if (isReverseActive) {
+        promptText = q.question;
+        answerMain = def;
+        answerReading = "";
+        answerMeaning = extra;
+      } else {
+        promptText = `${def}\n（この意味にあてはまる語句は？）`;
+        answerMain = term;
+        answerReading = q.reading && q.reading !== headword && q.reading !== paren ? q.reading : "";
+        answerMeaning = extra;
+      }
+    } else if (isReverseActive) {
+      promptText = `『${q.answer}』${q.reading ? `（${q.reading}）` : ""}\nこの語句の意味は？`;
+      answerMain = q.meaning || q.question || "";
+      answerReading = "";
+      answerMeaning = q.meaning && q.question && q.question !== q.meaning ? q.question : "";
+    }
+
+    const reading = String(q.reading || "");
+    const readingKata = hiraToKata(reading);
+    const readingAlreadyInPrompt =
+      Boolean(reading) && (promptText.includes(reading) || promptText.includes(readingKata));
+    const answerHead = String(answerMain).split("（")[0];
+    const readingSpoilsAnswer =
+      Boolean(reading) && (reading === answerMain || reading === answerHead);
+
+    let hintText = "";
+    let hintLabel = "";
+    if (!isReverseActive) {
+      if (q.hint) {
+        hintText = q.hint;
+        hintLabel = "ヒント";
+      } else if (reading && !readingAlreadyInPrompt && !readingSpoilsAnswer) {
+        hintText = reading;
+        hintLabel = "ヒント（読み）";
+      }
+    }
+
+    const useTwoStep = prefs.twoStepReveal && Boolean(hintText);
+    const inlineReadingGuide =
+      q.category === "kanji" && !useTwoStep && reading && !readingAlreadyInPrompt && !readingSpoilsAnswer
+        ? reading
+        : "";
+    const showWriteBadge = q.check_mode === "write" && !isReverseActive;
+
+    return {
+      isVocabLike,
+      isReverseActive,
+      promptText,
+      answerMain,
+      answerReading,
+      answerMeaning,
+      hintText,
+      hintLabel,
+      useTwoStep,
+      inlineReadingGuide,
+      showWriteBadge
+    };
+  }
+
   function calcWeakness(q) {
     const r = getRecord(q.id);
+    const bFlag = isFlagged(q) && (!r || r.last_status !== "ok") ? 2 : 0;
     if (!r) {
-      return q.check_mode === "write" ? 1 : 0;
+      return (q.check_mode === "write" ? 1 : 0) + bFlag;
     }
     const bNg = r.last_status === "ng" ? 4 : 0;
     const bWrite = q.check_mode === "write" && r.last_status !== "ok" ? 1 : 0;
-    return 3 * (r.ng_count || 0) + 1.5 * (r.mid_count || 0) - (r.ok_count || 0) + bNg + bWrite;
+    return 3 * (r.ng_count || 0) + 1.5 * (r.mid_count || 0) - (r.ok_count || 0) + bNg + bWrite + bFlag;
   }
 
   function shuffle(arr) {
@@ -535,6 +822,7 @@
 
   function getFilteredPool() {
     return allQuestions.filter((q) => {
+      if (flaggedOnly && !isFlagged(q)) return false;
       if (subjectFilter !== "all" && q.subject !== subjectFilter) return false;
       if (unitFilter !== "all" && q.unit !== unitFilter) return false;
       const r = getRecord(q.id);
@@ -575,8 +863,27 @@
     sessionIds = ids;
     sessionIdx = 0;
     sessionResults = [];
-    showAns = false;
+    revealStep = 0;
     renderAll();
+  }
+
+  function renderTodayReviewBar() {
+    let totalFlagged = 0;
+    let remainFlagged = 0;
+    for (const q of allQuestions) {
+      if (!isFlagged(q)) continue;
+      totalFlagged++;
+      const r = getRecord(q.id);
+      if (!r || r.last_status !== "ok") remainFlagged++;
+    }
+    todayReviewBtnEl.classList.toggle("active", flaggedOnly);
+    todayReviewBtnEl.setAttribute("aria-pressed", flaggedOnly ? "true" : "false");
+    if (totalFlagged === 0) {
+      todayReviewSubEl.textContent = "まだ印つきはありません（カードの ☆ 要復習 で追加）";
+    } else {
+      todayReviewSubEl.textContent = `残り ${remainFlagged}問 / 全${totalFlagged}問`;
+    }
+    todayReviewPillEl.textContent = flaggedOnly ? "表示中（解除）" : "絞り込む";
   }
 
   function renderStats() {
@@ -691,6 +998,14 @@
       };
       statusFiltersEl.appendChild(b);
     }
+
+    sortSelectEl.value = sortMode;
+    twoStepBtnEl.textContent = prefs.twoStepReveal ? "💡 2段階めくり：ON" : "💡 2段階めくり：OFF";
+    twoStepBtnEl.className = prefs.twoStepReveal ? "mode-btn on" : "mode-btn";
+    reverseVocabBtnEl.textContent = prefs.reverseVocab
+      ? "🔄 語句：語句→意味（逆）"
+      : "🔄 語句：意味→語句";
+    reverseVocabBtnEl.className = prefs.reverseVocab ? "mode-btn reverse-on" : "mode-btn";
   }
 
   function renderCard() {
@@ -701,6 +1016,7 @@
           <p style="font-size:0.9rem;color:var(--muted);margin-top:0;">フィルタを切り替えて別の問題に挑戦してみよう。</p>
           <div class="summary-actions">
             <button type="button" class="btn-primary" id="showAllBtn">この範囲を「すべて」表示</button>
+            ${flaggedOnly ? `<button type="button" id="clearFlagFilterBtn">印つきフィルタを解除</button>` : ""}
           </div>
         </div>
       `;
@@ -708,6 +1024,13 @@
         statusFilter = "all";
         startNewSession();
       };
+      const clearFlagBtn = document.getElementById("clearFlagFilterBtn");
+      if (clearFlagBtn) {
+        clearFlagBtn.onclick = () => {
+          flaggedOnly = false;
+          startNewSession();
+        };
+      }
       return;
     }
 
@@ -737,6 +1060,7 @@
       if (retryBtn) retryBtn.onclick = () => startNewSession(retryIds);
       document.getElementById("nextSetBtn").onclick = () => startNewSession();
       document.getElementById("changeUnitBtn").onclick = () => {
+        flaggedOnly = false;
         subjectFilter = "all";
         unitFilter = "all";
         statusFilter = "review";
@@ -755,6 +1079,17 @@
     const st = r ? r.last_status : "unseen";
     const statusBadgeClass = st === "ok" ? "badge-status-ok" : st === "mid" ? "badge-status-mid" : st === "ng" ? "badge-status-ng" : "";
     const subjectBadgeClass = `badge-${cur.subject}`;
+    const flagged = isFlagged(cur);
+    const view = buildCardView(cur);
+    if (revealStep === 1 && !view.useTwoStep) revealStep = 0;
+
+    let actionBtnHtml = "";
+    if (revealStep === 0 && view.useTwoStep) {
+      const hintBtnLabel = view.hintLabel === "ヒント（読み）" ? "ヒントを見る（読み）" : "ヒントを見る";
+      actionBtnHtml = `<button type="button" class="btn-hint" id="hintBtn">${hintBtnLabel}</button>`;
+    } else if (revealStep < 2) {
+      actionBtnHtml = `<button type="button" class="btn-reveal" id="revealBtn">答えを見る</button>`;
+    }
 
     cardEl.innerHTML = `
       <div>
@@ -762,24 +1097,30 @@
           <div class="badges">
             <span class="badge ${subjectBadgeClass}">${esc(SUBJECT_LABELS[cur.subject] || cur.subject)}</span>
             <span class="badge">${esc(cur.unit)}</span>
-            ${cur.check_mode === "write" ? `<span class="badge badge-write">✏️ 紙に書いて確認</span>` : ""}
+            ${cur.group ? `<span class="badge badge-group"># ${esc(cur.group)}</span>` : ""}
+            ${view.isReverseActive ? `<span class="badge badge-reverse">🔄 逆モード（語句→意味）</span>` : ""}
+            ${view.showWriteBadge ? `<span class="badge badge-write">✏️ 紙に書いてからタップ</span>` : ""}
           </div>
           <div class="badges">
             <span>${sessionIdx + 1} / ${sessionIds.length}</span>
             <span class="badge ${statusBadgeClass}">${STATUS_LABELS[st] || st}</span>
+            <button type="button" class="flag-toggle ${flagged ? "flagged" : ""}" id="flagToggleBtn" aria-pressed="${flagged ? "true" : "false"}">${flagged ? "📌 要復習 ON" : "☆ 要復習"}</button>
           </div>
         </div>
 
-        <div class="q">${esc(cur.question)}</div>
+        <div class="q">${esc(view.promptText)}</div>
+        ${view.inlineReadingGuide ? `<div class="reading-guide">読み：${esc(view.inlineReadingGuide)}</div>` : ""}
 
-        ${!showAns ? `<button type="button" class="btn-reveal" id="revealBtn">答えを見る</button>` : ""}
+        ${view.useTwoStep && revealStep >= 1 ? `<div class="hint-box"><span class="hint-label">💡 ${esc(view.hintLabel)}：</span>${esc(view.hintText)}</div>` : ""}
 
-        <div class="ans ${showAns ? "show" : ""}">
+        ${actionBtnHtml}
+
+        <div class="ans ${revealStep === 2 ? "show" : ""}">
           <div class="ans-head">
-            <span class="word">${esc(cur.answer)}</span>
-            ${cur.reading ? `<span class="yomi">（${esc(cur.reading)}）</span>` : ""}
+            <span class="word">${esc(view.answerMain)}</span>
+            ${view.answerReading ? `<span class="yomi">（${esc(view.answerReading)}）</span>` : ""}
           </div>
-          ${cur.meaning ? `<div class="meaning">${esc(cur.meaning)}</div>` : ""}
+          ${view.answerMeaning ? `<div class="meaning">${esc(view.answerMeaning)}</div>` : ""}
           ${cur.trap_note ? `<div class="trap"><strong>チェックポイント：</strong>${esc(cur.trap_note)}</div>` : ""}
           <div class="judge">
             <button type="button" class="ok" data-judge="ok">バッチリ</button>
@@ -794,10 +1135,21 @@
       </div>
     `;
 
+    const flagToggleBtn = document.getElementById("flagToggleBtn");
+    if (flagToggleBtn) {
+      flagToggleBtn.onclick = () => toggleFlag(cur.id);
+    }
+    const hintBtn = document.getElementById("hintBtn");
+    if (hintBtn) {
+      hintBtn.onclick = () => {
+        revealStep = 1;
+        renderCard();
+      };
+    }
     const revealBtn = document.getElementById("revealBtn");
     if (revealBtn) {
       revealBtn.onclick = () => {
-        showAns = true;
+        revealStep = 2;
         renderCard();
       };
     }
@@ -850,7 +1202,7 @@
 
     sessionResults.push({ id: cur.id, status });
     sessionIdx++;
-    showAns = false;
+    revealStep = 0;
     renderAll();
   }
 
@@ -898,6 +1250,7 @@
 
   function renderAll() {
     renderStats();
+    renderTodayReviewBar();
     renderWeakUnits();
     renderFilters();
     renderCard();
@@ -905,6 +1258,38 @@
   }
 
   function bindStaticEvents() {
+    todayReviewBtnEl.onclick = () => {
+      if (!flaggedOnly) {
+        flaggedOnly = true;
+        subjectFilter = "all";
+        unitFilter = "all";
+        sortMode = "weak";
+        sortSelectEl.value = "weak";
+        const hasRemainFlagged = allQuestions.some((q) => {
+          if (!isFlagged(q)) return false;
+          const r = getRecord(q.id);
+          return !r || r.last_status !== "ok";
+        });
+        statusFilter = hasRemainFlagged ? "review" : "all";
+      } else {
+        flaggedOnly = false;
+      }
+      startNewSession();
+    };
+    twoStepBtnEl.onclick = () => {
+      prefs.twoStepReveal = !prefs.twoStepReveal;
+      savePrefs();
+      if (revealStep === 1 && !prefs.twoStepReveal) revealStep = 0;
+      renderFilters();
+      renderCard();
+    };
+    reverseVocabBtnEl.onclick = () => {
+      prefs.reverseVocab = !prefs.reverseVocab;
+      savePrefs();
+      revealStep = 0;
+      renderFilters();
+      renderCard();
+    };
     unitSelectEl.onchange = () => {
       unitFilter = unitSelectEl.value;
       startNewSession();
@@ -942,7 +1327,12 @@
         if (!parsed || typeof parsed !== "object" || typeof parsed.records !== "object") {
           throw new Error("形式が正しくありません");
         }
-        progress = { version: 1, updated_at: nowIso(), records: parsed.records };
+        progress = {
+          version: 1,
+          updated_at: nowIso(),
+          records: parsed.records,
+          flags: parsed.flags && typeof parsed.flags === "object" && !Array.isArray(parsed.flags) ? parsed.flags : {}
+        };
         saveProgress();
         dataToastEl.textContent = `${Object.keys(progress.records).length}問分の履歴を読み込みました。`;
         startNewSession();
@@ -955,7 +1345,7 @@
 
     document.getElementById("resetBtn").onclick = () => {
       if (confirm("学習履歴をすべてリセットしますか？（元に戻せません）")) {
-        progress = { version: 1, updated_at: nowIso(), records: {} };
+        progress = { version: 1, updated_at: nowIso(), records: {}, flags: {} };
         localStorage.removeItem(PROGRESS_KEY);
         dataToastEl.textContent = "学習履歴をリセットしました。";
         startNewSession();
@@ -985,11 +1375,26 @@
       if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
       if (sessionIdx >= sessionIds.length || sessionIds.length === 0) return;
 
-      if (!showAns && (e.code === "Space" || e.code === "Enter")) {
+      if (e.key === "f" || e.key === "F") {
+        const cur = getQuestionById(sessionIds[sessionIdx]);
+        if (cur) {
+          e.preventDefault();
+          toggleFlag(cur.id);
+        }
+        return;
+      }
+
+      if (revealStep < 2 && (e.code === "Space" || e.code === "Enter")) {
         e.preventDefault();
-        showAns = true;
+        const cur = getQuestionById(sessionIds[sessionIdx]);
+        const view = cur ? buildCardView(cur) : null;
+        if (revealStep === 0 && view && view.useTwoStep) {
+          revealStep = 1;
+        } else {
+          revealStep = 2;
+        }
         renderCard();
-      } else if (showAns) {
+      } else if (revealStep === 2) {
         if (e.key === "1") judgeCurrent("ok");
         else if (e.key === "2") judgeCurrent("mid");
         else if (e.key === "3") judgeCurrent("ng");

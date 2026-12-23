@@ -170,7 +170,8 @@
       "reading": "ぎんが",
       "meaning": "天の川のこと。無数の星が集まった大きな集団。",
       "trap_note": "『河』はさんずい（氵）＋『可』。右側の形に注意。",
-      "check_mode": "write"
+      "check_mode": "write",
+      "flagged": true
     },
     {
       "id": "kokugo-kanji-t18-konzai",
@@ -184,7 +185,8 @@
       "reading": "こんざい",
       "meaning": "異なるものが入りまじって存在すること。",
       "trap_note": "『混』＋『在』（存在するの『在』）。",
-      "check_mode": "write"
+      "check_mode": "write",
+      "flagged": true
     },
     {
       "id": "kokugo-kanji-t18-setsugen",
@@ -198,7 +200,8 @@
       "reading": "せつげん",
       "meaning": "むだをはぶいて費用や量を減らすこと。",
       "trap_note": "『節』（節約）＋『減』（減る）。『減』のさんずい忘れに注意。",
-      "check_mode": "write"
+      "check_mode": "write",
+      "flagged": true
     },
     {
       "id": "kokugo-kanji-t18-netsuen",
@@ -212,7 +215,8 @@
       "reading": "ねつえん",
       "meaning": "熱意をこめて一生懸命に演じること。",
       "trap_note": "『演』は『氵＋宀＋一＋由＋ハ』。パーツを分けて確認。",
-      "check_mode": "write"
+      "check_mode": "write",
+      "flagged": true
     },
     {
       "id": "kokugo-kanyo-iki-au",
