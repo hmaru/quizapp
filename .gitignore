@@ -1,0 +1,9 @@
+# 検品メモ・元スキャン等（公開リポジトリへ載せない）
+review_notes/
+scans/
+*.pdf
+*.jpg
+*.jpeg
+*.png
+.DS_Store
+Thumbs.db

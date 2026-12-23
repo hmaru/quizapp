@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>苦手克服クイズ</title>
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --ok: #16a34a;
+      --ok-bg: #dcfce7;
+      --ok-border: #86efac;
+      --ok-text: #14532d;
+      --mid: #d97706;
+      --mid-bg: #fef3c7;
+      --mid-border: #fcd34d;
+      --mid-text: #78350f;
+      --ng: #dc2626;
+      --ng-bg: #fee2e2;
+      --ng-border: #fca5a5;
+      --ng-text: #7f1d1d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Hiragino Sans", "Yu Gothic UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 680px; margin: 0 auto; padding: 14px 14px 36px; }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    h1 { font-size: 1.2rem; margin: 0; letter-spacing: 0.01em; }
+    .stats { font-size: 0.88rem; color: #374151; font-weight: 600; }
+    .stats span { color: var(--accent); }
+    .bar { height: 8px; background: #e5e7eb; border-radius: 999px; overflow: hidden; margin-bottom: 12px; }
+    .bar > div { height: 100%; background: linear-gradient(90deg, #2563eb, #16a34a); transition: width 0.25s ease; }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+    .panel-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 0 0 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .row + .row { margin-top: 8px; }
+    button, select, input[type="text"], input[type="url"], input[type="password"] {
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+    button {
+      border: 1px solid #d1d5db;
+      background: #fff;
+      color: var(--text);
+      border-radius: 10px;
+      padding: 6px 11px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, transform 0.05s;
+    }
+    button:active { transform: translateY(1px); }
+    button.active { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+    select {
+      border: 1px solid #d1d5db;
+      background: #fff;
+      color: var(--text);
+      border-radius: 10px;
+      padding: 6px 10px;
+      max-width: 100%;
+    }
+    .select-unit { flex: 1 1 200px; min-width: 160px; }
+
+    .weak-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; }
+    .weak-btn {
+      text-align: left;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid #fecaca;
+      background: #fff5f5;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .weak-btn:hover { background: #fee2e2; }
+    .weak-btn .w-unit { font-weight: 700; font-size: 0.88rem; color: #7f1d1d; }
+    .weak-btn .w-meta { font-size: 0.76rem; color: #991b1b; }
+    .weak-empty { font-size: 0.84rem; color: var(--muted); }
+
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+      border: 1px solid var(--border);
+      min-height: 260px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .badges { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: #f3f4f6;
+      color: #374151;
+    }
+    .badge-kokugo { background: #fee2e2; color: #991b1b; }
+    .badge-shakai { background: #fef3c7; color: #92400e; }
+    .badge-rika { background: #dcfce7; color: #166534; }
+    .badge-sansu { background: #dbeafe; color: #1e40af; }
+    .badge-write {
+      background: #fef08a;
+      color: #713f12;
+      border: 1px solid #facc15;
+    }
+    .badge-status-ok { background: var(--ok-bg); color: var(--ok-text); }
+    .badge-status-mid { background: var(--mid-bg); color: var(--mid-text); }
+    .badge-status-ng { background: var(--ng-bg); color: var(--ng-text); }
+
+    .q {
+      font-size: 1.22rem;
+      font-weight: 700;
+      line-height: 1.55;
+      margin: 18px 0;
+      white-space: pre-wrap;
+    }
+    .btn-reveal {
+      width: 100%;
+      padding: 13px;
+      font-size: 1rem;
+      font-weight: 700;
+      background: var(--accent-soft);
+      border-color: #93c5fd;
+      color: #1d4ed8;
+    }
+    .btn-reveal:hover { background: #dbeafe; }
+
+    .ans {
+      border-top: 1px dashed #d1d5db;
+      padding-top: 14px;
+      margin-top: 10px;
+      display: none;
+    }
+    .ans.show { display: block; }
+    .ans-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+    .word { font-size: 1.55rem; font-weight: 800; color: var(--accent); }
+    .yomi { font-size: 0.98rem; color: var(--muted); }
+    .meaning { margin-top: 8px; font-size: 0.95rem; line-height: 1.6; color: #374151; }
+    .trap {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+    .judge {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .judge button { padding: 11px 6px; font-size: 0.95rem; font-weight: 700; }
+    .judge .ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
+    .judge .mid { background: var(--mid-bg); border-color: var(--mid-border); color: var(--mid-text); }
+    .judge .ng { background: var(--ng-bg); border-color: var(--ng-border); color: var(--ng-text); }
+    .card-foot {
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 14px 0;
+    }
+    .summary-box {
+      border-radius: 12px;
+      padding: 12px 8px;
+      text-align: center;
+      font-weight: 700;
+    }
+    .summary-box .num { font-size: 1.5rem; display: block; }
+    .summary-box.ok { background: var(--ok-bg); color: var(--ok-text); }
+    .summary-box.mid { background: var(--mid-bg); color: var(--mid-text); }
+    .summary-box.ng { background: var(--ng-bg); color: var(--ng-text); }
+    .summary-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+    .summary-actions button { padding: 11px; font-weight: 700; }
+    .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    details.settings {
+      margin-top: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 14px;
+    }
+    details.settings summary {
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #374151;
+      user-select: none;
+    }
+    .settings-body { margin-top: 12px; display: flex; flex-direction: column; gap: 14px; font-size: 0.86rem; }
+    .setting-group { border-top: 1px solid var(--border); padding-top: 10px; }
+    .setting-group h3 { margin: 0 0 8px; font-size: 0.86rem; color: #374151; }
+    .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }
+    .field label { font-size: 0.78rem; color: var(--muted); }
+    .field input {
+      padding: 7px 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      width: 100%;
+    }
+    .hint { font-size: 0.78rem; color: var(--muted); margin: 4px 0 0; }
+    .danger { color: #b91c1c; border-color: #fca5a5; background: #fff5f5; }
+    .toast {
+      margin-top: 8px;
+      font-size: 0.82rem;
+      color: #1d4ed8;
+      min-height: 1.2em;
+    }
+    .shortcut-hint {
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+    @media (max-width: 480px) {
+      .q { font-size: 1.12rem; }
+      .word { font-size: 1.38rem; }
+      .card { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>苦手克服クイズ</h1>
+    <div class="stats" id="stats">読み込み中…</div>
+  </header>
+  <div class="bar"><div id="prog" style="width:0%"></div></div>
+
+  <section class="panel" id="weakPanel">
+    <div class="panel-title">
+      <span>もっとも苦手で残っている単元トップ3</span>
+      <span id="unseenNote" style="font-weight:500;"></span>
+    </div>
+    <div id="weakList" class="weak-empty">まだ回答記録がありません。まずは下のカードから1セット解いてみよう。</div>
+  </section>
+
+  <section class="panel">
+    <div class="row" id="subjectFilters"></div>
+    <div class="row">
+      <select id="unitSelect" class="select-unit" aria-label="単元を選択"></select>
+      <select id="setSizeSelect" aria-label="1セットの問題数">
+        <option value="5" selected>1セット 5問</option>
+        <option value="10">1セット 10問</option>
+        <option value="all">全問</option>
+      </select>
+      <select id="sortSelect" aria-label="並び順">
+        <option value="weak" selected>苦手優先</option>
+        <option value="random">ランダム</option>
+        <option value="order">登録順</option>
+      </select>
+    </div>
+    <div class="row" id="statusFilters"></div>
+  </section>
+
+  <main class="card" id="card">
+    <div class="q">問題データを読み込んでいます…</div>
+  </main>
+  <div class="shortcut-hint">PCショートカット：Space/Enter で答え表示、1=バッチリ / 2=あやふや / 3=もう一回</div>
+
+  <details class="settings">
+    <summary>設定・データ管理・同期</summary>
+    <div class="settings-body">
+      <div class="setting-group">
+        <h3>学習履歴のバックアップ（JSON）</h3>
+        <div class="row">
+          <button type="button" id="exportBtn">エクスポート</button>
+          <button type="button" id="importBtn">インポート</button>
+          <input type="file" id="importFile" accept="application/json,.json" style="display:none" />
+          <button type="button" id="resetBtn" class="danger">履歴リセット</button>
+        </div>
+        <div class="toast" id="dataToast"></div>
+      </div>
+
+      <div class="setting-group">
+        <h3>Google スプレッドシート準同期（任意・第2弾）</h3>
+        <div class="field">
+          <label for="gasUrl">GAS Webアプリ URL（未設定ならこの端末内のみで動作）</label>
+          <input type="url" id="gasUrl" placeholder="https://script.google.com/macros/s/xxxxx/exec" />
+        </div>
+        <div class="field">
+          <label for="gasToken">合言葉トークン（任意）</label>
+          <input type="password" id="gasToken" placeholder="空欄でもOK" />
+        </div>
+        <div class="field">
+          <label for="deviceLabel">端末ラベル（記録用）</label>
+          <input type="text" id="deviceLabel" placeholder="例: iphone_safari / home_pc" />
+        </div>
+        <div class="row">
+          <button type="button" id="saveSyncBtn" class="btn-primary">設定を保存</button>
+          <button type="button" id="flushSyncBtn">今すぐ送信</button>
+          <span id="queueInfo" style="color:var(--muted);font-size:0.8rem;">未送信キュー：0件</span>
+        </div>
+        <p class="hint">オフラインや失敗時はキューに保持し、次回起動時・オンライン復帰時に自動再送します。</p>
+        <div class="toast" id="syncToast"></div>
+      </div>
+    </div>
+  </details>
+</div>
+
+<script>
+(() => {
+  const PROGRESS_KEY = "quiz_progress_v1";
+  const SYNC_QUEUE_KEY = "quiz_sync_queue_v1";
+  const SYNC_CONFIG_KEY = "quiz_sync_config_v1";
+
+  const SUBJECT_LABELS = {
+    all: "すべて",
+    kokugo: "国語",
+    shakai: "社会",
+    rika: "理科",
+    sansu: "算数"
+  };
+
+  const STATUS_FILTERS = [
+    ["all", "すべて"],
+    ["review", "苦手・未判定"],
+    ["weak_only", "苦手だけ（×・△）"],
+    ["ok", "バッチリ"]
+  ];
+
+  const STATUS_LABELS = {
+    ok: "バッチリ",
+    mid: "あやふや",
+    ng: "もう一回",
+    unseen: "未判定"
+  };
+
+  let allQuestions = [];
+  let progress = loadProgress();
+  let syncQueue = loadJson(SYNC_QUEUE_KEY, []);
+  let syncConfig = loadJson(SYNC_CONFIG_KEY, { url: "", token: "", deviceLabel: detectDeviceLabel() });
+
+  let subjectFilter = "all";
+  let unitFilter = "all";
+  let statusFilter = "review";
+  let setSize = "5";
+  let sortMode = "weak";
+
+  let sessionIds = [];
+  let sessionIdx = 0;
+  let sessionResults = []; // { id, status }
+  let showAns = false;
+  let isSyncing = false;
+
+  const statsEl = document.getElementById("stats");
+  const progEl = document.getElementById("prog");
+  const weakListEl = document.getElementById("weakList");
+  const unseenNoteEl = document.getElementById("unseenNote");
+  const subjectFiltersEl = document.getElementById("subjectFilters");
+  const unitSelectEl = document.getElementById("unitSelect");
+  const setSizeSelectEl = document.getElementById("setSizeSelect");
+  const sortSelectEl = document.getElementById("sortSelect");
+  const statusFiltersEl = document.getElementById("statusFilters");
+  const cardEl = document.getElementById("card");
+  const dataToastEl = document.getElementById("dataToast");
+  const syncToastEl = document.getElementById("syncToast");
+  const queueInfoEl = document.getElementById("queueInfo");
+  const gasUrlEl = document.getElementById("gasUrl");
+  const gasTokenEl = document.getElementById("gasToken");
+  const deviceLabelEl = document.getElementById("deviceLabel");
+
+  function loadJson(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch {
+      return fallback;
+    }
+  }
+
+  function loadProgress() {
+    const data = loadJson(PROGRESS_KEY, null);
+    if (!data || typeof data !== "object" || typeof data.records !== "object") {
+      return { version: 1, updated_at: "", records: {} };
+    }
+    return data;
+  }
+
+  function saveProgress() {
+    progress.updated_at = nowIso();
+    localStorage.setItem(PROGRESS_KEY, JSON.stringify(progress));
+  }
+
+  function saveSyncQueue() {
+    localStorage.setItem(SYNC_QUEUE_KEY, JSON.stringify(syncQueue));
+    updateQueueInfo();
+  }
+
+  function updateQueueInfo() {
+    queueInfoEl.textContent = `未送信キュー：${syncQueue.length}件`;
+  }
+
+  function nowIso() {
+    const d = new Date();
+    const pad = (n) => String(n).padStart(2, "0");
+    const off = -d.getTimezoneOffset();
+    const sign = off >= 0 ? "+" : "-";
+    const hh = pad(Math.floor(Math.abs(off) / 60));
+    const mm = pad(Math.abs(off) % 60);
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}${sign}${hh}:${mm}`;
+  }
+
+  function makeEventId() {
+    const d = new Date();
+    const pad = (n) => String(n).padStart(2, "0");
+    const stamp = `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}_${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}`;
+    const rand = Math.random().toString(36).slice(2, 8);
+    return `evt_${stamp}_${rand}`;
+  }
+
+  function detectDeviceLabel() {
+    const ua = navigator.userAgent || "";
+    if (/iPhone/i.test(ua)) return "iphone_browser";
+    if (/iPad/i.test(ua)) return "ipad_browser";
+    if (/Android/i.test(ua)) return "android_browser";
+    return "desktop_browser";
+  }
+
+  function esc(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function getRecord(id) {
+    return progress.records[id] || null;
+  }
+
+  function calcWeakness(q) {
+    const r = getRecord(q.id);
+    if (!r) {
+      return q.check_mode === "write" ? 1 : 0;
+    }
+    const bNg = r.last_status === "ng" ? 4 : 0;
+    const bWrite = q.check_mode === "write" && r.last_status !== "ok" ? 1 : 0;
+    return 3 * (r.ng_count || 0) + 1.5 * (r.mid_count || 0) - (r.ok_count || 0) + bNg + bWrite;
+  }
+
+  function shuffle(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function getQuestionById(id) {
+    return allQuestions.find((q) => q.id === id) || null;
+  }
+
+  function getAvailableSubjects() {
+    const found = new Set(allQuestions.map((q) => q.subject));
+    return ["all", ...["kokugo", "shakai", "rika", "sansu"].filter((s) => found.has(s))];
+  }
+
+  function getUnitsForSubject(subj) {
+    const units = [];
+    const seen = new Set();
+    for (const q of allQuestions) {
+      if (subj !== "all" && q.subject !== subj) continue;
+      if (!seen.has(q.unit)) {
+        seen.add(q.unit);
+        units.push(q.unit);
+      }
+    }
+    return units;
+  }
+
+  function getFilteredPool() {
+    return allQuestions.filter((q) => {
+      if (subjectFilter !== "all" && q.subject !== subjectFilter) return false;
+      if (unitFilter !== "all" && q.unit !== unitFilter) return false;
+      const r = getRecord(q.id);
+      const st = r ? r.last_status : "unseen";
+      if (statusFilter === "review") return st !== "ok";
+      if (statusFilter === "weak_only") return st === "ng" || st === "mid";
+      if (statusFilter === "ok") return st === "ok";
+      return true;
+    });
+  }
+
+  function startNewSession(customIds = null) {
+    let ids;
+    if (customIds) {
+      ids = customIds.slice();
+    } else {
+      let pool = getFilteredPool();
+      if (sortMode === "weak") {
+        pool = pool.slice().sort((a, b) => {
+          const wa = calcWeakness(a);
+          const wb = calcWeakness(b);
+          if (wb !== wa) return wb - wa;
+          const ra = getRecord(a.id);
+          const rb = getRecord(b.id);
+          const sa = ra ? (ra.last_status === "ng" ? 0 : ra.last_status === "mid" ? 1 : 2) : 1.2;
+          const sb = rb ? (rb.last_status === "ng" ? 0 : rb.last_status === "mid" ? 1 : 2) : 1.2;
+          return sa - sb;
+        });
+      } else if (sortMode === "random") {
+        pool = shuffle(pool);
+      }
+      if (setSize !== "all") {
+        const limit = Number(setSize);
+        if (limit > 0) pool = pool.slice(0, limit);
+      }
+      ids = pool.map((q) => q.id);
+    }
+    sessionIds = ids;
+    sessionIdx = 0;
+    sessionResults = [];
+    showAns = false;
+    renderAll();
+  }
+
+  function renderStats() {
+    const total = allQuestions.length;
+    let okCards = 0;
+    let totalOkHits = 0;
+    for (const q of allQuestions) {
+      const r = getRecord(q.id);
+      if (!r) continue;
+      if (r.last_status === "ok") okCards++;
+      totalOkHits += r.ok_count || 0;
+    }
+    const pct = total ? Math.round((okCards / total) * 100) : 0;
+    statsEl.innerHTML = `バッチリ <span>${okCards} / ${total}</span>（累計 ${totalOkHits}回）`;
+    progEl.style.width = `${pct}%`;
+  }
+
+  function renderWeakUnits() {
+    const unitMap = new Map();
+    let unseenCount = 0;
+    for (const q of allQuestions) {
+      const r = getRecord(q.id);
+      if (!r) {
+        unseenCount++;
+        continue;
+      }
+      if (!unitMap.has(q.unit)) {
+        unitMap.set(q.unit, { unit: q.unit, subject: q.subject, sum: 0, count: 0, remain: 0 });
+      }
+      const entry = unitMap.get(q.unit);
+      entry.sum += calcWeakness(q);
+      entry.count += 1;
+      if (r.last_status !== "ok") entry.remain += 1;
+    }
+
+    unseenNoteEl.textContent = unseenCount > 0 ? `未出題 ${unseenCount}問` : "全問回答済み";
+
+    const ranked = Array.from(unitMap.values())
+      .filter((u) => u.remain > 0 || u.sum > 0)
+      .map((u) => ({ ...u, avg: u.sum / u.count }))
+      .sort((a, b) => b.avg - a.avg || b.remain - a.remain)
+      .slice(0, 3);
+
+    if (ranked.length === 0) {
+      weakListEl.className = "weak-empty";
+      weakListEl.textContent = unitMap.size === 0
+        ? "まだ回答記録がありません。まずは下のカードから1セット解いてみよう。"
+        : "今ある回答済み問題に苦手残りはほとんどありません！";
+      return;
+    }
+
+    weakListEl.className = "weak-list";
+    weakListEl.innerHTML = "";
+    ranked.forEach((u, i) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "weak-btn";
+      btn.innerHTML = `
+        <span class="w-unit">${i + 1}. ${esc(u.unit)}</span>
+        <span class="w-meta">${esc(SUBJECT_LABELS[u.subject] || u.subject)} / 要復習 ${u.remain}問（平均スコア ${u.avg.toFixed(1)}）</span>
+      `;
+      btn.onclick = () => {
+        subjectFilter = u.subject;
+        unitFilter = u.unit;
+        statusFilter = "review";
+        startNewSession();
+      };
+      weakListEl.appendChild(btn);
+    });
+  }
+
+  function renderFilters() {
+    subjectFiltersEl.innerHTML = "";
+    for (const s of getAvailableSubjects()) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = SUBJECT_LABELS[s] || s;
+      b.className = subjectFilter === s ? "active" : "";
+      b.onclick = () => {
+        subjectFilter = s;
+        unitFilter = "all";
+        startNewSession();
+      };
+      subjectFiltersEl.appendChild(b);
+    }
+
+    const units = getUnitsForSubject(subjectFilter);
+    if (unitFilter !== "all" && !units.includes(unitFilter)) unitFilter = "all";
+    unitSelectEl.innerHTML = "";
+    const optAll = document.createElement("option");
+    optAll.value = "all";
+    optAll.textContent = `単元：すべて（${units.length}単元）`;
+    unitSelectEl.appendChild(optAll);
+    for (const u of units) {
+      const count = allQuestions.filter((q) => (subjectFilter === "all" || q.subject === subjectFilter) && q.unit === u).length;
+      const opt = document.createElement("option");
+      opt.value = u;
+      opt.textContent = `${u}（${count}問）`;
+      unitSelectEl.appendChild(opt);
+    }
+    unitSelectEl.value = unitFilter;
+
+    statusFiltersEl.innerHTML = "";
+    for (const [k, label] of STATUS_FILTERS) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = label;
+      b.className = statusFilter === k ? "active" : "";
+      b.onclick = () => {
+        statusFilter = k;
+        startNewSession();
+      };
+      statusFiltersEl.appendChild(b);
+    }
+  }
+
+  function renderCard() {
+    if (sessionIds.length === 0) {
+      cardEl.innerHTML = `
+        <div>
+          <div class="q">この条件にあてはまる問題はありません。</div>
+          <p style="font-size:0.9rem;color:var(--muted);margin-top:0;">フィルタを切り替えて別の問題に挑戦してみよう。</p>
+          <div class="summary-actions">
+            <button type="button" class="btn-primary" id="showAllBtn">この範囲を「すべて」表示</button>
+          </div>
+        </div>
+      `;
+      document.getElementById("showAllBtn").onclick = () => {
+        statusFilter = "all";
+        startNewSession();
+      };
+      return;
+    }
+
+    if (sessionIdx >= sessionIds.length) {
+      const okN = sessionResults.filter((x) => x.status === "ok").length;
+      const midN = sessionResults.filter((x) => x.status === "mid").length;
+      const ngN = sessionResults.filter((x) => x.status === "ng").length;
+      const retryIds = sessionResults.filter((x) => x.status !== "ok").map((x) => x.id);
+
+      cardEl.innerHTML = `
+        <div>
+          <div class="meta"><span>セット完了！</span><span>${sessionIds.length}問おつかれさま</span></div>
+          <div class="q" style="margin:12px 0 4px;">今回の結果</div>
+          <div class="summary-grid">
+            <div class="summary-box ok"><span class="num">${okN}</span>バッチリ</div>
+            <div class="summary-box mid"><span class="num">${midN}</span>あやふや</div>
+            <div class="summary-box ng"><span class="num">${ngN}</span>もう一回</div>
+          </div>
+          <div class="summary-actions">
+            ${retryIds.length > 0 ? `<button type="button" class="btn-primary" id="retryWeakBtn">あやふや・もう一回だけやり直す（${retryIds.length}問）</button>` : ""}
+            <button type="button" id="nextSetBtn">次のセットへ</button>
+            <button type="button" id="changeUnitBtn">全単元・苦手優先でやり直す</button>
+          </div>
+        </div>
+      `;
+      const retryBtn = document.getElementById("retryWeakBtn");
+      if (retryBtn) retryBtn.onclick = () => startNewSession(retryIds);
+      document.getElementById("nextSetBtn").onclick = () => startNewSession();
+      document.getElementById("changeUnitBtn").onclick = () => {
+        subjectFilter = "all";
+        unitFilter = "all";
+        statusFilter = "review";
+        startNewSession();
+      };
+      return;
+    }
+
+    const cur = getQuestionById(sessionIds[sessionIdx]);
+    if (!cur) {
+      sessionIdx++;
+      renderCard();
+      return;
+    }
+    const r = getRecord(cur.id);
+    const st = r ? r.last_status : "unseen";
+    const statusBadgeClass = st === "ok" ? "badge-status-ok" : st === "mid" ? "badge-status-mid" : st === "ng" ? "badge-status-ng" : "";
+    const subjectBadgeClass = `badge-${cur.subject}`;
+
+    cardEl.innerHTML = `
+      <div>
+        <div class="meta">
+          <div class="badges">
+            <span class="badge ${subjectBadgeClass}">${esc(SUBJECT_LABELS[cur.subject] || cur.subject)}</span>
+            <span class="badge">${esc(cur.unit)}</span>
+            ${cur.check_mode === "write" ? `<span class="badge badge-write">✏️ 紙に書いて確認</span>` : ""}
+          </div>
+          <div class="badges">
+            <span>${sessionIdx + 1} / ${sessionIds.length}</span>
+            <span class="badge ${statusBadgeClass}">${STATUS_LABELS[st] || st}</span>
+          </div>
+        </div>
+
+        <div class="q">${esc(cur.question)}</div>
+
+        ${!showAns ? `<button type="button" class="btn-reveal" id="revealBtn">答えを見る</button>` : ""}
+
+        <div class="ans ${showAns ? "show" : ""}">
+          <div class="ans-head">
+            <span class="word">${esc(cur.answer)}</span>
+            ${cur.reading ? `<span class="yomi">（${esc(cur.reading)}）</span>` : ""}
+          </div>
+          ${cur.meaning ? `<div class="meaning">${esc(cur.meaning)}</div>` : ""}
+          ${cur.trap_note ? `<div class="trap"><strong>チェックポイント：</strong>${esc(cur.trap_note)}</div>` : ""}
+          <div class="judge">
+            <button type="button" class="ok" data-judge="ok">バッチリ</button>
+            <button type="button" class="mid" data-judge="mid">あやふや</button>
+            <button type="button" class="ng" data-judge="ng">もう一回</button>
+          </div>
+        </div>
+      </div>
+      <div class="card-foot">
+        <span>バッチリ ${r ? r.ok_count : 0} ／ あやふや ${r ? r.mid_count : 0} ／ もう一回 ${r ? r.ng_count : 0}</span>
+        <span>${cur.error_type ? `要注意：${esc(cur.error_type)}` : ""}</span>
+      </div>
+    `;
+
+    const revealBtn = document.getElementById("revealBtn");
+    if (revealBtn) {
+      revealBtn.onclick = () => {
+        showAns = true;
+        renderCard();
+      };
+    }
+    cardEl.querySelectorAll("[data-judge]").forEach((btn) => {
+      btn.onclick = () => judgeCurrent(btn.getAttribute("data-judge"));
+    });
+  }
+
+  function judgeCurrent(status) {
+    if (sessionIdx >= sessionIds.length) return;
+    const cur = getQuestionById(sessionIds[sessionIdx]);
+    if (!cur) return;
+
+    const prev = getRecord(cur.id) || {
+      last_status: "unseen",
+      ok_count: 0,
+      mid_count: 0,
+      ng_count: 0,
+      streak_ok: 0,
+      last_reviewed_at: ""
+    };
+
+    const ts = nowIso();
+    const next = {
+      last_status: status,
+      ok_count: prev.ok_count + (status === "ok" ? 1 : 0),
+      mid_count: prev.mid_count + (status === "mid" ? 1 : 0),
+      ng_count: prev.ng_count + (status === "ng" ? 1 : 0),
+      streak_ok: status === "ok" ? prev.streak_ok + 1 : 0,
+      last_reviewed_at: ts
+    };
+    progress.records[cur.id] = next;
+    saveProgress();
+
+    if (syncConfig.url) {
+      syncQueue.push({
+        event_id: makeEventId(),
+        question_id: cur.id,
+        subject: cur.subject,
+        unit: cur.unit,
+        status,
+        ok_count: next.ok_count,
+        ng_count: next.ng_count,
+        reviewed_at: ts,
+        device_label: syncConfig.deviceLabel || detectDeviceLabel()
+      });
+      saveSyncQueue();
+      flushSyncQueue(true);
+    }
+
+    sessionResults.push({ id: cur.id, status });
+    sessionIdx++;
+    showAns = false;
+    renderAll();
+  }
+
+  async function flushSyncQueue(silent = false) {
+    if (isSyncing) return;
+    if (!syncConfig.url) {
+      if (!silent) syncToastEl.textContent = "GAS URL が未設定です。";
+      return;
+    }
+    if (syncQueue.length === 0) {
+      if (!silent) syncToastEl.textContent = "未送信データはありません。";
+      return;
+    }
+    if (!navigator.onLine) {
+      if (!silent) syncToastEl.textContent = "オフラインのため保留中です。";
+      return;
+    }
+    isSyncing = true;
+    try {
+      const batch = syncQueue.slice(0, 50);
+      const bodyObj = {
+        token: syncConfig.token || "",
+        events: batch
+      };
+      const res = await fetch(syncConfig.url, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(bodyObj)
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const sentIds = new Set(batch.map((e) => e.event_id));
+      syncQueue = syncQueue.filter((e) => !sentIds.has(e.event_id));
+      saveSyncQueue();
+      if (!silent) syncToastEl.textContent = `${batch.length}件を送信しました。`;
+      if (syncQueue.length > 0) {
+        isSyncing = false;
+        return flushSyncQueue(silent);
+      }
+    } catch (err) {
+      if (!silent) syncToastEl.textContent = `送信保留（${err.message}）。次回自動で再送します。`;
+    } finally {
+      isSyncing = false;
+    }
+  }
+
+  function renderAll() {
+    renderStats();
+    renderWeakUnits();
+    renderFilters();
+    renderCard();
+    updateQueueInfo();
+  }
+
+  function bindStaticEvents() {
+    unitSelectEl.onchange = () => {
+      unitFilter = unitSelectEl.value;
+      startNewSession();
+    };
+    setSizeSelectEl.onchange = () => {
+      setSize = setSizeSelectEl.value;
+      startNewSession();
+    };
+    sortSelectEl.onchange = () => {
+      sortMode = sortSelectEl.value;
+      startNewSession();
+    };
+
+    document.getElementById("exportBtn").onclick = () => {
+      const blob = new Blob([JSON.stringify(progress, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `quiz_progress_${nowIso().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      dataToastEl.textContent = "バックアップ JSON をダウンロードしました。";
+    };
+
+    const importFileEl = document.getElementById("importFile");
+    document.getElementById("importBtn").onclick = () => importFileEl.click();
+    importFileEl.onchange = async () => {
+      const file = importFileEl.files && importFileEl.files[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const parsed = JSON.parse(text);
+        if (!parsed || typeof parsed !== "object" || typeof parsed.records !== "object") {
+          throw new Error("形式が正しくありません");
+        }
+        progress = { version: 1, updated_at: nowIso(), records: parsed.records };
+        saveProgress();
+        dataToastEl.textContent = `${Object.keys(progress.records).length}問分の履歴を読み込みました。`;
+        startNewSession();
+      } catch (err) {
+        dataToastEl.textContent = `インポート失敗：${err.message}`;
+      } finally {
+        importFileEl.value = "";
+      }
+    };
+
+    document.getElementById("resetBtn").onclick = () => {
+      if (confirm("学習履歴をすべてリセットしますか？（元に戻せません）")) {
+        progress = { version: 1, updated_at: nowIso(), records: {} };
+        localStorage.removeItem(PROGRESS_KEY);
+        dataToastEl.textContent = "学習履歴をリセットしました。";
+        startNewSession();
+      }
+    };
+
+    gasUrlEl.value = syncConfig.url || "";
+    gasTokenEl.value = syncConfig.token || "";
+    deviceLabelEl.value = syncConfig.deviceLabel || detectDeviceLabel();
+
+    document.getElementById("saveSyncBtn").onclick = () => {
+      syncConfig = {
+        url: gasUrlEl.value.trim(),
+        token: gasTokenEl.value.trim(),
+        deviceLabel: deviceLabelEl.value.trim() || detectDeviceLabel()
+      };
+      localStorage.setItem(SYNC_CONFIG_KEY, JSON.stringify(syncConfig));
+      syncToastEl.textContent = syncConfig.url ? "同期設定を保存しました。" : "同期 URL をクリアしました（ローカル保存のみ）。";
+    };
+
+    document.getElementById("flushSyncBtn").onclick = () => flushSyncQueue(false);
+
+    window.addEventListener("online", () => flushSyncQueue(true));
+
+    document.addEventListener("keydown", (e) => {
+      const tag = (e.target && e.target.tagName) || "";
+      if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
+      if (sessionIdx >= sessionIds.length || sessionIds.length === 0) return;
+
+      if (!showAns && (e.code === "Space" || e.code === "Enter")) {
+        e.preventDefault();
+        showAns = true;
+        renderCard();
+      } else if (showAns) {
+        if (e.key === "1") judgeCurrent("ok");
+        else if (e.key === "2") judgeCurrent("mid");
+        else if (e.key === "3") judgeCurrent("ng");
+      }
+    });
+  }
+
+  async function init() {
+    bindStaticEvents();
+    try {
+      const res = await fetch("./data/questions.json", { cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      allQuestions = Array.isArray(data.questions) ? data.questions : [];
+      startNewSession();
+      flushSyncQueue(true);
+    } catch (err) {
+      statsEl.textContent = "読み込みエラー";
+      cardEl.innerHTML = `
+        <div>
+          <div class="q">問題データ（data/questions.json）を読み込めませんでした。</div>
+          <p style="font-size:0.9rem;color:var(--muted);">
+            ローカルの HTML をダブルクリック（file://）で開くとブラウザの制限で読み込めない場合があります。<br>
+            GitHub Pages 上で開くか、フォルダ内で <code>python -m http.server</code> を起動して
+            <code>http://localhost:8000</code> から開いてください。
+          </p>
+        </div>
+      `;
+    }
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
