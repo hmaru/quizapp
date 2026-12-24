@@ -37,7 +37,10 @@
       "meaning": "価値や実力を試すための基準・材料。",
       "trap_note": "『序破急』と混ざって『試破急』にしない！金（きん）を試す石＝『試・金・石』と意味からつなげる。",
       "check_mode": "write",
-      "flagged": true
+      "flagged": true,
+      "choice_traps": [
+        "序破急"
+      ]
     },
     {
       "id": "kokugo-sanji-shakai-johakyu",
@@ -56,7 +59,10 @@
       "meaning": "物語や楽曲などを構成する序・破・急の三つの段階。",
       "trap_note": "『序』（はじまり）→『破』（展開）→『急』（クライマックス・結末）の順。『試金石』と混同しない！",
       "check_mode": "write",
-      "flagged": true
+      "flagged": true,
+      "choice_traps": [
+        "試金石"
+      ]
     },
     {
       "id": "kokugo-sanji-shakai-sekentei",
@@ -243,7 +249,23 @@
       "meaning": "天の川のこと。無数の星が集まった大きな集団。",
       "trap_note": "『河』はさんずい（氵）＋『可』。右側の形に注意。",
       "check_mode": "write",
-      "flagged": true
+      "flagged": true,
+      "char_readings": [
+        "ぎん",
+        "が"
+      ],
+      "char_traps": [
+        [
+          "金",
+          "吟",
+          "限"
+        ],
+        [
+          "洞",
+          "我",
+          "画"
+        ]
+      ]
     },
     {
       "id": "kokugo-kanji-t18-konzai",
@@ -262,7 +284,23 @@
       "meaning": "異なるものが入りまじって存在すること。",
       "trap_note": "『混』＋『在』（存在するの『在』）。",
       "check_mode": "write",
-      "flagged": true
+      "flagged": true,
+      "char_readings": [
+        "こん",
+        "ざい"
+      ],
+      "char_traps": [
+        [
+          "今",
+          "根",
+          "困"
+        ],
+        [
+          "財",
+          "材",
+          "罪"
+        ]
+      ]
     },
     {
       "id": "kokugo-kanji-t18-setsugen",
@@ -281,7 +319,23 @@
       "meaning": "むだをはぶいて費用や量を減らすこと。",
       "trap_note": "『節』（節約）＋『減』（減る）。『減』のさんずい忘れに注意。",
       "check_mode": "write",
-      "flagged": true
+      "flagged": true,
+      "char_readings": [
+        "せつ",
+        "げん"
+      ],
+      "char_traps": [
+        [
+          "説",
+          "設",
+          "雪"
+        ],
+        [
+          "元",
+          "原",
+          "現"
+        ]
+      ]
     },
     {
       "id": "kokugo-kanji-t18-netsuen",
@@ -300,7 +354,23 @@
       "meaning": "熱意をこめて一生懸命に演じること。",
       "trap_note": "『演』は『氵＋宀＋一＋由＋ハ』。パーツを分けて確認。",
       "check_mode": "write",
-      "flagged": true
+      "flagged": true,
+      "char_readings": [
+        "ねつ",
+        "えん"
+      ],
+      "char_traps": [
+        [
+          "年",
+          "念",
+          "燃"
+        ],
+        [
+          "遠",
+          "園",
+          "円"
+        ]
+      ]
     },
     {
       "id": "kokugo-kanyo-iki-au",
@@ -2074,13 +2144,29 @@
         "漢字語句テスト94"
       ],
       "error_type": "writing",
-      "question": "彼女がステージで着る【　　】はすてきだ。\n（意味：舞台などで身につける服・よそおい）",
+      "question": "彼女がステージで着る【イショウ】はすてきだ。",
       "answer": "衣装",
       "reading": "いしょう",
       "meaning": "舞台・行事などで着る服やよそおい。",
       "trap_note": "『衣』（服）＋『装』（よそおう）。『装置』の『装』と同じ漢字！",
       "check_mode": "write",
-      "flagged": true
+      "flagged": true,
+      "char_readings": [
+        "い",
+        "しょう"
+      ],
+      "char_traps": [
+        [
+          "医",
+          "意",
+          "異"
+        ],
+        [
+          "賞",
+          "象",
+          "将"
+        ]
+      ]
     },
     {
       "id": "kokugo-kanji-t94-kanshu",
@@ -2093,13 +2179,29 @@
         "漢字語句テスト94"
       ],
       "error_type": "writing",
-      "question": "スタジアムには大勢の【　　】が集まっていた。\n（意味：スポーツや舞台を見物している大勢の人々）",
+      "question": "スタジアムには大勢の【カンシュウ】が集まっていた。",
       "answer": "観衆",
       "reading": "かんしゅう",
       "meaning": "試合やショーなどを見ている大勢の人たち。",
       "trap_note": "『観』（見る）＋『衆』（大勢の人）。『観』の左側のパーツと『衆』の下の形を確認。",
       "check_mode": "write",
-      "flagged": true
+      "flagged": true,
+      "char_readings": [
+        "かん",
+        "しゅう"
+      ],
+      "char_traps": [
+        [
+          "感",
+          "館",
+          "官"
+        ],
+        [
+          "集",
+          "週",
+          "終"
+        ]
+      ]
     },
     {
       "id": "kokugo-kanji-t94-rinji",
@@ -2113,13 +2215,29 @@
         "漢字語句テスト94"
       ],
       "error_type": "writing",
-      "question": "テレビで【　　】のニュースが流れた。\n（意味：いつもと違って、急きょその場かぎりで行うこと）",
+      "question": "テレビで【リンジ】のニュースが流れた。",
       "answer": "臨時",
       "reading": "りんじ",
       "meaning": "予定外にそのとき限りの対応をすること。",
       "trap_note": "『臨』（その場にのぞむ）＋『時』。『君臨』の『臨』と同じ漢字！",
       "check_mode": "write",
-      "flagged": true
+      "flagged": true,
+      "char_readings": [
+        "りん",
+        "じ"
+      ],
+      "char_traps": [
+        [
+          "林",
+          "輪",
+          "隣"
+        ],
+        [
+          "事",
+          "次",
+          "字"
+        ]
+      ]
     },
     {
       "id": "kokugo-kanji-t94-tenrankai",
@@ -2132,13 +2250,35 @@
         "漢字語句テスト94"
       ],
       "error_type": "writing",
-      "question": "自分の絵を【　　】に出品する。\n（意味：作品などを広げて並べて、みんなに見てもらう会）",
+      "question": "自分の絵を【テンランカイ】に出品する。",
       "answer": "展覧会",
       "reading": "てんらんかい",
       "meaning": "美術品や作品などを並べて多くの人に見せる催し。",
       "trap_note": "音だけで『天監会』と書かない！『展』（広げる）＋『覧』（見る）＋『会』。",
       "check_mode": "write",
-      "flagged": true
+      "flagged": true,
+      "char_readings": [
+        "てん",
+        "らん",
+        "かい"
+      ],
+      "char_traps": [
+        [
+          "天",
+          "点",
+          "転"
+        ],
+        [
+          "監",
+          "乱",
+          "欄"
+        ],
+        [
+          "回",
+          "開",
+          "界"
+        ]
+      ]
     },
     {
       "id": "kokugo-kanji-t94-keishi",
@@ -2152,13 +2292,29 @@
         "漢字語句テスト94"
       ],
       "error_type": "writing",
-      "question": "国語の勉強を【　　】してはいけない。\n（意味：軽く見て、おろそかにすること）",
+      "question": "国語の勉強を【ケイシ】してはいけない。",
       "answer": "軽視",
       "reading": "けいし",
       "meaning": "価値を低く見たり、大事にしないこと。反対語は『重視』。",
       "trap_note": "音だけで『警』と書かない！『軽く見る』から『軽』＋『視』。『視線』の『視』と同じ！",
       "check_mode": "write",
-      "flagged": true
+      "flagged": true,
+      "char_readings": [
+        "けい",
+        "し"
+      ],
+      "char_traps": [
+        [
+          "警",
+          "計",
+          "敬"
+        ],
+        [
+          "市",
+          "紙",
+          "死"
+        ]
+      ]
     },
     {
       "id": "kokugo-kanji-t94-zenyaku",
@@ -2172,13 +2328,29 @@
         "漢字語句テスト94"
       ],
       "error_type": "writing",
-      "question": "外国語で書かれた本を【　　】する。\n（意味：はじめから終わりまで全部をほかの言語に訳すこと）",
+      "question": "外国語で書かれた本を【ゼンヤク】する。",
       "answer": "全訳",
       "reading": "ぜんやく",
       "meaning": "省略せずにすべてを翻訳すること。",
       "trap_note": "音だけで『前訳』と書かない！『全部を訳す』だから『全』＋『訳』。",
       "check_mode": "write",
-      "flagged": true
+      "flagged": true,
+      "char_readings": [
+        "ぜん",
+        "やく"
+      ],
+      "char_traps": [
+        [
+          "前",
+          "善",
+          "然"
+        ],
+        [
+          "約",
+          "薬",
+          "役"
+        ]
+      ]
     },
     {
       "id": "kokugo-kanji-t94-hokyu",
@@ -2192,13 +2364,29 @@
         "漢字語句テスト94"
       ],
       "error_type": "writing",
-      "question": "ガソリンスタンドで燃料を【　　】する。\n（意味：足りない分を補って供給すること）",
+      "question": "ガソリンスタンドで燃料を【ホキュウ】する。",
       "answer": "補給",
       "reading": "ほきゅう",
       "meaning": "減ったり足りなくなったりしたものを補い足すこと。",
       "trap_note": "『補う（おぎなう）』の『補』＋『給食』の『給』。『保補』のように音を混ぜない！",
       "check_mode": "write",
-      "flagged": true
+      "flagged": true,
+      "char_readings": [
+        "ほ",
+        "きゅう"
+      ],
+      "char_traps": [
+        [
+          "保",
+          "歩",
+          "捕"
+        ],
+        [
+          "急",
+          "休",
+          "救"
+        ]
+      ]
     },
     {
       "id": "kokugo-kanji-t94-kentou",
@@ -2211,13 +2399,29 @@
         "漢字語句テスト94"
       ],
       "error_type": "writing",
-      "question": "君のアイデアは、少し【　　】しなければならない。\n（意味：よいかどうかをよく調べ、話し合って考えること）",
+      "question": "君のアイデアは、少し【ケントウ】しなければならない。",
       "answer": "検討",
       "reading": "けんとう",
       "meaning": "問題点や実行できるかをいろいろな角度からよく調べること。",
       "trap_note": "『検査・点検』の『検』（きへん）＋『討論』の『討』。1文字目の『検』を確実に！",
       "check_mode": "write",
-      "flagged": true
+      "flagged": true,
+      "char_readings": [
+        "けん",
+        "とう"
+      ],
+      "char_traps": [
+        [
+          "見",
+          "研",
+          "建"
+        ],
+        [
+          "答",
+          "当",
+          "投"
+        ]
+      ]
     },
     {
       "id": "kokugo-kanji-t94-souchi",
@@ -2231,13 +2435,29 @@
         "漢字語句テスト94"
       ],
       "error_type": "writing",
-      "question": "工場の機械を動かすための【　　】。\n（意味：ある働きのために備えつけた仕組み・しかけ）",
+      "question": "工場の機械を動かすための【ソウチ】。",
       "answer": "装置",
       "reading": "そうち",
       "meaning": "機械や道具などを目的に合わせて取り付けた仕組み。",
       "trap_note": "『衣装』の『装』＋『置く』の『置』（よこめ『罒』の下に『直』）。",
       "check_mode": "write",
-      "flagged": true
+      "flagged": true,
+      "char_readings": [
+        "そう",
+        "ち"
+      ],
+      "char_traps": [
+        [
+          "早",
+          "相",
+          "送"
+        ],
+        [
+          "地",
+          "知",
+          "治"
+        ]
+      ]
     },
     {
       "id": "kokugo-kanji-t94-shisen",
@@ -2251,13 +2471,29 @@
         "漢字語句テスト94"
       ],
       "error_type": "writing",
-      "question": "後ろからだれかの【　　】を感じる。\n（意味：目の向く方向・まなざし）",
+      "question": "後ろからだれかの【シセン】を感じる。",
       "answer": "視線",
       "reading": "しせん",
       "meaning": "ものを見るときの目の向き・目線。",
       "trap_note": "『眼』ではなく『見る（視）＋線（線）』。『軽視』の『視』と同じ漢字（しめすへん『礻』）！",
       "check_mode": "write",
-      "flagged": true
+      "flagged": true,
+      "char_readings": [
+        "し",
+        "せん"
+      ],
+      "char_traps": [
+        [
+          "市",
+          "紙",
+          "死"
+        ],
+        [
+          "先",
+          "戦",
+          "選"
+        ]
+      ]
     },
     {
       "id": "kokugo-kanji-t94-kunrin",
@@ -2271,13 +2507,29 @@
         "漢字語句テスト94"
       ],
       "error_type": "writing",
-      "question": "彼はトップ選手として十年以上も【　　】している。\n（意味：王様のように一番上の立場に立ち続けること）",
+      "question": "彼はトップ選手として十年以上も【クンリン】している。",
       "answer": "君臨",
       "reading": "くんりん",
       "meaning": "ある分野の最高位・支配者として圧倒的な力を持つこと。",
       "trap_note": "『君』（王・トップ）として『臨』（のぞむ）。『臨時』の『臨』と同じ漢字！",
       "check_mode": "write",
-      "flagged": true
+      "flagged": true,
+      "char_readings": [
+        "くん",
+        "りん"
+      ],
+      "char_traps": [
+        [
+          "訓",
+          "軍",
+          "群"
+        ],
+        [
+          "林",
+          "輪",
+          "隣"
+        ]
+      ]
     },
     {
       "id": "kokugo-kanji-t94-kouho",
@@ -2290,13 +2542,29 @@
         "漢字語句テスト94"
       ],
       "error_type": "writing",
-      "question": "大統領【　　】のスピーチを聞く。\n（意味：選ばれる資格があって名乗りをあげている人やもの）",
+      "question": "大統領【コウホ】のスピーチを聞く。",
       "answer": "候補",
       "reading": "こうほ",
       "meaning": "選挙や代表などに選ばれる可能性がある人・対象。",
       "trap_note": "『候』（にんべん＋縦棒1本＋ユ＋矢）＋『補』（ころもへん『衤』）。『候』の縦棒を忘れない！",
       "check_mode": "write",
-      "flagged": true
+      "flagged": true,
+      "char_readings": [
+        "こう",
+        "ほ"
+      ],
+      "char_traps": [
+        [
+          "公",
+          "高",
+          "校"
+        ],
+        [
+          "保",
+          "歩",
+          "捕"
+        ]
+      ]
     },
     {
       "id": "kokugo-kanji-t94-wake",
@@ -2315,7 +2583,13 @@
       "meaning": "理由・事情のこと。",
       "trap_note": "『全訳（ぜんやく）』と同じ漢字の訓読み。文脈から『うまくできなかった理由＝わけ』と読む！",
       "check_mode": "recall",
-      "flagged": true
+      "flagged": true,
+      "reading_choices": [
+        "わけ",
+        "やく",
+        "かく",
+        "とき"
+      ]
     }
   ]
 }

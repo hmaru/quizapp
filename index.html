@@ -50,6 +50,29 @@
     .bar { height: 8px; background: #e5e7eb; border-radius: 999px; overflow: hidden; margin-bottom: 12px; }
     .bar > div { height: 100%; background: linear-gradient(90deg, #2563eb, #16a34a); transition: width 0.25s ease; }
 
+    .parent-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1.5px solid #f59e0b;
+      color: #78350f;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+    .parent-banner button {
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-color: #d97706;
+      color: #78350f;
+      background: #fff;
+    }
+
     .panel {
       background: var(--card);
       border: 1px solid var(--border);
@@ -84,6 +107,7 @@
       transition: background 0.15s, border-color 0.15s, transform 0.05s;
     }
     button:active { transform: translateY(1px); }
+    button:disabled { cursor: not-allowed; }
     button.active { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
     select {
       border: 1px solid #d1d5db;
@@ -94,6 +118,41 @@
       max-width: 100%;
     }
     .select-unit { flex: 1 1 200px; min-width: 160px; }
+
+    .today-review-btn {
+      width: 100%;
+      margin-bottom: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1.5px solid #fda4af;
+      background: linear-gradient(135deg, #fff1f2 0%, #fff7ed 100%);
+      color: #9f1239;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      box-shadow: 0 2px 10px rgba(225, 29, 72, 0.08);
+    }
+    .today-review-btn:hover { background: linear-gradient(135deg, #ffe4e6 0%, #ffedd5 100%); }
+    .today-review-btn.active {
+      background: linear-gradient(135deg, #be123c 0%, #c2410c 100%);
+      border-color: #9f1239;
+      color: #fff;
+    }
+    .today-review-main { display: flex; flex-direction: column; gap: 2px; }
+    .today-review-title { font-size: 0.96rem; font-weight: 800; }
+    .today-review-sub { font-size: 0.78rem; opacity: 0.9; }
+    .today-review-pill {
+      flex-shrink: 0;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: rgba(190, 18, 60, 0.12);
+      color: #9f1239;
+    }
+    .today-review-btn.active .today-review-pill { background: rgba(255, 255, 255, 0.22); color: #fff; }
 
     .weak-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; }
     .weak-btn {
@@ -111,13 +170,21 @@
     .weak-btn .w-meta { font-size: 0.76rem; color: #991b1b; }
     .weak-empty { font-size: 0.84rem; color: var(--muted); }
 
+    .mode-btn { font-size: 0.82rem; padding: 5px 10px; }
+    .mode-btn.reverse-on {
+      background: #f3e8ff;
+      color: #6b21a8;
+      border-color: #c084fc;
+      font-weight: 600;
+    }
+
     .card {
       background: var(--card);
       border-radius: 16px;
       padding: 20px;
       box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
       border: 1px solid var(--border);
-      min-height: 260px;
+      min-height: 280px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -146,95 +213,14 @@
     .badge-shakai { background: #fef3c7; color: #92400e; }
     .badge-rika { background: #dcfce7; color: #166534; }
     .badge-sansu { background: #dbeafe; color: #1e40af; }
-    .badge-write {
-      background: #fef08a;
-      color: #713f12;
-      border: 1px solid #facc15;
-    }
-    .badge-group {
-      background: #e0e7ff;
-      color: #3730a3;
-    }
-    .badge-reverse {
-      background: #f3e8ff;
-      color: #6b21a8;
-      border: 1px solid #d8b4fe;
-    }
+    .badge-group { background: #e0e7ff; color: #3730a3; }
+    .badge-reverse { background: #f3e8ff; color: #6b21a8; border: 1px solid #d8b4fe; }
     .badge-status-ok { background: var(--ok-bg); color: var(--ok-text); }
     .badge-status-mid { background: var(--mid-bg); color: var(--mid-text); }
     .badge-status-ng { background: var(--ng-bg); color: var(--ng-text); }
-
-    .today-review-btn {
-      width: 100%;
-      margin-bottom: 12px;
-      padding: 12px 14px;
-      border-radius: 14px;
-      border: 1.5px solid #fda4af;
-      background: linear-gradient(135deg, #fff1f2 0%, #fff7ed 100%);
-      color: #9f1239;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      text-align: left;
-      box-shadow: 0 2px 10px rgba(225, 29, 72, 0.08);
-    }
-    .today-review-btn:hover {
-      background: linear-gradient(135deg, #ffe4e6 0%, #ffedd5 100%);
-    }
-    .today-review-btn.active {
-      background: linear-gradient(135deg, #be123c 0%, #c2410c 100%);
-      border-color: #9f1239;
-      color: #fff;
-    }
-    .today-review-main {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-    .today-review-title {
-      font-size: 0.96rem;
-      font-weight: 800;
-    }
-    .today-review-sub {
-      font-size: 0.78rem;
-      opacity: 0.9;
-    }
-    .today-review-pill {
-      flex-shrink: 0;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      background: rgba(190, 18, 60, 0.12);
-      color: #9f1239;
-    }
-    .today-review-btn.active .today-review-pill {
-      background: rgba(255, 255, 255, 0.22);
-      color: #fff;
-    }
-
-    .mode-row {
-      margin-top: 8px;
-      padding-top: 8px;
-      border-top: 1px dashed var(--border);
-    }
-    .mode-btn {
-      font-size: 0.82rem;
-      padding: 5px 10px;
-    }
-    .mode-btn.on {
-      background: #eff6ff;
-      color: #1d4ed8;
-      border-color: #93c5fd;
-      font-weight: 600;
-    }
-    .mode-btn.reverse-on {
-      background: #f3e8ff;
-      color: #6b21a8;
-      border-color: #c084fc;
-      font-weight: 600;
-    }
+    .badge-class-grad { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .badge-class-write { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .badge-class-focus { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
 
     .flag-toggle {
       font-size: 0.74rem;
@@ -245,81 +231,136 @@
       background: #fff;
       color: #6b7280;
     }
-    .flag-toggle:hover {
-      background: #f9fafb;
-    }
-    .flag-toggle.flagged {
-      background: #ffe4e6;
-      border-color: #fb7185;
-      color: #be123c;
-    }
-
-    .reading-guide {
-      margin: -8px 0 14px;
-      padding: 6px 10px;
-      border-radius: 8px;
-      background: #eff6ff;
-      color: #1e40af;
-      font-size: 0.92rem;
-      font-weight: 600;
-      display: inline-block;
-    }
-    .hint-box {
-      margin: 0 0 12px;
-      padding: 10px 13px;
-      border-radius: 10px;
-      background: #f0f9ff;
-      border: 1px solid #bae6fd;
-      color: #0c4a6e;
-      font-size: 0.98rem;
-      font-weight: 700;
-    }
-    .hint-box .hint-label {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: #0369a1;
-      margin-right: 6px;
-    }
-    .btn-hint {
-      width: 100%;
-      padding: 13px;
-      font-size: 1rem;
-      font-weight: 700;
-      background: #f0f9ff;
-      border-color: #7dd3fc;
-      color: #0369a1;
-    }
-    .btn-hint:hover { background: #e0f2fe; }
+    .flag-toggle:hover { background: #f9fafb; }
+    .flag-toggle.flagged { background: #ffe4e6; border-color: #fb7185; color: #be123c; }
 
     .q {
-      font-size: 1.22rem;
+      font-size: 1.2rem;
       font-weight: 700;
-      line-height: 1.55;
-      margin: 18px 0;
+      line-height: 1.6;
+      margin: 16px 0 14px;
       white-space: pre-wrap;
     }
-    .btn-reveal {
-      width: 100%;
-      padding: 13px;
-      font-size: 1rem;
-      font-weight: 700;
-      background: var(--accent-soft);
-      border-color: #93c5fd;
-      color: #1d4ed8;
+
+    .char-prompt-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 6px;
     }
-    .btn-reveal:hover { background: #dbeafe; }
+    .char-slots {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 8px 0 16px;
+      flex-wrap: wrap;
+    }
+    .char-slot {
+      width: 60px;
+      height: 64px;
+      border-radius: 12px;
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.1;
+    }
+    .char-slot .slot-kanji { font-size: 1.75rem; font-weight: 800; color: var(--text); }
+    .char-slot .slot-reading { font-size: 0.7rem; color: var(--muted); margin-top: 2px; }
+    .char-slot.current {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+    .char-slot.filled {
+      border-color: var(--ok-border);
+      background: var(--ok-bg);
+    }
+    .char-slot.filled .slot-kanji { color: var(--ok-text); }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .choice-btn {
+      padding: 13px 12px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      background: #fff;
+      color: var(--text);
+      line-height: 1.4;
+      text-align: center;
+      min-height: 52px;
+    }
+    .choice-btn:hover:not(:disabled) {
+      background: var(--accent-soft);
+      border-color: #60a5fa;
+    }
+    .choice-grid.kanji-grid .choice-btn {
+      font-size: 2rem;
+      padding: 14px 8px;
+      min-height: 70px;
+    }
+    .choice-grid.text-wide { grid-template-columns: 1fr; }
+    .choice-grid.text-wide .choice-btn { text-align: left; font-size: 0.92rem; padding: 11px 13px; }
+    .choice-btn.wrong {
+      background: var(--ng-bg);
+      border-color: var(--ng-border);
+      color: var(--ng-text);
+      text-decoration: line-through;
+      opacity: 0.78;
+    }
+    .choice-btn.correct {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .feedback-line {
+      min-height: 1.4em;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ng-text);
+      text-align: center;
+      margin: 4px 0 6px;
+    }
+    .giveup-wrap { text-align: center; margin-top: 6px; }
+    .btn-giveup {
+      font-size: 0.82rem;
+      color: var(--muted);
+      border-color: #e5e7eb;
+      background: #f9fafb;
+      padding: 5px 12px;
+    }
+    .btn-giveup:hover { background: #f3f4f6; color: #374151; }
+
+    .result-banner {
+      padding: 10px 13px;
+      border-radius: 11px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      margin: 4px 0 12px;
+      text-align: center;
+    }
+    .result-banner.ok { background: var(--ok-bg); border: 1px solid var(--ok-border); color: var(--ok-text); }
+    .result-banner.mid { background: var(--mid-bg); border: 1px solid var(--mid-border); color: var(--mid-text); }
+    .result-banner.ng { background: var(--ng-bg); border: 1px solid var(--ng-border); color: var(--ng-text); }
 
     .ans {
       border-top: 1px dashed #d1d5db;
       padding-top: 14px;
       margin-top: 10px;
-      display: none;
     }
-    .ans.show { display: block; }
     .ans-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; }
-    .word { font-size: 1.55rem; font-weight: 800; color: var(--accent); }
+    .word { font-size: 1.6rem; font-weight: 800; color: var(--accent); }
     .yomi { font-size: 0.98rem; color: var(--muted); }
-    .meaning { margin-top: 8px; font-size: 0.95rem; line-height: 1.6; color: #374151; }
+    .meaning { margin-top: 8px; font-size: 0.94rem; line-height: 1.6; color: #374151; }
     .trap {
       margin-top: 10px;
       padding: 9px 12px;
@@ -330,16 +371,87 @@
       font-size: 0.88rem;
       line-height: 1.5;
     }
-    .judge {
+    .btn-next {
+      width: 100%;
+      margin-top: 14px;
+      padding: 13px;
+      font-size: 1rem;
+      font-weight: 800;
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-next:hover { background: #1d4ed8; }
+
+    /* Parent mode styles */
+    .student-insight {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      color: #0c4a6e;
+      font-size: 0.84rem;
+      line-height: 1.5;
+    }
+    .parent-prev {
+      margin-top: 8px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      color: #374151;
+      font-size: 0.82rem;
+    }
+    .parent-actions {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
       margin-top: 14px;
     }
-    .judge button { padding: 11px 6px; font-size: 0.95rem; font-weight: 700; }
-    .judge .ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
-    .judge .mid { background: var(--mid-bg); border-color: var(--mid-border); color: var(--mid-text); }
-    .judge .ng { background: var(--ng-bg); border-color: var(--ng-border); color: var(--ng-text); }
+    .parent-actions button { padding: 13px 10px; font-size: 0.98rem; font-weight: 800; }
+    .parent-ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
+    .parent-ng { background: var(--ng-bg); border-color: var(--ng-border); color: var(--ng-text); }
+    .parent-ng-panel {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: #fff5f5;
+      border: 1px solid #fecaca;
+    }
+    .reason-title { font-size: 0.8rem; font-weight: 700; color: #7f1d1d; margin: 0 0 8px; }
+    .reason-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .reason-chip {
+      font-size: 0.82rem;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid #fca5a5;
+      background: #fff;
+      color: #7f1d1d;
+    }
+    .reason-chip.selected {
+      background: #dc2626;
+      border-color: #b91c1c;
+      color: #fff;
+      font-weight: 700;
+    }
+    .parent-memo-input {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      background: #fff;
+    }
+    .btn-parent-save {
+      width: 100%;
+      padding: 11px;
+      font-weight: 800;
+      background: #dc2626;
+      border-color: #b91c1c;
+      color: #fff;
+    }
+
     .card-foot {
       margin-top: 14px;
       display: flex;
@@ -387,6 +499,7 @@
     }
     .settings-body { margin-top: 12px; display: flex; flex-direction: column; gap: 14px; font-size: 0.86rem; }
     .setting-group { border-top: 1px solid var(--border); padding-top: 10px; }
+    .setting-group:first-child { border-top: none; padding-top: 0; }
     .setting-group h3 { margin: 0 0 8px; font-size: 0.86rem; color: #374151; }
     .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }
     .field label { font-size: 0.78rem; color: var(--muted); }
@@ -398,23 +511,14 @@
     }
     .hint { font-size: 0.78rem; color: var(--muted); margin: 4px 0 0; }
     .danger { color: #b91c1c; border-color: #fca5a5; background: #fff5f5; }
-    .toast {
-      margin-top: 8px;
-      font-size: 0.82rem;
-      color: #1d4ed8;
-      min-height: 1.2em;
-    }
-    .shortcut-hint {
-      text-align: center;
-      font-size: 0.75rem;
-      color: var(--muted);
-      margin-top: 8px;
-    }
+    .toast { margin-top: 8px; font-size: 0.82rem; color: #1d4ed8; min-height: 1.2em; }
+    .shortcut-hint { text-align: center; font-size: 0.75rem; color: var(--muted); margin-top: 8px; }
     .hidden { display: none !important; }
     @media (max-width: 480px) {
-      .q { font-size: 1.12rem; }
-      .word { font-size: 1.38rem; }
+      .q { font-size: 1.1rem; }
+      .word { font-size: 1.4rem; }
       .card { padding: 16px; }
+      .choice-grid.kanji-grid .choice-btn { font-size: 1.8rem; min-height: 64px; }
     }
   </style>
 </head>
@@ -426,7 +530,12 @@
   </header>
   <div class="bar"><div id="prog" style="width:0%"></div></div>
 
-  <button type="button" class="today-review-btn" id="todayReviewBtn" aria-pressed="false">
+  <div class="parent-banner hidden" id="parentBanner">
+    <span>👩‍🏫 保護者モード（紙に書いて採点）</span>
+    <button type="button" id="exitParentBtn">生徒モードに戻る</button>
+  </div>
+
+  <button type="button" class="today-review-btn hidden" id="todayReviewBtn" aria-pressed="false">
     <span class="today-review-main">
       <span class="today-review-title">📌 今日の復習（印つきのみ）</span>
       <span class="today-review-sub" id="todayReviewSub">印つき問題を読み込み中…</span>
@@ -434,7 +543,7 @@
     <span class="today-review-pill" id="todayReviewPill">絞り込む</span>
   </button>
 
-  <section class="panel" id="weakPanel">
+  <section class="panel hidden" id="weakPanel">
     <div class="panel-title">
       <span>もっとも苦手で残っている単元トップ3</span>
       <span id="unseenNote" style="font-weight:500;"></span>
@@ -443,7 +552,7 @@
   </section>
 
   <section class="panel">
-    <div class="row" id="subjectFilters"></div>
+    <div class="row hidden" id="subjectFilters"></div>
     <div class="row">
       <select id="unitSelect" class="select-unit" aria-label="単元を選択"></select>
       <select id="setSizeSelect" aria-label="1セットの問題数">
@@ -451,15 +560,14 @@
         <option value="10">1セット 10問</option>
         <option value="all">全問</option>
       </select>
-      <select id="sortSelect" aria-label="並び順">
+      <select id="sortSelect" class="hidden" aria-label="並び順">
         <option value="weak" selected>苦手優先</option>
         <option value="random">ランダム</option>
         <option value="order">登録順</option>
       </select>
     </div>
     <div class="row" id="statusFilters"></div>
-    <div class="row mode-row">
-      <button type="button" id="twoStepBtn" class="mode-btn">💡 2段階めくり：ON</button>
+    <div class="row" id="modeRow" style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--border);">
       <button type="button" id="reverseVocabBtn" class="mode-btn">🔄 語句：意味→語句</button>
     </div>
   </section>
@@ -467,7 +575,7 @@
   <main class="card" id="card">
     <div class="q">問題データを読み込んでいます…</div>
   </main>
-  <div class="shortcut-hint">PCショートカット：Space/Enter でヒント・答え表示、1=バッチリ / 2=あやふや / 3=もう一回、F=要復習マーク</div>
+  <div class="shortcut-hint" id="shortcutHint">選んだ結果で自動採点・記録されます（PC：完了後に Space/Enter で次へ、F=要復習マーク）</div>
 
   <details class="settings">
     <summary>設定・データ管理・同期</summary>
@@ -475,9 +583,10 @@
       <div class="setting-group">
         <h3>表示モード</h3>
         <div class="row">
+          <button type="button" id="appModeBtn">👩‍🏫 保護者モードに切替（紙チェック記録）</button>
           <button type="button" id="advancedModeBtn">全科目・詳細フィルタを表示する（現在：テスト誤答に絞り込み中）</button>
         </div>
-        <p class="hint">普段はテストで間違えた漢字・語句の復習だけに絞っています。社会・理科など他の単元データも消えずに残っており、ここからいつでも全範囲を表示できます。</p>
+        <p class="hint">生徒モードは選択式で自動採点・記録します。保護者モードは紙に書かせた結果（○／×・原因チップ・メモ）を記録できます。他科目のデータも削除せず保持しています。</p>
       </div>
 
       <div class="setting-group">
@@ -525,6 +634,43 @@
   const SYNC_CONFIG_KEY = "quiz_sync_config_v1";
 
   const FLAG_TAGS = new Set(["テスト間違い", "要復習", "印つき"]);
+  const PARENT_REASONS = ["出てこない", "同音・当て字", "字形ミス", "書き順・とめはね"];
+  const SLOW_MS = 8000;
+
+  // 共通の同音漢字辞書（将来の問題追加時に char_readings だけでも4択を自動生成できる）
+  const HOMOPHONE_DICT = {
+    "い": ["衣", "医", "意", "異", "移", "以"],
+    "えん": ["演", "遠", "園", "円", "塩", "延"],
+    "が": ["河", "我", "画", "芽", "賀"],
+    "かい": ["会", "回", "開", "界", "海", "改"],
+    "かん": ["観", "感", "館", "官", "間", "関"],
+    "きゅう": ["給", "急", "休", "救", "球", "究"],
+    "ぎん": ["銀", "吟", "限"],
+    "くん": ["君", "訓", "軍", "群"],
+    "けい": ["軽", "警", "計", "敬", "形", "景"],
+    "けん": ["検", "見", "研", "建", "健", "権"],
+    "げん": ["減", "元", "原", "現", "言", "限"],
+    "こう": ["候", "公", "高", "校", "交", "効"],
+    "こん": ["混", "今", "根", "困", "婚"],
+    "ざい": ["在", "財", "材", "罪"],
+    "し": ["視", "市", "紙", "死", "使", "指"],
+    "じ": ["時", "事", "次", "字", "自", "治"],
+    "しゅう": ["衆", "集", "週", "終", "修", "習"],
+    "しょう": ["装", "賞", "象", "将", "章", "商"],
+    "せつ": ["節", "説", "設", "雪", "切", "接"],
+    "せん": ["線", "先", "戦", "選", "千", "専"],
+    "ぜん": ["全", "前", "善", "然"],
+    "そう": ["装", "早", "相", "送", "走", "増"],
+    "ち": ["置", "地", "知", "治", "値", "池"],
+    "てん": ["展", "天", "点", "転", "店"],
+    "とう": ["討", "答", "当", "投", "頭", "東"],
+    "ねつ": ["熱", "年", "念", "燃"],
+    "ほ": ["補", "保", "歩", "捕", "募"],
+    "やく": ["訳", "約", "薬", "役"],
+    "らん": ["覧", "監", "乱", "欄", "嵐"],
+    "りん": ["臨", "林", "輪", "隣"]
+  };
+  const FALLBACK_KANJI = ["気", "心", "手", "目", "口", "言", "見", "行", "体", "力"];
 
   const SUBJECT_LABELS = {
     all: "すべて",
@@ -547,11 +693,14 @@
   ];
 
   const STATUS_LABELS = {
-    ok: "バッチリ",
-    mid: "あやふや",
-    ng: "もう一回",
+    ok: "1発クリア",
+    mid: "あと少し",
+    ng: "要リベンジ",
     unseen: "未判定"
   };
+
+  const urlParams = new URLSearchParams(window.location.search);
+  let appMode = urlParams.get("mode") === "parent" ? "parent" : "student";
 
   let allQuestions = [];
   let progress = loadProgress();
@@ -569,11 +718,32 @@
   let sessionIds = [];
   let sessionIdx = 0;
   let sessionResults = []; // { id, status }
-  let revealStep = 0; // 0: 問題のみ, 1: ヒント表示, 2: 正解全表示
+
+  // Per-card interactive state (student)
+  let cardStateKey = "";
+  let cardShownAt = 0;
+  let charPos = 0;
+  let filledChars = [];
+  let currentOptions = [];
+  let disabledOptions = new Set();
+  let attemptWrongPicks = [];
+  let gaveUp = false;
+  let cardDone = false;
+  let cardRecorded = false;
+  let cardOutcome = null; // { status, elapsedMs, wrongCount }
+  let cardFeedback = "";
+
+  // Per-card interactive state (parent)
+  let parentNgOpen = false;
+  let parentSelectedReasons = new Set();
+  let parentMemoDraft = "";
+
   let isSyncing = false;
 
   const statsEl = document.getElementById("stats");
   const progEl = document.getElementById("prog");
+  const parentBannerEl = document.getElementById("parentBanner");
+  const exitParentBtnEl = document.getElementById("exitParentBtn");
   const todayReviewBtnEl = document.getElementById("todayReviewBtn");
   const todayReviewSubEl = document.getElementById("todayReviewSub");
   const todayReviewPillEl = document.getElementById("todayReviewPill");
@@ -585,10 +755,12 @@
   const setSizeSelectEl = document.getElementById("setSizeSelect");
   const sortSelectEl = document.getElementById("sortSelect");
   const statusFiltersEl = document.getElementById("statusFilters");
-  const twoStepBtnEl = document.getElementById("twoStepBtn");
+  const modeRowEl = document.getElementById("modeRow");
   const reverseVocabBtnEl = document.getElementById("reverseVocabBtn");
+  const appModeBtnEl = document.getElementById("appModeBtn");
   const advancedModeBtnEl = document.getElementById("advancedModeBtn");
   const cardEl = document.getElementById("card");
+  const shortcutHintEl = document.getElementById("shortcutHint");
   const dataToastEl = document.getElementById("dataToast");
   const syncToastEl = document.getElementById("syncToast");
   const queueInfoEl = document.getElementById("queueInfo");
@@ -619,22 +791,25 @@
   function loadPrefs() {
     const data = loadJson(PREFS_KEY, null);
     return {
-      twoStepReveal: data && typeof data.twoStepReveal === "boolean" ? data.twoStepReveal : true,
       reverseVocab: data && typeof data.reverseVocab === "boolean" ? data.reverseVocab : false,
       advancedMode: data && typeof data.advancedMode === "boolean" ? data.advancedMode : false
     };
+  }
+
+  function savePrefs() {
+    localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
   }
 
   function isSimpleMode() {
     return !prefs.advancedMode;
   }
 
-  function getBasePool() {
-    return isSimpleMode() ? allQuestions.filter((q) => isFlagged(q)) : allQuestions;
+  function isParentMode() {
+    return appMode === "parent";
   }
 
-  function savePrefs() {
-    localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
+  function getBasePool() {
+    return isSimpleMode() ? allQuestions.filter((q) => isFlagged(q)) : allQuestions;
   }
 
   function saveProgress() {
@@ -690,6 +865,11 @@
     return progress.records[id] || null;
   }
 
+  function getParentRecord(id) {
+    const r = getRecord(id);
+    return r && r.parent && typeof r.parent === "object" ? r.parent : null;
+  }
+
   function isDataFlagged(q) {
     if (q.flagged === true) return true;
     return Array.isArray(q.tags) && q.tags.some((t) => FLAG_TAGS.has(t));
@@ -717,9 +897,32 @@
     renderCard();
   }
 
-  function hiraToKata(str) {
-    return String(str ?? "").replace(/[\u3041-\u3096]/g, (ch) =>
-      String.fromCharCode(ch.charCodeAt(0) + 0x60)
+  function shuffle(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function daysSince(isoStr) {
+    if (!isoStr) return 0;
+    const t = Date.parse(isoStr);
+    if (Number.isNaN(t)) return 0;
+    return Math.max(0, (Date.now() - t) / 86400000);
+  }
+
+  function getQuestionById(id) {
+    return allQuestions.find((q) => q.id === id) || null;
+  }
+
+  function isKanjiPartsMode(q) {
+    return (
+      q.category === "kanji" &&
+      q.check_mode === "write" &&
+      Array.isArray(q.char_readings) &&
+      q.char_readings.length === String(q.answer || "").length
     );
   }
 
@@ -762,33 +965,6 @@
       answerMeaning = q.meaning && q.question && q.question !== q.meaning ? q.question : "";
     }
 
-    const reading = String(q.reading || "");
-    const readingKata = hiraToKata(reading);
-    const readingAlreadyInPrompt =
-      Boolean(reading) && (promptText.includes(reading) || promptText.includes(readingKata));
-    const answerHead = String(answerMain).split("（")[0];
-    const readingSpoilsAnswer =
-      Boolean(reading) && (reading === answerMain || reading === answerHead);
-
-    let hintText = "";
-    let hintLabel = "";
-    if (!isReverseActive) {
-      if (q.hint) {
-        hintText = q.hint;
-        hintLabel = "ヒント";
-      } else if (reading && !readingAlreadyInPrompt && !readingSpoilsAnswer) {
-        hintText = reading;
-        hintLabel = "ヒント（読み）";
-      }
-    }
-
-    const useTwoStep = prefs.twoStepReveal && Boolean(hintText);
-    const inlineReadingGuide =
-      q.category === "kanji" && !useTwoStep && reading && !readingAlreadyInPrompt && !readingSpoilsAnswer
-        ? reading
-        : "";
-    const showWriteBadge = q.check_mode === "write" && !isReverseActive;
-
     return {
       isVocabLike,
       isReverseActive,
@@ -796,36 +972,123 @@
       answerMain,
       answerReading,
       answerMeaning,
-      hintText,
-      hintLabel,
-      useTwoStep,
-      inlineReadingGuide,
-      showWriteBadge
+      isParts: !isReverseActive && isKanjiPartsMode(q)
     };
+  }
+
+  function generateCharOptions(q, pos) {
+    const target = q.answer[pos];
+    const reading = q.char_readings[pos];
+    const pool = [];
+    const seen = new Set([target]);
+
+    const traps = Array.isArray(q.char_traps) && Array.isArray(q.char_traps[pos]) ? q.char_traps[pos] : [];
+    for (const ch of traps) {
+      if (ch && !seen.has(ch)) {
+        seen.add(ch);
+        pool.push(ch);
+      }
+    }
+    const dict = HOMOPHONE_DICT[reading] || [];
+    for (const ch of shuffle(dict)) {
+      if (pool.length >= 3) break;
+      if (ch && !seen.has(ch)) {
+        seen.add(ch);
+        pool.push(ch);
+      }
+    }
+    for (const ch of shuffle(FALLBACK_KANJI)) {
+      if (pool.length >= 3) break;
+      if (ch && !seen.has(ch)) {
+        seen.add(ch);
+        pool.push(ch);
+      }
+    }
+    return shuffle([target, ...pool.slice(0, 3)]);
+  }
+
+  function generateChoiceOptions(q, view) {
+    if (Array.isArray(q.reading_choices) && q.reading_choices.length >= 2 && !view.isReverseActive) {
+      return shuffle(Array.from(new Set(q.reading_choices)));
+    }
+
+    const correct = view.answerMain;
+    const pool = [];
+    const seen = new Set([correct]);
+
+    if (!view.isReverseActive && Array.isArray(q.choice_traps)) {
+      for (const t of q.choice_traps) {
+        if (t && !seen.has(t)) {
+          seen.add(t);
+          pool.push(t);
+        }
+      }
+    }
+
+    const getCandidate = (item) => {
+      const iv = buildCardView(item);
+      return iv.answerMain;
+    };
+
+    const sameUnit = shuffle(allQuestions.filter((x) => x.id !== q.id && x.unit === q.unit));
+    const sameCat = shuffle(allQuestions.filter((x) => x.id !== q.id && x.unit !== q.unit && x.category === q.category));
+    const sameSubj = shuffle(allQuestions.filter((x) => x.id !== q.id && x.unit !== q.unit && x.category !== q.category && x.subject === q.subject));
+
+    for (const src of [sameUnit, sameCat, sameSubj]) {
+      for (const item of src) {
+        if (pool.length >= 3) break;
+        const cand = getCandidate(item);
+        if (cand && !seen.has(cand)) {
+          seen.add(cand);
+          pool.push(cand);
+        }
+      }
+      if (pool.length >= 3) break;
+    }
+
+    return shuffle([correct, ...pool.slice(0, 3)]);
+  }
+
+  function getClassificationBadge(q) {
+    const r = getRecord(q.id);
+    if (!r) return null;
+    const p = getParentRecord(q.id);
+    const st = r.last_status || "unseen";
+    const pst = p ? p.last_status : "unseen";
+    if (st === "ok" && pst === "ok") return { cls: "badge-class-grad", text: "🏆 卒業" };
+    if (st === "ok" && pst === "ng") return { cls: "badge-class-write", text: "✏️ 紙の書き練習" };
+    if (st !== "unseen" || pst !== "unseen") return { cls: "badge-class-focus", text: "🔥 要攻略" };
+    return null;
   }
 
   function calcWeakness(q) {
     const r = getRecord(q.id);
+    const p = getParentRecord(q.id);
     const bFlag = isFlagged(q) && (!r || r.last_status !== "ok") ? 2 : 0;
+    const bParentNg = p && p.last_status === "ng" ? 5 : 0;
+    const bParentGrad = p && p.last_status === "ok" && r && (r.streak_ok || 0) >= 2 ? -3 : 0;
+
     if (!r) {
-      return (q.check_mode === "write" ? 1 : 0) + bFlag;
+      return (q.check_mode === "write" ? 1 : 0) + bFlag + bParentNg;
     }
     const bNg = r.last_status === "ng" ? 4 : 0;
     const bWrite = q.check_mode === "write" && r.last_status !== "ok" ? 1 : 0;
-    return 3 * (r.ng_count || 0) + 1.5 * (r.mid_count || 0) - (r.ok_count || 0) + bNg + bWrite + bFlag;
-  }
+    const bSlow = (r.avg_ms || 0) >= SLOW_MS ? 1.5 : 0;
+    const days = daysSince(r.last_reviewed_at);
+    const bDecay = days >= 7 ? 2 : days >= 3 ? 1 : 0;
 
-  function shuffle(arr) {
-    const copy = arr.slice();
-    for (let i = copy.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [copy[i], copy[j]] = [copy[j], copy[i]];
-    }
-    return copy;
-  }
-
-  function getQuestionById(id) {
-    return allQuestions.find((q) => q.id === id) || null;
+    return (
+      3 * (r.ng_count || 0) +
+      1.5 * (r.mid_count || 0) -
+      (r.ok_count || 0) +
+      bNg +
+      bWrite +
+      bFlag +
+      bSlow +
+      bDecay +
+      bParentNg +
+      bParentGrad
+    );
   }
 
   function getAvailableSubjects() {
@@ -850,10 +1113,19 @@
 
   function getFilteredPool() {
     const base = getBasePool();
+    const parentMode = isParentMode();
     return base.filter((q) => {
       if (!isSimpleMode() && flaggedOnly && !isFlagged(q)) return false;
       if (subjectFilter !== "all" && q.subject !== subjectFilter) return false;
       if (unitFilter !== "all" && q.unit !== unitFilter) return false;
+      if (parentMode) {
+        const p = getParentRecord(q.id);
+        const pst = p ? p.last_status : "unseen";
+        if (statusFilter === "review") return pst !== "ok";
+        if (statusFilter === "weak_only") return pst === "ng";
+        if (statusFilter === "ok") return pst === "ok";
+        return true;
+      }
       const r = getRecord(q.id);
       const st = r ? r.last_status : "unseen";
       if (statusFilter === "review") return st !== "ok";
@@ -861,6 +1133,39 @@
       if (statusFilter === "ok") return st === "ok";
       return true;
     });
+  }
+
+  function resetCardState() {
+    cardStateKey = "";
+    cardShownAt = 0;
+    charPos = 0;
+    filledChars = [];
+    currentOptions = [];
+    disabledOptions = new Set();
+    attemptWrongPicks = [];
+    gaveUp = false;
+    cardDone = false;
+    cardRecorded = false;
+    cardOutcome = null;
+    cardFeedback = "";
+    parentNgOpen = false;
+    parentSelectedReasons = new Set();
+    parentMemoDraft = "";
+  }
+
+  function ensureCardState(cur, view) {
+    const key = `${appMode}:${sessionIdx}:${cur.id}:${prefs.reverseVocab ? "rev" : "norm"}`;
+    if (cardStateKey === key) return;
+    resetCardState();
+    cardStateKey = key;
+    cardShownAt = performance.now();
+    if (view.isParts) {
+      charPos = 0;
+      filledChars = new Array(cur.answer.length).fill("");
+      currentOptions = generateCharOptions(cur, 0);
+    } else if (!isParentMode()) {
+      currentOptions = generateChoiceOptions(cur, view);
+    }
   }
 
   function startNewSession(customIds = null) {
@@ -892,7 +1197,7 @@
     sessionIds = ids;
     sessionIdx = 0;
     sessionResults = [];
-    revealStep = 0;
+    resetCardState();
     renderAll();
   }
 
@@ -910,17 +1215,30 @@
     }
     todayReviewBtnEl.classList.toggle("active", flaggedOnly);
     todayReviewBtnEl.setAttribute("aria-pressed", flaggedOnly ? "true" : "false");
-    if (totalFlagged === 0) {
-      todayReviewSubEl.textContent = "まだ印つきはありません（カードの ☆ 要復習 で追加）";
-    } else {
-      todayReviewSubEl.textContent = `残り ${remainFlagged}問 / 全${totalFlagged}問`;
-    }
+    todayReviewSubEl.textContent = totalFlagged === 0
+      ? "まだ印つきはありません（カードの ☆ 要復習 で追加）"
+      : `残り ${remainFlagged}問 / 全${totalFlagged}問`;
     todayReviewPillEl.textContent = flaggedOnly ? "表示中（解除）" : "絞り込む";
   }
 
   function renderStats() {
     const base = getBasePool();
     const total = base.length;
+    if (isParentMode()) {
+      let okCards = 0;
+      let totalChecks = 0;
+      for (const q of base) {
+        const p = getParentRecord(q.id);
+        if (!p) continue;
+        if (p.last_status === "ok") okCards++;
+        totalChecks += (p.ok_count || 0) + (p.ng_count || 0);
+      }
+      const pct = total ? Math.round((okCards / total) * 100) : 0;
+      statsEl.innerHTML = `紙チェック合格 <span>${okCards} / ${total}</span>（累計 ${totalChecks}回）`;
+      progEl.style.width = `${pct}%`;
+      return;
+    }
+
     let okCards = 0;
     let totalOkHits = 0;
     for (const q of base) {
@@ -930,7 +1248,7 @@
       totalOkHits += r.ok_count || 0;
     }
     const pct = total ? Math.round((okCards / total) * 100) : 0;
-    statsEl.innerHTML = `バッチリ <span>${okCards} / ${total}</span>（累計 ${totalOkHits}回）`;
+    statsEl.innerHTML = `クリア <span>${okCards} / ${total}</span>（累計 ${totalOkHits}回）`;
     progEl.style.width = `${pct}%`;
   }
 
@@ -938,6 +1256,7 @@
     const simple = isSimpleMode();
     weakPanelEl.classList.toggle("hidden", simple);
     if (simple) return;
+
     const unitMap = new Map();
     let unseenCount = 0;
     for (const q of allQuestions) {
@@ -993,9 +1312,17 @@
 
   function renderFilters() {
     const simple = isSimpleMode();
+    const parent = isParentMode();
     const base = getBasePool();
+
+    parentBannerEl.classList.toggle("hidden", !parent);
     subjectFiltersEl.classList.toggle("hidden", simple);
     sortSelectEl.classList.toggle("hidden", simple);
+    modeRowEl.classList.toggle("hidden", parent);
+    shortcutHintEl.textContent = parent
+      ? "保護者モード：紙に書かせて ⭕書けた / ❌ミスあり で記録できます（F=要復習マーク）"
+      : "選んだ結果で自動採点・記録されます（PC：完了後に Space/Enter で次へ、F=要復習マーク）";
+
     if (simple) {
       subjectFilter = "all";
       sortMode = "weak";
@@ -1051,16 +1378,164 @@
     }
 
     sortSelectEl.value = sortMode;
-    twoStepBtnEl.textContent = prefs.twoStepReveal ? "💡 2段階めくり：ON" : "💡 2段階めくり：OFF";
-    twoStepBtnEl.className = prefs.twoStepReveal ? "mode-btn on" : "mode-btn";
     reverseVocabBtnEl.textContent = prefs.reverseVocab
       ? "🔄 語句：語句→意味（逆）"
       : "🔄 語句：意味→語句";
     reverseVocabBtnEl.className = prefs.reverseVocab ? "mode-btn reverse-on" : "mode-btn";
+
+    appModeBtnEl.textContent = parent
+      ? "🧑‍🎓 生徒モードに戻る"
+      : "👩‍🏫 保護者モードに切替（紙チェック記録）";
+    appModeBtnEl.className = parent ? "btn-primary" : "";
+
     advancedModeBtnEl.textContent = simple
       ? "全科目・詳細フィルタを表示する（現在：テスト誤答に絞り込み中）"
       : "シンプル表示に戻す（現在：全科目・詳細表示中）";
     advancedModeBtnEl.className = simple ? "" : "btn-primary";
+  }
+
+  function recordStudentResult(cur) {
+    if (cardRecorded) return;
+    cardRecorded = true;
+    const elapsedMs = Math.max(0, Math.round(performance.now() - cardShownAt));
+    const wrongCount = attemptWrongPicks.length;
+
+    let status;
+    if (gaveUp || wrongCount >= 2) {
+      status = "ng";
+    } else if (wrongCount === 1 || elapsedMs > SLOW_MS) {
+      status = "mid";
+    } else {
+      status = "ok";
+    }
+
+    const prev = getRecord(cur.id) || {
+      last_status: "unseen",
+      ok_count: 0,
+      mid_count: 0,
+      ng_count: 0,
+      streak_ok: 0,
+      first_try_ok_count: 0,
+      last_ms: 0,
+      avg_ms: 0,
+      wrong_picks: [],
+      last_reviewed_at: ""
+    };
+
+    const prevAttempts = (prev.ok_count || 0) + (prev.mid_count || 0) + (prev.ng_count || 0);
+    const newAttempts = prevAttempts + 1;
+    const newAvgMs = Math.round((((prev.avg_ms || 0) * prevAttempts) + elapsedMs) / newAttempts);
+    const isFirstTry = !gaveUp && wrongCount === 0;
+
+    const mergedWrong = Array.from(
+      new Set([...(Array.isArray(prev.wrong_picks) ? prev.wrong_picks : []), ...attemptWrongPicks])
+    ).slice(-10);
+
+    const ts = nowIso();
+    const next = {
+      ...prev,
+      last_status: status,
+      ok_count: (prev.ok_count || 0) + (status === "ok" ? 1 : 0),
+      mid_count: (prev.mid_count || 0) + (status === "mid" ? 1 : 0),
+      ng_count: (prev.ng_count || 0) + (status === "ng" ? 1 : 0),
+      streak_ok: status === "ok" ? (prev.streak_ok || 0) + 1 : 0,
+      first_try_ok_count: (prev.first_try_ok_count || 0) + (isFirstTry ? 1 : 0),
+      last_ms: elapsedMs,
+      avg_ms: newAvgMs,
+      wrong_picks: mergedWrong,
+      last_reviewed_at: ts
+    };
+    progress.records[cur.id] = next;
+    saveProgress();
+
+    if (syncConfig.url) {
+      syncQueue.push({
+        event_id: makeEventId(),
+        question_id: cur.id,
+        subject: cur.subject,
+        unit: cur.unit,
+        mode: "student",
+        status,
+        elapsed_ms: elapsedMs,
+        wrong_picks: attemptWrongPicks.join(","),
+        ok_count: next.ok_count,
+        ng_count: next.ng_count,
+        reviewed_at: ts,
+        device_label: syncConfig.deviceLabel || detectDeviceLabel()
+      });
+      saveSyncQueue();
+      flushSyncQueue(true);
+    }
+
+    cardDone = true;
+    cardOutcome = { status, elapsedMs, wrongCount, gaveUp };
+    sessionResults.push({ id: cur.id, status });
+    renderStats();
+    renderTodayReviewBar();
+    renderWeakUnits();
+  }
+
+  function recordParentResult(cur, isOk, reasons = [], memo = "") {
+    const prev = getRecord(cur.id) || {
+      last_status: "unseen",
+      ok_count: 0,
+      mid_count: 0,
+      ng_count: 0,
+      streak_ok: 0,
+      first_try_ok_count: 0,
+      last_ms: 0,
+      avg_ms: 0,
+      wrong_picks: [],
+      last_reviewed_at: ""
+    };
+    const prevP = prev.parent && typeof prev.parent === "object"
+      ? prev.parent
+      : { last_status: "unseen", ok_count: 0, ng_count: 0, streak_ok: 0, last_reasons: [], memo: "", last_reviewed_at: "" };
+
+    const ts = nowIso();
+    const nextP = {
+      last_status: isOk ? "ok" : "ng",
+      ok_count: (prevP.ok_count || 0) + (isOk ? 1 : 0),
+      ng_count: (prevP.ng_count || 0) + (isOk ? 0 : 1),
+      streak_ok: isOk ? (prevP.streak_ok || 0) + 1 : 0,
+      last_reasons: isOk ? [] : reasons.slice(),
+      memo: isOk ? "" : memo.trim(),
+      last_reviewed_at: ts
+    };
+    progress.records[cur.id] = { ...prev, parent: nextP };
+    if (!isOk) {
+      progress.flags[cur.id] = true;
+    }
+    saveProgress();
+
+    if (syncConfig.url) {
+      syncQueue.push({
+        event_id: makeEventId(),
+        question_id: cur.id,
+        subject: cur.subject,
+        unit: cur.unit,
+        mode: "parent",
+        status: nextP.last_status,
+        reasons: nextP.last_reasons.join(","),
+        memo: nextP.memo,
+        reviewed_at: ts,
+        device_label: syncConfig.deviceLabel || detectDeviceLabel()
+      });
+      saveSyncQueue();
+      flushSyncQueue(true);
+    }
+
+    sessionResults.push({ id: cur.id, status: isOk ? "ok" : "ng" });
+    sessionIdx++;
+    resetCardState();
+    renderAll();
+  }
+
+  function advanceNext() {
+    if (sessionIdx >= sessionIds.length) return;
+    sessionIdx++;
+    resetCardState();
+    renderAll();
   }
 
   function renderCard() {
@@ -1071,7 +1546,7 @@
           <p style="font-size:0.9rem;color:var(--muted);margin-top:0;">フィルタを切り替えて別の問題に挑戦してみよう。</p>
           <div class="summary-actions">
             <button type="button" class="btn-primary" id="showAllBtn">この範囲を「すべて」表示</button>
-            ${flaggedOnly ? `<button type="button" id="clearFlagFilterBtn">印つきフィルタを解除</button>` : ""}
+            ${!isSimpleMode() && flaggedOnly ? `<button type="button" id="clearFlagFilterBtn">印つきフィルタを解除</button>` : ""}
           </div>
         </div>
       `;
@@ -1100,12 +1575,12 @@
           <div class="meta"><span>セット完了！</span><span>${sessionIds.length}問おつかれさま</span></div>
           <div class="q" style="margin:12px 0 4px;">今回の結果</div>
           <div class="summary-grid">
-            <div class="summary-box ok"><span class="num">${okN}</span>バッチリ</div>
-            <div class="summary-box mid"><span class="num">${midN}</span>あやふや</div>
-            <div class="summary-box ng"><span class="num">${ngN}</span>もう一回</div>
+            <div class="summary-box ok"><span class="num">${okN}</span>${isParentMode() ? "書けた" : "1発クリア"}</div>
+            <div class="summary-box mid"><span class="num">${midN}</span>あと少し</div>
+            <div class="summary-box ng"><span class="num">${ngN}</span>${isParentMode() ? "ミスあり" : "要リベンジ"}</div>
           </div>
           <div class="summary-actions">
-            ${retryIds.length > 0 ? `<button type="button" class="btn-primary" id="retryWeakBtn">あやふや・もう一回だけやり直す（${retryIds.length}問）</button>` : ""}
+            ${retryIds.length > 0 ? `<button type="button" class="btn-primary" id="retryWeakBtn">ミス・あと少しだけやり直す（${retryIds.length}問）</button>` : ""}
             <button type="button" id="nextSetBtn">次のセットへ</button>
             <button type="button" id="changeUnitBtn">${isSimpleMode() ? "ぜんぶの範囲からやり直す" : "全単元・苦手優先でやり直す"}</button>
           </div>
@@ -1130,21 +1605,98 @@
       renderCard();
       return;
     }
+
+    const view = buildCardView(cur);
+    ensureCardState(cur, view);
+
     const r = getRecord(cur.id);
+    const p = getParentRecord(cur.id);
     const st = r ? r.last_status : "unseen";
     const statusBadgeClass = st === "ok" ? "badge-status-ok" : st === "mid" ? "badge-status-mid" : st === "ng" ? "badge-status-ng" : "";
     const subjectBadgeClass = `badge-${cur.subject}`;
     const flagged = isFlagged(cur);
-    const view = buildCardView(cur);
-    if (revealStep === 1 && !view.useTwoStep) revealStep = 0;
+    const clsBadge = getClassificationBadge(cur);
 
-    let actionBtnHtml = "";
-    if (revealStep === 0 && view.useTwoStep) {
-      const hintBtnLabel = view.hintLabel === "ヒント（読み）" ? "ヒントを見る（読み）" : "ヒントを見る";
-      actionBtnHtml = `<button type="button" class="btn-hint" id="hintBtn">${hintBtnLabel}</button>`;
-    } else if (revealStep < 2) {
-      actionBtnHtml = `<button type="button" class="btn-reveal" id="revealBtn">答えを見る</button>`;
+    if (isParentMode()) {
+      renderParentCard(cur, view, r, p, st, statusBadgeClass, subjectBadgeClass, flagged, clsBadge);
+      return;
     }
+
+    renderStudentCard(cur, view, r, st, statusBadgeClass, subjectBadgeClass, flagged, clsBadge);
+  }
+
+  function renderStudentCard(cur, view, r, st, statusBadgeClass, subjectBadgeClass, flagged, clsBadge) {
+    let bodyHtml = "";
+
+    if (!cardDone) {
+      if (view.isParts) {
+        const slotsHtml = cur.answer.split("").map((ch, idx) => {
+          const isFilled = idx < charPos;
+          const isCurrent = idx === charPos;
+          return `
+            <div class="char-slot ${isFilled ? "filled" : isCurrent ? "current" : ""}">
+              <span class="slot-kanji">${isFilled ? esc(filledChars[idx]) : "　"}</span>
+              <span class="slot-reading">${esc(cur.char_readings[idx] || "")}</span>
+            </div>
+          `;
+        }).join("");
+
+        const optsHtml = currentOptions.map((ch) => {
+          const isWrong = disabledOptions.has(ch);
+          return `<button type="button" class="choice-btn ${isWrong ? "wrong" : ""}" data-char="${esc(ch)}" ${isWrong ? "disabled" : ""}>${esc(ch)}</button>`;
+        }).join("");
+
+        bodyHtml = `
+          <div class="char-slots">${slotsHtml}</div>
+          <div class="char-prompt-label">${charPos + 1}文字目を選ぼう（読み：${esc(cur.char_readings[charPos] || "")}）</div>
+          <div class="choice-grid kanji-grid">${optsHtml}</div>
+          <div class="feedback-line">${esc(cardFeedback)}</div>
+          <div class="giveup-wrap"><button type="button" class="btn-giveup" id="giveUpBtn">わからない（答えを見る）</button></div>
+        `;
+      } else {
+        const isWide = currentOptions.some((o) => String(o).length > 14);
+        const optsHtml = currentOptions.map((opt, idx) => {
+          const isWrong = disabledOptions.has(opt);
+          return `<button type="button" class="choice-btn ${isWrong ? "wrong" : ""}" data-opt-idx="${idx}" ${isWrong ? "disabled" : ""}>${esc(opt)}</button>`;
+        }).join("");
+
+        bodyHtml = `
+          <div class="choice-grid ${isWide ? "text-wide" : ""}">${optsHtml}</div>
+          <div class="feedback-line">${esc(cardFeedback)}</div>
+          <div class="giveup-wrap"><button type="button" class="btn-giveup" id="giveUpBtn">わからない（答えを見る）</button></div>
+        `;
+      }
+    } else {
+      const sec = (cardOutcome.elapsedMs / 1000).toFixed(1);
+      let bannerText = "";
+      if (cardOutcome.status === "ok") {
+        bannerText = `⭕ バッチリ！（1発・${sec}秒）`;
+      } else if (cardOutcome.status === "mid") {
+        bannerText = cardOutcome.wrongCount === 0
+          ? `🟡 正解！（少し迷った：${sec}秒 → 次も確認）`
+          : `🟡 やり直しで正解！（次も確認）`;
+      } else {
+        bannerText = `🔴 もう一回チャレンジしよう`;
+      }
+
+      bodyHtml = `
+        <div class="result-banner ${cardOutcome.status}">${esc(bannerText)}</div>
+        <div class="ans">
+          <div class="ans-head">
+            <span class="word">${esc(view.answerMain)}</span>
+            ${view.answerReading ? `<span class="yomi">（${esc(view.answerReading)}）</span>` : ""}
+          </div>
+          ${view.answerMeaning ? `<div class="meaning">${esc(view.answerMeaning)}</div>` : ""}
+          ${cur.trap_note ? `<div class="trap"><strong>チェックポイント：</strong>${esc(cur.trap_note)}</div>` : ""}
+          <button type="button" class="btn-next" id="nextBtn">つぎへ →</button>
+        </div>
+      `;
+    }
+
+    const rNow = getRecord(cur.id);
+    const footLeft = rNow
+      ? `1発正解 ${rNow.first_try_ok_count || 0}回 ／ 平均 ${((rNow.avg_ms || 0) / 1000).toFixed(1)}秒`
+      : "まだ記録なし";
 
     cardEl.innerHTML = `
       <div>
@@ -1154,7 +1706,104 @@
             <span class="badge">${esc(cur.unit)}</span>
             ${cur.group ? `<span class="badge badge-group"># ${esc(cur.group)}</span>` : ""}
             ${view.isReverseActive ? `<span class="badge badge-reverse">🔄 逆モード（語句→意味）</span>` : ""}
-            ${view.showWriteBadge ? `<span class="badge badge-write">✏️ 紙に書いてからタップ</span>` : ""}
+          </div>
+          <div class="badges">
+            <span>${sessionIdx + 1} / ${sessionIds.length}</span>
+            <span class="badge ${statusBadgeClass}">${STATUS_LABELS[st] || st}</span>
+            <button type="button" class="flag-toggle ${flagged ? "flagged" : ""}" id="flagToggleBtn" aria-pressed="${flagged ? "true" : "false"}">${flagged ? "📌 要復習 ON" : "☆ 要復習"}</button>
+          </div>
+        </div>
+        <div class="q">${esc(view.promptText)}</div>
+        ${bodyHtml}
+      </div>
+      <div class="card-foot">
+        <span>${footLeft}</span>
+        <span>${clsBadge ? `<span class="badge ${clsBadge.cls}">${esc(clsBadge.text)}</span>` : ""}</span>
+      </div>
+    `;
+
+    const flagToggleBtn = document.getElementById("flagToggleBtn");
+    if (flagToggleBtn) flagToggleBtn.onclick = () => toggleFlag(cur.id);
+
+    const giveUpBtn = document.getElementById("giveUpBtn");
+    if (giveUpBtn) {
+      giveUpBtn.onclick = () => {
+        gaveUp = true;
+        recordStudentResult(cur);
+        renderCard();
+      };
+    }
+
+    const nextBtn = document.getElementById("nextBtn");
+    if (nextBtn) nextBtn.onclick = () => advanceNext();
+
+    cardEl.querySelectorAll("[data-char]").forEach((btn) => {
+      btn.onclick = () => {
+        const picked = btn.getAttribute("data-char");
+        const target = cur.answer[charPos];
+        if (picked === target) {
+          filledChars[charPos] = picked;
+          charPos++;
+          disabledOptions = new Set();
+          cardFeedback = "";
+          if (charPos >= cur.answer.length) {
+            recordStudentResult(cur);
+          } else {
+            currentOptions = generateCharOptions(cur, charPos);
+          }
+          renderCard();
+        } else {
+          disabledOptions.add(picked);
+          attemptWrongPicks.push(picked);
+          cardFeedback = "文脈をよく見て選び直そう！";
+          renderCard();
+        }
+      };
+    });
+
+    cardEl.querySelectorAll("[data-opt-idx]").forEach((btn) => {
+      btn.onclick = () => {
+        const idx = Number(btn.getAttribute("data-opt-idx"));
+        const picked = currentOptions[idx];
+        if (picked === view.answerMain) {
+          cardFeedback = "";
+          recordStudentResult(cur);
+          renderCard();
+        } else {
+          disabledOptions.add(picked);
+          attemptWrongPicks.push(picked);
+          cardFeedback = "もう一度よく考えてみよう！";
+          renderCard();
+        }
+      };
+    });
+  }
+
+  function renderParentCard(cur, view, r, p, st, statusBadgeClass, subjectBadgeClass, flagged, clsBadge) {
+    const studentText = r
+      ? `1発正解 ${r.first_try_ok_count || 0}回 ／ 平均 ${((r.avg_ms || 0) / 1000).toFixed(1)}秒 ／ 誤タップ履歴：${(r.wrong_picks && r.wrong_picks.length > 0) ? r.wrong_picks.join("・") : "なし"}`
+      : "まだ未実施";
+
+    let prevParentHtml = "";
+    if (p) {
+      const mark = p.last_status === "ok" ? "○" : "×";
+      const reasonStr = p.last_reasons && p.last_reasons.length > 0 ? `（${p.last_reasons.join("・")}）` : "";
+      const memoStr = p.memo ? ` ／ メモ：${p.memo}` : "";
+      prevParentHtml = `<div class="parent-prev"><strong>前回紙チェック：</strong>${mark}${esc(reasonStr)}${esc(memoStr)}</div>`;
+    }
+
+    const chipsHtml = PARENT_REASONS.map((reason) => {
+      const sel = parentSelectedReasons.has(reason);
+      return `<button type="button" class="reason-chip ${sel ? "selected" : ""}" data-reason="${esc(reason)}">${esc(reason)}</button>`;
+    }).join("");
+
+    cardEl.innerHTML = `
+      <div>
+        <div class="meta">
+          <div class="badges">
+            <span class="badge ${subjectBadgeClass}">${esc(SUBJECT_LABELS[cur.subject] || cur.subject)}</span>
+            <span class="badge">${esc(cur.unit)}</span>
+            ${cur.group ? `<span class="badge badge-group"># ${esc(cur.group)}</span>` : ""}
           </div>
           <div class="badges">
             <span>${sessionIdx + 1} / ${sessionIds.length}</span>
@@ -1164,101 +1813,70 @@
         </div>
 
         <div class="q">${esc(view.promptText)}</div>
-        ${view.inlineReadingGuide ? `<div class="reading-guide">読み：${esc(view.inlineReadingGuide)}</div>` : ""}
 
-        ${view.useTwoStep && revealStep >= 1 ? `<div class="hint-box"><span class="hint-label">💡 ${esc(view.hintLabel)}：</span>${esc(view.hintText)}</div>` : ""}
-
-        ${actionBtnHtml}
-
-        <div class="ans ${revealStep === 2 ? "show" : ""}">
+        <div class="ans">
           <div class="ans-head">
             <span class="word">${esc(view.answerMain)}</span>
             ${view.answerReading ? `<span class="yomi">（${esc(view.answerReading)}）</span>` : ""}
           </div>
           ${view.answerMeaning ? `<div class="meaning">${esc(view.answerMeaning)}</div>` : ""}
           ${cur.trap_note ? `<div class="trap"><strong>チェックポイント：</strong>${esc(cur.trap_note)}</div>` : ""}
-          <div class="judge">
-            <button type="button" class="ok" data-judge="ok">バッチリ</button>
-            <button type="button" class="mid" data-judge="mid">あやふや</button>
-            <button type="button" class="ng" data-judge="ng">もう一回</button>
-          </div>
+        </div>
+
+        <div class="student-insight"><strong>生徒データ：</strong>${esc(studentText)}</div>
+        ${prevParentHtml}
+
+        <div class="parent-actions">
+          <button type="button" class="parent-ok" id="parentOkBtn">⭕ 書けた（次へ）</button>
+          <button type="button" class="parent-ng" id="parentNgBtn">❌ ミスあり</button>
+        </div>
+
+        <div class="parent-ng-panel ${parentNgOpen ? "" : "hidden"}" id="parentNgPanel">
+          <p class="reason-title">ミスの原因（複数選択OK・未選択でも保存できます）</p>
+          <div class="reason-chips">${chipsHtml}</div>
+          <input type="text" class="parent-memo-input" id="parentMemoInput" placeholder="例：「候」の縦棒ぬけ、書き順あやふや" value="${esc(parentMemoDraft)}" />
+          <button type="button" class="btn-parent-save" id="parentSaveNgBtn">記録して次へ</button>
         </div>
       </div>
       <div class="card-foot">
-        <span>バッチリ ${r ? r.ok_count : 0} ／ あやふや ${r ? r.mid_count : 0} ／ もう一回 ${r ? r.ng_count : 0}</span>
-        <span>${cur.error_type ? `要注意：${esc(cur.error_type)}` : ""}</span>
+        <span>紙チェック：○ ${p ? p.ok_count || 0 : 0} ／ × ${p ? p.ng_count || 0 : 0}</span>
+        <span>${clsBadge ? `<span class="badge ${clsBadge.cls}">${esc(clsBadge.text)}</span>` : ""}</span>
       </div>
     `;
 
     const flagToggleBtn = document.getElementById("flagToggleBtn");
-    if (flagToggleBtn) {
-      flagToggleBtn.onclick = () => toggleFlag(cur.id);
-    }
-    const hintBtn = document.getElementById("hintBtn");
-    if (hintBtn) {
-      hintBtn.onclick = () => {
-        revealStep = 1;
+    if (flagToggleBtn) flagToggleBtn.onclick = () => toggleFlag(cur.id);
+
+    document.getElementById("parentOkBtn").onclick = () => recordParentResult(cur, true);
+    document.getElementById("parentNgBtn").onclick = () => {
+      parentNgOpen = !parentNgOpen;
+      renderCard();
+    };
+
+    cardEl.querySelectorAll("[data-reason]").forEach((btn) => {
+      btn.onclick = () => {
+        const memoEl = document.getElementById("parentMemoInput");
+        if (memoEl) parentMemoDraft = memoEl.value;
+        const reason = btn.getAttribute("data-reason");
+        if (parentSelectedReasons.has(reason)) parentSelectedReasons.delete(reason);
+        else parentSelectedReasons.add(reason);
         renderCard();
       };
-    }
-    const revealBtn = document.getElementById("revealBtn");
-    if (revealBtn) {
-      revealBtn.onclick = () => {
-        revealStep = 2;
-        renderCard();
-      };
-    }
-    cardEl.querySelectorAll("[data-judge]").forEach((btn) => {
-      btn.onclick = () => judgeCurrent(btn.getAttribute("data-judge"));
     });
-  }
 
-  function judgeCurrent(status) {
-    if (sessionIdx >= sessionIds.length) return;
-    const cur = getQuestionById(sessionIds[sessionIdx]);
-    if (!cur) return;
-
-    const prev = getRecord(cur.id) || {
-      last_status: "unseen",
-      ok_count: 0,
-      mid_count: 0,
-      ng_count: 0,
-      streak_ok: 0,
-      last_reviewed_at: ""
-    };
-
-    const ts = nowIso();
-    const next = {
-      last_status: status,
-      ok_count: prev.ok_count + (status === "ok" ? 1 : 0),
-      mid_count: prev.mid_count + (status === "mid" ? 1 : 0),
-      ng_count: prev.ng_count + (status === "ng" ? 1 : 0),
-      streak_ok: status === "ok" ? prev.streak_ok + 1 : 0,
-      last_reviewed_at: ts
-    };
-    progress.records[cur.id] = next;
-    saveProgress();
-
-    if (syncConfig.url) {
-      syncQueue.push({
-        event_id: makeEventId(),
-        question_id: cur.id,
-        subject: cur.subject,
-        unit: cur.unit,
-        status,
-        ok_count: next.ok_count,
-        ng_count: next.ng_count,
-        reviewed_at: ts,
-        device_label: syncConfig.deviceLabel || detectDeviceLabel()
-      });
-      saveSyncQueue();
-      flushSyncQueue(true);
+    const memoEl = document.getElementById("parentMemoInput");
+    if (memoEl) {
+      memoEl.oninput = () => {
+        parentMemoDraft = memoEl.value;
+      };
     }
-
-    sessionResults.push({ id: cur.id, status });
-    sessionIdx++;
-    revealStep = 0;
-    renderAll();
+    const saveNgBtn = document.getElementById("parentSaveNgBtn");
+    if (saveNgBtn) {
+      saveNgBtn.onclick = () => {
+        const curMemo = memoEl ? memoEl.value : parentMemoDraft;
+        recordParentResult(cur, false, Array.from(parentSelectedReasons), curMemo);
+      };
+    }
   }
 
   async function flushSyncQueue(silent = false) {
@@ -1278,14 +1896,10 @@
     isSyncing = true;
     try {
       const batch = syncQueue.slice(0, 50);
-      const bodyObj = {
-        token: syncConfig.token || "",
-        events: batch
-      };
       const res = await fetch(syncConfig.url, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(bodyObj)
+        body: JSON.stringify({ token: syncConfig.token || "", events: batch })
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const sentIds = new Set(batch.map((e) => e.event_id));
@@ -1312,7 +1926,16 @@
     updateQueueInfo();
   }
 
+  function switchAppMode(nextMode) {
+    appMode = nextMode;
+    statusFilter = "review";
+    startNewSession();
+  }
+
   function bindStaticEvents() {
+    exitParentBtnEl.onclick = () => switchAppMode("student");
+    appModeBtnEl.onclick = () => switchAppMode(isParentMode() ? "student" : "parent");
+
     todayReviewBtnEl.onclick = () => {
       if (!flaggedOnly) {
         flaggedOnly = true;
@@ -1331,17 +1954,10 @@
       }
       startNewSession();
     };
-    twoStepBtnEl.onclick = () => {
-      prefs.twoStepReveal = !prefs.twoStepReveal;
-      savePrefs();
-      if (revealStep === 1 && !prefs.twoStepReveal) revealStep = 0;
-      renderFilters();
-      renderCard();
-    };
     reverseVocabBtnEl.onclick = () => {
       prefs.reverseVocab = !prefs.reverseVocab;
       savePrefs();
-      revealStep = 0;
+      resetCardState();
       renderFilters();
       renderCard();
     };
@@ -1432,7 +2048,6 @@
     };
 
     document.getElementById("flushSyncBtn").onclick = () => flushSyncQueue(false);
-
     window.addEventListener("online", () => flushSyncQueue(true));
 
     document.addEventListener("keydown", (e) => {
@@ -1449,20 +2064,9 @@
         return;
       }
 
-      if (revealStep < 2 && (e.code === "Space" || e.code === "Enter")) {
+      if (!isParentMode() && cardDone && (e.code === "Space" || e.code === "Enter")) {
         e.preventDefault();
-        const cur = getQuestionById(sessionIds[sessionIdx]);
-        const view = cur ? buildCardView(cur) : null;
-        if (revealStep === 0 && view && view.useTwoStep) {
-          revealStep = 1;
-        } else {
-          revealStep = 2;
-        }
-        renderCard();
-      } else if (revealStep === 2) {
-        if (e.key === "1") judgeCurrent("ok");
-        else if (e.key === "2") judgeCurrent("mid");
-        else if (e.key === "3") judgeCurrent("ng");
+        advanceNext();
       }
     });
   }
