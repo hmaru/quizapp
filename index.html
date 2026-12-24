@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex,nofollow" />
-  <title>苦手克服クイズ</title>
+  <title>弱点攻略がんばりドリル</title>
   <style>
     :root {
       --bg: #f4f6fa;
@@ -410,6 +410,7 @@
       color: var(--muted);
       margin-top: 8px;
     }
+    .hidden { display: none !important; }
     @media (max-width: 480px) {
       .q { font-size: 1.12rem; }
       .word { font-size: 1.38rem; }
@@ -420,7 +421,7 @@
 <body>
 <div class="wrap">
   <header class="top">
-    <h1>苦手克服クイズ</h1>
+    <h1>弱点攻略がんばりドリル</h1>
     <div class="stats" id="stats">読み込み中…</div>
   </header>
   <div class="bar"><div id="prog" style="width:0%"></div></div>
@@ -471,6 +472,14 @@
   <details class="settings">
     <summary>設定・データ管理・同期</summary>
     <div class="settings-body">
+      <div class="setting-group">
+        <h3>表示モード</h3>
+        <div class="row">
+          <button type="button" id="advancedModeBtn">全科目・詳細フィルタを表示する（現在：テスト誤答に絞り込み中）</button>
+        </div>
+        <p class="hint">普段はテストで間違えた漢字・語句の復習だけに絞っています。社会・理科など他の単元データも消えずに残っており、ここからいつでも全範囲を表示できます。</p>
+      </div>
+
       <div class="setting-group">
         <h3>学習履歴のバックアップ（JSON）</h3>
         <div class="row">
@@ -532,6 +541,11 @@
     ["ok", "バッチリ"]
   ];
 
+  const SIMPLE_STATUS_FILTERS = [
+    ["review", "まだ（未クリア）"],
+    ["all", "全部"]
+  ];
+
   const STATUS_LABELS = {
     ok: "バッチリ",
     mid: "あやふや",
@@ -563,6 +577,7 @@
   const todayReviewBtnEl = document.getElementById("todayReviewBtn");
   const todayReviewSubEl = document.getElementById("todayReviewSub");
   const todayReviewPillEl = document.getElementById("todayReviewPill");
+  const weakPanelEl = document.getElementById("weakPanel");
   const weakListEl = document.getElementById("weakList");
   const unseenNoteEl = document.getElementById("unseenNote");
   const subjectFiltersEl = document.getElementById("subjectFilters");
@@ -572,6 +587,7 @@
   const statusFiltersEl = document.getElementById("statusFilters");
   const twoStepBtnEl = document.getElementById("twoStepBtn");
   const reverseVocabBtnEl = document.getElementById("reverseVocabBtn");
+  const advancedModeBtnEl = document.getElementById("advancedModeBtn");
   const cardEl = document.getElementById("card");
   const dataToastEl = document.getElementById("dataToast");
   const syncToastEl = document.getElementById("syncToast");
@@ -604,8 +620,17 @@
     const data = loadJson(PREFS_KEY, null);
     return {
       twoStepReveal: data && typeof data.twoStepReveal === "boolean" ? data.twoStepReveal : true,
-      reverseVocab: data && typeof data.reverseVocab === "boolean" ? data.reverseVocab : false
+      reverseVocab: data && typeof data.reverseVocab === "boolean" ? data.reverseVocab : false,
+      advancedMode: data && typeof data.advancedMode === "boolean" ? data.advancedMode : false
     };
+  }
+
+  function isSimpleMode() {
+    return !prefs.advancedMode;
+  }
+
+  function getBasePool() {
+    return isSimpleMode() ? allQuestions.filter((q) => isFlagged(q)) : allQuestions;
   }
 
   function savePrefs() {
@@ -688,6 +713,7 @@
     renderStats();
     renderTodayReviewBar();
     renderWeakUnits();
+    renderFilters();
     renderCard();
   }
 
@@ -803,14 +829,16 @@
   }
 
   function getAvailableSubjects() {
-    const found = new Set(allQuestions.map((q) => q.subject));
+    const base = getBasePool();
+    const found = new Set(base.map((q) => q.subject));
     return ["all", ...["kokugo", "shakai", "rika", "sansu"].filter((s) => found.has(s))];
   }
 
   function getUnitsForSubject(subj) {
+    const base = getBasePool();
     const units = [];
     const seen = new Set();
-    for (const q of allQuestions) {
+    for (const q of base) {
       if (subj !== "all" && q.subject !== subj) continue;
       if (!seen.has(q.unit)) {
         seen.add(q.unit);
@@ -821,8 +849,9 @@
   }
 
   function getFilteredPool() {
-    return allQuestions.filter((q) => {
-      if (flaggedOnly && !isFlagged(q)) return false;
+    const base = getBasePool();
+    return base.filter((q) => {
+      if (!isSimpleMode() && flaggedOnly && !isFlagged(q)) return false;
       if (subjectFilter !== "all" && q.subject !== subjectFilter) return false;
       if (unitFilter !== "all" && q.unit !== unitFilter) return false;
       const r = getRecord(q.id);
@@ -868,6 +897,9 @@
   }
 
   function renderTodayReviewBar() {
+    const simple = isSimpleMode();
+    todayReviewBtnEl.classList.toggle("hidden", simple);
+    if (simple) return;
     let totalFlagged = 0;
     let remainFlagged = 0;
     for (const q of allQuestions) {
@@ -887,10 +919,11 @@
   }
 
   function renderStats() {
-    const total = allQuestions.length;
+    const base = getBasePool();
+    const total = base.length;
     let okCards = 0;
     let totalOkHits = 0;
-    for (const q of allQuestions) {
+    for (const q of base) {
       const r = getRecord(q.id);
       if (!r) continue;
       if (r.last_status === "ok") okCards++;
@@ -902,6 +935,9 @@
   }
 
   function renderWeakUnits() {
+    const simple = isSimpleMode();
+    weakPanelEl.classList.toggle("hidden", simple);
+    if (simple) return;
     const unitMap = new Map();
     let unseenCount = 0;
     for (const q of allQuestions) {
@@ -956,6 +992,18 @@
   }
 
   function renderFilters() {
+    const simple = isSimpleMode();
+    const base = getBasePool();
+    subjectFiltersEl.classList.toggle("hidden", simple);
+    sortSelectEl.classList.toggle("hidden", simple);
+    if (simple) {
+      subjectFilter = "all";
+      sortMode = "weak";
+      if (statusFilter !== "review" && statusFilter !== "all") {
+        statusFilter = "review";
+      }
+    }
+
     subjectFiltersEl.innerHTML = "";
     for (const s of getAvailableSubjects()) {
       const b = document.createElement("button");
@@ -975,10 +1023,12 @@
     unitSelectEl.innerHTML = "";
     const optAll = document.createElement("option");
     optAll.value = "all";
-    optAll.textContent = `単元：すべて（${units.length}単元）`;
+    optAll.textContent = simple
+      ? `すべて（${base.length}問）`
+      : `単元：すべて（${units.length}単元）`;
     unitSelectEl.appendChild(optAll);
     for (const u of units) {
-      const count = allQuestions.filter((q) => (subjectFilter === "all" || q.subject === subjectFilter) && q.unit === u).length;
+      const count = base.filter((q) => (subjectFilter === "all" || q.subject === subjectFilter) && q.unit === u).length;
       const opt = document.createElement("option");
       opt.value = u;
       opt.textContent = `${u}（${count}問）`;
@@ -987,7 +1037,8 @@
     unitSelectEl.value = unitFilter;
 
     statusFiltersEl.innerHTML = "";
-    for (const [k, label] of STATUS_FILTERS) {
+    const activeStatusFilters = simple ? SIMPLE_STATUS_FILTERS : STATUS_FILTERS;
+    for (const [k, label] of activeStatusFilters) {
       const b = document.createElement("button");
       b.type = "button";
       b.textContent = label;
@@ -1006,6 +1057,10 @@
       ? "🔄 語句：語句→意味（逆）"
       : "🔄 語句：意味→語句";
     reverseVocabBtnEl.className = prefs.reverseVocab ? "mode-btn reverse-on" : "mode-btn";
+    advancedModeBtnEl.textContent = simple
+      ? "全科目・詳細フィルタを表示する（現在：テスト誤答に絞り込み中）"
+      : "シンプル表示に戻す（現在：全科目・詳細表示中）";
+    advancedModeBtnEl.className = simple ? "" : "btn-primary";
   }
 
   function renderCard() {
@@ -1052,7 +1107,7 @@
           <div class="summary-actions">
             ${retryIds.length > 0 ? `<button type="button" class="btn-primary" id="retryWeakBtn">あやふや・もう一回だけやり直す（${retryIds.length}問）</button>` : ""}
             <button type="button" id="nextSetBtn">次のセットへ</button>
-            <button type="button" id="changeUnitBtn">全単元・苦手優先でやり直す</button>
+            <button type="button" id="changeUnitBtn">${isSimpleMode() ? "ぜんぶの範囲からやり直す" : "全単元・苦手優先でやり直す"}</button>
           </div>
         </div>
       `;
@@ -1289,6 +1344,16 @@
       revealStep = 0;
       renderFilters();
       renderCard();
+    };
+    advancedModeBtnEl.onclick = () => {
+      prefs.advancedMode = !prefs.advancedMode;
+      savePrefs();
+      subjectFilter = "all";
+      unitFilter = "all";
+      flaggedOnly = false;
+      sortMode = "weak";
+      statusFilter = "review";
+      startNewSession();
     };
     unitSelectEl.onchange = () => {
       unitFilter = unitSelectEl.value;
