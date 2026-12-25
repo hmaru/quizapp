@@ -544,6 +544,82 @@
       .card { padding: 16px; }
       .choice-grid.kanji-grid .choice-btn { font-size: 1.8rem; min-height: 64px; }
     }
+
+    #parentPrintPanel {
+      border-color: #fcd34d;
+      background: linear-gradient(135deg, #fffdf5 0%, #fffbeb 100%);
+    }
+    #printSheet { display: none; }
+    #printSheet.preview-open {
+      display: block;
+      max-width: 780px;
+      margin: 16px auto 36px;
+      background: #fff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+    }
+    .print-preview-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .print-preview-title { font-size: 0.92rem; font-weight: 800; color: #1f2937; }
+    .print-page { color: #111827; font-size: 10pt; line-height: 1.45; }
+    .print-head { border-bottom: 2px solid #111827; padding-bottom: 6px; margin-bottom: 10px; }
+    .print-head-top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+    .print-head h2 { margin: 0; font-size: 13pt; }
+    .print-head-meta { font-size: 9pt; color: #374151; }
+    .print-head-sub { font-size: 8.5pt; color: #4b5563; margin-top: 3px; }
+    .print-item { border-bottom: 1px solid #d1d5db; padding: 7px 0 6px; break-inside: avoid; page-break-inside: avoid; }
+    .print-item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .print-q-col { flex: 1 1 auto; min-width: 0; }
+    .print-q-meta { font-size: 8.5pt; color: #4b5563; margin-bottom: 2px; display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+    .print-q-num { font-size: 10pt; font-weight: 800; color: #111827; }
+    .print-qid { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 7.5pt; color: #6b7280; }
+    .print-q-text { font-size: 10pt; font-weight: 600; white-space: pre-wrap; color: #111827; }
+    .print-ans-col { flex: 0 0 auto; padding-top: 4px; }
+    .print-box-row { display: flex; gap: 3px; }
+    .print-char-box { width: 11mm; height: 11mm; border: 1.2px solid #374151; background: #fff; }
+    .print-wide-box { width: 38mm; height: 10.5mm; border: 1.2px solid #374151; background: #fff; }
+    .print-grade-row { margin-top: 5px; font-size: 8.5pt; color: #374151; display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+    .print-memo-line { display: inline-block; min-width: 34mm; border-bottom: 1px solid #6b7280; height: 0.9em; }
+    .print-answers { margin-top: 22px; padding-top: 16px; border-top: 2px dashed #9ca3af; }
+    .print-ans-table { width: 100%; border-collapse: collapse; font-size: 9pt; }
+    .print-ans-table th, .print-ans-table td { border: 1px solid #9ca3af; padding: 5px 7px; text-align: left; vertical-align: top; }
+    .print-ans-table th { background: #f3f4f6; font-weight: 700; }
+    .print-ans-table tr { break-inside: avoid; page-break-inside: avoid; }
+    .print-ans-word { font-size: 10.5pt; font-weight: 800; color: #111827; }
+    .print-ans-yomi { font-size: 8.5pt; color: #4b5563; }
+    .print-ans-trap { margin-top: 2px; font-size: 8.2pt; color: #374151; }
+
+    @media print {
+      @page { size: A4 portrait; margin: 11mm 12mm; }
+      body { background: #fff !important; margin: 0 !important; }
+      .wrap, .no-print { display: none !important; }
+      #printSheet, #printSheet.preview-open {
+        display: block !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+      }
+      .print-answers {
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+        border-top: none !important;
+        break-before: page;
+        page-break-before: always;
+      }
+    }
   </style>
 </head>
 <body>
@@ -563,6 +639,32 @@
     <span>👩‍🏫 保護者モード（紙に書いて採点）</span>
     <button type="button" id="exitParentBtn">生徒モードに戻る</button>
   </div>
+
+  <section class="panel hidden" id="parentPrintPanel">
+    <div class="panel-title">
+      <span>🖨️ 紙テストプリント作成（印刷 / PDF保存）</span>
+      <span id="printCandidateCount" style="font-weight:700;color:#92400e;">対象：0問</span>
+    </div>
+    <div class="row">
+      <select id="printScopeSelect" aria-label="印刷対象" style="flex:1 1 210px;">
+        <option value="student_ok_parent_pending" selected>生徒クリア済 ＆ 紙チェック待ち（おすすめ）</option>
+        <option value="parent_pending">紙チェック待ちすべて（未実施含む）</option>
+        <option value="current_filter">いま表示中の条件そのまま</option>
+      </select>
+      <select id="printLimitSelect" aria-label="印刷する問題数">
+        <option value="10" selected>10問（A4 1枚目安）</option>
+        <option value="12">12問</option>
+        <option value="15">15問</option>
+        <option value="all">すべて</option>
+      </select>
+    </div>
+    <div class="row">
+      <button type="button" id="printTestBtn" class="btn-primary">🖨️ 印刷 / PDF保存</button>
+      <button type="button" id="previewPrintBtn">👁️ プリントをプレビュー</button>
+    </div>
+    <p class="hint">1ページ目：子ども用（問題＋解答枠＋採点・原因チェック欄）／ 2ページ目：保護者用（解答・チェックポイント）。印刷画面で「PDFに保存」を選ぶとファイル保存できます。</p>
+    <div class="toast" id="printToast"></div>
+  </section>
 
   <button type="button" class="today-review-btn hidden" id="todayReviewBtn" aria-pressed="false">
     <span class="today-review-main">
@@ -663,6 +765,8 @@
   </details>
 </div>
 
+<section id="printSheet" aria-label="印刷用プリント"></section>
+
 <script>
 (() => {
   const PROGRESS_KEY = "quiz_progress_v1";
@@ -671,7 +775,7 @@
   const SYNC_CONFIG_KEY = "quiz_sync_config_v1";
 
   const FLAG_TAGS = new Set(["テスト間違い", "要復習", "印つき"]);
-  const PARENT_REASONS = ["出てこない", "同音・当て字", "字形ミス", "書き順・とめはね"];
+  const PARENT_REASONS = ["忘れた（空欄）", "同音・当て字", "字形ミス", "書き順・とめはね"];
   const SLOW_MS = 8000;
 
   // 共通の同音漢字辞書（将来の問題追加時に char_readings だけでも4択を自動生成できる）
@@ -818,6 +922,14 @@
   const exitDemoBtnEl = document.getElementById("exitDemoBtn");
   const parentBannerEl = document.getElementById("parentBanner");
   const exitParentBtnEl = document.getElementById("exitParentBtn");
+  const parentPrintPanelEl = document.getElementById("parentPrintPanel");
+  const printCandidateCountEl = document.getElementById("printCandidateCount");
+  const printScopeSelectEl = document.getElementById("printScopeSelect");
+  const printLimitSelectEl = document.getElementById("printLimitSelect");
+  const printTestBtnEl = document.getElementById("printTestBtn");
+  const previewPrintBtnEl = document.getElementById("previewPrintBtn");
+  const printToastEl = document.getElementById("printToast");
+  const printSheetEl = document.getElementById("printSheet");
   const todayReviewBtnEl = document.getElementById("todayReviewBtn");
   const todayReviewSubEl = document.getElementById("todayReviewSub");
   const todayReviewPillEl = document.getElementById("todayReviewPill");
@@ -2358,6 +2470,213 @@
     }
   }
 
+  function getPrintCandidates() {
+    const scope = printScopeSelectEl.value || "student_ok_parent_pending";
+    const limitVal = printLimitSelectEl.value || "10";
+    let pool;
+    let scopeLabel = "";
+
+    if (scope === "current_filter") {
+      pool = getFilteredPool();
+      scopeLabel = "いま表示中の条件";
+    } else {
+      const base = getBasePool().filter((q) => {
+        if (!isSimpleMode() && flaggedOnly && !isFlagged(q)) return false;
+        if (subjectFilter !== "all" && q.subject !== subjectFilter) return false;
+        if (unitFilter !== "all" && q.unit !== unitFilter) return false;
+        return true;
+      });
+      if (scope === "student_ok_parent_pending") {
+        pool = base.filter((q) => {
+          const r = getRecord(q.id);
+          const p = getParentRecord(q.id);
+          return Boolean(r && r.last_status === "ok" && (!p || p.last_status !== "ok"));
+        });
+        scopeLabel = "生徒クリア済＆紙チェック待ち";
+      } else {
+        pool = base.filter((q) => {
+          const p = getParentRecord(q.id);
+          return !p || p.last_status !== "ok";
+        });
+        scopeLabel = "紙チェック待ちすべて";
+      }
+    }
+
+    const sorted = pool.slice().sort((a, b) => {
+      const wa = calcWeakness(a);
+      const wb = calcWeakness(b);
+      if (wb !== wa) return wb - wa;
+      const ra = getRecord(a.id);
+      const rb = getRecord(b.id);
+      const sa = ra ? (ra.last_status === "ng" ? 0 : ra.last_status === "mid" ? 1 : 2) : 1.2;
+      const sb = rb ? (rb.last_status === "ng" ? 0 : rb.last_status === "mid" ? 1 : 2) : 1.2;
+      return sa - sb;
+    });
+
+    const totalMatching = sorted.length;
+    const limit = limitVal === "all" ? totalMatching : Number(limitVal);
+    const items = limit > 0 ? sorted.slice(0, limit) : sorted;
+    return { items, totalMatching, scopeLabel };
+  }
+
+  function updatePrintPanel() {
+    const parent = isParentMode();
+    parentPrintPanelEl.classList.toggle("hidden", !parent);
+    if (!parent) {
+      printSheetEl.classList.remove("preview-open");
+      previewPrintBtnEl.textContent = "👁️ プリントをプレビュー";
+      return;
+    }
+    const { items, totalMatching } = getPrintCandidates();
+    if (totalMatching === 0) {
+      printCandidateCountEl.textContent = "対象：0問（対象切替で印刷可）";
+    } else if (items.length < totalMatching) {
+      printCandidateCountEl.textContent = `対象：${items.length}問（候補 ${totalMatching}問から優先抽出）`;
+    } else {
+      printCandidateCountEl.textContent = `対象：${items.length}問（全${totalMatching}問）`;
+    }
+  }
+
+  function buildPrintCardData(q) {
+    let promptText = q.question || "";
+    let answerMain = q.answer || "";
+    let answerReading = q.reading || "";
+    let answerMeaning = q.meaning || "";
+
+    const vocabMatch =
+      q.category === "vocab"
+        ? String(q.question || "").match(/^『(.+?)』(?:（(.+?)）)?とはどんな意味[？?]?$/)
+        : null;
+
+    if (vocabMatch) {
+      const headword = vocabMatch[1];
+      const paren = vocabMatch[2] || "";
+      const term = paren ? `${headword}（${paren}）` : headword;
+      promptText = `${q.answer || ""}\n（この意味にあてはまる語句は？）`;
+      answerMain = term;
+      answerReading = q.reading && q.reading !== headword && q.reading !== paren ? q.reading : "";
+      answerMeaning = q.meaning || "";
+    }
+
+    return { promptText, answerMain, answerReading, answerMeaning };
+  }
+
+  function buildPrintAnswerBoxes(q) {
+    const ans = typeof q.answer === "string" ? q.answer : "";
+    if (q.check_mode === "write" && ans.length >= 1 && ans.length <= 5) {
+      return `<div class="print-box-row">${Array.from(ans).map(() => `<span class="print-char-box"></span>`).join("")}</div>`;
+    }
+    return `<div class="print-wide-box"></div>`;
+  }
+
+  function closePrintPreview() {
+    printSheetEl.classList.remove("preview-open");
+    previewPrintBtnEl.textContent = "👁️ プリントをプレビュー";
+  }
+
+  function renderPrintSheet() {
+    const { items, scopeLabel } = getPrintCandidates();
+    if (items.length === 0) {
+      printToastEl.textContent = "印刷対象が 0問 です。「紙チェック待ちすべて」などに切り替えてください。";
+      return false;
+    }
+    printToastEl.textContent = "";
+
+    const todayStr = nowIso().slice(0, 10);
+    const unitLabel = unitFilter !== "all" ? ` ／ 単元：${unitFilter}` : "";
+
+    const questionsHtml = items.map((q, idx) => {
+      const d = buildPrintCardData(q);
+      return `
+        <div class="print-item">
+          <div class="print-item-top">
+            <div class="print-q-col">
+              <div class="print-q-meta">
+                <span class="print-q-num">(${idx + 1})</span>
+                <span class="print-qid">[${esc(q.id)}]</span>
+                <span>${esc(q.unit)}</span>
+              </div>
+              <div class="print-q-text">${esc(d.promptText)}</div>
+            </div>
+            <div class="print-ans-col">${buildPrintAnswerBoxes(q)}</div>
+          </div>
+          <div class="print-grade-row">
+            <span>採点： ○ ・ ×</span>
+            <span>（ □忘れた　□同音　□字形　□書順 ）</span>
+            <span>メモ：<span class="print-memo-line"></span></span>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    const answersHtml = items.map((q, idx) => {
+      const d = buildPrintCardData(q);
+      return `
+        <tr>
+          <td style="width:24mm;white-space:nowrap;"><strong>(${idx + 1})</strong><br><span class="print-qid">[${esc(q.id)}]</span></td>
+          <td style="width:42mm;">
+            <div class="print-ans-word">${esc(d.answerMain)}</div>
+            ${d.answerReading ? `<div class="print-ans-yomi">（${esc(d.answerReading)}）</div>` : ""}
+          </td>
+          <td>
+            ${d.answerMeaning ? `<div>${esc(d.answerMeaning)}</div>` : ""}
+            ${q.trap_note ? `<div class="print-ans-trap"><strong>★チェック：</strong>${esc(q.trap_note)}</div>` : ""}
+          </td>
+        </tr>
+      `;
+    }).join("");
+
+    printSheetEl.innerHTML = `
+      <div class="print-preview-bar no-print">
+        <span class="print-preview-title">🖨️ プリントプレビュー（${items.length}問・2ページ構成）</span>
+        <div class="row">
+          <button type="button" id="printFromPreviewBtn" class="btn-primary">🖨️ このまま印刷 / PDF保存</button>
+          <button type="button" id="closePreviewBtn">プレビューを閉じる</button>
+        </div>
+      </div>
+
+      <div class="print-page print-questions">
+        <div class="print-head">
+          <div class="print-head-top">
+            <h2>弱点攻略 書き取り確認プリント</h2>
+            <span class="print-head-meta">作成日：${esc(todayStr)} ／ 実施日：　　／　　 ／ 得点：　　／ ${items.length}</span>
+          </div>
+          <div class="print-head-sub">抽出：${esc(scopeLabel)}${esc(unitLabel)} ／ ×のときは原因（忘れた・同音・字形・書順）に ✓ を入れて、必要なら一言メモを残してください。</div>
+        </div>
+        ${questionsHtml}
+      </div>
+
+      <div class="print-page print-answers">
+        <div class="print-head">
+          <div class="print-head-top">
+            <h2>弱点攻略 書き取り確認プリント【保護者用 解答・チェックポイント】</h2>
+            <span class="print-head-meta">${esc(todayStr)} ／ ${items.length}問</span>
+          </div>
+          <div class="print-head-sub">採点後は「保護者モード」で入力するか、採点済み写真を共有すると記録に反映できます（[ID] で照合）。</div>
+        </div>
+        <table class="print-ans-table">
+          <thead>
+            <tr>
+              <th>番号 / ID</th>
+              <th>解答</th>
+              <th>意味・チェックポイント</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${answersHtml}
+          </tbody>
+        </table>
+      </div>
+    `;
+
+    const printFromPreviewBtn = document.getElementById("printFromPreviewBtn");
+    if (printFromPreviewBtn) printFromPreviewBtn.onclick = () => window.print();
+    const closePreviewBtn = document.getElementById("closePreviewBtn");
+    if (closePreviewBtn) closePreviewBtn.onclick = () => closePrintPreview();
+
+    return true;
+  }
+
   function renderAll() {
     renderStats();
     renderTodayReviewBar();
@@ -2365,6 +2684,7 @@
     renderFilters();
     renderCard();
     updateQueueInfo();
+    updatePrintPanel();
   }
 
   function switchAppMode(nextMode) {
@@ -2378,6 +2698,29 @@
     demoModeBtnEl.onclick = () => navigateWithDemo(!isDemoMode);
     exitParentBtnEl.onclick = () => switchAppMode("student");
     appModeBtnEl.onclick = () => switchAppMode(isParentMode() ? "student" : "parent");
+
+    const onPrintOptionChange = () => {
+      updatePrintPanel();
+      if (printSheetEl.classList.contains("preview-open")) {
+        if (!renderPrintSheet()) closePrintPreview();
+      }
+    };
+    printScopeSelectEl.onchange = onPrintOptionChange;
+    printLimitSelectEl.onchange = onPrintOptionChange;
+    previewPrintBtnEl.onclick = () => {
+      if (printSheetEl.classList.contains("preview-open")) {
+        closePrintPreview();
+        return;
+      }
+      if (renderPrintSheet()) {
+        printSheetEl.classList.add("preview-open");
+        previewPrintBtnEl.textContent = "プレビューを閉じる";
+        printSheetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    };
+    printTestBtnEl.onclick = () => {
+      if (renderPrintSheet()) window.print();
+    };
 
     todayReviewBtnEl.onclick = () => {
       if (!flaggedOnly) {
