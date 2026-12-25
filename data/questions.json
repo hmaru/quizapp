@@ -18,7 +18,8 @@
       "meaning": "世間のうわさや評判。",
       "trap_note": "「評」はごんべん＋「平」。「下馬」は昔、馬をおりた場所でのうわさ話が由来。",
       "check_mode": "write",
-      "flagged": true
+      "flagged": true,
+      "priority": 3
     },
     {
       "id": "kokugo-sanji-shakai-shikinseki",
@@ -40,7 +41,8 @@
       "flagged": true,
       "choice_traps": [
         "序破急"
-      ]
+      ],
+      "priority": 3
     },
     {
       "id": "kokugo-sanji-shakai-johakyu",
@@ -62,7 +64,8 @@
       "flagged": true,
       "choice_traps": [
         "試金石"
-      ]
+      ],
+      "priority": 2
     },
     {
       "id": "kokugo-sanji-shakai-sekentei",
@@ -99,7 +102,8 @@
       "meaning": "問題が起きたあと、うまく処理・解決するための方策。",
       "trap_note": "『善』（よくする）＋『後』（あと）＋『策』（方法）。『策』のたけかんむりの下の字形・はねを丁寧に確認。",
       "check_mode": "write",
-      "flagged": true
+      "flagged": true,
+      "priority": 3
     },
     {
       "id": "kokugo-sanji-shakai-sohonzan",
@@ -118,7 +122,8 @@
       "meaning": "宗派の中心寺院。転じて、ある分野の中心や第一人者。",
       "trap_note": "意味に注意！『ある分野の中心となるところ』を指す。漢字は『宗』ではなく『総』（すべて）＋『本山』。",
       "check_mode": "write",
-      "flagged": true
+      "flagged": true,
+      "priority": 3
     },
     {
       "id": "kokugo-sanji-shakai-daidanen",
@@ -137,7 +142,8 @@
       "meaning": "物語の結末・終局。",
       "trap_note": "意味に注意！物語が丸くおさまる『最後の場面』のこと。『団』（丸くおさまる）＋『円』（まる）。",
       "check_mode": "write",
-      "flagged": true
+      "flagged": true,
+      "priority": 3
     },
     {
       "id": "kokugo-sanji-shakai-tanpeikyu",
@@ -173,7 +179,8 @@
       "meaning": "計算や考慮の外に置くこと。",
       "trap_note": "「度」（ものさし）の「外」に置いて「視」（見る）。「視」のしめすへん（礻）に注意。",
       "check_mode": "write",
-      "flagged": true
+      "flagged": true,
+      "priority": 3
     },
     {
       "id": "kokugo-sanji-shakai-fubunritsu",
@@ -192,7 +199,8 @@
       "meaning": "成文化されていない暗黙の決まり。",
       "trap_note": "「文」（文章）になって「不」（いない）「律」（ルール）。「立」ではなく「律」。",
       "check_mode": "write",
-      "flagged": true
+      "flagged": true,
+      "priority": 3
     },
     {
       "id": "kokugo-sanji-shakai-yataibone",
@@ -211,7 +219,8 @@
       "meaning": "組織や家計などを支える最も重要な土台。",
       "trap_note": "意味に注意！『集団を支え、中心となるもの』。お祭りの『屋台』を支える『骨』組みとイメージする。",
       "check_mode": "write",
-      "flagged": true
+      "flagged": true,
+      "priority": 3
     },
     {
       "id": "kokugo-sanji-shakai-rankoge",
@@ -230,7 +239,8 @@
       "meaning": "相場や数値などが激しく上下すること。",
       "trap_note": "読みに注意。「らんこうか」ではなく「らんこうげ」。",
       "check_mode": "write",
-      "flagged": true
+      "flagged": true,
+      "priority": 3
     },
     {
       "id": "kokugo-kanji-t18-ginga",
@@ -265,7 +275,8 @@
           "我",
           "画"
         ]
-      ]
+      ],
+      "priority": 2
     },
     {
       "id": "kokugo-kanji-t18-konzai",
@@ -300,7 +311,8 @@
           "材",
           "罪"
         ]
-      ]
+      ],
+      "priority": 2
     },
     {
       "id": "kokugo-kanji-t18-setsugen",
@@ -335,7 +347,8 @@
           "原",
           "現"
         ]
-      ]
+      ],
+      "priority": 2
     },
     {
       "id": "kokugo-kanji-t18-netsuen",
@@ -370,7 +383,8 @@
           "園",
           "円"
         ]
-      ]
+      ],
+      "priority": 2
     },
     {
       "id": "kokugo-kanyo-iki-au",
@@ -2166,7 +2180,8 @@
           "象",
           "将"
         ]
-      ]
+      ],
+      "priority": 3
     },
     {
       "id": "kokugo-kanji-t94-kanshu",
@@ -2201,7 +2216,8 @@
           "週",
           "終"
         ]
-      ]
+      ],
+      "priority": 3
     },
     {
       "id": "kokugo-kanji-t94-rinji",
@@ -2237,7 +2253,8 @@
           "次",
           "字"
         ]
-      ]
+      ],
+      "priority": 3
     },
     {
       "id": "kokugo-kanji-t94-tenrankai",
@@ -2278,7 +2295,8 @@
           "開",
           "界"
         ]
-      ]
+      ],
+      "priority": 3
     },
     {
       "id": "kokugo-kanji-t94-keishi",
@@ -2314,7 +2332,8 @@
           "紙",
           "死"
         ]
-      ]
+      ],
+      "priority": 3
     },
     {
       "id": "kokugo-kanji-t94-zenyaku",
@@ -2350,7 +2369,8 @@
           "薬",
           "役"
         ]
-      ]
+      ],
+      "priority": 3
     },
     {
       "id": "kokugo-kanji-t94-hokyu",
@@ -2386,7 +2406,8 @@
           "休",
           "救"
         ]
-      ]
+      ],
+      "priority": 3
     },
     {
       "id": "kokugo-kanji-t94-kentou",
@@ -2421,7 +2442,8 @@
           "当",
           "投"
         ]
-      ]
+      ],
+      "priority": 3
     },
     {
       "id": "kokugo-kanji-t94-souchi",
@@ -2457,7 +2479,8 @@
           "知",
           "治"
         ]
-      ]
+      ],
+      "priority": 3
     },
     {
       "id": "kokugo-kanji-t94-shisen",
@@ -2493,7 +2516,8 @@
           "戦",
           "選"
         ]
-      ]
+      ],
+      "priority": 3
     },
     {
       "id": "kokugo-kanji-t94-kunrin",
@@ -2529,7 +2553,8 @@
           "輪",
           "隣"
         ]
-      ]
+      ],
+      "priority": 3
     },
     {
       "id": "kokugo-kanji-t94-kouho",
@@ -2564,7 +2589,8 @@
           "歩",
           "捕"
         ]
-      ]
+      ],
+      "priority": 3
     },
     {
       "id": "kokugo-kanji-t94-wake",
@@ -2589,7 +2615,8 @@
         "やく",
         "かく",
         "とき"
-      ]
+      ],
+      "priority": 3
     },
     {
       "id": "kokugo-kanji-t96-kouki",
@@ -3360,7 +3387,8 @@
       "tags": [
         "三字熟語",
         "表記注意",
-        "漢字語句テスト93"
+        "漢字語句テスト93",
+        "漢字語句テスト92"
       ],
       "priority": 3,
       "question": "大会で初優勝し、兄は【　　】になった。\n（意味：得意になり、夢中になっているようす）",
@@ -3379,7 +3407,8 @@
       "tags": [
         "三字熟語",
         "表記注意",
-        "漢字語句テスト93"
+        "漢字語句テスト93",
+        "漢字語句テスト92"
       ],
       "priority": 3,
       "question": "友人を一時間も待たせてしまい、【　　】遅刻はしないと心に決めた。\n（意味：「絶対にしない」という気持ちを強めて言う言葉）",
@@ -3398,7 +3427,8 @@
       "tags": [
         "三字熟語",
         "表記注意",
-        "漢字語句テスト93"
+        "漢字語句テスト93",
+        "漢字語句テスト92"
       ],
       "priority": 3,
       "question": "欲しいものを買ってもらえず、【　　】をふんでいた。\n（意味：怒ったり悔しがったりして、何度も地面を踏みつけること）",
@@ -3441,7 +3471,8 @@
       "tags": [
         "三字熟語",
         "表記注意",
-        "漢字語句テスト93"
+        "漢字語句テスト93",
+        "漢字語句テスト92"
       ],
       "priority": 3,
       "question": "【　　】を合わせて、試合に臨む。\n（意味：精神力と技術と体力を合わせていう言葉）",
@@ -3487,6 +3518,123 @@
       "reading": "しんけいしつ",
       "meaning": "細かいことまで気にしすぎてしまう性質・ようす。",
       "trap_note": "『神・経・質』。『経』はいとへん＋又＋土。",
+      "check_mode": "write",
+      "flagged": true
+    },
+    {
+      "id": "kokugo-sanji-matome-ikuji",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "三字熟語（まとめ・人間）",
+      "tags": [
+        "三字熟語",
+        "表記注意",
+        "漢字語句テスト92"
+      ],
+      "priority": 1,
+      "question": "今度こそ最後までやりぬいて、【　　】がない自分を変えたい。\n（意味：ものごとをやりぬこうとする気力）",
+      "answer": "意気地",
+      "reading": "いくじ",
+      "meaning": "物事をやり通そうとする気力・根性。",
+      "trap_note": "『意・気・地』。「いくじ」と読むが漢字は『意気』＋『地』！",
+      "check_mode": "write",
+      "flagged": true
+    },
+    {
+      "id": "kokugo-sanji-matome-saikouchou",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "三字熟語（まとめ・人間）",
+      "tags": [
+        "三字熟語",
+        "表記注意",
+        "漢字語句テスト92"
+      ],
+      "priority": 1,
+      "question": "ドラマの主題歌が流れ出すと、視聴者の興奮が【　　】に達した。\n（意味：感情や緊張が最も高まること）",
+      "answer": "最高潮",
+      "reading": "さいこうちょう",
+      "meaning": "感情・気分・勢いなどがいちばん高まった状態。",
+      "trap_note": "『最・高・潮』。「ちょう」は『潮』（さんずい＋朝）！『頂』や『調』と間違えない。",
+      "check_mode": "write",
+      "flagged": true
+    },
+    {
+      "id": "kokugo-sanji-matome-iromegane",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "三字熟語（まとめ・人間）",
+      "tags": [
+        "三字熟語",
+        "表記注意",
+        "漢字語句テスト92"
+      ],
+      "priority": 1,
+      "question": "彼が本当は優しい人だと気づき、【　　】で見ていた自分を反省した。\n（意味：思いこみや、かたよったものの見方）",
+      "answer": "色眼鏡",
+      "reading": "いろめがね",
+      "meaning": "先入観や偏見を持ったかたよった見方。",
+      "trap_note": "『色・眼・鏡』。『眼』は目へん＋艮、『鏡』はかねへん＋竟。",
+      "check_mode": "write",
+      "flagged": true
+    },
+    {
+      "id": "kokugo-sanji-matome-shounenba",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "三字熟語（まとめ・人間）",
+      "tags": [
+        "三字熟語",
+        "表記注意",
+        "漢字語句テスト92"
+      ],
+      "priority": 1,
+      "question": "一対一のまま終了時間が近づき、試合は【　　】をむかえた。\n（意味：もはや失敗することが許されない大事な場面）",
+      "answer": "正念場",
+      "reading": "しょうねんば",
+      "meaning": "実力が試されるいちばん大切な勝負どころ・大事な場面。",
+      "trap_note": "『正・念・場』。「しょうねん」は『正念』（正しい心・本気）。",
+      "check_mode": "write",
+      "flagged": true
+    },
+    {
+      "id": "kokugo-sanji-matome-sennyukan",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "三字熟語（まとめ・人間）",
+      "tags": [
+        "三字熟語",
+        "表記注意",
+        "漢字語句テスト92"
+      ],
+      "priority": 1,
+      "question": "【　　】を持たずに映画を見たいと思い、原作の本は読まなかった。\n（意味：初めから心に持っている、かたよった考え）",
+      "answer": "先入観",
+      "reading": "せんにゅうかん",
+      "meaning": "前もって頭の中にしみこんでいて、判断をかたよらせる考え。",
+      "trap_note": "『先・入・観』。「観」の右側（見）と左側のパーツを丁寧に確認。『色眼鏡』と意味が近い！",
+      "check_mode": "write",
+      "flagged": true,
+      "choice_traps": [
+        "色眼鏡"
+      ]
+    },
+    {
+      "id": "kokugo-sanji-matome-takabisha",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "三字熟語（まとめ・人間）",
+      "tags": [
+        "三字熟語",
+        "表記注意",
+        "漢字語句テスト92"
+      ],
+      "priority": 1,
+      "question": "自分の方が年上だからと、【　　】な態度をとるのはよくないよ。\n（意味：自分の方が上だという立場から、相手に有無を言わせずおしつけるようなやり方）",
+      "answer": "高飛車",
+      "reading": "たかびしゃ",
+      "meaning": "相手を見下して、強い態度で一方的に押さえつけようとするようす。",
+      "trap_note": "『高・飛・車』。将棋の飛車（ひしゃ）を高い位置に構えて威圧する様子が由来！",
       "check_mode": "write",
       "flagged": true
     }
