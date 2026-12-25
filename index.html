@@ -73,6 +73,29 @@
       background: #fff;
     }
 
+    .demo-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
+      border: 1.5px dashed #4f46e5;
+      color: #312e81;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+    .demo-banner button {
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-color: #4f46e5;
+      color: #312e81;
+      background: #fff;
+    }
+
     .panel {
       background: var(--card);
       border: 1px solid var(--border);
@@ -531,6 +554,11 @@
   </header>
   <div class="bar"><div id="prog" style="width:0%"></div></div>
 
+  <div class="demo-banner hidden" id="demoBanner">
+    <span>🧪 お試しモード（記録OFF：ローカルにもクラウドにも保存されません）</span>
+    <button type="button" id="exitDemoBtn">通常モードに戻る</button>
+  </div>
+
   <div class="parent-banner hidden" id="parentBanner">
     <span>👩‍🏫 保護者モード（紙に書いて採点）</span>
     <button type="button" id="exitParentBtn">生徒モードに戻る</button>
@@ -585,6 +613,7 @@
         <h3>表示モード</h3>
         <div class="row">
           <button type="button" id="appModeBtn">👩‍🏫 保護者モードに切替（紙チェック記録）</button>
+          <button type="button" id="demoModeBtn">🧪 お試しモードで開く（記録OFF）</button>
           <button type="button" id="advancedModeBtn">全科目・詳細フィルタを表示する（現在：テスト誤答に絞り込み中）</button>
         </div>
         <p class="hint">生徒モードは選択式で自動採点・記録します。保護者モードは紙に書かせた結果（○／×・原因チップ・メモ）を記録できます。他科目のデータも削除せず保持しています。</p>
@@ -740,6 +769,7 @@
   };
 
   const urlParams = new URLSearchParams(window.location.search);
+  const isDemoMode = urlParams.get("demo") === "1" || urlParams.get("demo") === "true";
   let appMode = urlParams.get("mode") === "parent" ? "parent" : "student";
 
   let allQuestions = [];
@@ -784,6 +814,8 @@
 
   const statsEl = document.getElementById("stats");
   const progEl = document.getElementById("prog");
+  const demoBannerEl = document.getElementById("demoBanner");
+  const exitDemoBtnEl = document.getElementById("exitDemoBtn");
   const parentBannerEl = document.getElementById("parentBanner");
   const exitParentBtnEl = document.getElementById("exitParentBtn");
   const todayReviewBtnEl = document.getElementById("todayReviewBtn");
@@ -800,6 +832,7 @@
   const modeRowEl = document.getElementById("modeRow");
   const reverseVocabBtnEl = document.getElementById("reverseVocabBtn");
   const appModeBtnEl = document.getElementById("appModeBtn");
+  const demoModeBtnEl = document.getElementById("demoModeBtn");
   const advancedModeBtnEl = document.getElementById("advancedModeBtn");
   const cardEl = document.getElementById("card");
   const shortcutHintEl = document.getElementById("shortcutHint");
@@ -841,7 +874,16 @@
     };
   }
 
+  function navigateWithDemo(enable) {
+    const nextParams = new URLSearchParams(window.location.search);
+    if (enable) nextParams.set("demo", "1");
+    else nextParams.delete("demo");
+    const q = nextParams.toString();
+    window.location.href = window.location.pathname + (q ? `?${q}` : "");
+  }
+
   function savePrefs() {
+    if (isDemoMode) return;
     localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
   }
 
@@ -858,16 +900,22 @@
   }
 
   function saveProgress() {
+    if (isDemoMode) return;
     progress.updated_at = nowIso();
     localStorage.setItem(PROGRESS_KEY, JSON.stringify(progress));
   }
 
   function saveSyncQueue() {
+    if (isDemoMode) return;
     localStorage.setItem(SYNC_QUEUE_KEY, JSON.stringify(syncQueue));
     updateQueueInfo();
   }
 
   function updateQueueInfo() {
+    if (isDemoMode) {
+      queueInfoEl.textContent = "お試しモード中（ローカル保存・クラウド同期 OFF）";
+      return;
+    }
     let timeLabel = "未実施";
     if (lastSyncedAt) {
       const d = new Date(lastSyncedAt);
@@ -908,6 +956,7 @@
   }
 
   function applySyncFromHash() {
+    if (isDemoMode) return false;
     const h = window.location.hash || "";
     if (!h.startsWith("#sync=")) return false;
     const raw = h.slice(6);
@@ -1036,7 +1085,7 @@
     progress.flag_updated_at[id] = ts;
     saveProgress();
 
-    if (syncConfig.url) {
+    if (!isDemoMode && syncConfig.url) {
       syncQueue.push({
         event_id: makeEventId(),
         question_id: q.id,
@@ -1503,13 +1552,17 @@
     const parent = isParentMode();
     const base = getBasePool();
 
+    demoBannerEl.classList.toggle("hidden", !isDemoMode);
     parentBannerEl.classList.toggle("hidden", !parent);
     subjectFiltersEl.classList.toggle("hidden", simple);
     sortSelectEl.classList.toggle("hidden", simple);
     modeRowEl.classList.toggle("hidden", parent);
-    shortcutHintEl.textContent = parent
+    const baseHint = parent
       ? "保護者モード：紙に書かせて ⭕書けた / ❌ミスあり で記録できます（F=要復習マーク）"
       : "選んだ結果で自動採点・記録されます（PC：完了後に Space/Enter で次へ、F=要復習マーク）";
+    shortcutHintEl.textContent = isDemoMode
+      ? `【お試し・記録OFF】ローカルにもクラウドにも保存されません（${parent ? "保護者画面" : "生徒画面"}の確認用）`
+      : baseHint;
 
     if (simple) {
       subjectFilter = "all";
@@ -1576,6 +1629,11 @@
       : "👩‍🏫 保護者モードに切替（紙チェック記録）";
     appModeBtnEl.className = parent ? "btn-primary" : "";
 
+    demoModeBtnEl.textContent = isDemoMode
+      ? "通常モードに戻る（記録ON）"
+      : "🧪 お試しモードで開く（記録OFF）";
+    demoModeBtnEl.className = isDemoMode ? "btn-primary" : "";
+
     advancedModeBtnEl.textContent = simple
       ? "全科目・詳細フィルタを表示する（現在：テスト誤答に絞り込み中）"
       : "シンプル表示に戻す（現在：全科目・詳細表示中）";
@@ -1636,7 +1694,7 @@
     progress.records[cur.id] = next;
     saveProgress();
 
-    if (syncConfig.url) {
+    if (!isDemoMode && syncConfig.url) {
       syncQueue.push({
         event_id: makeEventId(),
         question_id: cur.id,
@@ -1701,7 +1759,7 @@
     }
     saveProgress();
 
-    if (syncConfig.url) {
+    if (!isDemoMode && syncConfig.url) {
       syncQueue.push({
         event_id: makeEventId(),
         question_id: cur.id,
@@ -2207,6 +2265,10 @@
 
   async function syncWithCloud(opts = {}) {
     const { silent = false, action = "sync", refreshSessionIfIdle = false } = opts;
+    if (isDemoMode) {
+      if (!silent) syncToastEl.textContent = "お試しモード中はクラウド同期を行いません（記録OFF）。";
+      return;
+    }
     if (isSyncing) return;
     if (!syncConfig.url) {
       if (!silent) syncToastEl.textContent = "GAS URL が未設定です。";
@@ -2312,6 +2374,8 @@
   }
 
   function bindStaticEvents() {
+    exitDemoBtnEl.onclick = () => navigateWithDemo(false);
+    demoModeBtnEl.onclick = () => navigateWithDemo(!isDemoMode);
     exitParentBtnEl.onclick = () => switchAppMode("student");
     appModeBtnEl.onclick = () => switchAppMode(isParentMode() ? "student" : "parent");
 
@@ -2391,7 +2455,9 @@
           flag_updated_at: parsed.flag_updated_at && typeof parsed.flag_updated_at === "object" && !Array.isArray(parsed.flag_updated_at) ? parsed.flag_updated_at : {}
         };
         saveProgress();
-        dataToastEl.textContent = `${Object.keys(progress.records).length}問分の履歴を読み込みました。`;
+        dataToastEl.textContent = isDemoMode
+          ? `${Object.keys(progress.records).length}問分の履歴をお試し表示に読み込みました（保存データは変更されません）。`
+          : `${Object.keys(progress.records).length}問分の履歴を読み込みました。`;
         startNewSession();
       } catch (err) {
         dataToastEl.textContent = `インポート失敗：${err.message}`;
@@ -2401,6 +2467,12 @@
     };
 
     document.getElementById("resetBtn").onclick = () => {
+      if (isDemoMode) {
+        progress = { version: 1, updated_at: nowIso(), records: {}, flags: {}, flag_updated_at: {} };
+        dataToastEl.textContent = "お試しモード画面内の表示のみリセットしました（保存データは変更されません）。";
+        startNewSession();
+        return;
+      }
       if (confirm("学習履歴をすべてリセットしますか？（元に戻せません）")) {
         progress = { version: 1, updated_at: nowIso(), records: {}, flags: {}, flag_updated_at: {} };
         localStorage.removeItem(PROGRESS_KEY);
@@ -2414,6 +2486,10 @@
     deviceLabelEl.value = syncConfig.deviceLabel || detectDeviceLabel();
 
     document.getElementById("saveSyncBtn").onclick = () => {
+      if (isDemoMode) {
+        syncToastEl.textContent = "お試しモード中は同期設定を変更できません。";
+        return;
+      }
       syncConfig = {
         url: gasUrlEl.value.trim(),
         token: gasTokenEl.value.trim(),
@@ -2430,6 +2506,10 @@
 
     document.getElementById("flushSyncBtn").onclick = () => syncWithCloud({ silent: false, refreshSessionIfIdle: true });
     document.getElementById("seedSyncBtn").onclick = () => {
+      if (isDemoMode) {
+        syncToastEl.textContent = "お試しモード中は初回移行できません。";
+        return;
+      }
       if (!syncConfig.url) {
         syncToastEl.textContent = "先に GAS URL を設定して保存してください。";
         return;
@@ -2440,9 +2520,11 @@
     };
     document.getElementById("copyStudentLinkBtn").onclick = () => copySyncLink("student");
     document.getElementById("copyParentLinkBtn").onclick = () => copySyncLink("parent");
-    window.addEventListener("online", () => syncWithCloud({ silent: true, refreshSessionIfIdle: true }));
+    window.addEventListener("online", () => {
+      if (!isDemoMode) syncWithCloud({ silent: true, refreshSessionIfIdle: true });
+    });
     document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "visible" && syncConfig.url && Date.now() - lastAutoSyncMs > 15000) {
+      if (!isDemoMode && document.visibilityState === "visible" && syncConfig.url && Date.now() - lastAutoSyncMs > 15000) {
         syncWithCloud({ silent: true, refreshSessionIfIdle: true });
       }
     });
@@ -2469,7 +2551,10 @@
   }
 
   async function init() {
-    const importedFromHash = applySyncFromHash();
+    if (isDemoMode) {
+      document.title = "[お試し] 弱点攻略がんばりドリル";
+    }
+    const importedFromHash = isDemoMode ? false : applySyncFromHash();
     bindStaticEvents();
     if (importedFromHash) {
       syncToastEl.textContent = "リンクから同期設定を取り込みました。同期中…";
@@ -2480,7 +2565,7 @@
       const data = await res.json();
       allQuestions = Array.isArray(data.questions) ? data.questions : [];
       startNewSession();
-      if (syncConfig.url) {
+      if (!isDemoMode && syncConfig.url) {
         syncWithCloud({ silent: !importedFromHash, refreshSessionIfIdle: true });
       }
     } catch (err) {
