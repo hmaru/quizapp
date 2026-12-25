@@ -215,6 +215,7 @@
     .badge-sansu { background: #dbeafe; color: #1e40af; }
     .badge-group { background: #e0e7ff; color: #3730a3; }
     .badge-reverse { background: #f3e8ff; color: #6b21a8; border: 1px solid #d8b4fe; }
+    .badge-due { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; }
     .badge-status-ok { background: var(--ok-bg); color: var(--ok-text); }
     .badge-status-mid { background: var(--mid-bg); color: var(--mid-text); }
     .badge-status-ng { background: var(--ng-bg); color: var(--ng-text); }
@@ -646,36 +647,68 @@
 
   // 共通の同音漢字辞書（将来の問題追加時に char_readings だけでも4択を自動生成できる）
   const HOMOPHONE_DICT = {
-    "い": ["衣", "医", "意", "異", "移", "以"],
+    "い": ["衣", "医", "意", "異", "移", "以", "遺"],
     "えん": ["演", "遠", "園", "円", "塩", "延"],
+    "か": ["可", "加", "仮", "価", "家", "果"],
     "が": ["河", "我", "画", "芽", "賀"],
     "かい": ["会", "回", "開", "界", "海", "改"],
-    "かん": ["観", "感", "館", "官", "間", "関"],
+    "かく": ["確", "格", "覚", "角", "革", "核"],
+    "かん": ["観", "感", "館", "官", "間", "関", "簡"],
+    "き": ["貴", "記", "紀", "期", "起", "器"],
     "きゅう": ["給", "急", "休", "救", "球", "究"],
+    "ぎょう": ["行", "業", "仰", "形"],
+    "きょう": ["郷", "京", "境", "協", "強", "教"],
     "ぎん": ["銀", "吟", "限"],
     "くん": ["君", "訓", "軍", "群"],
     "けい": ["軽", "警", "計", "敬", "形", "景"],
+    "けつ": ["結", "決", "欠", "血", "潔"],
     "けん": ["検", "見", "研", "建", "健", "権"],
     "げん": ["減", "元", "原", "現", "言", "限"],
-    "こう": ["候", "公", "高", "校", "交", "効"],
+    "こ": ["故", "古", "固", "湖", "個", "戸"],
+    "ご": ["誤", "語", "護", "後", "五", "互"],
+    "こう": ["候", "公", "高", "校", "交", "効", "降"],
+    "こく": ["穀", "国", "黒", "刻", "告", "谷"],
     "こん": ["混", "今", "根", "困", "婚"],
+    "ごん": ["言", "権", "厳", "語"],
+    "さい": ["祭", "際", "菜", "才", "最", "再"],
     "ざい": ["在", "財", "材", "罪"],
+    "さん": ["蚕", "散", "産", "参", "算", "賛"],
     "し": ["視", "市", "紙", "死", "使", "指"],
     "じ": ["時", "事", "次", "字", "自", "治"],
+    "しつ": ["失", "室", "質", "実", "湿"],
     "しゅう": ["衆", "集", "週", "終", "修", "習"],
+    "しょ": ["諸", "所", "書", "初", "暑", "処"],
     "しょう": ["装", "賞", "象", "将", "章", "商"],
+    "じょう": ["常", "情", "場", "条", "蒸", "上"],
+    "しょく": ["食", "色", "職", "植", "織"],
+    "しん": ["神", "新", "真", "信", "進", "心"],
+    "せい": ["誠", "正", "聖", "清", "精", "制"],
     "せつ": ["節", "説", "設", "雪", "切", "接"],
     "せん": ["線", "先", "戦", "選", "千", "専"],
     "ぜん": ["全", "前", "善", "然"],
+    "そ": ["素", "粗", "組", "祖", "訴", "そ"],
     "そう": ["装", "早", "相", "送", "走", "増"],
+    "ぞく": ["族", "続", "属", "俗"],
+    "たん": ["誕", "単", "担", "探", "短", "反"],
     "ち": ["置", "地", "知", "治", "値", "池"],
+    "ちゅう": ["忠", "中", "注", "虫", "柱", "昼"],
+    "ちょう": ["重", "長", "朝", "町", "調", "頂"],
     "てん": ["展", "天", "点", "転", "店"],
     "とう": ["討", "答", "当", "投", "頭", "東"],
+    "にん": ["認", "任", "人", "忍"],
     "ねつ": ["熱", "年", "念", "燃"],
+    "のう": ["納", "能", "脳", "農", "濃"],
+    "ぶつ": ["物", "仏", "務", "別"],
     "ほ": ["補", "保", "歩", "捕", "募"],
+    "み": ["未", "味", "身", "見", "実"],
+    "む": ["無", "武", "夢", "務"],
+    "もつ": ["物", "持", "茂", "没"],
     "やく": ["訳", "約", "薬", "役"],
+    "ゆい": ["遺", "唯", "由", "結"],
     "らん": ["覧", "監", "乱", "欄", "嵐"],
-    "りん": ["臨", "林", "輪", "隣"]
+    "りゅう": ["留", "流", "粒", "立", "龍"],
+    "りん": ["臨", "林", "輪", "隣"],
+    "ろん": ["論", "輪", "倫", "語"]
   };
   const FALLBACK_KANJI = ["気", "心", "手", "目", "口", "言", "見", "行", "体", "力"];
 
@@ -689,13 +722,13 @@
 
   const STATUS_FILTERS = [
     ["all", "すべて"],
-    ["review", "苦手・未判定"],
+    ["review", "未クリア・復習"],
     ["weak_only", "苦手だけ（×・△）"],
     ["ok", "バッチリ"]
   ];
 
   const SIMPLE_STATUS_FILTERS = [
-    ["review", "まだ（未クリア）"],
+    ["review", "未クリア・復習"],
     ["all", "全部"]
   ];
 
@@ -1189,21 +1222,47 @@
     return null;
   }
 
+  function getReviewIntervalDays(r, p) {
+    const streak = Math.max(1, (r && r.streak_ok) || 1);
+    if (p && p.last_status === "ok" && streak >= 2) return 30;
+    if (streak === 1) return 3;
+    if (streak === 2) return 7;
+    if (streak === 3) return 14;
+    return 30;
+  }
+
+  function isDueForReview(q) {
+    const r = getRecord(q.id);
+    if (!r || r.last_status !== "ok") return false;
+    const days = daysSince(r.last_reviewed_at);
+    const p = getParentRecord(q.id);
+    return days >= getReviewIntervalDays(r, p);
+  }
+
+  function needsStudentReview(q) {
+    const r = getRecord(q.id);
+    return !r || r.last_status !== "ok" || isDueForReview(q);
+  }
+
   function calcWeakness(q) {
     const r = getRecord(q.id);
     const p = getParentRecord(q.id);
-    const bFlag = isFlagged(q) && (!r || r.last_status !== "ok") ? 2 : 0;
+    const basePri = Number(q.priority) || 0;
+    const isCleared = Boolean(r && r.last_status === "ok");
+    const bPriority = isCleared ? basePri * 0.3 : basePri;
+    const bFlag = isFlagged(q) && !isCleared ? 2 : 0;
     const bParentNg = p && p.last_status === "ng" ? 5 : 0;
     const bParentGrad = p && p.last_status === "ok" && r && (r.streak_ok || 0) >= 2 ? -3 : 0;
 
     if (!r) {
-      return (q.check_mode === "write" ? 1 : 0) + bFlag + bParentNg;
+      return (q.check_mode === "write" ? 1 : 0) + bFlag + bParentNg + bPriority;
     }
     const bNg = r.last_status === "ng" ? 4 : 0;
-    const bWrite = q.check_mode === "write" && r.last_status !== "ok" ? 1 : 0;
+    const bWrite = q.check_mode === "write" && !isCleared ? 1 : 0;
     const bSlow = (r.avg_ms || 0) >= SLOW_MS ? 1.5 : 0;
     const days = daysSince(r.last_reviewed_at);
     const bDecay = days >= 7 ? 2 : days >= 3 ? 1 : 0;
+    const bDue = isDueForReview(q) ? 1.5 : 0;
 
     return (
       3 * (r.ng_count || 0) +
@@ -1212,8 +1271,10 @@
       bNg +
       bWrite +
       bFlag +
+      bPriority +
       bSlow +
       bDecay +
+      bDue +
       bParentNg +
       bParentGrad
     );
@@ -1256,7 +1317,7 @@
       }
       const r = getRecord(q.id);
       const st = r ? r.last_status : "unseen";
-      if (statusFilter === "review") return st !== "ok";
+      if (statusFilter === "review") return needsStudentReview(q);
       if (statusFilter === "weak_only") return st === "ng" || st === "mid";
       if (statusFilter === "ok") return st === "ok";
       return true;
@@ -1338,8 +1399,7 @@
     for (const q of allQuestions) {
       if (!isFlagged(q)) continue;
       totalFlagged++;
-      const r = getRecord(q.id);
-      if (!r || r.last_status !== "ok") remainFlagged++;
+      if (needsStudentReview(q)) remainFlagged++;
     }
     todayReviewBtnEl.classList.toggle("active", flaggedOnly);
     todayReviewBtnEl.setAttribute("aria-pressed", flaggedOnly ? "true" : "false");
@@ -1496,7 +1556,7 @@
     for (const [k, label] of activeStatusFilters) {
       const b = document.createElement("button");
       b.type = "button";
-      b.textContent = label;
+      b.textContent = k === "review" && parent ? "紙チェック待ち" : label;
       b.className = statusFilter === k ? "active" : "";
       b.onclick = () => {
         statusFilter = k;
@@ -1838,6 +1898,7 @@
             <span class="badge ${subjectBadgeClass}">${esc(SUBJECT_LABELS[cur.subject] || cur.subject)}</span>
             <span class="badge">${esc(cur.unit)}</span>
             ${cur.group ? `<span class="badge badge-group"># ${esc(cur.group)}</span>` : ""}
+            ${isDueForReview(cur) ? `<span class="badge badge-due">🔁 思い出し復習</span>` : ""}
             ${view.isReverseActive ? `<span class="badge badge-reverse">🔄 逆モード（語句→意味）</span>` : ""}
           </div>
           <div class="badges">
@@ -2261,11 +2322,7 @@
         unitFilter = "all";
         sortMode = "weak";
         sortSelectEl.value = "weak";
-        const hasRemainFlagged = allQuestions.some((q) => {
-          if (!isFlagged(q)) return false;
-          const r = getRecord(q.id);
-          return !r || r.last_status !== "ok";
-        });
+        const hasRemainFlagged = allQuestions.some((q) => isFlagged(q) && needsStudentReview(q));
         statusFilter = hasRemainFlagged ? "review" : "all";
       } else {
         flaggedOnly = false;

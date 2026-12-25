@@ -2590,6 +2590,905 @@
         "かく",
         "とき"
       ]
+    },
+    {
+      "id": "kokugo-kanji-t96-kouki",
+      "subject": "kokugo",
+      "category": "kanji",
+      "unit": "漢字語句テスト No.96",
+      "group": "貴",
+      "tags": [
+        "漢字書き取り",
+        "表記注意",
+        "漢字語句テスト96"
+      ],
+      "error_type": "writing",
+      "priority": 3,
+      "question": "彼女は【コウキ】な家からの生まれらしい。\n（意味：身分や品格が高くすぐれていること）",
+      "answer": "高貴",
+      "reading": "こうき",
+      "meaning": "身分が高く気品があること。上品で価値が高いこと。",
+      "trap_note": "『高』＋『貴』（しんにょうなし！『遺』と混同しない）。『貴』は中＋一＋貝（たから）。",
+      "check_mode": "write",
+      "flagged": true,
+      "char_readings": [
+        "こう",
+        "き"
+      ],
+      "char_traps": [
+        [
+          "公",
+          "校",
+          "誕"
+        ],
+        [
+          "遺",
+          "紀",
+          "賃"
+        ]
+      ]
+    },
+    {
+      "id": "kokugo-kanji-t96-chingin",
+      "subject": "kokugo",
+      "category": "kanji",
+      "unit": "漢字語句テスト No.96",
+      "group": "賃",
+      "tags": [
+        "漢字読み",
+        "漢字語句テスト96"
+      ],
+      "error_type": "reading",
+      "priority": 3,
+      "question": "来月から会社の『賃金』が上がる。（『』の漢字の読み方をひらがなで）",
+      "answer": "ちんぎん",
+      "reading": "ちんぎん",
+      "meaning": "働いたことに対して支払われる給料・お金。",
+      "trap_note": "濁点（゛）を忘れない！『ちんきん』ではなく『ちんぎん』。漢字の『賃』は任＋貝（お金）。",
+      "check_mode": "recall",
+      "flagged": true,
+      "reading_choices": [
+        "ちんぎん",
+        "ちんきん",
+        "ちんかね",
+        "かちん"
+      ]
+    },
+    {
+      "id": "kokugo-kanji-t96-seigo",
+      "subject": "kokugo",
+      "category": "kanji",
+      "unit": "漢字語句テスト No.96",
+      "tags": [
+        "漢字書き取り",
+        "表記注意",
+        "漢字語句テスト96"
+      ],
+      "error_type": "writing",
+      "priority": 1,
+      "question": "テストの答えの【セイゴ】をたしかめる。\n（意味：正しいか、まちがっているか）",
+      "answer": "正誤",
+      "reading": "せいご",
+      "meaning": "正しいことと、あやまっていること。",
+      "trap_note": "『正』（正しい）＋『誤』（まちがい・ごんべん＋呉）。",
+      "check_mode": "write",
+      "flagged": true,
+      "char_readings": [
+        "せい",
+        "ご"
+      ],
+      "char_traps": [
+        [
+          "誠",
+          "清",
+          "制"
+        ],
+        [
+          "語",
+          "護",
+          "後"
+        ]
+      ]
+    },
+    {
+      "id": "kokugo-kanji-t96-kakunin",
+      "subject": "kokugo",
+      "category": "kanji",
+      "unit": "漢字語句テスト No.96",
+      "group": "認",
+      "tags": [
+        "漢字書き取り",
+        "表記注意",
+        "漢字語句テスト96"
+      ],
+      "error_type": "writing",
+      "priority": 1,
+      "question": "提出する前にもう一度内容を【カクニン】する。\n（意味：まちがいがないかはっきり確かめること）",
+      "answer": "確認",
+      "reading": "かくにん",
+      "meaning": "はっきり知り、たしかめること。",
+      "trap_note": "『確』（いしへん）＋『認』（ごんべん＋忍）。『認』は『認可』と同じ漢字！",
+      "check_mode": "write",
+      "flagged": true,
+      "char_readings": [
+        "かく",
+        "にん"
+      ],
+      "char_traps": [
+        [
+          "格",
+          "覚",
+          "角"
+        ],
+        [
+          "任",
+          "人",
+          "忍"
+        ]
+      ]
+    },
+    {
+      "id": "kokugo-kanji-t96-shogyomujo",
+      "subject": "kokugo",
+      "category": "kanji",
+      "unit": "漢字語句テスト No.96",
+      "tags": [
+        "漢字書き取り",
+        "表記注意",
+        "漢字語句テスト96"
+      ],
+      "error_type": "writing",
+      "priority": 1,
+      "question": "この世のすべてのものは移り変わることを【ショギョウムジョウ】という。",
+      "answer": "諸行無常",
+      "reading": "しょぎょうむじょう",
+      "meaning": "世の中のあらゆるものは常に変化し、同じ状態であり続けることはないこと。",
+      "trap_note": "『諸』（ごんべん＋者・いろいろな）＋『行』＋『無』＋『常』。1文字目のごんべん忘れに注意。",
+      "check_mode": "write",
+      "flagged": true,
+      "char_readings": [
+        "しょ",
+        "ぎょう",
+        "む",
+        "じょう"
+      ],
+      "char_traps": [
+        [
+          "所",
+          "書",
+          "初"
+        ],
+        [
+          "業",
+          "形",
+          "仰"
+        ],
+        [
+          "武",
+          "夢",
+          "務"
+        ],
+        [
+          "情",
+          "場",
+          "条"
+        ]
+      ]
+    },
+    {
+      "id": "kokugo-kanji-t96-koutansai",
+      "subject": "kokugo",
+      "category": "kanji",
+      "unit": "漢字語句テスト No.96",
+      "group": "誕",
+      "tags": [
+        "漢字書き取り",
+        "表記注意",
+        "漢字語句テスト96"
+      ],
+      "error_type": "writing",
+      "priority": 1,
+      "question": "12月25日はキリストの【コウタンサイ】だ。\n（意味：尊い人の生まれたことを祝う祭り・クリスマス）",
+      "answer": "降誕祭",
+      "reading": "こうたんさい",
+      "meaning": "神仏や偉人などの誕生を祝う祭り。特にクリスマス。",
+      "trap_note": "『降』（こざとへん）＋『誕』（ごんべん＋延！えんにょうの下は正）＋『祭』。『誕』の右側『延』の字形に注意！",
+      "check_mode": "write",
+      "flagged": true,
+      "char_readings": [
+        "こう",
+        "たん",
+        "さい"
+      ],
+      "char_traps": [
+        [
+          "高",
+          "公",
+          "交"
+        ],
+        [
+          "単",
+          "担",
+          "探"
+        ],
+        [
+          "際",
+          "菜",
+          "才"
+        ]
+      ]
+    },
+    {
+      "id": "kokugo-kanji-t96-ketsuron",
+      "subject": "kokugo",
+      "category": "kanji",
+      "unit": "漢字語句テスト No.96",
+      "tags": [
+        "漢字書き取り",
+        "表記注意",
+        "漢字語句テスト96"
+      ],
+      "error_type": "writing",
+      "priority": 1,
+      "question": "長い話し合いのすえ、ようやく【ケツロン】を急ぐことにした。\n（意味：考えや話し合いの最後にたどりつく答え）",
+      "answer": "結論",
+      "reading": "けつろん",
+      "meaning": "物事や議論のしめくくりとして出した最終の考え・判断。",
+      "trap_note": "『決』ではなく『結』（いとへん・むすぶ）＋『論』（ごんべん＋侖）。",
+      "check_mode": "write",
+      "flagged": true,
+      "char_readings": [
+        "けつ",
+        "ろん"
+      ],
+      "char_traps": [
+        [
+          "決",
+          "欠",
+          "血"
+        ],
+        [
+          "輪",
+          "倫",
+          "語"
+        ]
+      ]
+    },
+    {
+      "id": "kokugo-kanji-t96-kizoku",
+      "subject": "kokugo",
+      "category": "kanji",
+      "unit": "漢字語句テスト No.96",
+      "group": "貴",
+      "tags": [
+        "漢字書き取り",
+        "表記注意",
+        "漢字語句テスト96"
+      ],
+      "error_type": "writing",
+      "priority": 1,
+      "question": "平安時代は【キゾク】が政治の中心だった。\n（意味：身分が高く、特権を持っていた人々）",
+      "answer": "貴族",
+      "reading": "きぞく",
+      "meaning": "高い身分と特権を持っていた階級の人々。",
+      "trap_note": "『貴』はしんにょうなし！（『遺』と区別する）。『族』はほうへん＋矢。",
+      "check_mode": "write",
+      "flagged": true,
+      "char_readings": [
+        "き",
+        "ぞく"
+      ],
+      "char_traps": [
+        [
+          "遺",
+          "記",
+          "紀"
+        ],
+        [
+          "続",
+          "属",
+          "俗"
+        ]
+      ]
+    },
+    {
+      "id": "kokugo-kanji-t96-yuigon",
+      "subject": "kokugo",
+      "category": "kanji",
+      "unit": "漢字語句テスト No.96",
+      "group": "遺",
+      "tags": [
+        "漢字書き取り",
+        "表記注意",
+        "漢字語句テスト96"
+      ],
+      "error_type": "writing",
+      "priority": 1,
+      "question": "おじいさんの【ユイゴン】を大切にする。\n（意味：亡くなる前に残しておく言葉や願い）",
+      "answer": "遺言",
+      "reading": "ゆいごん",
+      "meaning": "死後に伝えておくために残す言葉。",
+      "trap_note": "『遺』はしんにょう（辶）＋『貴』（後に残すイメージ！しんにょうなしの『貴』と区別）。",
+      "check_mode": "write",
+      "flagged": true,
+      "char_readings": [
+        "ゆい",
+        "ごん"
+      ],
+      "char_traps": [
+        [
+          "貴",
+          "唯",
+          "由"
+        ],
+        [
+          "語",
+          "元",
+          "願"
+        ]
+      ]
+    },
+    {
+      "id": "kokugo-kanji-t96-chusei",
+      "subject": "kokugo",
+      "category": "kanji",
+      "unit": "漢字語句テスト No.96",
+      "tags": [
+        "漢字書き取り",
+        "表記注意",
+        "漢字語句テスト96"
+      ],
+      "error_type": "writing",
+      "priority": 0,
+      "question": "国王や主君に【チュウセイ】をつくす。\n（意味：まごころを込めて仕えること）",
+      "answer": "忠誠",
+      "reading": "ちゅうせい",
+      "meaning": "まごころを持って裏切らずに尽くすこと。",
+      "trap_note": "『忠』（中＋心）＋『誠』（ごんべん＋成）。",
+      "check_mode": "write",
+      "flagged": true,
+      "char_readings": [
+        "ちゅう",
+        "せい"
+      ],
+      "char_traps": [
+        [
+          "中",
+          "注",
+          "虫"
+        ],
+        [
+          "正",
+          "清",
+          "精"
+        ]
+      ]
+    },
+    {
+      "id": "kokugo-kanji-t96-ninka",
+      "subject": "kokugo",
+      "category": "kanji",
+      "unit": "漢字語句テスト No.96",
+      "group": "認",
+      "tags": [
+        "漢字書き取り",
+        "表記注意",
+        "漢字語句テスト96"
+      ],
+      "error_type": "writing",
+      "priority": 0,
+      "question": "新しい病院の設置が【ニンカ】された。\n（意味：正式に認めて許可すること）",
+      "answer": "認可",
+      "reading": "にんか",
+      "meaning": "公的な機関が認めて許可すること。",
+      "trap_note": "『認』（ごんべん＋忍）＋『可』（可能の可）。『確認』の『認』と同じ！",
+      "check_mode": "write",
+      "flagged": true,
+      "char_readings": [
+        "にん",
+        "か"
+      ],
+      "char_traps": [
+        [
+          "任",
+          "人",
+          "忍"
+        ],
+        [
+          "加",
+          "仮",
+          "価"
+        ]
+      ]
+    },
+    {
+      "id": "kokugo-kanji-t96-kichou",
+      "subject": "kokugo",
+      "category": "kanji",
+      "unit": "漢字語句テスト No.96",
+      "group": "貴",
+      "tags": [
+        "漢字書き取り",
+        "表記注意",
+        "漢字語句テスト96"
+      ],
+      "error_type": "writing",
+      "priority": 0,
+      "question": "この地方には【キチョウ】な動植物が生息している。\n（意味：とても価値が高く、めったにないこと）",
+      "answer": "貴重",
+      "reading": "きちょう",
+      "meaning": "極めて価値が高く、大切なこと。",
+      "trap_note": "『貴』はしんにょうなし！（『遺』と区別する）。",
+      "check_mode": "write",
+      "flagged": true,
+      "char_readings": [
+        "き",
+        "ちょう"
+      ],
+      "char_traps": [
+        [
+          "遺",
+          "記",
+          "期"
+        ],
+        [
+          "長",
+          "朝",
+          "町"
+        ]
+      ]
+    },
+    {
+      "id": "kokugo-kanji-t96-ishitsubutsu",
+      "subject": "kokugo",
+      "category": "kanji",
+      "unit": "漢字語句テスト No.96",
+      "group": "遺",
+      "tags": [
+        "漢字書き取り",
+        "表記注意",
+        "漢字語句テスト96"
+      ],
+      "error_type": "writing",
+      "priority": 0,
+      "question": "【イシツブツ】が届いていないか交番で聞く。\n（意味：落としたり忘れたりした持ち物）",
+      "answer": "遺失物",
+      "reading": "いしつぶつ",
+      "meaning": "落としたり置き忘れたりして失った物。",
+      "trap_note": "『遺』はしんにょうあり（落とす・残すイメージ！『貴』と区別）。",
+      "check_mode": "write",
+      "flagged": true,
+      "char_readings": [
+        "い",
+        "しつ",
+        "ぶつ"
+      ],
+      "char_traps": [
+        [
+          "貴",
+          "意",
+          "移"
+        ],
+        [
+          "室",
+          "質",
+          "実"
+        ],
+        [
+          "仏",
+          "務",
+          "別"
+        ]
+      ]
+    },
+    {
+      "id": "kokugo-kanji-t96-kokyou",
+      "subject": "kokugo",
+      "category": "kanji",
+      "unit": "漢字語句テスト No.96",
+      "tags": [
+        "漢字書き取り",
+        "表記注意",
+        "漢字語句テスト96"
+      ],
+      "error_type": "writing",
+      "priority": 0,
+      "question": "私の【コキョウ】は東北の雪国です。\n（意味：生まれ育ったふるさと）",
+      "answer": "故郷",
+      "reading": "こきょう",
+      "meaning": "生まれ育った土地。ふるさと。",
+      "trap_note": "『故』（古＋攵）＋『郷』（さと・おおざと阝）。右側のつくりを丁寧に確認。",
+      "check_mode": "write",
+      "flagged": true,
+      "char_readings": [
+        "こ",
+        "きょう"
+      ],
+      "char_traps": [
+        [
+          "古",
+          "固",
+          "湖"
+        ],
+        [
+          "京",
+          "境",
+          "協"
+        ]
+      ]
+    },
+    {
+      "id": "kokugo-kanji-t93-minou",
+      "subject": "kokugo",
+      "category": "kanji",
+      "unit": "漢字語句テスト No.93",
+      "tags": [
+        "漢字書き取り",
+        "表記注意",
+        "漢字語句テスト93"
+      ],
+      "error_type": "writing",
+      "priority": 3,
+      "question": "料金が【ミノウ】のままになっている。\n（意味：まだおさめていないこと）",
+      "answer": "未納",
+      "reading": "みのう",
+      "meaning": "税金や料金などをまだ納めていないこと。",
+      "trap_note": "『未』（上の横棒が短い！『末』は上が長い）＋『納』（いとへん＋内）。",
+      "check_mode": "write",
+      "flagged": true,
+      "char_readings": [
+        "み",
+        "のう"
+      ],
+      "char_traps": [
+        [
+          "末",
+          "味",
+          "見"
+        ],
+        [
+          "能",
+          "脳",
+          "農"
+        ]
+      ]
+    },
+    {
+      "id": "kokugo-kanji-t93-shinsei",
+      "subject": "kokugo",
+      "category": "kanji",
+      "unit": "漢字語句テスト No.93",
+      "tags": [
+        "漢字書き取り",
+        "表記注意",
+        "漢字語句テスト93"
+      ],
+      "error_type": "writing",
+      "priority": 3,
+      "question": "人の入れない【シンセイ】な場所。\n（意味：清らかで、けがれておらず尊いようす）",
+      "answer": "神聖",
+      "reading": "しんせい",
+      "meaning": "神のように清らかで尊いこと。みだりにふれてはならないようす。",
+      "trap_note": "『神』（しめすへん）＋『聖』（耳＋口＋王）。",
+      "check_mode": "write",
+      "flagged": true,
+      "char_readings": [
+        "しん",
+        "せい"
+      ],
+      "char_traps": [
+        [
+          "新",
+          "真",
+          "信"
+        ],
+        [
+          "正",
+          "清",
+          "精"
+        ]
+      ]
+    },
+    {
+      "id": "kokugo-kanji-t93-kokumotsu",
+      "subject": "kokugo",
+      "category": "kanji",
+      "unit": "漢字語句テスト No.93",
+      "tags": [
+        "漢字書き取り",
+        "表記注意",
+        "漢字語句テスト93"
+      ],
+      "error_type": "writing",
+      "priority": 3,
+      "question": "畑で米や麦などの【コクモツ】を育てる。",
+      "answer": "穀物",
+      "reading": "こくもつ",
+      "meaning": "米・麦・あわ・ひえなど、食用にする草の実。",
+      "trap_note": "『穀』の字形に注意！左側は『士＋冖＋一＋禾（のぎへん）』、右側は『殳（るまた）』。",
+      "check_mode": "write",
+      "flagged": true,
+      "char_readings": [
+        "こく",
+        "もつ"
+      ],
+      "char_traps": [
+        [
+          "国",
+          "黒",
+          "刻"
+        ],
+        [
+          "持",
+          "茂",
+          "門"
+        ]
+      ]
+    },
+    {
+      "id": "kokugo-kanji-t93-kanso",
+      "subject": "kokugo",
+      "category": "kanji",
+      "unit": "漢字語句テスト No.93",
+      "tags": [
+        "漢字書き取り",
+        "表記注意",
+        "漢字語句テスト93"
+      ],
+      "error_type": "writing",
+      "priority": 3,
+      "question": "むだのない【カンソ】な住まい。\n（意味：簡単で質素・飾りのないようす）",
+      "answer": "簡素",
+      "reading": "かんそ",
+      "meaning": "簡単で質素なこと。飾りがなくさっぱりしているようす。",
+      "trap_note": "『簡』（たけかんむり＋間）＋『素』（質素の素）。",
+      "check_mode": "write",
+      "flagged": true,
+      "char_readings": [
+        "かん",
+        "そ"
+      ],
+      "char_traps": [
+        [
+          "間",
+          "感",
+          "関"
+        ],
+        [
+          "粗",
+          "組",
+          "祖"
+        ]
+      ]
+    },
+    {
+      "id": "kokugo-kanji-t93-sanshoku",
+      "subject": "kokugo",
+      "category": "kanji",
+      "unit": "漢字語句テスト No.93",
+      "tags": [
+        "漢字書き取り",
+        "表記注意",
+        "漢字語句テスト93"
+      ],
+      "error_type": "writing",
+      "priority": 3,
+      "question": "他国の領土を【サンショク】される。\n（意味：かいこが桑の葉を食べるように、少しずつ自分のものにしていくこと）",
+      "answer": "蚕食",
+      "reading": "さんしょく",
+      "meaning": "かいこが桑の葉をはしから食べるように、他人の領土や権利を少しずつ侵略すること。",
+      "trap_note": "『蚕』（天＋虫・かいこ）＋『食』。",
+      "check_mode": "write",
+      "flagged": true,
+      "char_readings": [
+        "さん",
+        "しょく"
+      ],
+      "char_traps": [
+        [
+          "散",
+          "産",
+          "参"
+        ],
+        [
+          "色",
+          "職",
+          "植"
+        ]
+      ]
+    },
+    {
+      "id": "kokugo-kanji-t93-jouryu",
+      "subject": "kokugo",
+      "category": "kanji",
+      "unit": "漢字語句テスト No.93",
+      "tags": [
+        "漢字書き取り",
+        "表記注意",
+        "漢字語句テスト93"
+      ],
+      "error_type": "writing",
+      "priority": 3,
+      "question": "雨水を【ジョウリュウ】してきれいにする。\n（意味：液体を熱して蒸気にしてから冷やし、純粋な液体に戻すこと）",
+      "answer": "蒸留",
+      "reading": "じょうりゅう",
+      "meaning": "液体を加熱して気体にし、それを冷やして再び液体にすること。",
+      "trap_note": "『蒸』（くさかんむり＋丞＋れっか灬）＋『留』（留守の留）。『流』にしない！",
+      "check_mode": "write",
+      "flagged": true,
+      "char_readings": [
+        "じょう",
+        "りゅう"
+      ],
+      "char_traps": [
+        [
+          "上",
+          "常",
+          "場"
+        ],
+        [
+          "流",
+          "粒",
+          "立"
+        ]
+      ]
+    },
+    {
+      "id": "kokugo-sanji-matome-senshuraku",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "三字熟語（まとめ・人間）",
+      "tags": [
+        "三字熟語",
+        "表記注意",
+        "漢字語句テスト93"
+      ],
+      "priority": 3,
+      "question": "人気の舞台の【　　】のチケットを入手できた。\n（意味：相撲や演劇が行われる最後の日）",
+      "answer": "千秋楽",
+      "reading": "せんしゅうらく",
+      "meaning": "相撲や芝居などの興行の最終日。",
+      "trap_note": "『千・秋・楽』。『千』＋『秋』＋『楽』の組み合わせを漢字3字で正確に。",
+      "check_mode": "write",
+      "flagged": true
+    },
+    {
+      "id": "kokugo-sanji-matome-uchouten",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "三字熟語（まとめ・人間）",
+      "tags": [
+        "三字熟語",
+        "表記注意",
+        "漢字語句テスト93"
+      ],
+      "priority": 3,
+      "question": "大会で初優勝し、兄は【　　】になった。\n（意味：得意になり、夢中になっているようす）",
+      "answer": "有頂天",
+      "reading": "うちょうてん",
+      "meaning": "物事がうまくいきすぎて、夢中になって喜び浮かれているようす。",
+      "trap_note": "『有』（ある）＋『頂』（いただき）＋『天』（そら）。1文字目を『右』にしない。",
+      "check_mode": "write",
+      "flagged": true
+    },
+    {
+      "id": "kokugo-sanji-matome-konrinzai",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "三字熟語（まとめ・人間）",
+      "tags": [
+        "三字熟語",
+        "表記注意",
+        "漢字語句テスト93"
+      ],
+      "priority": 3,
+      "question": "友人を一時間も待たせてしまい、【　　】遅刻はしないと心に決めた。\n（意味：「絶対にしない」という気持ちを強めて言う言葉）",
+      "answer": "金輪際",
+      "reading": "こんりんざい",
+      "meaning": "（打ち消しの語を伴って）決して、絶対に。",
+      "trap_note": "『金・輪・際』。『輪』の右下の縦棒は2本、『際』はこざとへん＋祭。",
+      "check_mode": "write",
+      "flagged": true
+    },
+    {
+      "id": "kokugo-sanji-matome-jidanda",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "三字熟語（まとめ・人間）",
+      "tags": [
+        "三字熟語",
+        "表記注意",
+        "漢字語句テスト93"
+      ],
+      "priority": 3,
+      "question": "欲しいものを買ってもらえず、【　　】をふんでいた。\n（意味：怒ったり悔しがったりして、何度も地面を踏みつけること）",
+      "answer": "地団太",
+      "reading": "じだんだ",
+      "meaning": "悔しさや怒りのあまり、激しく何度も地面を踏み鳴らすこと。",
+      "trap_note": "『地・団・太』。「だ」と濁るが漢字は『太』。",
+      "check_mode": "write",
+      "flagged": true
+    },
+    {
+      "id": "kokugo-sanji-matome-shinkoccho",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "三字熟語（まとめ・人間）",
+      "tags": [
+        "三字熟語",
+        "表記注意",
+        "漢字語句テスト93",
+        "漢字語句テスト90"
+      ],
+      "priority": 4,
+      "question": "運動が苦手な彼女が、小さいころから習っていたダンスで【　　】を見せた。\n（意味：その人が持っている本来の姿や力のこと）",
+      "answer": "真骨頂",
+      "reading": "しんこっちょう",
+      "meaning": "その人・そのものが持つ本来の姿や真価。",
+      "trap_note": "『真・骨・頂』！最後の文字を『長』と間違えない！『てっぺん（頂）』と意味で覚える。",
+      "check_mode": "write",
+      "flagged": true,
+      "choice_traps": [
+        "心技体",
+        "好敵手"
+      ]
+    },
+    {
+      "id": "kokugo-sanji-matome-shingitai",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "三字熟語（まとめ・人間）",
+      "tags": [
+        "三字熟語",
+        "表記注意",
+        "漢字語句テスト93"
+      ],
+      "priority": 3,
+      "question": "【　　】を合わせて、試合に臨む。\n（意味：精神力と技術と体力を合わせていう言葉）",
+      "answer": "心技体",
+      "reading": "しんぎたい",
+      "meaning": "精神（心）・技術（技）・体力（体）の三つの要素。",
+      "trap_note": "『心』（精神力）＋『技』（技術）＋『体』（体力）。",
+      "check_mode": "write",
+      "flagged": true
+    },
+    {
+      "id": "kokugo-sanji-matome-koutekishu",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "三字熟語（まとめ・人間）",
+      "tags": [
+        "三字熟語",
+        "表記注意",
+        "漢字語句テスト90"
+      ],
+      "priority": 1,
+      "question": "いつも剣道の試合会場で対戦する彼とは、お互いに【　　】だと思っている。\n（意味：お互いに力量が同じで、やりがいのある相手）",
+      "answer": "好敵手",
+      "reading": "こうてきしゅ",
+      "meaning": "実力がほぼ同じで、戦いがいのあるよい相手。ライバル。",
+      "trap_note": "『好』（よい）＋『敵』（あいて）＋『手』（ひと）。『敵』の左側のパーツに注意。",
+      "check_mode": "write",
+      "flagged": true
+    },
+    {
+      "id": "kokugo-sanji-matome-shinkeishitsu",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "三字熟語（まとめ・人間）",
+      "tags": [
+        "三字熟語",
+        "表記注意",
+        "漢字語句テスト90"
+      ],
+      "priority": 1,
+      "question": "【　　】に考えすぎず、失敗してもいいと思うくらいの方が上手くいくよ。\n（意味：普通の人が気にかけないことまでいちいち気に病む性質）",
+      "answer": "神経質",
+      "reading": "しんけいしつ",
+      "meaning": "細かいことまで気にしすぎてしまう性質・ようす。",
+      "trap_note": "『神・経・質』。『経』はいとへん＋又＋土。",
+      "check_mode": "write",
+      "flagged": true
     }
   ]
 }
