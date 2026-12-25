@@ -601,7 +601,7 @@
       </div>
 
       <div class="setting-group">
-        <h3>Google スプレッドシート準同期（任意・第2弾）</h3>
+        <h3>Google スプレッドシート クラウド同期（双方向）</h3>
         <div class="field">
           <label for="gasUrl">GAS Webアプリ URL（未設定ならこの端末内のみで動作）</label>
           <input type="url" id="gasUrl" placeholder="https://script.google.com/macros/s/xxxxx/exec" />
@@ -615,11 +615,18 @@
           <input type="text" id="deviceLabel" placeholder="例: iphone_safari / home_pc" />
         </div>
         <div class="row">
-          <button type="button" id="saveSyncBtn" class="btn-primary">設定を保存</button>
-          <button type="button" id="flushSyncBtn">今すぐ送信</button>
-          <span id="queueInfo" style="color:var(--muted);font-size:0.8rem;">未送信キュー：0件</span>
+          <button type="button" id="saveSyncBtn" class="btn-primary">設定を保存して同期</button>
+          <button type="button" id="flushSyncBtn">今すぐ同期</button>
+          <button type="button" id="seedSyncBtn">ローカル履歴を送信（初回移行）</button>
         </div>
-        <p class="hint">オフラインや失敗時はキューに保持し、次回起動時・オンライン復帰時に自動再送します。</p>
+        <div class="row" style="margin-top:8px;">
+          <button type="button" id="copyStudentLinkBtn">生徒用リンクをコピー（同期設定つき）</button>
+          <button type="button" id="copyParentLinkBtn">保護者用リンクをコピー（同期設定つき）</button>
+        </div>
+        <div class="row" style="margin-top:6px;">
+          <span id="queueInfo" style="color:var(--muted);font-size:0.8rem;">未送信：0件 ／ 最終同期：未実施</span>
+        </div>
+        <p class="hint">オフラインや失敗時はキューに保持し、次回起動時・復帰時に自動再送＆最新状態を取得します。コピーしたリンクには合言葉が含まれるため、家族内でのみ共有してください。</p>
         <div class="toast" id="syncToast"></div>
       </div>
     </div>
@@ -739,6 +746,8 @@
   let parentMemoDraft = "";
 
   let isSyncing = false;
+  let lastSyncedAt = "";
+  let lastAutoSyncMs = 0;
 
   const statsEl = document.getElementById("stats");
   const progEl = document.getElementById("prog");
@@ -780,10 +789,13 @@
   function loadProgress() {
     const data = loadJson(PROGRESS_KEY, null);
     if (!data || typeof data !== "object" || typeof data.records !== "object") {
-      return { version: 1, updated_at: "", records: {}, flags: {} };
+      return { version: 1, updated_at: "", records: {}, flags: {}, flag_updated_at: {} };
     }
     if (!data.flags || typeof data.flags !== "object" || Array.isArray(data.flags)) {
       data.flags = {};
+    }
+    if (!data.flag_updated_at || typeof data.flag_updated_at !== "object" || Array.isArray(data.flag_updated_at)) {
+      data.flag_updated_at = {};
     }
     return data;
   }
@@ -823,7 +835,101 @@
   }
 
   function updateQueueInfo() {
-    queueInfoEl.textContent = `未送信キュー：${syncQueue.length}件`;
+    let timeLabel = "未実施";
+    if (lastSyncedAt) {
+      const d = new Date(lastSyncedAt);
+      if (!isNaN(d.getTime())) {
+        const pad = (n) => String(n).padStart(2, "0");
+        timeLabel = `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+      }
+    }
+    queueInfoEl.textContent = `未送信：${syncQueue.length}件 ／ 最終同期：${timeLabel}`;
+  }
+
+  function toEpochMs(s) {
+    if (!s) return 0;
+    const ms = Date.parse(String(s));
+    return isNaN(ms) ? 0 : ms;
+  }
+
+  function encodeSyncHash(url, token) {
+    const json = JSON.stringify({ u: url || "", t: token || "" });
+    const bytes = new TextEncoder().encode(json);
+    let bin = "";
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+  }
+
+  function decodeSyncHash(encoded) {
+    let b64 = String(encoded || "").replace(/-/g, "+").replace(/_/g, "/");
+    while (b64.length % 4) b64 += "=";
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    const json = new TextDecoder().decode(bytes);
+    const obj = JSON.parse(json);
+    if (!obj || typeof obj !== "object" || typeof obj.u !== "string" || !obj.u.trim()) {
+      return null;
+    }
+    return { url: obj.u.trim(), token: typeof obj.t === "string" ? obj.t.trim() : "" };
+  }
+
+  function applySyncFromHash() {
+    const h = window.location.hash || "";
+    if (!h.startsWith("#sync=")) return false;
+    const raw = h.slice(6);
+    try {
+      const parsed = decodeSyncHash(raw);
+      if (parsed && parsed.url) {
+        syncConfig = {
+          url: parsed.url,
+          token: parsed.token,
+          deviceLabel: syncConfig.deviceLabel || detectDeviceLabel()
+        };
+        localStorage.setItem(SYNC_CONFIG_KEY, JSON.stringify(syncConfig));
+        history.replaceState(null, "", window.location.pathname + window.location.search);
+        return true;
+      }
+    } catch {
+      // 不正なハッシュは無視して除去のみ
+      history.replaceState(null, "", window.location.pathname + window.location.search);
+    }
+    return false;
+  }
+
+  async function copyTextToClipboard(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+      return;
+    }
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    const ok = document.execCommand("copy");
+    ta.remove();
+    if (!ok) throw new Error("コピーできませんでした");
+  }
+
+  async function copySyncLink(mode) {
+    const url = (gasUrlEl.value || syncConfig.url || "").trim();
+    const token = (gasTokenEl.value || syncConfig.token || "").trim();
+    if (!url) {
+      syncToastEl.textContent = "先に GAS Webアプリ URL を入力して保存してください。";
+      return;
+    }
+    const base = window.location.origin + window.location.pathname;
+    const query = mode === "parent" ? "?mode=parent" : "";
+    const link = `${base}${query}#sync=${encodeSyncHash(url, token)}`;
+    try {
+      await copyTextToClipboard(link);
+      syncToastEl.textContent = `${mode === "parent" ? "保護者用" : "生徒用"}リンクをコピーしました（家族内でのみ共有）。`;
+    } catch (err) {
+      syncToastEl.textContent = `コピー失敗：${err.message}`;
+    }
   }
 
   function nowIso() {
@@ -888,8 +994,30 @@
     if (!progress.flags || typeof progress.flags !== "object") {
       progress.flags = {};
     }
-    progress.flags[id] = !isFlagged(q);
+    if (!progress.flag_updated_at || typeof progress.flag_updated_at !== "object") {
+      progress.flag_updated_at = {};
+    }
+    const nextVal = !isFlagged(q);
+    const ts = nowIso();
+    progress.flags[id] = nextVal;
+    progress.flag_updated_at[id] = ts;
     saveProgress();
+
+    if (syncConfig.url) {
+      syncQueue.push({
+        event_id: makeEventId(),
+        question_id: q.id,
+        subject: q.subject,
+        unit: q.unit,
+        mode: "flag",
+        flag_value: nextVal,
+        reviewed_at: ts,
+        device_label: syncConfig.deviceLabel || detectDeviceLabel()
+      });
+      saveSyncQueue();
+      syncWithCloud({ silent: true });
+    }
+
     renderStats();
     renderTodayReviewBar();
     renderWeakUnits();
@@ -1456,6 +1584,7 @@
         unit: cur.unit,
         mode: "student",
         status,
+        first_try_ok: isFirstTry,
         elapsed_ms: elapsedMs,
         wrong_picks: attemptWrongPicks.join(","),
         ok_count: next.ok_count,
@@ -1464,7 +1593,7 @@
         device_label: syncConfig.deviceLabel || detectDeviceLabel()
       });
       saveSyncQueue();
-      flushSyncQueue(true);
+      syncWithCloud({ silent: true });
     }
 
     cardDone = true;
@@ -1504,7 +1633,11 @@
     };
     progress.records[cur.id] = { ...prev, parent: nextP };
     if (!isOk) {
+      if (!progress.flag_updated_at || typeof progress.flag_updated_at !== "object") {
+        progress.flag_updated_at = {};
+      }
       progress.flags[cur.id] = true;
+      progress.flag_updated_at[cur.id] = ts;
     }
     saveProgress();
 
@@ -1522,7 +1655,7 @@
         device_label: syncConfig.deviceLabel || detectDeviceLabel()
       });
       saveSyncQueue();
-      flushSyncQueue(true);
+      syncWithCloud({ silent: true });
     }
 
     sessionResults.push({ id: cur.id, status: isOk ? "ok" : "ng" });
@@ -1879,14 +2012,143 @@
     }
   }
 
-  async function flushSyncQueue(silent = false) {
+  function mergeCloudState(cloudState) {
+    if (!cloudState || typeof cloudState !== "object") return false;
+    const cloudRecords = cloudState.records && typeof cloudState.records === "object" ? cloudState.records : {};
+    const cloudFlags = cloudState.flags && typeof cloudState.flags === "object" ? cloudState.flags : {};
+    const cloudFlagAt = cloudState.flag_updated_at && typeof cloudState.flag_updated_at === "object" ? cloudState.flag_updated_at : {};
+
+    const pendingStudent = new Set();
+    const pendingParent = new Set();
+    const pendingFlag = new Set();
+    for (const ev of syncQueue) {
+      if (!ev || !ev.question_id) continue;
+      const m = ev.mode || "student";
+      if (m === "student") pendingStudent.add(ev.question_id);
+      else if (m === "parent") {
+        pendingParent.add(ev.question_id);
+        if (ev.status !== "ok") pendingFlag.add(ev.question_id);
+      } else if (m === "flag") {
+        pendingFlag.add(ev.question_id);
+      }
+    }
+
+    if (!progress.flag_updated_at || typeof progress.flag_updated_at !== "object") {
+      progress.flag_updated_at = {};
+    }
+
+    let changed = false;
+
+    for (const [qid, cRec] of Object.entries(cloudRecords)) {
+      if (!cRec || typeof cRec !== "object") continue;
+      const existing = progress.records[qid];
+      const next = existing ? { ...existing } : {
+        last_status: "unseen",
+        ok_count: 0,
+        mid_count: 0,
+        ng_count: 0,
+        streak_ok: 0,
+        first_try_ok_count: 0,
+        last_ms: 0,
+        avg_ms: 0,
+        wrong_picks: [],
+        last_reviewed_at: ""
+      };
+      let recChanged = false;
+
+      if (!pendingStudent.has(qid)) {
+        const cAttempts = (cRec.ok_count || 0) + (cRec.mid_count || 0) + (cRec.ng_count || 0);
+        const lAttempts = (next.ok_count || 0) + (next.mid_count || 0) + (next.ng_count || 0);
+        const cMs = toEpochMs(cRec.last_reviewed_at);
+        const lMs = toEpochMs(next.last_reviewed_at);
+        const hasCloudStudent = cAttempts > 0 || Boolean(cRec.last_reviewed_at);
+        if (hasCloudStudent && ((lAttempts === 0 && lMs === 0) || cMs >= lMs)) {
+          const sameStudent =
+            next.last_status === cRec.last_status &&
+            next.ok_count === (cRec.ok_count || 0) &&
+            next.mid_count === (cRec.mid_count || 0) &&
+            next.ng_count === (cRec.ng_count || 0) &&
+            next.streak_ok === (cRec.streak_ok || 0) &&
+            next.first_try_ok_count === (cRec.first_try_ok_count || 0) &&
+            next.last_ms === (cRec.last_ms || 0) &&
+            next.avg_ms === (cRec.avg_ms || 0) &&
+            next.last_reviewed_at === (cRec.last_reviewed_at || "") &&
+            JSON.stringify(next.wrong_picks || []) === JSON.stringify(Array.isArray(cRec.wrong_picks) ? cRec.wrong_picks : []);
+          if (!sameStudent) {
+            next.last_status = cRec.last_status || "unseen";
+            next.ok_count = cRec.ok_count || 0;
+            next.mid_count = cRec.mid_count || 0;
+            next.ng_count = cRec.ng_count || 0;
+            next.streak_ok = cRec.streak_ok || 0;
+            next.first_try_ok_count = cRec.first_try_ok_count || 0;
+            next.last_ms = cRec.last_ms || 0;
+            next.avg_ms = cRec.avg_ms || 0;
+            next.wrong_picks = Array.isArray(cRec.wrong_picks) ? cRec.wrong_picks.slice() : [];
+            next.last_reviewed_at = cRec.last_reviewed_at || "";
+            recChanged = true;
+          }
+        }
+      }
+
+      if (!pendingParent.has(qid) && cRec.parent && typeof cRec.parent === "object") {
+        const cp = cRec.parent;
+        const lp = next.parent && typeof next.parent === "object" ? next.parent : null;
+        const cPMs = toEpochMs(cp.last_reviewed_at);
+        const lPMs = lp ? toEpochMs(lp.last_reviewed_at) : 0;
+        if (!lp || cPMs >= lPMs) {
+          const sameParent =
+            lp &&
+            lp.last_status === cp.last_status &&
+            lp.ok_count === (cp.ok_count || 0) &&
+            lp.ng_count === (cp.ng_count || 0) &&
+            lp.streak_ok === (cp.streak_ok || 0) &&
+            (lp.memo || "") === (cp.memo || "") &&
+            (lp.last_reviewed_at || "") === (cp.last_reviewed_at || "") &&
+            JSON.stringify(lp.last_reasons || []) === JSON.stringify(Array.isArray(cp.last_reasons) ? cp.last_reasons : []);
+          if (!sameParent) {
+            next.parent = {
+              last_status: cp.last_status || "unseen",
+              ok_count: cp.ok_count || 0,
+              ng_count: cp.ng_count || 0,
+              streak_ok: cp.streak_ok || 0,
+              last_reasons: Array.isArray(cp.last_reasons) ? cp.last_reasons.slice() : [],
+              memo: cp.memo || "",
+              last_reviewed_at: cp.last_reviewed_at || ""
+            };
+            recChanged = true;
+          }
+        }
+      }
+
+      if (recChanged) {
+        progress.records[qid] = next;
+        changed = true;
+      }
+    }
+
+    for (const [qid, val] of Object.entries(cloudFlags)) {
+      if (typeof val !== "boolean" || pendingFlag.has(qid)) continue;
+      const cFMs = toEpochMs(cloudFlagAt[qid]);
+      const lFMs = toEpochMs(progress.flag_updated_at[qid]);
+      const hasLocal = typeof progress.flags[qid] === "boolean";
+      if (!hasLocal || cFMs >= lFMs) {
+        if (progress.flags[qid] !== val || (cloudFlagAt[qid] && progress.flag_updated_at[qid] !== cloudFlagAt[qid])) {
+          progress.flags[qid] = val;
+          if (cloudFlagAt[qid]) progress.flag_updated_at[qid] = cloudFlagAt[qid];
+          changed = true;
+        }
+      }
+    }
+
+    if (changed) saveProgress();
+    return changed;
+  }
+
+  async function syncWithCloud(opts = {}) {
+    const { silent = false, action = "sync", refreshSessionIfIdle = false } = opts;
     if (isSyncing) return;
     if (!syncConfig.url) {
       if (!silent) syncToastEl.textContent = "GAS URL が未設定です。";
-      return;
-    }
-    if (syncQueue.length === 0) {
-      if (!silent) syncToastEl.textContent = "未送信データはありません。";
       return;
     }
     if (!navigator.onLine) {
@@ -1895,23 +2157,79 @@
     }
     isSyncing = true;
     try {
-      const batch = syncQueue.slice(0, 50);
+      let bodyObj;
+      let batch = [];
+      if (action === "seed") {
+        const meta = {};
+        allQuestions.forEach((q) => {
+          meta[q.id] = { subject: q.subject || "", unit: q.unit || "" };
+        });
+        bodyObj = {
+          action: "seed",
+          token: syncConfig.token || "",
+          seed: {
+            records: progress.records || {},
+            flags: progress.flags || {},
+            flag_updated_at: progress.flag_updated_at || {},
+            meta
+          }
+        };
+      } else {
+        batch = syncQueue.slice(0, 50);
+        bodyObj = {
+          action: "sync",
+          token: syncConfig.token || "",
+          events: batch
+        };
+      }
+
       const res = await fetch(syncConfig.url, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ token: syncConfig.token || "", events: batch })
+        body: JSON.stringify(bodyObj)
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const sentIds = new Set(batch.map((e) => e.event_id));
-      syncQueue = syncQueue.filter((e) => !sentIds.has(e.event_id));
-      saveSyncQueue();
-      if (!silent) syncToastEl.textContent = `${batch.length}件を送信しました。`;
-      if (syncQueue.length > 0) {
+      const data = await res.json();
+      if (!data || !data.ok) {
+        throw new Error(data && data.error ? data.error : "同期エラー");
+      }
+
+      if (action === "sync" && batch.length > 0) {
+        const sentIds = new Set(batch.map((e) => e.event_id));
+        syncQueue = syncQueue.filter((e) => !sentIds.has(e.event_id));
+        saveSyncQueue();
+      }
+
+      const merged = mergeCloudState(data.state);
+      lastSyncedAt = data.server_time || nowIso();
+      lastAutoSyncMs = Date.now();
+      updateQueueInfo();
+
+      const isIdle = sessionIdx === 0 && !cardRecorded && filledChars.length === 0 && !parentNgOpen;
+      if (refreshSessionIfIdle && isIdle && merged) {
+        startNewSession();
+      } else if (merged) {
+        renderStats();
+        renderTodayReviewBar();
+        renderWeakUnits();
+      }
+
+      if (!silent) {
+        if (action === "seed") {
+          syncToastEl.textContent = `初回移行完了（反映：${data.seeded || 0}問 ／ クラウド最新状態を取得しました）。`;
+        } else {
+          syncToastEl.textContent = `同期完了（送信：${batch.length}件${merged ? " ／ 最新データを反映" : ""}）。`;
+        }
+      }
+
+      if (action === "sync" && syncQueue.length > 0) {
         isSyncing = false;
-        return flushSyncQueue(silent);
+        return syncWithCloud({ silent, action: "sync", refreshSessionIfIdle: false });
       }
     } catch (err) {
-      if (!silent) syncToastEl.textContent = `送信保留（${err.message}）。次回自動で再送します。`;
+      if (!silent) {
+        syncToastEl.textContent = `同期保留（${err.message}）。次回自動で再送します。`;
+      }
     } finally {
       isSyncing = false;
     }
@@ -2012,7 +2330,8 @@
           version: 1,
           updated_at: nowIso(),
           records: parsed.records,
-          flags: parsed.flags && typeof parsed.flags === "object" && !Array.isArray(parsed.flags) ? parsed.flags : {}
+          flags: parsed.flags && typeof parsed.flags === "object" && !Array.isArray(parsed.flags) ? parsed.flags : {},
+          flag_updated_at: parsed.flag_updated_at && typeof parsed.flag_updated_at === "object" && !Array.isArray(parsed.flag_updated_at) ? parsed.flag_updated_at : {}
         };
         saveProgress();
         dataToastEl.textContent = `${Object.keys(progress.records).length}問分の履歴を読み込みました。`;
@@ -2026,7 +2345,7 @@
 
     document.getElementById("resetBtn").onclick = () => {
       if (confirm("学習履歴をすべてリセットしますか？（元に戻せません）")) {
-        progress = { version: 1, updated_at: nowIso(), records: {}, flags: {} };
+        progress = { version: 1, updated_at: nowIso(), records: {}, flags: {}, flag_updated_at: {} };
         localStorage.removeItem(PROGRESS_KEY);
         dataToastEl.textContent = "学習履歴をリセットしました。";
         startNewSession();
@@ -2044,11 +2363,32 @@
         deviceLabel: deviceLabelEl.value.trim() || detectDeviceLabel()
       };
       localStorage.setItem(SYNC_CONFIG_KEY, JSON.stringify(syncConfig));
-      syncToastEl.textContent = syncConfig.url ? "同期設定を保存しました。" : "同期 URL をクリアしました（ローカル保存のみ）。";
+      if (syncConfig.url) {
+        syncToastEl.textContent = "設定を保存しました。同期中…";
+        syncWithCloud({ silent: false, refreshSessionIfIdle: true });
+      } else {
+        syncToastEl.textContent = "同期 URL をクリアしました（ローカル保存のみ）。";
+      }
     };
 
-    document.getElementById("flushSyncBtn").onclick = () => flushSyncQueue(false);
-    window.addEventListener("online", () => flushSyncQueue(true));
+    document.getElementById("flushSyncBtn").onclick = () => syncWithCloud({ silent: false, refreshSessionIfIdle: true });
+    document.getElementById("seedSyncBtn").onclick = () => {
+      if (!syncConfig.url) {
+        syncToastEl.textContent = "先に GAS URL を設定して保存してください。";
+        return;
+      }
+      if (confirm("この端末の現在の学習履歴をクラウドへ送信・統合します。よろしいですか？")) {
+        syncWithCloud({ silent: false, action: "seed", refreshSessionIfIdle: true });
+      }
+    };
+    document.getElementById("copyStudentLinkBtn").onclick = () => copySyncLink("student");
+    document.getElementById("copyParentLinkBtn").onclick = () => copySyncLink("parent");
+    window.addEventListener("online", () => syncWithCloud({ silent: true, refreshSessionIfIdle: true }));
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" && syncConfig.url && Date.now() - lastAutoSyncMs > 15000) {
+        syncWithCloud({ silent: true, refreshSessionIfIdle: true });
+      }
+    });
 
     document.addEventListener("keydown", (e) => {
       const tag = (e.target && e.target.tagName) || "";
@@ -2072,14 +2412,20 @@
   }
 
   async function init() {
+    const importedFromHash = applySyncFromHash();
     bindStaticEvents();
+    if (importedFromHash) {
+      syncToastEl.textContent = "リンクから同期設定を取り込みました。同期中…";
+    }
     try {
       const res = await fetch("./data/questions.json", { cache: "no-store" });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       allQuestions = Array.isArray(data.questions) ? data.questions : [];
       startNewSession();
-      flushSyncQueue(true);
+      if (syncConfig.url) {
+        syncWithCloud({ silent: !importedFromHash, refreshSessionIfIdle: true });
+      }
     } catch (err) {
       statsEl.textContent = "読み込みエラー";
       cardEl.innerHTML = `
