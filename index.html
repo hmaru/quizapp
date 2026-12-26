@@ -1241,7 +1241,6 @@
 
   function isKanjiPartsMode(q) {
     return (
-      q.category === "kanji" &&
       q.check_mode === "write" &&
       Array.isArray(q.char_readings) &&
       q.char_readings.length === String(q.answer || "").length
@@ -1571,7 +1570,7 @@
   }
 
   function renderStats() {
-    const base = getBasePool();
+    const base = getBasePool().filter((q) => subjectFilter === "all" || q.subject === subjectFilter);
     const total = base.length;
     if (isParentMode()) {
       let okCards = 0;
@@ -1664,11 +1663,13 @@
     const parent = isParentMode();
     const base = getBasePool();
 
+    const availSubjects = getAvailableSubjects();
+    const showSubjects = !simple || availSubjects.length > 2;
     demoBannerEl.classList.toggle("hidden", !isDemoMode);
     parentBannerEl.classList.toggle("hidden", !parent);
-    subjectFiltersEl.classList.toggle("hidden", simple);
+    subjectFiltersEl.classList.toggle("hidden", !showSubjects);
     sortSelectEl.classList.toggle("hidden", simple);
-    modeRowEl.classList.toggle("hidden", parent);
+    modeRowEl.classList.toggle("hidden", parent || subjectFilter === "shakai");
     const baseHint = parent
       ? "保護者モード：紙に書かせて ⭕書けた / ❌ミスあり で記録できます（F=要復習マーク）"
       : "選んだ結果で自動採点・記録されます（PC：完了後に Space/Enter で次へ、F=要復習マーク）";
@@ -1677,7 +1678,7 @@
       : baseHint;
 
     if (simple) {
-      subjectFilter = "all";
+      if (!availSubjects.includes(subjectFilter)) subjectFilter = "all";
       sortMode = "weak";
       if (statusFilter !== "review" && statusFilter !== "all") {
         statusFilter = "review";
@@ -1685,7 +1686,7 @@
     }
 
     subjectFiltersEl.innerHTML = "";
-    for (const s of getAvailableSubjects()) {
+    for (const s of availSubjects) {
       const b = document.createElement("button");
       b.type = "button";
       b.textContent = SUBJECT_LABELS[s] || s;
@@ -1700,11 +1701,12 @@
 
     const units = getUnitsForSubject(subjectFilter);
     if (unitFilter !== "all" && !units.includes(unitFilter)) unitFilter = "all";
+    const subjectCount = base.filter((q) => subjectFilter === "all" || q.subject === subjectFilter).length;
     unitSelectEl.innerHTML = "";
     const optAll = document.createElement("option");
     optAll.value = "all";
     optAll.textContent = simple
-      ? `すべて（${base.length}問）`
+      ? `${subjectFilter === "all" ? "すべて" : `${SUBJECT_LABELS[subjectFilter] || subjectFilter} すべて`}（${subjectCount}問）`
       : `単元：すべて（${units.length}単元）`;
     unitSelectEl.appendChild(optAll);
     for (const u of units) {
