@@ -6024,6 +6024,691 @@
         "花鳥風月",
         "山紫水明"
       ]
+    },
+    {
+      "id": "rika-undou-period-rule",
+      "subject": "rika",
+      "category": "physics",
+      "unit": "ふりこ・物体の運動（考え方）",
+      "tags": [
+        "理科",
+        "ふりこ",
+        "物体の運動",
+        "考え方"
+      ],
+      "question": "ふりこの「1往復する時間（周期）」を決める条件はどれか。",
+      "answer": "ふりこの長さだけ",
+      "reading": "",
+      "choice_traps": [
+        "おもりの重さ",
+        "ふれはばの大きさ",
+        "おもりの重さと長さの両方"
+      ],
+      "meaning": "ふりこの1往復の時間は、おもりの重さやふれはばに関係なく『ふりこの長さ』だけで決まる。",
+      "trap_note": "重いほど速い・大きくふると時間がかかる、はどちらも×！周期を変えるのは『長さ』だけ。",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 3
+    },
+    {
+      "id": "rika-undou-amp-speed",
+      "subject": "rika",
+      "category": "physics",
+      "unit": "ふりこ・物体の運動（考え方）",
+      "tags": [
+        "理科",
+        "ふりこ",
+        "物体の運動",
+        "考え方"
+      ],
+      "question": "ふりこの長さを変えずに「ふれはば」だけ大きくすると、『1往復の時間』と『一番下（最下点）を通る速さ』はどうなるか。",
+      "answer": "1往復の時間は変わらないが、速さは速くなる",
+      "reading": "",
+      "choice_traps": [
+        "1往復の時間は長くなり、速さは速くなる",
+        "1往復の時間も速さも変わらない",
+        "1往復の時間は短くなり、速さは速くなる"
+      ],
+      "meaning": "ふれはばを大きくするとスタートの高さが高くなるため最下点の速さは速くなる。しかし距離も伸びるので1往復の時間は変わらない。",
+      "trap_note": "『周期（時間）』と『最下点の速さ』を別々に考える！周期＝同じ、速さ＝速い。",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 3,
+      "prereq_ids": [
+        "rika-undou-period-rule"
+      ]
+    },
+    {
+      "id": "rika-undou-len-height",
+      "subject": "rika",
+      "category": "physics",
+      "unit": "ふりこ・物体の運動（考え方）",
+      "tags": [
+        "理科",
+        "ふりこ",
+        "物体の運動",
+        "考え方"
+      ],
+      "question": "同じ「ふれはば（横方向の距離）」でふりこを引っぱるとき、糸を長くするとおもりをはなす「高さ」はどうなるか。",
+      "answer": "低くなる",
+      "reading": "",
+      "choice_traps": [
+        "高くなる",
+        "変わらない",
+        "糸の長さに比例して高くなる"
+      ],
+      "meaning": "横距離が同じでも、糸が長いほどカーブがゆるやかになるため、おもりは低い位置までしか上がらない。",
+      "trap_note": "同じ角度ではなく、同じ『横距離（ふれはば）』のときは、糸が長いほど『高さが低い → 速さがおそい』！",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 3
+    },
+    {
+      "id": "rika-undou-hit-len",
+      "subject": "rika",
+      "category": "physics",
+      "unit": "ふりこ・物体の運動（考え方）",
+      "tags": [
+        "理科",
+        "ふりこ",
+        "物体の運動",
+        "考え方"
+      ],
+      "question": "おもりの重さとふれはば（横距離）を変えず、ふりこの「糸だけ長く」して球にぶつけると、球の飛ぶ距離はどうなるか。",
+      "answer": "小さくなる",
+      "reading": "",
+      "choice_traps": [
+        "大きくなる",
+        "変わらない",
+        "2倍になる"
+      ],
+      "meaning": "同じ横距離で糸を長くすると、おもりをはなす『高さ』が低くなり、最下点の速さがおそくなるため球はあまり飛ばない。",
+      "trap_note": "『糸が長い＝高さが低い＝勢いが弱い』の順で考える！『大きくなる』と勘違いしやすい定番ワナ。",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 3,
+      "prereq_ids": [
+        "rika-undou-len-height",
+        "rika-undou-amp-speed"
+      ]
+    },
+    {
+      "id": "rika-undou-slope-angle",
+      "subject": "rika",
+      "category": "physics",
+      "unit": "ふりこ・物体の運動（考え方）",
+      "tags": [
+        "理科",
+        "斜面",
+        "物体の運動",
+        "考え方"
+      ],
+      "question": "同じ高さから玉を転がすとき、斜面を急（角度を大きく）にすると『水平面での速さ』と『下に着く早さ』はどうなるか。",
+      "answer": "水平面での速さは同じだが、下に着くのは早くなる",
+      "reading": "",
+      "choice_traps": [
+        "水平面での速さは速くなり、下に着くのは同じ",
+        "水平面での速さも、下に着く早さも変わらない",
+        "水平面での速さは速くなり、下に着くのも早くなる"
+      ],
+      "meaning": "水平面での速さは『高さ』だけで決まるため同じ。急な斜面は加速が大きく距離も短いので、下に到着する時間は早くなる。",
+      "trap_note": "『下に着いたときの速さ＝高さだけ』『着くまでの早さ＝急斜面が早い』と2つを分けて覚える！",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 3
+    },
+    {
+      "id": "rika-undou-block-prop",
+      "subject": "rika",
+      "category": "physics",
+      "unit": "ふりこ・物体の運動（考え方）",
+      "tags": [
+        "理科",
+        "衝突",
+        "物体の運動",
+        "考え方"
+      ],
+      "question": "斜面から転がしたおもり（またはふりこ）を積み木にぶつけて動かす実験で、積み木の動く距離は何に比例するか。",
+      "answer": "おもりの重さ × はなす高さ",
+      "reading": "",
+      "choice_traps": [
+        "おもりの重さ ＋ はなす高さ",
+        "おもりの重さ × 糸の長さ",
+        "おもりの重さ だけ"
+      ],
+      "meaning": "積み木を動かすはたらき（位置エネルギー）は『おもりの重さ × はなす高さ』に比例する。",
+      "trap_note": "重さが2倍・高さが3倍なら、動く距離は 2×3＝6倍！足し算（2＋3＝5）と間違えない。",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 3
+    },
+    {
+      "id": "rika-yokaido-conc-formula",
+      "subject": "rika",
+      "category": "chemistry",
+      "unit": "溶解度・濃度（考え方）",
+      "tags": [
+        "理科",
+        "水溶液",
+        "溶解度",
+        "濃度",
+        "考え方"
+      ],
+      "question": "水 100g に食塩 25g をとかした食塩水のこさ（％）を求める正しい式はどれか。",
+      "answer": "25 ÷ (100 ＋ 25) × 100",
+      "reading": "",
+      "choice_traps": [
+        "25 ÷ 100 × 100",
+        "100 ÷ (100 ＋ 25) × 100",
+        "25 ÷ (100 − 25) × 100"
+      ],
+      "meaning": "こさ（質量パーセント濃度）＝ とかした物 ÷ 水溶液全体（水＋とかした物）× 100。",
+      "trap_note": "分母は『水 100g』ではなく『水溶液全体 125g』！答えは 20％（25％ではない）。",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 3
+    },
+    {
+      "id": "rika-yokaido-water50",
+      "subject": "rika",
+      "category": "chemistry",
+      "unit": "溶解度・濃度（考え方）",
+      "tags": [
+        "理科",
+        "水溶液",
+        "溶解度",
+        "考え方"
+      ],
+      "question": "「水 100g にとける限界量（溶解度）」の表を使って、「水 50g にとける限界量」を求めるとき、表の数字をどうすればよいか。",
+      "answer": "半分（÷2）にする",
+      "reading": "",
+      "choice_traps": [
+        "そのまま使う",
+        "2倍（×2）にする",
+        "50をひく"
+      ],
+      "meaning": "とける限界量は水の量に比例するため、水が半分（100g→50g）ならとける限界量も半分になる。",
+      "trap_note": "水の量チェックが最重要！水 200g なら 2倍、水 50g なら半分（÷2）、水 25g なら ÷4。",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 3
+    },
+    {
+      "id": "rika-yokaido-cool-reason",
+      "subject": "rika",
+      "category": "chemistry",
+      "unit": "溶解度・濃度（考え方）",
+      "tags": [
+        "理科",
+        "水溶液",
+        "溶解度",
+        "考え方"
+      ],
+      "question": "60℃の水にホウ酸を限界までとかした水溶液を 20℃に冷やすと、結晶がたくさん出てくる理由はどれか。",
+      "answer": "温度が下がると、水にとけるホウ酸の限界量が大きく減るから",
+      "reading": "",
+      "choice_traps": [
+        "冷やすと水が蒸発して減ってしまうから",
+        "温度が下がるとホウ酸の粒が大きくふくらむから",
+        "冷やすとホウ酸が水にまったく溶けなくなるから"
+      ],
+      "meaning": "ホウ酸は温度によって溶解度が大きく変わるため、冷やすととけきれなくなった分が結晶として出てくる。",
+      "trap_note": "出る結晶の量＝『60℃の溶解度 − 20℃の溶解度』（水の量も 100g 基準かどうか確認！）。",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 3
+    },
+    {
+      "id": "rika-yokaido-method-diff",
+      "subject": "rika",
+      "category": "chemistry",
+      "unit": "溶解度・濃度（考え方）",
+      "tags": [
+        "理科",
+        "水溶液",
+        "溶解度",
+        "取り出し方"
+      ],
+      "question": "水溶液からたくさんの結晶を取り出すとき、「冷やす方法」が向く物質と「水を蒸発させる方法」が向く物質の組み合わせはどれか。",
+      "answer": "冷やす＝ホウ酸 ／ 蒸発させる＝食塩",
+      "reading": "",
+      "choice_traps": [
+        "冷やす＝食塩 ／ 蒸発させる＝ホウ酸",
+        "どちらも冷やすだけでたくさん出る",
+        "どちらもろ過をするだけで取り出せる"
+      ],
+      "meaning": "食塩は温度が変わっても溶解度がほとんど変わらないため、冷やしても少ししか出ず水を蒸発させる必要がある。",
+      "trap_note": "溶解度グラフが急な坂＝冷やす（ホウ酸・ミョウバン）、ほぼ平ら＝蒸発（食塩）！",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 3
+    },
+    {
+      "id": "rika-yokaido-filter-tip",
+      "subject": "rika",
+      "category": "chemistry",
+      "unit": "溶解度・濃度（考え方）",
+      "tags": [
+        "理科",
+        "水溶液",
+        "ろ過",
+        "実験器具"
+      ],
+      "question": "ろ過をするとき、ろうとの下の先端（長い側）をビーカーの内側の壁につける理由はどれか。",
+      "answer": "ろ液が飛び散らないようにし、速くろ過するため",
+      "reading": "",
+      "choice_traps": [
+        "ろうとが倒れないように支えるため",
+        "ビーカーの温度を下げないようにするため",
+        "ろ紙からこぼれた粒を壁にくっつけるため"
+      ],
+      "meaning": "先端を壁につけて液を伝わらせることで、ろ液の飛び散りを防ぎ、ろ過をスムーズに進めることができる。",
+      "trap_note": "ガラス棒を使って静かに注ぐ・ろ紙は縁より少し下まで・先端は壁につける、の3点セットを覚える。",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 3
+    },
+    {
+      "id": "rika-yokaido-mass-keep",
+      "subject": "rika",
+      "category": "chemistry",
+      "unit": "溶解度・濃度（考え方）",
+      "tags": [
+        "理科",
+        "水溶液",
+        "溶解度",
+        "考え方"
+      ],
+      "question": "食塩やホウ酸が水にとけて透明な水溶液になったとき、水溶液全体の重さは「もとの水＋とかした物」の重さと比べてどうなるか。",
+      "answer": "変わらない（ぴったり同じ）",
+      "reading": "",
+      "choice_traps": [
+        "重くなる",
+        "軽くなる",
+        "気体になって少し減る"
+      ],
+      "meaning": "見えなくなっても溶かした物質は水の中にそのまま存在するため、全体の重さは変わらない。",
+      "trap_note": "『見えない＝消えた（軽くなった）』と誤解しない！食塩 10g＋水 90g ＝ ちょうど 100g。",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 3
+    },
+    {
+      "id": "rika-shokubutsu-germ-3",
+      "subject": "rika",
+      "category": "biology",
+      "unit": "種子のつくり・発芽・植物の分類",
+      "tags": [
+        "理科",
+        "植物",
+        "発芽"
+      ],
+      "question": "植物の種子が発芽するために必要な「3つの条件」の組み合わせはどれか。",
+      "answer": "水・空気・適当な温度",
+      "reading": "",
+      "choice_traps": [
+        "水・光・適当な温度",
+        "水・空気・肥料",
+        "光・空気・肥料"
+      ],
+      "meaning": "発芽に必要なのは『水・空気・適当な温度』。光と肥料は発芽ではなく、その後の成長に必要な条件。",
+      "trap_note": "『光』と『肥料』は発芽の3条件に入らない！（発芽の養分は種子の中にたくわえられている）。",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 3
+    },
+    {
+      "id": "rika-shokubutsu-ingen",
+      "subject": "rika",
+      "category": "biology",
+      "unit": "種子のつくり・発芽・植物の分類",
+      "tags": [
+        "理科",
+        "植物",
+        "種子",
+        "実験"
+      ],
+      "question": "インゲンマメの種子の養分（デンプン）がたくわえられている部分と、ヨウ素液をつけたときの色の変化は？",
+      "answer": "子葉（青むらさき色）",
+      "reading": "",
+      "choice_traps": [
+        "はい乳（青むらさき色）",
+        "子葉（赤褐色）",
+        "はいじく（青むらさき色）"
+      ],
+      "meaning": "インゲンマメなどの双子葉類（無胚乳種子）は子葉にデンプンをたくわえ、ヨウ素液で青むらさき色に変化する。",
+      "trap_note": "インゲンマメ＝『子葉』、トウモロコシ・イネ＝『はい乳』！ヨウ素液＝デンプンに『青むらさき色』。",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 3
+    },
+    {
+      "id": "rika-shokubutsu-corn",
+      "subject": "rika",
+      "category": "biology",
+      "unit": "種子のつくり・発芽・植物の分類",
+      "tags": [
+        "理科",
+        "植物",
+        "種子"
+      ],
+      "question": "トウモロコシやイネ（単子葉類）の種子で、養分がたくわえられている部分はどこか。",
+      "answer": "はい乳",
+      "reading": "はいにゅう",
+      "choice_traps": [
+        "子葉",
+        "種皮",
+        "はいじく"
+      ],
+      "meaning": "トウモロコシ・イネ・カキなどの有胚乳種子は、『はい乳』に養分をたくわえている。",
+      "trap_note": "『無胚乳（子葉）』＝インゲンマメ・エンドウ・クリ ／ 『有胚乳（はい乳）』＝トウモロコシ・イネ・ムギ！",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 3
+    },
+    {
+      "id": "rika-shokubutsu-dicot",
+      "subject": "rika",
+      "category": "biology",
+      "unit": "種子のつくり・発芽・植物の分類",
+      "tags": [
+        "理科",
+        "植物",
+        "分類"
+      ],
+      "question": "子葉が2枚で、葉脈が「網目状」、根が「主根と側根」に分かれている植物の仲間を漢字4字で何というか。",
+      "answer": "双子葉類",
+      "reading": "そうしようるい",
+      "choice_traps": [
+        "単子葉類",
+        "裸子植物",
+        "シダ植物"
+      ],
+      "meaning": "双子葉類（アブラナ・アサガオ・サクラなど）は子葉2枚・網状脈・主根と側根・維管束が輪の並び。",
+      "trap_note": "単子葉類（イネ・トウモロコシ・ユリ）＝子葉1枚・平行脈・ひげ根。漢字『双』の書き確認も！",
+      "check_mode": "write",
+      "flagged": true,
+      "priority": 3
+    },
+    {
+      "id": "rika-shokubutsu-goben",
+      "subject": "rika",
+      "category": "biology",
+      "unit": "種子のつくり・発芽・植物の分類",
+      "tags": [
+        "理科",
+        "植物",
+        "花の分類"
+      ],
+      "question": "次のうち、花びらがくっついている「合弁花類」にあてはまる植物はどれか。",
+      "answer": "アサガオ",
+      "reading": "",
+      "choice_traps": [
+        "アブラナ",
+        "サクラ",
+        "エンドウ"
+      ],
+      "meaning": "合弁花類は花びらが1つにつながっている仲間（アサガオ・タンポポ・ツツジ・キキョウなど）。",
+      "trap_note": "花びらが1枚ずつ離れる『離弁花類』はアブラナ・サクラ・エンドウ・ツバキ！",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 3
+    },
+    {
+      "id": "rika-shokubutsu-josan",
+      "subject": "rika",
+      "category": "biology",
+      "unit": "種子のつくり・発芽・植物の分類",
+      "tags": [
+        "理科",
+        "植物",
+        "蒸散"
+      ],
+      "question": "根から吸い上げた水を、主に葉の裏の「気孔」から水蒸気として体の外に出すはたらきを漢字2字で何というか。",
+      "answer": "蒸散",
+      "reading": "じょうさん",
+      "choice_traps": [
+        "光合成",
+        "呼吸",
+        "受粉"
+      ],
+      "meaning": "蒸散によって水を外に出すことで、根から新しい水や養分を吸い上げ、葉の温度調節も行っている。",
+      "trap_note": "『蒸発』と混同しない！植物の気孔から水蒸気を出すはたらきは『蒸散』。『蒸』の字形も確認。",
+      "check_mode": "write",
+      "flagged": true,
+      "priority": 3
+    },
+    {
+      "id": "sansu-ratio-speed-time",
+      "subject": "sansu",
+      "category": "ratio",
+      "unit": "比・割合パパッと暗算",
+      "tags": [
+        "算数",
+        "比",
+        "速さ",
+        "暗算"
+      ],
+      "question": "同じ道のりを進むとき、AとBの速さの比が 3：4 なら、かかる時間の比（A：B）は？",
+      "answer": "4：3",
+      "reading": "",
+      "choice_traps": [
+        "3：4",
+        "16：9",
+        "4：4"
+      ],
+      "meaning": "同じ道のりでは、速さが速いほど時間が短くなるため、速さの比の『逆比』が時間の比になる。",
+      "trap_note": "『同じ道のり → 逆比』を瞬殺で！毎回数字が変わるよ。",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 2,
+      "dynamic": {
+        "type": "ratio_speed_time"
+      }
+    },
+    {
+      "id": "sansu-ratio-compound",
+      "subject": "sansu",
+      "category": "ratio",
+      "unit": "比・割合パパッと暗算",
+      "tags": [
+        "算数",
+        "比",
+        "連比",
+        "暗算"
+      ],
+      "question": "A：B＝2：3、B：C＝4：5 のとき、A：C を最も簡単な整数の比で表すと？",
+      "answer": "8：15",
+      "reading": "",
+      "choice_traps": [
+        "15：8",
+        "6：8",
+        "2：5"
+      ],
+      "meaning": "Bを最小公倍数にそろえて連比にする（または分数のかけ算で約分）と、A：C が一発で求まる。",
+      "trap_note": "そのまま足したり端だけ取ったりしない！毎回数字が変わるよ。",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 2,
+      "dynamic": {
+        "type": "ratio_compound"
+      }
+    },
+    {
+      "id": "sansu-ratio-area",
+      "subject": "sansu",
+      "category": "ratio",
+      "unit": "比・割合パパッと暗算",
+      "tags": [
+        "算数",
+        "比",
+        "相似",
+        "面積",
+        "暗算"
+      ],
+      "question": "相似な2つの図形の辺の長さの比が 2：3 のとき、面積の比は？",
+      "answer": "4：9",
+      "reading": "",
+      "choice_traps": [
+        "2：3",
+        "4：6",
+        "8：27"
+      ],
+      "meaning": "面積比は相似比（長さの比）を2回かけた値（2乗）になる。",
+      "trap_note": "2倍ではなく『2回かける』！体積比（3乗）と区別しよう。",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 2,
+      "dynamic": {
+        "type": "ratio_scale_area"
+      }
+    },
+    {
+      "id": "sansu-ratio-volume",
+      "subject": "sansu",
+      "category": "ratio",
+      "unit": "比・割合パパッと暗算",
+      "tags": [
+        "算数",
+        "比",
+        "相似",
+        "体積",
+        "暗算"
+      ],
+      "question": "相似な2つの立体の辺の長さの比が 2：3 のとき、体積の比は？",
+      "answer": "8：27",
+      "reading": "",
+      "choice_traps": [
+        "4：9",
+        "2：3",
+        "6：9"
+      ],
+      "meaning": "体積比は相似比（長さの比）を3回かけた値（3乗）になる。",
+      "trap_note": "面積比（2乗）と間違えない！体積比は『3回かける』。",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 2,
+      "prereq_ids": [
+        "sansu-ratio-area"
+      ],
+      "dynamic": {
+        "type": "ratio_scale_volume"
+      }
+    },
+    {
+      "id": "sansu-ratio-alloc",
+      "subject": "sansu",
+      "category": "ratio",
+      "unit": "比・割合パパッと暗算",
+      "tags": [
+        "算数",
+        "比",
+        "比例配分",
+        "暗算"
+      ],
+      "question": "合計 35 個のあめを、兄と弟で 3：4 に分けると、兄は何個になるか？",
+      "answer": "15個",
+      "reading": "",
+      "choice_traps": [
+        "20個",
+        "18個",
+        "12個"
+      ],
+      "meaning": "比の和（3＋4＝7）で全体を割って1つ分（5個）を出し、兄の比（3）をかける。",
+      "trap_note": "弟の方や単純な半分をうっかり選ばない！まず『和で割る』。",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 2,
+      "dynamic": {
+        "type": "ratio_part_alloc"
+      }
+    },
+    {
+      "id": "sansu-ratio-discount",
+      "subject": "sansu",
+      "category": "ratio",
+      "unit": "比・割合パパッと暗算",
+      "tags": [
+        "算数",
+        "割合",
+        "売買",
+        "暗算"
+      ],
+      "question": "定価 1000 円の品物を 2 割引きで買うと、代金はいくらになるか？",
+      "answer": "800円",
+      "reading": "",
+      "choice_traps": [
+        "200円",
+        "1200円",
+        "700円"
+      ],
+      "meaning": "2割引きで払うのは残りの 8 割（0.8倍）。1000×0.8＝800円。",
+      "trap_note": "値引き額そのもの（200円）を答えるミスに注意！",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 2,
+      "dynamic": {
+        "type": "ratio_discount"
+      }
+    },
+    {
+      "id": "sansu-ratio-conc",
+      "subject": "sansu",
+      "category": "ratio",
+      "unit": "比・割合パパッと暗算",
+      "tags": [
+        "算数",
+        "割合",
+        "食塩水",
+        "暗算"
+      ],
+      "question": "水 160g に食塩 40g をとかした食塩水のこさは何％か？",
+      "answer": "20％",
+      "reading": "",
+      "choice_traps": [
+        "25％",
+        "15％",
+        "30％"
+      ],
+      "meaning": "水溶液全体（160＋40＝200g）に対する食塩（40g）の割合＝40÷200＝0.2＝20％。",
+      "trap_note": "分母は水ではなく『食塩水全体』！理科の濃度計算とまったく同じだよ。",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 2,
+      "dynamic": {
+        "type": "ratio_concentration"
+      }
+    },
+    {
+      "id": "sansu-ratio-work",
+      "subject": "sansu",
+      "category": "ratio",
+      "unit": "比・割合パパッと暗算",
+      "tags": [
+        "算数",
+        "比",
+        "仕事算",
+        "暗算"
+      ],
+      "question": "ある仕事を終わらせるのに、Aは 6 日、Bは 9 日かかります。1日あたりの仕事量の比（A：B）を最も簡単な整数で表すと？",
+      "answer": "3：2",
+      "reading": "",
+      "choice_traps": [
+        "2：3",
+        "4：2",
+        "6：10"
+      ],
+      "meaning": "仕事量はかかる日数の『逆比』。6：9＝2：3 をひっくり返して 3：2。",
+      "trap_note": "少ない日数で終わる方が1日のパワー（仕事量）が大きい！",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 2,
+      "prereq_ids": [
+        "sansu-ratio-speed-time"
+      ],
+      "dynamic": {
+        "type": "ratio_work_time"
+      }
     }
   ]
 }
