@@ -5180,6 +5180,106 @@
       "meaning": "源義経（みなもとのよしつね）。兄・源頼朝の命で平氏追討の総大将として活躍し、壇ノ浦の戦いで平氏を滅ぼした。",
       "trap_note": "鎌倉に幕府を開いた兄＝『源頼朝』、壇ノ浦で平氏を滅ぼした弟＝『源義経』！『義』『経』の漢字も紙に書いて確認。",
       "check_mode": "write"
+    },
+    {
+      "id": "kokugo-kanji-t91-haisui",
+      "subject": "kokugo",
+      "category": "kanji",
+      "unit": "漢字語句テスト No.91",
+      "group": "背",
+      "tags": [
+        "漢字書き取り",
+        "同音異字",
+        "漢字語句テスト91"
+      ],
+      "error_type": "writing",
+      "priority": 3,
+      "question": "あとがない【ハイスイ】の陣（じん）で戦う。\n（意味：川を背にして逃げ道を断ち、決死の覚悟で立ち向かうこと）",
+      "answer": "背水",
+      "reading": "はいすい",
+      "meaning": "川を背にして陣を張ることから、一歩も退けない必死の覚悟で臨むこと。",
+      "trap_note": "『背』＋『水』。川を「背（せなか）」にするので「肺」ではない！『背』の上は「北」、下は「月（にくづき）」。",
+      "check_mode": "write",
+      "flagged": true,
+      "char_readings": [
+        "はい",
+        "すい"
+      ],
+      "char_traps": [
+        [
+          "肺",
+          "配",
+          "排"
+        ],
+        [
+          "推",
+          "吹",
+          "酔"
+        ]
+      ]
+    },
+    {
+      "id": "kokugo-kanji-t91-chozou",
+      "subject": "kokugo",
+      "category": "kanji",
+      "unit": "漢字語句テスト No.91",
+      "group": "貯",
+      "tags": [
+        "漢字書き取り",
+        "同音異字",
+        "漢字語句テスト91"
+      ],
+      "error_type": "writing",
+      "priority": 3,
+      "question": "冬にそなえて食料を【チョゾウ】しておく。\n（意味：あとで使えるように、たくわえてしまっておくこと）",
+      "answer": "貯蔵",
+      "reading": "ちょぞう",
+      "meaning": "あとで使うために、たくわえてしまっておくこと。",
+      "trap_note": "『貯』＋『蔵』。たくわえるのでお金を表す「貝へん」の『貯』（「著」ではない！）。『蔵』はくさかんむり＋臣＋戈。",
+      "check_mode": "write",
+      "flagged": true,
+      "char_readings": [
+        "ちょ",
+        "ぞう"
+      ],
+      "char_traps": [
+        [
+          "著",
+          "猪",
+          "庁"
+        ],
+        [
+          "臓",
+          "造",
+          "象"
+        ]
+      ]
+    },
+    {
+      "id": "kokugo-kanji-t91-ichijirushii",
+      "subject": "kokugo",
+      "category": "kanji",
+      "unit": "漢字語句テスト No.91",
+      "group": "著",
+      "tags": [
+        "漢字読み",
+        "漢字語句テスト91"
+      ],
+      "error_type": "reading",
+      "priority": 3,
+      "question": "この一年で『著しい』成長を見せた。（『』の漢字の読み方をひらがなで）",
+      "answer": "いちじるしい",
+      "reading": "いちじるしい",
+      "meaning": "はっきり目立つほど大きいこと。きわだっているようす。",
+      "trap_note": "『著述（ちょじゅつ）』の「著」の訓読みは『いちじるしい』！「しるしい」や「ちょしい」と読まないよう注意。",
+      "check_mode": "recall",
+      "flagged": true,
+      "reading_choices": [
+        "いちじるしい",
+        "しるしい",
+        "ちょしい",
+        "あらしい"
+      ]
     }
   ]
 }
