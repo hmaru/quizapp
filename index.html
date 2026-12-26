@@ -116,6 +116,27 @@
 
     .row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
     .row + .row { margin-top: 8px; }
+    .subject-tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .subject-tabs button {
+      padding: 9px 12px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: #374151;
+    }
+    .subject-tabs button.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.2);
+    }
     button, select, input[type="text"], input[type="url"], input[type="password"] {
       font-family: inherit;
       font-size: 0.88rem;
@@ -853,6 +874,13 @@
     sansu: "算数"
   };
 
+  const SUBJECT_ICONS = {
+    kokugo: "📖",
+    shakai: "🌏",
+    rika: "🔬",
+    sansu: "📐"
+  };
+
   const STATUS_FILTERS = [
     ["all", "すべて"],
     ["review", "未クリア・復習"],
@@ -882,7 +910,7 @@
   let syncQueue = loadJson(SYNC_QUEUE_KEY, []);
   let syncConfig = loadJson(SYNC_CONFIG_KEY, { url: "", token: "", deviceLabel: detectDeviceLabel() });
 
-  let subjectFilter = "all";
+  let subjectFilter = "kokugo";
   let unitFilter = "all";
   let statusFilter = "review";
   let flaggedOnly = false;
@@ -1446,6 +1474,21 @@
     return ["all", ...["kokugo", "shakai", "rika", "sansu"].filter((s) => found.has(s))];
   }
 
+  function getSimpleSubjects() {
+    return getAvailableSubjects().filter((s) => s !== "all");
+  }
+
+  function ensureDefaultSubject() {
+    if (isSimpleMode()) {
+      const subs = getSimpleSubjects();
+      if (!subs.includes(subjectFilter)) {
+        subjectFilter = subs.includes("kokugo") ? "kokugo" : (subs[0] || "all");
+      }
+    } else if (!getAvailableSubjects().includes(subjectFilter)) {
+      subjectFilter = "all";
+    }
+  }
+
   function getUnitsForSubject(subj) {
     const base = getBasePool();
     const units = [];
@@ -1663,11 +1706,16 @@
     const parent = isParentMode();
     const base = getBasePool();
 
-    const availSubjects = getAvailableSubjects();
-    const showSubjects = !simple || availSubjects.length > 2;
+    ensureDefaultSubject();
+    const simpleSubjects = getSimpleSubjects();
+    const showSubjects = !simple || simpleSubjects.length >= 2;
     demoBannerEl.classList.toggle("hidden", !isDemoMode);
     parentBannerEl.classList.toggle("hidden", !parent);
-    subjectFiltersEl.classList.toggle("hidden", !showSubjects);
+    if (simple) {
+      subjectFiltersEl.className = showSubjects ? "subject-tabs" : "row hidden";
+    } else {
+      subjectFiltersEl.className = "row";
+    }
     sortSelectEl.classList.toggle("hidden", simple);
     modeRowEl.classList.toggle("hidden", parent || subjectFilter === "shakai");
     const baseHint = parent
@@ -1678,7 +1726,6 @@
       : baseHint;
 
     if (simple) {
-      if (!availSubjects.includes(subjectFilter)) subjectFilter = "all";
       sortMode = "weak";
       if (statusFilter !== "review" && statusFilter !== "all") {
         statusFilter = "review";
@@ -1686,10 +1733,27 @@
     }
 
     subjectFiltersEl.innerHTML = "";
-    for (const s of availSubjects) {
+    const renderSubs = simple ? simpleSubjects : getAvailableSubjects();
+    for (const s of renderSubs) {
       const b = document.createElement("button");
       b.type = "button";
-      b.textContent = SUBJECT_LABELS[s] || s;
+      if (simple) {
+        const icon = SUBJECT_ICONS[s] || "📘";
+        const subLabel = SUBJECT_LABELS[s] || s;
+        const subItems = base.filter((q) => q.subject === s);
+        if (parent) {
+          const remain = subItems.filter((q) => {
+            const p = getParentRecord(q.id);
+            return !p || p.last_status !== "ok";
+          }).length;
+          b.textContent = remain > 0 ? `${icon} ${subLabel}（待ち${remain}）` : `${icon} ${subLabel}（合格済）`;
+        } else {
+          const remain = subItems.filter((q) => needsStudentReview(q)).length;
+          b.textContent = remain > 0 ? `${icon} ${subLabel}（残り${remain}）` : `${icon} ${subLabel}（クリア済）`;
+        }
+      } else {
+        b.textContent = SUBJECT_LABELS[s] || s;
+      }
       b.className = subjectFilter === s ? "active" : "";
       b.onclick = () => {
         subjectFilter = s;
@@ -1947,7 +2011,7 @@
           <div class="summary-actions">
             ${retryIds.length > 0 ? `<button type="button" class="btn-primary" id="retryWeakBtn">ミス・あと少しだけやり直す（${retryIds.length}問）</button>` : ""}
             <button type="button" id="nextSetBtn">次のセットへ</button>
-            <button type="button" id="changeUnitBtn">${isSimpleMode() ? "ぜんぶの範囲からやり直す" : "全単元・苦手優先でやり直す"}</button>
+            <button type="button" id="changeUnitBtn">${isSimpleMode() ? "この科目の全単元からやり直す" : "全単元・苦手優先でやり直す"}</button>
           </div>
         </div>
       `;
@@ -1956,7 +2020,7 @@
       document.getElementById("nextSetBtn").onclick = () => startNewSession();
       document.getElementById("changeUnitBtn").onclick = () => {
         flaggedOnly = false;
-        subjectFilter = "all";
+        if (!isSimpleMode()) subjectFilter = "all";
         unitFilter = "all";
         statusFilter = "review";
         startNewSession();
@@ -2748,7 +2812,8 @@
     advancedModeBtnEl.onclick = () => {
       prefs.advancedMode = !prefs.advancedMode;
       savePrefs();
-      subjectFilter = "all";
+      subjectFilter = isSimpleMode() ? "kokugo" : "all";
+      ensureDefaultSubject();
       unitFilter = "all";
       flaggedOnly = false;
       sortMode = "weak";
@@ -2909,6 +2974,8 @@
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       allQuestions = Array.isArray(data.questions) ? data.questions : [];
+      subjectFilter = isSimpleMode() ? "kokugo" : "all";
+      ensureDefaultSubject();
       startNewSession();
       if (!isDemoMode && syncConfig.url) {
         syncWithCloud({ silent: !importedFromHash, refreshSessionIfIdle: true });
