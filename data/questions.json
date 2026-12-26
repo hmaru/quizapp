@@ -1094,7 +1094,14 @@
       "answer": "腹を割って話す",
       "reading": "はらをわってはなす",
       "meaning": "隠しだてをせず、率直に思いを語り合うこと。",
-      "check_mode": "recall"
+      "check_mode": "recall",
+      "flagged": true,
+      "priority": 2,
+      "choice_traps": [
+        "手をぬく",
+        "目をかける",
+        "足が出る"
+      ]
     },
     {
       "id": "kokugo-kanyo-karada-mune-kariru",
@@ -2021,7 +2028,25 @@
       "reading": "ちょういん",
       "meaning": "書類に署名し、はんこを押して正式に合意すること。",
       "trap_note": "社会の歴史（不平等条約など）でも頻出。",
-      "check_mode": "write"
+      "check_mode": "write",
+      "flagged": true,
+      "priority": 3,
+      "char_readings": [
+        "ちょう",
+        "いん"
+      ],
+      "char_traps": [
+        [
+          "長",
+          "鳥",
+          "超"
+        ],
+        [
+          "員",
+          "院",
+          "引"
+        ]
+      ]
     },
     {
       "id": "kokugo-kanji-shibutoi-tomu",
@@ -7344,6 +7369,757 @@
       "check_mode": "oral",
       "flagged": true,
       "priority": 3
+    },
+    {
+      "id": "kokugo-kanji-kokai4-ori",
+      "subject": "kokugo",
+      "category": "kanji",
+      "unit": "漢字語句・公開模試復習",
+      "tags": [
+        "漢字",
+        "書き取り",
+        "公開模試復習"
+      ],
+      "question": "季節の【オリ】にふれて祖父へ手紙を書く。",
+      "answer": "折",
+      "reading": "おり",
+      "char_readings": [
+        "おり"
+      ],
+      "char_traps": [
+        [
+          "織",
+          "居",
+          "降"
+        ]
+      ],
+      "meaning": "ちょうどそのとき・機会・季節。",
+      "trap_note": "てへん＋斤＝『折』！『折り』の『折』で機会・ときを表す。",
+      "check_mode": "write",
+      "flagged": true,
+      "priority": 3
+    },
+    {
+      "id": "kokugo-kanji-kokai4-suihei",
+      "subject": "kokugo",
+      "category": "kanji",
+      "unit": "漢字語句・公開模試復習",
+      "tags": [
+        "漢字",
+        "書き取り",
+        "公開模試復習"
+      ],
+      "question": "白い制服を着た【スイヘイ】たちが港に並んでいる。",
+      "answer": "水兵",
+      "reading": "すいへい",
+      "char_readings": [
+        "すい",
+        "へい"
+      ],
+      "char_traps": [
+        [
+          "推",
+          "垂",
+          "吹"
+        ],
+        [
+          "平",
+          "並",
+          "閉"
+        ]
+      ],
+      "meaning": "海軍の兵士。",
+      "trap_note": "『水平（たいら）』と混同しない！海軍の兵士は『水兵』。",
+      "check_mode": "write",
+      "flagged": true,
+      "priority": 3
+    },
+    {
+      "id": "kokugo-kanji-kokai4-tokusen",
+      "subject": "kokugo",
+      "category": "kanji",
+      "unit": "漢字語句・公開模試復習",
+      "tags": [
+        "漢字",
+        "書き取り",
+        "公開模試復習"
+      ],
+      "question": "夏休みの絵画コンクールで【トクセン】に選ばれた。",
+      "answer": "特選",
+      "reading": "とくせん",
+      "char_readings": [
+        "とく",
+        "せん"
+      ],
+      "char_traps": [
+        [
+          "得",
+          "徳",
+          "独"
+        ],
+        [
+          "戦",
+          "線",
+          "先"
+        ]
+      ],
+      "meaning": "特にすぐれたものとして選び出されること。",
+      "trap_note": "『特（とくべつ）』＋『選（えらぶ）』＝『特選』。『得』と間違えない。",
+      "check_mode": "write",
+      "flagged": true,
+      "priority": 3
+    },
+    {
+      "id": "kokugo-kanji-kokai5-kokei",
+      "subject": "kokugo",
+      "category": "kanji",
+      "unit": "漢字語句・公開模試復習",
+      "tags": [
+        "漢字",
+        "書き取り",
+        "公開模試復習"
+      ],
+      "question": "キャンプの料理に使う【コケイ】燃料を用意する。",
+      "answer": "固形",
+      "reading": "こけい",
+      "char_readings": [
+        "こ",
+        "けい"
+      ],
+      "char_traps": [
+        [
+          "個",
+          "古",
+          "故"
+        ],
+        [
+          "型",
+          "景",
+          "計"
+        ]
+      ],
+      "meaning": "かたく一定のまとまった形をしていること。",
+      "trap_note": "『固（かたい）』＋『形（かたち）』！『個』や『型』にしない。",
+      "check_mode": "write",
+      "flagged": true,
+      "priority": 3
+    },
+    {
+      "id": "kokugo-kanji-kokai5-kikan",
+      "subject": "kokugo",
+      "category": "kanji",
+      "unit": "漢字語句・公開模試復習",
+      "tags": [
+        "漢字",
+        "書き取り",
+        "公開模試復習"
+      ],
+      "question": "食べすぎて消化【キカン】のはたらきが弱っている。",
+      "answer": "器官",
+      "reading": "きかん",
+      "char_readings": [
+        "き",
+        "かん"
+      ],
+      "char_traps": [
+        [
+          "機",
+          "期",
+          "気"
+        ],
+        [
+          "関",
+          "館",
+          "管"
+        ]
+      ],
+      "meaning": "体の中で決まった働きを受け持つ部分（胃・腸・心臓など）。",
+      "trap_note": "体のパーツは『器』＋『官』＝『器官』！（機械や組織の『機関』と区別）。",
+      "check_mode": "write",
+      "flagged": true,
+      "priority": 3
+    },
+    {
+      "id": "kokugo-kanji-kokai5-eichi",
+      "subject": "kokugo",
+      "category": "kanji",
+      "unit": "漢字語句・公開模試復習",
+      "tags": [
+        "漢字",
+        "書き取り",
+        "公開模試復習"
+      ],
+      "question": "多くの科学者の【エイチ】を結集して新しい技術が生まれた。",
+      "answer": "英知",
+      "reading": "えいち",
+      "char_readings": [
+        "えい",
+        "ち"
+      ],
+      "char_traps": [
+        [
+          "栄",
+          "映",
+          "永"
+        ],
+        [
+          "地",
+          "値",
+          "池"
+        ]
+      ],
+      "meaning": "すぐれた知恵や深い知識。",
+      "trap_note": "『英（すぐれた）』＋『知（ちえ）』＝『英知』。『栄』や『地』と間違えない。",
+      "check_mode": "write",
+      "flagged": true,
+      "priority": 3
+    },
+    {
+      "id": "kokugo-kanyo-kokai4-tewonuku",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "体の慣用句（5年）",
+      "tags": [
+        "慣用句",
+        "体",
+        "公開模試復習"
+      ],
+      "question": "「仕事などをいいかげんにすること」を表す体の慣用句は？",
+      "answer": "手をぬく",
+      "reading": "てをぬく",
+      "choice_traps": [
+        "目をかける",
+        "足が出る",
+        "腹を割って話す"
+      ],
+      "meaning": "当然すべき手間や努力を省いて、いいかげんに行うこと。",
+      "trap_note": "『手』を『ぬく』＝努力を省く。漢字『手』もセットで確認。",
+      "check_mode": "write",
+      "flagged": true,
+      "priority": 2
+    },
+    {
+      "id": "kokugo-kanyo-kokai4-mewokakeru",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "体の慣用句（5年）",
+      "tags": [
+        "慣用句",
+        "体",
+        "公開模試復習"
+      ],
+      "question": "「かわいがってひいきにすること・特に気にかけて世話をすること」を表す体の慣用句は？",
+      "answer": "目をかける",
+      "reading": "めをかける",
+      "choice_traps": [
+        "手をぬく",
+        "足が出る",
+        "肩を持つ"
+      ],
+      "meaning": "特別に気にかけたり、かわいがって世話をしたりすること。",
+      "trap_note": "『目をかける』＝かわいがる。『目』を使う他の慣用句（目がない・目が高い）と区別しよう。",
+      "check_mode": "write",
+      "flagged": true,
+      "priority": 2
+    },
+    {
+      "id": "kokugo-kanyo-kokai4-ashigaderu",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "体の慣用句（5年）",
+      "tags": [
+        "慣用句",
+        "体",
+        "公開模試復習"
+      ],
+      "question": "「予算をこえた出費をすること」を表す体の慣用句は？",
+      "answer": "足が出る",
+      "reading": "あしがでる",
+      "choice_traps": [
+        "手をぬく",
+        "目をかける",
+        "腹を割って話す"
+      ],
+      "meaning": "決まった予算よりお金が足りなくなること（赤字になること）。",
+      "trap_note": "お金の赤字＝『足が出る』！（ちなみに秘密がバレるのは『ボロが出る』）。",
+      "check_mode": "write",
+      "flagged": true,
+      "priority": 2
+    },
+    {
+      "id": "kokugo-gram-kokai5-reru",
+      "subject": "kokugo",
+      "category": "grammar",
+      "unit": "文法・語の識別（公開模試対策）",
+      "tags": [
+        "文法",
+        "語の識別",
+        "助動詞",
+        "公開模試復習"
+      ],
+      "question": "「出るくいは打たれる」の『れる』（受け身）と同じ意味・用法の文はどれか。",
+      "answer": "父にしかられる",
+      "reading": "",
+      "choice_traps": [
+        "京都には一時間で行かれる",
+        "先生が話される",
+        "昔のことが思い出される"
+      ],
+      "meaning": "『れる・られる』には「受け身・可能・自発・尊敬」の4つの意味がある。『〜に〇〇される』は受け身。",
+      "trap_note": "行かれる＝可能、話される＝尊敬、思い出される＝自発！『誰かから動作を受ける』のが受け身。",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 3
+    },
+    {
+      "id": "kokugo-gram-kokai5-da",
+      "subject": "kokugo",
+      "category": "grammar",
+      "unit": "文法・語の識別（公開模試対策）",
+      "tags": [
+        "文法",
+        "語の識別",
+        "助動詞",
+        "公開模試復習"
+      ],
+      "question": "「あそこに見えるのは美術館だ」の『だ』（名詞につく断定の助動詞）と同じ用法の文はどれか。",
+      "answer": "あすは久しぶりに休みだ",
+      "reading": "",
+      "choice_traps": [
+        "弟はとても正直だ",
+        "この国は昔から平和だ",
+        "ここから見える山はきれいだ"
+      ],
+      "meaning": "『だ』を取り除いて名詞だけになる（休み／美術館）のが断定の助動詞。『正直だ・平和だ・きれいだ』は形容動詞の活用語尾。",
+      "trap_note": "見分け方：『とても〜だ』『〜な＋名詞』に言い換えられるのは形容動詞（正直な人・平和な国・きれいな山）！",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 3
+    },
+    {
+      "id": "shakai-geo-k5-ramsar",
+      "subject": "shakai",
+      "category": "geography",
+      "unit": "地理総合（公開模試・環境と国土）",
+      "tags": [
+        "地理",
+        "環境問題",
+        "公開模試復習"
+      ],
+      "question": "国際的に重要な湿地や水鳥の生息地を守る条約（名古屋市の藤前干潟などが登録）を何というか。",
+      "answer": "ラムサール条約",
+      "reading": "らむさーるじょうやく",
+      "choice_traps": [
+        "ワシントン条約",
+        "京都議定書",
+        "パリ協定"
+      ],
+      "meaning": "水鳥の生息地として国際的に重要な湿地を保全する条約。日本では釧路湿原・琵琶湖・藤前干潟などが登録。",
+      "trap_note": "湿地＝ラムサール条約、絶滅のおそれがある動植物の取引規制＝ワシントン条約、温暖化＝京都議定書・パリ協定！",
+      "check_mode": "write",
+      "flagged": true,
+      "priority": 3
+    },
+    {
+      "id": "shakai-geo-k5-donut",
+      "subject": "shakai",
+      "category": "geography",
+      "unit": "地理総合（公開模試・環境と国土）",
+      "tags": [
+        "地理",
+        "人口問題",
+        "公開模試復習"
+      ],
+      "question": "高度経済成長期以降、都心から郊外・周辺地域へ人口が移動し、都心の夜間人口が減少する現象を何というか。",
+      "answer": "ドーナツ化現象",
+      "reading": "どーなつかげんしょう",
+      "choice_traps": [
+        "ヒートアイランド現象",
+        "フェーン現象",
+        "過疎化現象"
+      ],
+      "meaning": "都心の地価高騰などを背景に、中心部の人口が減り周辺のベッドタウンに人口が集中する現象。",
+      "trap_note": "真ん中（都心）が空いてまわり（郊外）が厚い＝『ドーナツ化現象』！都心の気温上昇はヒートアイランド。",
+      "check_mode": "write",
+      "flagged": true,
+      "priority": 3
+    },
+    {
+      "id": "shakai-geo-k5-trust",
+      "subject": "shakai",
+      "category": "geography",
+      "unit": "地理総合（公開模試・環境と国土）",
+      "tags": [
+        "地理",
+        "環境問題",
+        "公開模試復習"
+      ],
+      "question": "募金活動によって乱開発の危機にある土地や建物を買い取り自然を守る、イギリス発祥の運動（知床100㎡運動など）は？",
+      "answer": "ナショナルトラスト",
+      "reading": "なしょなるとらすと",
+      "choice_traps": [
+        "ラムサール運動",
+        "グリーンピース",
+        "エコマーク運動"
+      ],
+      "meaning": "市民からの募金で自然や歴史的建物を買い取って保全する活動。",
+      "trap_note": "『募金で土地を買い取って守る』と出たら即『ナショナルトラスト』！",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 3
+    },
+    {
+      "id": "shakai-geo-k5-unzen",
+      "subject": "shakai",
+      "category": "geography",
+      "unit": "地理総合（公開模試・環境と国土）",
+      "tags": [
+        "地理",
+        "国土",
+        "自然災害",
+        "公開模試復習"
+      ],
+      "question": "長崎県の島原半島にあり、1990〜1995年に大規模な噴火活動が起こった火山はどれか。",
+      "answer": "雲仙岳（普賢岳）",
+      "reading": "うんぜんだけ（ふげんだけ）",
+      "choice_traps": [
+        "阿蘇山",
+        "桜島",
+        "霧島山"
+      ],
+      "meaning": "長崎県島原半島にある火山。1991年の大火砕流で多くの被害が出た。",
+      "trap_note": "長崎・島原半島＝『雲仙岳（普賢岳）』！熊本＝阿蘇山、鹿児島＝桜島と区別。",
+      "check_mode": "write",
+      "flagged": true,
+      "priority": 3
+    },
+    {
+      "id": "shakai-geo-k5-kasairyu",
+      "subject": "shakai",
+      "category": "geography",
+      "unit": "地理総合（公開模試・環境と国土）",
+      "tags": [
+        "地理",
+        "国土",
+        "自然災害",
+        "公開模試復習"
+      ],
+      "question": "火山噴火の際、高温の火山灰や岩・火山ガスが一気に斜面を流れ下る非常に危険な現象を漢字3字で何というか。",
+      "answer": "火砕流",
+      "reading": "かさいりゅう",
+      "choice_traps": [
+        "土石流",
+        "液状化現象",
+        "溶岩ドーム"
+      ],
+      "meaning": "高温のガスと火山灰・岩塊が時速100km以上で流れ下る災害現象。",
+      "trap_note": "『火（高温）＋砕（くだけた岩）＋流』＝『火砕流』！『砕』の漢字（石＋卒）も確認。",
+      "check_mode": "write",
+      "flagged": true,
+      "priority": 3
+    },
+    {
+      "id": "shakai-geo-k5-co2",
+      "subject": "shakai",
+      "category": "geography",
+      "unit": "地理総合（公開模試・環境と国土）",
+      "tags": [
+        "地理",
+        "環境問題",
+        "公開模試復習"
+      ],
+      "question": "化石燃料の大量消費などで大気中に増え、地球温暖化の主な原因となっている温室効果ガスを漢字5字で何というか。",
+      "answer": "二酸化炭素",
+      "reading": "にさんかたんそ",
+      "choice_traps": [
+        "フロンガス",
+        "硫黄酸化物",
+        "窒素酸化物"
+      ],
+      "meaning": "地球温暖化の原因となる代表的な温室効果ガス。京都議定書やパリ協定で削減が目指されている。",
+      "trap_note": "温暖化＝『二酸化炭素』、オゾン層破壊＝フロンガス、酸性雨＝硫黄酸化物・窒素酸化物！",
+      "check_mode": "write",
+      "flagged": true,
+      "priority": 3
+    },
+    {
+      "id": "shakai-geo-k5-chita",
+      "subject": "shakai",
+      "category": "geography",
+      "unit": "地理総合（公開模試・環境と国土）",
+      "tags": [
+        "地理",
+        "国土",
+        "半島",
+        "公開模試復習"
+      ],
+      "question": "愛知県西部にあり、伊勢湾と三河湾の間につき出た半島を何というか。",
+      "answer": "知多半島",
+      "reading": "ちたはんとう",
+      "choice_traps": [
+        "渥美半島",
+        "志摩半島",
+        "能登半島"
+      ],
+      "meaning": "愛知県西部の半島（中部国際空港がある）。東側の三河湾と太平洋の間が渥美半島。",
+      "trap_note": "西＝『知多半島』（セントレア）、東＝『渥美半島』（豊川用水・電照菊）、三重県＝志摩半島！",
+      "check_mode": "write",
+      "flagged": true,
+      "priority": 3
+    },
+    {
+      "id": "shakai-geo-k5-akita-coord",
+      "subject": "shakai",
+      "category": "geography",
+      "unit": "地理総合（公開模試・環境と国土）",
+      "tags": [
+        "地理",
+        "国土",
+        "緯度経度",
+        "公開模試復習"
+      ],
+      "question": "秋田県の男鹿半島付近を通る、日本の位置の目安となる緯度・経度の組み合わせはどれか。",
+      "answer": "北緯40度・東経140度",
+      "reading": "",
+      "choice_traps": [
+        "北緯20度・東経135度",
+        "北緯40度・東経135度",
+        "北緯35度・東経135度"
+      ],
+      "meaning": "東経140度・北緯40度の交点が秋田県の大潟村（八郎潟干拓地・男鹿半島付近）にある。",
+      "trap_note": "明石市（標準時子午線）＝『北緯35度・東経135度』、秋田県（八郎潟・男鹿）＝『北緯40度・東経140度』！",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 3
+    },
+    {
+      "id": "shakai-geo-k5-sake-teichi",
+      "subject": "shakai",
+      "category": "geography",
+      "unit": "地理総合（公開模試・環境と国土）",
+      "tags": [
+        "地理",
+        "水産業",
+        "公開模試復習"
+      ],
+      "question": "北海道の知床（斜里町）などで、産卵のために沿岸を通るさけを捕るのに最も多く使われる漁法はどれか。",
+      "answer": "定置網漁法",
+      "reading": "",
+      "choice_traps": [
+        "トロール漁法",
+        "一本釣り漁法",
+        "まき網漁法"
+      ],
+      "meaning": "沿岸に網を固定しておき、通りかかった魚を誘い込んで捕る沿岸漁業の代表（さけ・ぶり等）。",
+      "trap_note": "さけ（沿岸を通る）＝『定置網』！カツオ＝一本釣り、イワシ・サバ＝まき網。",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 3
+    },
+    {
+      "id": "shakai-geo-k5-milk-reason",
+      "subject": "shakai",
+      "category": "geography",
+      "unit": "地理総合（公開模試・環境と国土）",
+      "tags": [
+        "地理",
+        "畜産",
+        "北海道",
+        "公開模試復習"
+      ],
+      "question": "北海道で生産される生乳の多くが、飲用乳ではなくバターやチーズなどの乳製品に加工される最大の理由はどれか。",
+      "answer": "乳製品の方が保存がきき、大消費地への輸送に適するから",
+      "reading": "",
+      "choice_traps": [
+        "飲用乳より手間がかからないから",
+        "北海道では牛乳があまり飲まれないから",
+        "法律で加工が義務づけられているから"
+      ],
+      "meaning": "北海道は大消費地（首都圏・近畿圏）から遠いため、日持ちして運びやすい乳製品への加工割合が約9割と高い。",
+      "trap_note": "『大消費地から遠い → 保存がきく乳製品へ加工』が北海道の酪農の鉄則！",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 3
+    },
+    {
+      "id": "shakai-geo-k5-kaso",
+      "subject": "shakai",
+      "category": "geography",
+      "unit": "地理総合（公開模試・環境と国土）",
+      "tags": [
+        "地理",
+        "人口問題",
+        "公開模試復習"
+      ],
+      "question": "人口減少が著しく、交通や医療などの社会生活を維持することが困難になっている地域を漢字4字で何というか。",
+      "answer": "過疎地域",
+      "reading": "かそちいき",
+      "choice_traps": [
+        "過密地域",
+        "限界集落",
+        "工業地域"
+      ],
+      "meaning": "若者の流出や少子高齢化で人口が大きく減り、学校・病院・バスなどの維持が難しくなった地域。",
+      "trap_note": "都市の人口集中＝過密、地方の人口減少＝『過疎』！『疎』の字形（へん＝疋、つくり＝束）も要確認。",
+      "check_mode": "write",
+      "flagged": true,
+      "priority": 3
+    },
+    {
+      "id": "shakai-geo-k5-kunashiri",
+      "subject": "shakai",
+      "category": "geography",
+      "unit": "地理総合（公開模試・環境と国土）",
+      "tags": [
+        "地理",
+        "国土",
+        "北方領土",
+        "公開模試復習"
+      ],
+      "question": "北海道の知床半島のすぐ沖合にあり、北方領土の4島のうちの一つである島を漢字3字で何というか。",
+      "answer": "国後島",
+      "reading": "くなしりとう",
+      "choice_traps": [
+        "択捉島",
+        "色丹島",
+        "佐渡島"
+      ],
+      "meaning": "知床半島のすぐ東にある島。北方領土は『択捉島・国後島・色丹島・歯舞群島』の4つ。",
+      "trap_note": "知床の目の前＝『国後島（くなしりとう）』！その北東が一番大きい『択捉島（えとろふとう）』。",
+      "check_mode": "write",
+      "flagged": true,
+      "priority": 3
+    },
+    {
+      "id": "shakai-geo-k5-warming-ozone",
+      "subject": "shakai",
+      "category": "geography",
+      "unit": "地理総合（公開模試・環境と国土）",
+      "tags": [
+        "地理",
+        "環境問題",
+        "公開模試復習"
+      ],
+      "question": "次のうち、「地球温暖化の影響」としてあてはまらない（別の環境問題である）ものはどれか。",
+      "answer": "オゾンホールが大きくなり、紫外線が増える",
+      "reading": "",
+      "choice_traps": [
+        "氷河がとけて海面が上昇する",
+        "海水温が上がり、サンゴの白化現象が広がる",
+        "生態系がくずれ、絶滅する生物が増える"
+      ],
+      "meaning": "オゾンホールの拡大は『フロンガスによるオゾン層破壊』が原因であり、地球温暖化とは別の環境問題。",
+      "trap_note": "よく出るひっかけ！『オゾンホール＝フロンガス（温暖化ではない）』を即見抜けるように。",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 3
+    },
+    {
+      "id": "rika-tenki-season-wind",
+      "subject": "rika",
+      "category": "earth",
+      "unit": "天気の変化（到達テスト弱点＆基礎）",
+      "tags": [
+        "理科",
+        "天気",
+        "季節風",
+        "公開模試復習"
+      ],
+      "question": "夏に太平洋からユーラシア大陸へ向かって南東の季節風が吹く理由として正しいものはどれか。",
+      "answer": "陸（大陸）の方が海（太平洋）より温まりやすいから",
+      "reading": "",
+      "choice_traps": [
+        "海の方が陸より温まりやすいから",
+        "大陸の気温の方が夏でも低いから",
+        "偏西風が夏だけ逆向きに吹くから"
+      ],
+      "meaning": "夏は陸の方が早く熱くなって上昇気流（低気圧）ができるため、涼しい海（高気圧）から陸へ向かって風が吹く。",
+      "trap_note": "『温まりやすく冷めやすいのは陸』！夏は陸が熱い→海から陸へ風。冬はその逆！",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 3
+    },
+    {
+      "id": "rika-tenki-sea-land-breeze",
+      "subject": "rika",
+      "category": "earth",
+      "unit": "天気の変化（到達テスト弱点＆基礎）",
+      "tags": [
+        "理科",
+        "天気",
+        "海風",
+        "陸風",
+        "公開模試復習"
+      ],
+      "question": "海岸付近で1日のうちに風向きが変わる現象（海風・陸風）の組み合わせとして正しいものはどれか。",
+      "answer": "昼＝海から陸（海風） ／ 夜＝陸から海（陸風）",
+      "reading": "",
+      "choice_traps": [
+        "昼＝陸から海 ／ 夜＝海から陸",
+        "昼も夜も海から陸",
+        "昼も夜も陸から海"
+      ],
+      "meaning": "昼は太陽で陸が温まり上昇気流ができるため海→陸（海風）、夜は陸が早く冷えるため陸→海（陸風）が吹く。",
+      "trap_note": "『昼＝海風（夏と同じ）』、『夜＝陸風（冬と同じ）』と季節風に結びつけると一生忘れない！",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 3,
+      "prereq_ids": [
+        "rika-tenki-season-wind"
+      ]
+    },
+    {
+      "id": "rika-tenki-typhoon-birth",
+      "subject": "rika",
+      "category": "earth",
+      "unit": "天気の変化（到達テスト弱点＆基礎）",
+      "tags": [
+        "理科",
+        "天気",
+        "台風",
+        "公開模試復習"
+      ],
+      "question": "日本にやってくる台風は、主にどこで発生するか。",
+      "answer": "北太平洋の赤道付近（暖かい海上）",
+      "reading": "",
+      "choice_traps": [
+        "中国南部（大陸上）",
+        "オーストラリア大陸",
+        "インド洋"
+      ],
+      "meaning": "台風は海水温が高い北太平洋の熱帯の海上で発生した熱帯低気圧が発達したもの。",
+      "trap_note": "大陸上ではなく『暖かい海上（水蒸気がたっぷりある北太平洋の赤道付近）』で生まれる！",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 3
+    },
+    {
+      "id": "rika-tenki-typhoon-eye",
+      "subject": "rika",
+      "category": "earth",
+      "unit": "天気の変化（到達テスト弱点＆基礎）",
+      "tags": [
+        "理科",
+        "天気",
+        "台風",
+        "公開模試復習"
+      ],
+      "question": "台風の中心にある雲のない部分の名前と、日本に接近した台風を上空から見たときの渦の向き・進み方の組み合わせはどれか。",
+      "answer": "台風の目（反時計回りにうずを巻きながら北上）",
+      "reading": "",
+      "choice_traps": [
+        "台風の目（時計回りにうずを巻きながら北上）",
+        "台風の目（反時計回りにうずを巻きながら南下）",
+        "台風のしん（時計回りにうずを巻きながら南下）"
+      ],
+      "meaning": "台風は強い低気圧なので、北半球では反時計回りに風が吹き込みながら日本へ北上し、中心に晴れた『台風の目』ができる。",
+      "trap_note": "台風＝『低気圧の親玉』だから、渦は必ず『反時計回り』！",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 3,
+      "prereq_ids": [
+        "rika-tenki-wind-low"
+      ]
     }
   ]
 }
