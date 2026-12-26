@@ -3776,6 +3776,834 @@
       "choice_traps": [
         "絵空事"
       ]
+    },
+    {
+      "id": "kokugo-kanji-t68-shobun",
+      "subject": "kokugo",
+      "category": "kanji",
+      "unit": "漢字語句テスト No.68",
+      "group": "処",
+      "tags": [
+        "漢字書き取り",
+        "表記注意",
+        "漢字語句テスト68"
+      ],
+      "error_type": "writing",
+      "priority": 3,
+      "question": "不用品を【ショブン】する。\n（意味：いらないものを片づけたり、物事をとりはからったりすること）",
+      "answer": "処分",
+      "reading": "しょぶん",
+      "meaning": "不要なものを片づけること。物事のしまつをつけること。",
+      "trap_note": "『処』＋『分』。「処」は冬の上の部分（夂）に「几」（つくえ）を添える形。",
+      "check_mode": "write",
+      "flagged": true,
+      "char_readings": [
+        "しょ",
+        "ぶん"
+      ],
+      "char_traps": [
+        [
+          "所",
+          "書",
+          "初"
+        ],
+        [
+          "文",
+          "聞",
+          "粉"
+        ]
+      ]
+    },
+    {
+      "id": "kokugo-kanji-t68-gekiteki",
+      "subject": "kokugo",
+      "category": "kanji",
+      "unit": "漢字語句テスト No.68",
+      "group": "劇",
+      "tags": [
+        "漢字書き取り",
+        "表記注意",
+        "漢字語句テスト68"
+      ],
+      "error_type": "writing",
+      "priority": 3,
+      "question": "【ゲキテキ】な変化をとげた。\n（意味：おしばいのように、人の心を強く動かすほどめざましいようす）",
+      "answer": "劇的",
+      "reading": "げきてき",
+      "meaning": "演劇の場面のように、とてもめざましく印象的なようす。",
+      "trap_note": "『劇』＋『的』。「激（はげしい）」ではなく「演劇の劇」（りっとう）！",
+      "check_mode": "write",
+      "flagged": true,
+      "char_readings": [
+        "げき",
+        "てき"
+      ],
+      "char_traps": [
+        [
+          "激",
+          "撃",
+          "逆"
+        ],
+        [
+          "適",
+          "敵",
+          "摘"
+        ]
+      ]
+    },
+    {
+      "id": "kokugo-kanji-t68-yukoku",
+      "subject": "kokugo",
+      "category": "kanji",
+      "unit": "漢字語句テスト No.68",
+      "group": "刻",
+      "tags": [
+        "漢字書き取り",
+        "表記注意",
+        "漢字語句テスト68"
+      ],
+      "error_type": "writing",
+      "priority": 3,
+      "question": "明日の【ユウコク】には着きます。\n（意味：夕方のころ、日がしずむころの時刻）",
+      "answer": "夕刻",
+      "reading": "ゆうこく",
+      "meaning": "夕方の時刻。日が暮れかけるころ。",
+      "trap_note": "『夕』＋『刻』。「時刻」の「刻」（亥＋りっとう）と「夕方」の「夕」の組み合わせ。",
+      "check_mode": "write",
+      "flagged": true,
+      "char_readings": [
+        "ゆう",
+        "こく"
+      ],
+      "char_traps": [
+        [
+          "有",
+          "優",
+          "日"
+        ],
+        [
+          "国",
+          "黒",
+          "告"
+        ]
+      ]
+    },
+    {
+      "id": "kokugo-kanji-t68-anpi",
+      "subject": "kokugo",
+      "category": "kanji",
+      "unit": "漢字語句テスト No.68",
+      "group": "否",
+      "tags": [
+        "漢字書き取り",
+        "表記注意",
+        "漢字語句テスト68"
+      ],
+      "error_type": "writing",
+      "priority": 3,
+      "question": "家族の【アンピ】が気になる。\n（意味：無事であるかどうか、元気でいるかどうか）",
+      "answer": "安否",
+      "reading": "あんぴ",
+      "meaning": "無事かそうでないか。元気でいるかどうか。",
+      "trap_note": "『安』＋『否』。「否」は「不」の下に「口」。「安全」か「否（いな・そうでない）」か。",
+      "check_mode": "write",
+      "flagged": true,
+      "char_readings": [
+        "あん",
+        "ぴ"
+      ],
+      "char_traps": [
+        [
+          "案",
+          "暗",
+          "按"
+        ],
+        [
+          "比",
+          "非",
+          "批"
+        ]
+      ]
+    },
+    {
+      "id": "kokugo-kanji-t68-kiki",
+      "subject": "kokugo",
+      "category": "kanji",
+      "unit": "漢字語句テスト No.68",
+      "group": "危",
+      "tags": [
+        "漢字書き取り",
+        "表記注意",
+        "漢字語句テスト68"
+      ],
+      "error_type": "writing",
+      "priority": 3,
+      "question": "なんとか【キキ】はだっした。\n（意味：あぶない状態、ピンチになるかもしれない大事な分かれ目）",
+      "answer": "危機",
+      "reading": "きき",
+      "meaning": "危険な状態。失敗や災難がせまっているあぶない場面。",
+      "trap_note": "『危』＋『機』。「危（あぶない）」＋「機（きへん＋幾）」。「期」と混同しない！",
+      "check_mode": "write",
+      "flagged": true,
+      "char_readings": [
+        "き",
+        "き"
+      ],
+      "char_traps": [
+        [
+          "気",
+          "期",
+          "季"
+        ],
+        [
+          "期",
+          "気",
+          "記"
+        ]
+      ]
+    },
+    {
+      "id": "kokugo-kanji-t87-seidai",
+      "subject": "kokugo",
+      "category": "kanji",
+      "unit": "漢字語句テスト No.87（漢4-10）",
+      "group": "盛",
+      "tags": [
+        "漢字書き取り",
+        "表記注意",
+        "漢字語句テスト87",
+        "漢4-10"
+      ],
+      "error_type": "writing",
+      "priority": 1,
+      "question": "【セイダイ】に拍手をする。\n（意味：いきおいがよく、とてもりっぱで大規模なようす）",
+      "answer": "盛大",
+      "reading": "せいだい",
+      "meaning": "勢いがよくて立派なこと。にぎやかで大規模なようす。",
+      "trap_note": "『盛』＋『大』。「成」の下に「皿」（さら）を忘れずに！",
+      "check_mode": "write",
+      "flagged": true,
+      "char_readings": [
+        "せい",
+        "だい"
+      ],
+      "char_traps": [
+        [
+          "成",
+          "正",
+          "青"
+        ],
+        [
+          "代",
+          "台",
+          "題"
+        ]
+      ]
+    },
+    {
+      "id": "kokugo-kanji-t87-doumei",
+      "subject": "kokugo",
+      "category": "kanji",
+      "unit": "漢字語句テスト No.87（漢4-10）",
+      "group": "盟",
+      "tags": [
+        "漢字書き取り",
+        "表記注意",
+        "漢字語句テスト87",
+        "漢4-10"
+      ],
+      "error_type": "writing",
+      "priority": 1,
+      "question": "二つの国が【ドウメイ】をむすんだ。\n（意味：同じ目的のためにちかい合って仲間になること）",
+      "answer": "同盟",
+      "reading": "どうめい",
+      "meaning": "同じ目的のために約束をして協力し合う仲間・むすびつき。",
+      "trap_note": "『同』＋『盟』。「明」の下に「皿」（さら）を書く！",
+      "check_mode": "write",
+      "flagged": true,
+      "char_readings": [
+        "どう",
+        "めい"
+      ],
+      "char_traps": [
+        [
+          "動",
+          "道",
+          "童"
+        ],
+        [
+          "明",
+          "名",
+          "命"
+        ]
+      ]
+    },
+    {
+      "id": "kokugo-kanji-t87-kanbyou",
+      "subject": "kokugo",
+      "category": "kanji",
+      "unit": "漢字語句テスト No.87（漢4-10）",
+      "group": "看",
+      "tags": [
+        "漢字書き取り",
+        "表記注意",
+        "漢字語句テスト87",
+        "漢4-10"
+      ],
+      "error_type": "writing",
+      "priority": 1,
+      "question": "つきっきりで【カンビョウ】する。\n（意味：病気の人のそばについて、せわをすること）",
+      "answer": "看病",
+      "reading": "かんびょう",
+      "meaning": "病気の人のそばで見守り、世話をすること。",
+      "trap_note": "『看』＋『病』。「看」は「手」の下に「目」（手をかざしてよく見るイメージ）。",
+      "check_mode": "write",
+      "flagged": true,
+      "char_readings": [
+        "かん",
+        "びょう"
+      ],
+      "char_traps": [
+        [
+          "感",
+          "観",
+          "間"
+        ],
+        [
+          "秒",
+          "描",
+          "評"
+        ]
+      ]
+    },
+    {
+      "id": "kokugo-kanji-t87-shigo",
+      "subject": "kokugo",
+      "category": "kanji",
+      "unit": "漢字語句テスト No.87（漢4-10）",
+      "group": "私",
+      "tags": [
+        "漢字書き取り",
+        "表記注意",
+        "漢字語句テスト87",
+        "漢4-10"
+      ],
+      "error_type": "writing",
+      "priority": 1,
+      "question": "演奏中は【シゴ】をつつしむ。\n（意味：授業や会の最中に、こっそり個人的なおしゃべりをすること）",
+      "answer": "私語",
+      "reading": "しご",
+      "meaning": "静かにすべき場で、こっそり個人的なおしゃべりをすること。",
+      "trap_note": "『私』＋『語』。「のぎへん（禾）」＋「ム」。個人・自分だけを表す「私」。",
+      "check_mode": "write",
+      "flagged": true,
+      "char_readings": [
+        "し",
+        "ご"
+      ],
+      "char_traps": [
+        [
+          "死",
+          "市",
+          "思"
+        ],
+        [
+          "後",
+          "誤",
+          "期"
+        ]
+      ]
+    },
+    {
+      "id": "kokugo-kanji-t87-shinpi",
+      "subject": "kokugo",
+      "category": "kanji",
+      "unit": "漢字語句テスト No.87（漢4-10）",
+      "group": "秘",
+      "tags": [
+        "漢字書き取り",
+        "表記注意",
+        "漢字語句テスト87",
+        "漢4-10"
+      ],
+      "error_type": "writing",
+      "priority": 1,
+      "question": "【シンピ】的な美しさに心をうばわれた。\n（意味：人間の知恵でははかり知れない、ふしぎなようす）",
+      "answer": "神秘",
+      "reading": "しんぴ",
+      "meaning": "人の知恵では説明できないほど不思議で奥深いこと。",
+      "trap_note": "『神』＋『秘』。「秘」は「のぎへん（禾）」＋「必」。しめすへん（礻）と間違えない！",
+      "check_mode": "write",
+      "flagged": true,
+      "char_readings": [
+        "しん",
+        "ぴ"
+      ],
+      "char_traps": [
+        [
+          "新",
+          "真",
+          "心"
+        ],
+        [
+          "比",
+          "非",
+          "否"
+        ]
+      ]
+    },
+    {
+      "id": "kokugo-kanji-t87-boketsu",
+      "subject": "kokugo",
+      "category": "kanji",
+      "unit": "漢字語句テスト No.87（漢4-10）",
+      "group": "穴",
+      "tags": [
+        "漢字書き取り",
+        "表記注意",
+        "漢字語句テスト87",
+        "漢4-10"
+      ],
+      "error_type": "writing",
+      "priority": 1,
+      "question": "うそを重ねて、自ら【ボケツ】を掘る。\n（意味：墓をつくるための穴／転じて、自分の失敗をまねく原因）",
+      "answer": "墓穴",
+      "reading": "ぼけつ",
+      "meaning": "お墓の穴。また、自分の行動で自分が困る原因をつくること。",
+      "trap_note": "『墓』＋『穴』。「墓」の下は「土」（「日」の暮・力の募と区別）＋うかんむりの「穴」。",
+      "check_mode": "write",
+      "flagged": true,
+      "char_readings": [
+        "ぼ",
+        "けつ"
+      ],
+      "char_traps": [
+        [
+          "募",
+          "暮",
+          "母"
+        ],
+        [
+          "決",
+          "結",
+          "欠"
+        ]
+      ]
+    },
+    {
+      "id": "kokugo-yoji-gyuinbashoku",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "四字熟語（語句の知識2）",
+      "tags": [
+        "四字熟語",
+        "表記注意",
+        "漢字語句テスト71",
+        "人物1"
+      ],
+      "priority": 3,
+      "question": "いとこの【　　】ぶりには、いつもおどろかされる。\n（意味：大いに飲んだり、たくさん食べたりすること）",
+      "answer": "牛飲馬食",
+      "reading": "ぎゅういんばしょく",
+      "meaning": "牛が水を飲むように大量に飲み、馬がえさを食べるようにたくさん食べること。",
+      "trap_note": "『牛・飲・馬・食』。「飲」の食へん＋欠を丁寧に書く！",
+      "check_mode": "write",
+      "flagged": true,
+      "choice_traps": [
+        "弱肉強食",
+        "七転八倒"
+      ]
+    },
+    {
+      "id": "kokugo-yoji-jakunikukyoushoku",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "四字熟語（語句の知識2）",
+      "tags": [
+        "四字熟語",
+        "表記注意",
+        "社会2"
+      ],
+      "priority": 2,
+      "question": "サバンナの自然界は【　　】の世界だと言われる。\n（意味：強いものが弱いものの命をうばって栄えること）",
+      "answer": "弱肉強食",
+      "reading": "じゃくにくきょうしょく",
+      "meaning": "弱いものが強いもののえじきになり、強いものだけが栄えること。",
+      "trap_note": "『弱・肉・強・食』。強と弱の順番に注意（弱肉 → 強食）。",
+      "check_mode": "write",
+      "flagged": true,
+      "choice_traps": [
+        "牛飲馬食",
+        "理非曲直"
+      ]
+    },
+    {
+      "id": "kokugo-yoji-yumeimujitsu",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "四字熟語（語句の知識2）",
+      "tags": [
+        "四字熟語",
+        "表記注意",
+        "社会2"
+      ],
+      "priority": 2,
+      "question": "昔は強豪だったが、今の部活動は【　　】になってしまった。\n（意味：名前ばかり立派で、中身や実力がともなわないこと）",
+      "answer": "有名無実",
+      "reading": "ゆうめいむじつ",
+      "meaning": "名前ばかり知られていて、実際の中身がないこと。",
+      "trap_note": "『有・名・無・実』。「名」があるのに「実（中身）」が無い、の対比！",
+      "check_mode": "write",
+      "flagged": true,
+      "choice_traps": [
+        "朝令暮改",
+        "広大無辺"
+      ]
+    },
+    {
+      "id": "kokugo-yoji-rihikyokuchoku",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "四字熟語（語句の知識2）",
+      "tags": [
+        "四字熟語",
+        "表記注意",
+        "社会2"
+      ],
+      "priority": 2,
+      "question": "【　　】もわかっていないのに、人のことを注意するのはよくない。\n（意味：正しいことと、まちがっていることの区別）",
+      "answer": "理非曲直",
+      "reading": "りひきょくちょく",
+      "meaning": "道理にかなった正しいこと（理・直）と、まちがったこと（非・曲）。",
+      "trap_note": "『理・非・曲・直』。「理⇔非」「曲⇔直」の反対ことばペアで覚える！",
+      "check_mode": "write",
+      "flagged": true,
+      "choice_traps": [
+        "弱肉強食",
+        "千差万別"
+      ]
+    },
+    {
+      "id": "kokugo-yoji-choureibokai",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "四字熟語（語句の知識2）",
+      "tags": [
+        "四字熟語",
+        "表記注意",
+        "社会2"
+      ],
+      "priority": 1,
+      "question": "ルールが【　　】のようにすぐ変わるので、みんな困っている。\n（意味：規則や命令が出されてもすぐ変わって、あてにならないこと）",
+      "answer": "朝令暮改",
+      "reading": "ちょうれいぼかい",
+      "meaning": "朝に出した命令を夕暮れには改めるように、方針がころころ変わること。",
+      "trap_note": "『朝・令・暮・改』。「暮（くれ・夕方）」の下は「日」（「土」の墓と区別）！",
+      "check_mode": "write",
+      "flagged": true,
+      "choice_traps": [
+        "有名無実",
+        "千変万化"
+      ]
+    },
+    {
+      "id": "kokugo-yoji-tekizaitekisho",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "四字熟語（語句の知識2）",
+      "tags": [
+        "四字熟語",
+        "表記注意",
+        "社会2"
+      ],
+      "priority": 1,
+      "question": "本好きの人が図書委員になるなど、【　　】の係決めができた。\n（意味：人の才能や能力にふさわしい役目・仕事につけること）",
+      "answer": "適材適所",
+      "reading": "てきざいてきしょ",
+      "meaning": "その人の才能や長所にぴったり合う仕事や役割につけること。",
+      "trap_note": "『適・材・適・所』。「適」を2回使う。「財」ではなく「材（人材の材）」！",
+      "check_mode": "write",
+      "flagged": true,
+      "choice_traps": [
+        "十人十色",
+        "有名無実"
+      ]
+    },
+    {
+      "id": "kokugo-yoji-nisokusanmon",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "四字熟語（語句の知識2）",
+      "tags": [
+        "四字熟語",
+        "表記注意",
+        "数字4"
+      ],
+      "priority": 1,
+      "question": "苦労して集めたカードが、【　　】で売られていてショックだった。\n（意味：非常に安いねだん、また価値がないこと）",
+      "answer": "二束三文",
+      "reading": "にそくさんもん",
+      "meaning": "わらじ二束でたった三文のように、とても安くて価値が低いこと。",
+      "trap_note": "『二・束・三・文』。「束（たば）」＋「文（昔のお金の単位）」。",
+      "check_mode": "write",
+      "flagged": true,
+      "choice_traps": [
+        "三寒四温",
+        "九死一生"
+      ]
+    },
+    {
+      "id": "kokugo-yoji-sankanshion",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "四字熟語（語句の知識2）",
+      "tags": [
+        "四字熟語",
+        "表記注意",
+        "数字4"
+      ],
+      "priority": 1,
+      "question": "春が近づき、【　　】の気候になってきた。\n（意味：寒い日が3日ほど続き、次に暖かい日が4日ほど続く春の気候）",
+      "answer": "三寒四温",
+      "reading": "さんかんしおん",
+      "meaning": "寒い日と暖かい日が交互にくり返されながら春に向かう気候。",
+      "trap_note": "『三・寒・四・温』。数字は「三→四」、「寒→温」の順！",
+      "check_mode": "write",
+      "flagged": true,
+      "choice_traps": [
+        "二束三文",
+        "花鳥風月"
+      ]
+    },
+    {
+      "id": "kokugo-yoji-shichitenbattou",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "四字熟語（語句の知識2）",
+      "tags": [
+        "四字熟語",
+        "表記注意",
+        "数字4"
+      ],
+      "priority": 1,
+      "question": "きびしい練習に【　　】しながらも、最後までやりぬいた。\n（意味：転げ回ってひどく苦しむようす）",
+      "answer": "七転八倒",
+      "reading": "しちてんばっとう",
+      "meaning": "七回転んで八回倒れるほど、激しく苦しみもだえるようす。",
+      "trap_note": "『七・転・八・倒』。読みは「はっとう」ではなく『ばっとう』（濁点あり）！",
+      "check_mode": "write",
+      "flagged": true,
+      "choice_traps": [
+        "九死一生",
+        "千変万化"
+      ]
+    },
+    {
+      "id": "kokugo-yoji-kyushiisshou",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "四字熟語（語句の知識2）",
+      "tags": [
+        "四字熟語",
+        "表記注意",
+        "数字4"
+      ],
+      "priority": 1,
+      "question": "船がしずみかけたが、救助が来て【　　】を得た。\n（意味：命がほとんど助かりそうもないところを、かろうじて助かること）",
+      "answer": "九死一生",
+      "reading": "きゅうしいっしょう",
+      "meaning": "十のうち九まで死ぬような大ピンチから、わずかに助かること。",
+      "trap_note": "『九・死・一・生』。「九」と「一」、「死」と「生」の対比。",
+      "check_mode": "write",
+      "flagged": true,
+      "choice_traps": [
+        "七転八倒",
+        "百発百中"
+      ]
+    },
+    {
+      "id": "kokugo-yoji-junintoiro",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "四字熟語（語句の知識2）",
+      "tags": [
+        "四字熟語",
+        "表記注意",
+        "数字5"
+      ],
+      "priority": 1,
+      "question": "好きな食べ物も考え方もみんなちがう、【　　】だ。\n（意味：人の考え方や好みはそれぞれみんなちがうということ）",
+      "answer": "十人十色",
+      "reading": "じゅうにんといろ",
+      "meaning": "十人いれば十通りの色があるように、人それぞれ個性や好みがちがうこと。",
+      "trap_note": "『十・人・十・色』。読みは「じゅうにんじゅうしょく」ではなく『じゅうにんといろ』！",
+      "check_mode": "write",
+      "flagged": true,
+      "choice_traps": [
+        "千差万別",
+        "適材適所"
+      ]
+    },
+    {
+      "id": "kokugo-yoji-hyappatsuhyakuchu",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "四字熟語（語句の知識2）",
+      "tags": [
+        "四字熟語",
+        "表記注意",
+        "数字5"
+      ],
+      "priority": 1,
+      "question": "練習のおかげで、シュートは【　　】になった。\n（意味：矢やたまが必ず命中すること／計画や予想がすべて当たること）",
+      "answer": "百発百中",
+      "reading": "ひゃっぱつひゃくちゅう",
+      "meaning": "百回うって百回すべて命中すること。予想や計画がことごとく当たること。",
+      "trap_note": "『百・発・百・中』。「発（はつ）」と「中（ちゅう・あたる）」を正確に書く！",
+      "check_mode": "write",
+      "flagged": true,
+      "choice_traps": [
+        "九死一生",
+        "千変万化"
+      ]
+    },
+    {
+      "id": "kokugo-yoji-sensabanbetsu",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "四字熟語（語句の知識2）",
+      "tags": [
+        "四字熟語",
+        "表記注意",
+        "数字5"
+      ],
+      "priority": 1,
+      "question": "人によって得意な科目は【　　】だ。\n（意味：たくさんの種類があって、それぞれがみんなちがっていること）",
+      "answer": "千差万別",
+      "reading": "せんさばんべつ",
+      "meaning": "いろいろと種類が多く、一つひとつすべて違いがあること。",
+      "trap_note": "『千・差・万・別』。「千変万化」（変化する）と混同注意！「差」と「別」＝ちがい。",
+      "check_mode": "write",
+      "flagged": true,
+      "choice_traps": [
+        "千変万化",
+        "十人十色"
+      ]
+    },
+    {
+      "id": "kokugo-yoji-senpenbanka",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "四字熟語（語句の知識2）",
+      "tags": [
+        "四字熟語",
+        "表記注意",
+        "数字5"
+      ],
+      "priority": 1,
+      "question": "山の天気は【　　】するので、雨具を持って行こう。\n（意味：ものごとがさまざまに次々と変化すること）",
+      "answer": "千変万化",
+      "reading": "せんぺんばんか",
+      "meaning": "ものごとが次から次へと限りなくさまざまに変化すること。",
+      "trap_note": "『千・変・万・化』。読みは「せんへん」ではなく『せんぺんばんか』！「千差万別」と区別。",
+      "check_mode": "write",
+      "flagged": true,
+      "choice_traps": [
+        "千差万別",
+        "朝令暮改"
+      ]
+    },
+    {
+      "id": "kokugo-yoji-kachoufugetsu",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "四字熟語（語句の知識2）",
+      "tags": [
+        "四字熟語",
+        "表記注意",
+        "自然"
+      ],
+      "priority": 1,
+      "question": "四季折々の【　　】をうたった和歌を学んだ。\n（意味：自然の美しい景色、またそれを愛する風流な心）",
+      "answer": "花鳥風月",
+      "reading": "かちょうふうげつ",
+      "meaning": "花・鳥・風・月のような、自然界の美しい景色や風情。",
+      "trap_note": "『花・鳥・風・月』。順番に注意（花→鳥→風→月）。",
+      "check_mode": "write",
+      "flagged": true,
+      "choice_traps": [
+        "山紫水明",
+        "森羅万象"
+      ]
+    },
+    {
+      "id": "kokugo-yoji-koudaimuhen",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "四字熟語（語句の知識2）",
+      "tags": [
+        "四字熟語",
+        "表記注意",
+        "自然"
+      ],
+      "priority": 1,
+      "question": "地平線まで広がる【　　】な大地に感動した。\n（意味：広さや大きさなどがかぎりないこと、果てしないようす）",
+      "answer": "広大無辺",
+      "reading": "こうだいむへん",
+      "meaning": "果てがないほど非常に広大なこと。",
+      "trap_note": "『広・大・無・辺』。「辺」はしんにょう＋刀（かぎり・はての意味）。",
+      "check_mode": "write",
+      "flagged": true,
+      "choice_traps": [
+        "有名無実",
+        "森羅万象"
+      ]
+    },
+    {
+      "id": "kokugo-yoji-sanshisuimei",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "四字熟語（語句の知識2）",
+      "tags": [
+        "四字熟語",
+        "表記注意",
+        "自然"
+      ],
+      "priority": 1,
+      "question": "遠くに山、下に清らかな川が見える【　　】な場所だ。\n（意味：山や川の景色がたいへん美しいこと）",
+      "answer": "山紫水明",
+      "reading": "さんしすいめい",
+      "meaning": "日が当たって山が紫に見え、川の水が澄んで美しい景色。",
+      "trap_note": "『山・紫・水・明』。「紫（むらさき）」は「此（止＋ヒ）」の下に「糸」！",
+      "check_mode": "write",
+      "flagged": true,
+      "choice_traps": [
+        "花鳥風月",
+        "広大無辺"
+      ]
+    },
+    {
+      "id": "kokugo-yoji-shinrabanshou",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "四字熟語（語句の知識2）",
+      "tags": [
+        "四字熟語",
+        "表記注意",
+        "自然"
+      ],
+      "priority": 1,
+      "question": "この世の【　　】のしくみを解き明かすのはむずかしい。\n（意味：この宇宙の、ありとあらゆるすべてのものごと）",
+      "answer": "森羅万象",
+      "reading": "しんらばんしょう",
+      "meaning": "宇宙に存在するありとあらゆる事物・現象すべて。",
+      "trap_note": "『森・羅・万・象』。「羅」は「罒（あみがしら）」の下に「維（糸＋隹）」！",
+      "check_mode": "write",
+      "flagged": true,
+      "choice_traps": [
+        "花鳥風月",
+        "千差万別"
+      ]
     }
   ]
 }
