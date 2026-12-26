@@ -118,18 +118,30 @@
     .row + .row { margin-top: 8px; }
     .subject-tabs {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-      gap: 8px;
+      grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+      gap: 6px;
       margin-bottom: 10px;
     }
     .subject-tabs button {
-      padding: 9px 12px;
-      font-size: 0.94rem;
+      padding: 7px 4px;
+      font-size: 0.86rem;
       font-weight: 700;
+      line-height: 1.25;
       border-radius: 12px;
       border: 1.5px solid #cbd5e1;
       background: #f8fafc;
       color: #374151;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      min-width: 0;
+    }
+    .subject-tabs .tab-sub {
+      font-size: 0.74rem;
+      font-weight: 600;
+      opacity: 0.85;
     }
     .subject-tabs button.active {
       background: var(--accent);
@@ -258,6 +270,18 @@
     .badge-rika { background: #dcfce7; color: #166534; }
     .badge-sansu { background: #dbeafe; color: #1e40af; }
     .badge-group { background: #e0e7ff; color: #3730a3; }
+    .badge-dynamic { background: #e0e7ff; color: #3730a3; }
+    .badge-prereq { background: #fef3c7; color: #92400e; }
+    .prereq-notice {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
     .badge-reverse { background: #f3e8ff; color: #6b21a8; border: 1px solid #d8b4fe; }
     .badge-due { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; }
     .badge-status-ok { background: var(--ok-bg); color: var(--ok-text); }
@@ -806,6 +830,8 @@
     }
     if (
       q.subject === "shakai" ||
+      q.subject === "rika" ||
+      q.subject === "sansu" ||
       String(q.answer || "").length >= 4 ||
       String(q.question || "").length >= 45
     ) {
@@ -935,9 +961,11 @@
   let sessionIds = [];
   let sessionIdx = 0;
   let sessionResults = []; // { id, status }
+  let insertedPrereqIds = new Set();
 
   // Per-card interactive state (student)
   let cardStateKey = "";
+  let resolvedQuestion = null;
   let cardShownAt = 0;
   let charPos = 0;
   let filledChars = [];
@@ -949,6 +977,7 @@
   let cardRecorded = false;
   let cardOutcome = null; // { status, elapsedMs, wrongCount }
   let cardFeedback = "";
+  let cardInsertedPrereqs = [];
 
   // Per-card interactive state (parent)
   let parentNgOpen = false;
@@ -1449,6 +1478,243 @@
     return !r || r.last_status !== "ok" || isDueForReview(q);
   }
 
+  function isNeededPrereq(qid) {
+    return allQuestions.some((other) => {
+      if (!Array.isArray(other.prereq_ids) || !other.prereq_ids.includes(qid)) return false;
+      const rOther = getRecord(other.id);
+      return Boolean(rOther && (rOther.last_status === "ng" || rOther.last_status === "mid"));
+    });
+  }
+
+  function gcd(a, b) {
+    let x = Math.abs(Math.round(a));
+    let y = Math.abs(Math.round(b));
+    while (y !== 0) {
+      const t = x % y;
+      x = y;
+      y = t;
+    }
+    return x || 1;
+  }
+
+  function randInt(min, max) {
+    return min + Math.floor(Math.random() * (max - min + 1));
+  }
+
+  function pickOne(arr) {
+    return arr[Math.floor(Math.random() * arr.length)];
+  }
+
+  function makeUniqueTraps(answer, candidates, fallbackFn) {
+    const out = [];
+    const seen = new Set([String(answer)]);
+    for (const c of candidates) {
+      const s = String(c);
+      if (s && s !== "NaN" && !s.includes("undefined") && !seen.has(s)) {
+        seen.add(s);
+        out.push(s);
+      }
+      if (out.length >= 3) return out;
+    }
+    let guard = 0;
+    while (out.length < 3 && guard < 40) {
+      guard++;
+      const f = String(fallbackFn(guard));
+      if (f && f !== "NaN" && !f.includes("undefined") && !seen.has(f)) {
+        seen.add(f);
+        out.push(f);
+      }
+    }
+    return out;
+  }
+
+  function resolveDynamicQuestion(q) {
+    if (!q || !q.dynamic || !q.dynamic.type || isParentMode()) return q;
+    const t = q.dynamic.type;
+
+    if (t === "ratio_speed_time") {
+      const [a, b] = pickOne([[2, 3], [2, 5], [3, 4], [3, 5], [4, 5], [3, 7], [4, 7], [5, 6], [5, 7]]);
+      const ans = `${b}：${a}`;
+      const traps = makeUniqueTraps(
+        ans,
+        [`${a}：${b}`, `${b * b}：${a * a}`, `${a + 1}：${b}`, `${b}：${a + 1}`],
+        (i) => `${b + i}：${a}`
+      );
+      return {
+        ...q,
+        question: `同じ道のりを進むとき、AとBの速さの比が ${a}：${b} なら、かかる時間の比（A：B）は？`,
+        answer: ans,
+        choice_traps: traps,
+        meaning: `速さが速いほど時間は短くなるため、速さの比 ${a}：${b} の逆比 ${b}：${a} になる。`,
+        trap_note: `同じ道のりでは「速さの比の逆比＝時間の比」！ ${a}：${b} をそのまま選ばない。`,
+        _isDynamic: true
+      };
+    }
+
+    if (t === "ratio_compound") {
+      let a = randInt(2, 6);
+      let b = randInt(2, 6);
+      let c = randInt(2, 6);
+      let d = randInt(2, 6);
+      let guard = 0;
+      while ((a === b || c === d || b === c) && guard < 30) {
+        guard++;
+        a = randInt(2, 6);
+        b = randInt(2, 6);
+        c = randInt(2, 6);
+        d = randInt(2, 6);
+      }
+      const xRaw = a * c;
+      const yRaw = b * d;
+      const g = gcd(xRaw, yRaw);
+      const x = xRaw / g;
+      const y = yRaw / g;
+      const ans = `${x}：${y}`;
+      const traps = makeUniqueTraps(
+        ans,
+        [`${y}：${x}`, `${a + c}：${b + d}`, `${a}：${d}`, `${x + 1}：${y}`],
+        (i) => `${x + i}：${y}`
+      );
+      return {
+        ...q,
+        question: `A：B＝${a}：${b}、B：C＝${c}：${d} のとき、A：C を最も簡単な整数の比で表すと？`,
+        answer: ans,
+        choice_traps: traps,
+        meaning: `Bを最小公倍数にそろえて連比にすると A：C＝(${a}×${c})：(${b}×${d})＝${xRaw}：${yRaw}＝${ans}。`,
+        trap_note: `Bをそろえてから計算する（または分数 ${a}/${b} × ${c}/${d} を約分しても一発！）。`,
+        _isDynamic: true
+      };
+    }
+
+    if (t === "ratio_scale_area") {
+      const [a, b] = pickOne([[1, 2], [1, 3], [2, 3], [2, 5], [3, 4], [3, 5], [4, 5]]);
+      const ans = `${a * a}：${b * b}`;
+      const traps = makeUniqueTraps(
+        ans,
+        [`${a}：${b}`, `${a * 2}：${b * 2}`, `${a * a * a}：${b * b * b}`, `${a * a + 1}：${b * b}`],
+        (i) => `${a * a + i}：${b * b}`
+      );
+      return {
+        ...q,
+        question: `相似な2つの図形の辺の長さの比が ${a}：${b} のとき、面積の比は？`,
+        answer: ans,
+        choice_traps: traps,
+        meaning: `面積は「たて×よこ」の2回かけ算なので、(${a}×${a})：(${b}×${b})＝${ans}。`,
+        trap_note: `「2倍」ではなく「2回かける（2乗）」！相似比 ${a}：${b} → 面積比 ${ans}。`,
+        _isDynamic: true
+      };
+    }
+
+    if (t === "ratio_scale_volume") {
+      const [a, b] = pickOne([[1, 2], [1, 3], [2, 3], [2, 5], [3, 4]]);
+      const ans = `${a * a * a}：${b * b * b}`;
+      const traps = makeUniqueTraps(
+        ans,
+        [`${a * a}：${b * b}`, `${a}：${b}`, `${a * 3}：${b * 3}`, `${a * a * a + 1}：${b * b * b}`],
+        (i) => `${a * a * a + i}：${b * b * b}`
+      );
+      return {
+        ...q,
+        question: `相似な2つの立体の辺の長さの比が ${a}：${b} のとき、体積の比は？`,
+        answer: ans,
+        choice_traps: traps,
+        meaning: `体積は「たて×よこ×高さ」の3回かけ算なので、(${a}×${a}×${a})：(${b}×${b}×${b})＝${ans}。`,
+        trap_note: `面積比（2乗）と混同しない！体積比は「3回かける（3乗）」＝ ${ans}。`,
+        _isDynamic: true
+      };
+    }
+
+    if (t === "ratio_part_alloc") {
+      const [a, b] = pickOne([[2, 3], [3, 4], [3, 5], [4, 5], [2, 5], [5, 7]]);
+      const k = randInt(3, 12);
+      const total = (a + b) * k;
+      const ansNum = a * k;
+      const ans = `${ansNum}個`;
+      const traps = makeUniqueTraps(
+        ans,
+        [`${b * k}個`, `${Math.round(total / 2)}個`, `${(a + 1) * k}個`, `${Math.max(1, ansNum - k)}個`],
+        (i) => `${ansNum + i * 2}個`
+      );
+      return {
+        ...q,
+        question: `合計 ${total} 個のあめを、兄と弟で ${a}：${b} に分けると、兄は何個になるか？`,
+        answer: ans,
+        choice_traps: traps,
+        meaning: `全体を ${a}＋${b}＝${a + b} 個に分けた1つ分が ${total}÷${a + b}＝${k} 個。兄は ${k}×${a}＝${ansNum} 個。`,
+        trap_note: `合計 ${total} を「兄の比 ${a}」で割らない！まず和 ${a + b} で割って1つ分を出す。`,
+        _isDynamic: true
+      };
+    }
+
+    if (t === "ratio_discount") {
+      const base = pickOne([400, 500, 600, 800, 1000, 1200, 1500, 2000, 2500]);
+      const d = randInt(1, 4);
+      const ansNum = (base * (10 - d)) / 10;
+      const ans = `${ansNum}円`;
+      const traps = makeUniqueTraps(
+        ans,
+        [`${(base * d) / 10}円`, `${(base * (10 + d)) / 10}円`, `${Math.max(50, base - d * 100)}円`],
+        (i) => `${ansNum + i * 50}円`
+      );
+      return {
+        ...q,
+        question: `定価 ${base} 円の品物を ${d} 割引きで買うと、代金はいくらになるか？`,
+        answer: ans,
+        choice_traps: traps,
+        meaning: `${d}割引き＝もとの（1−0.${d}）＝0.${10 - d}倍。${base}×0.${10 - d}＝${ansNum}円。`,
+        trap_note: `値引き額（${(base * d) / 10}円）をそのまま答えない！「払うのは残りの ${10 - d} 割」で一発！`,
+        _isDynamic: true
+      };
+    }
+
+    if (t === "ratio_concentration") {
+      const pct = pickOne([5, 10, 15, 20, 25]);
+      const total = pickOne([100, 200, 300, 400]);
+      const salt = (total * pct) / 100;
+      const water = total - salt;
+      const wrongPct = Math.round((salt / water) * 1000) / 10;
+      const ans = `${pct}％`;
+      const traps = makeUniqueTraps(
+        ans,
+        [`${wrongPct}％`, `${Math.max(1, pct - 5)}％`, `${pct + 5}％`],
+        (i) => `${pct + i * 2}％`
+      );
+      return {
+        ...q,
+        question: `水 ${water}g に食塩 ${salt}g をとかした食塩水のこさは何％か？`,
+        answer: ans,
+        choice_traps: traps,
+        meaning: `水溶液全体は ${water}＋${salt}＝${total}g。${salt}÷${total}×100＝${pct}％。`,
+        trap_note: `分母は「水 ${water}g」ではなく「食塩水全体 ${total}g」！ ${wrongPct}％ のワナに注意。`,
+        _isDynamic: true
+      };
+    }
+
+    if (t === "ratio_work_time") {
+      const [tA, tB] = pickOne([[2, 3], [3, 4], [4, 6], [6, 9], [6, 10], [8, 12], [10, 15], [12, 18]]);
+      const g = gcd(tA, tB);
+      const rA = tB / g;
+      const rB = tA / g;
+      const ans = `${rA}：${rB}`;
+      const traps = makeUniqueTraps(
+        ans,
+        [`${rB}：${rA}`, `${rA + 1}：${rB}`, `${tA}：${tB + 1}`],
+        (i) => `${rA + i}：${rB}`
+      );
+      return {
+        ...q,
+        question: `ある仕事を終わらせるのに、Aは ${tA} 日、Bは ${tB} 日かかります。1日あたりの仕事量の比（A：B）を最も簡単な整数で表すと？`,
+        answer: ans,
+        choice_traps: traps,
+        meaning: `少ない日数で終わるほど1日の仕事量は大きいので、日数の比 ${tA}：${tB}（＝${rB}：${rA}）の逆比 ${ans} になる。`,
+        trap_note: `日数の比と仕事量の比は「逆比」！約分して最も簡単な整数比にする。`,
+        _isDynamic: true
+      };
+    }
+
+    return q;
+  }
+
   function calcWeakness(q) {
     const r = getRecord(q.id);
     const p = getParentRecord(q.id);
@@ -1458,9 +1724,10 @@
     const bFlag = isFlagged(q) && !isCleared ? 2 : 0;
     const bParentNg = p && p.last_status === "ng" ? 5 : 0;
     const bParentGrad = p && p.last_status === "ok" && r && (r.streak_ok || 0) >= 2 ? -3 : 0;
+    const bPrereq = isNeededPrereq(q.id) ? 2.5 : 0;
 
     if (!r) {
-      return (q.check_mode === "write" ? 1 : 0) + bFlag + bParentNg + bPriority;
+      return (q.check_mode === "write" ? 1 : 0) + bFlag + bParentNg + bPriority + bPrereq;
     }
     const bNg = r.last_status === "ng" ? 4 : 0;
     const bWrite = q.check_mode === "write" && !isCleared ? 1 : 0;
@@ -1481,7 +1748,8 @@
       bDecay +
       bDue +
       bParentNg +
-      bParentGrad
+      bParentGrad +
+      bPrereq
     );
   }
 
@@ -1546,6 +1814,7 @@
 
   function resetCardState() {
     cardStateKey = "";
+    resolvedQuestion = null;
     cardShownAt = 0;
     charPos = 0;
     filledChars = [];
@@ -1557,23 +1826,27 @@
     cardRecorded = false;
     cardOutcome = null;
     cardFeedback = "";
+    cardInsertedPrereqs = [];
     parentNgOpen = false;
     parentSelectedReasons = new Set();
     parentMemoDraft = "";
   }
 
-  function ensureCardState(cur, view) {
+  function ensureCardState(cur) {
     const key = `${appMode}:${sessionIdx}:${cur.id}:${prefs.reverseVocab ? "rev" : "norm"}`;
     if (cardStateKey === key) return;
     resetCardState();
     cardStateKey = key;
+    resolvedQuestion = resolveDynamicQuestion(cur);
+    const activeQ = resolvedQuestion || cur;
+    const view = buildCardView(activeQ);
     cardShownAt = performance.now();
     if (view.isParts) {
       charPos = 0;
-      filledChars = new Array(cur.answer.length).fill("");
-      currentOptions = generateCharOptions(cur, 0);
+      filledChars = new Array(activeQ.answer.length).fill("");
+      currentOptions = generateCharOptions(activeQ, 0);
     } else if (!isParentMode()) {
-      currentOptions = generateChoiceOptions(cur, view);
+      currentOptions = generateChoiceOptions(activeQ, view);
     }
   }
 
@@ -1606,6 +1879,7 @@
     sessionIds = ids;
     sessionIdx = 0;
     sessionResults = [];
+    insertedPrereqIds = new Set();
     resetCardState();
     renderAll();
   }
@@ -1734,7 +2008,7 @@
       subjectFiltersEl.className = "row";
     }
     sortSelectEl.classList.toggle("hidden", simple);
-    modeRowEl.classList.toggle("hidden", parent || subjectFilter === "shakai");
+    modeRowEl.classList.toggle("hidden", parent || subjectFilter !== "kokugo");
     const baseHint = parent
       ? "保護者モード：紙に書かせて ⭕書けた / ❌ミスあり で記録できます（F=要復習マーク）"
       : "選んだ結果で自動採点・記録されます（PC：完了後に Space/Enter で次へ、F=要復習マーク）";
@@ -1763,10 +2037,10 @@
             const p = getParentRecord(q.id);
             return !p || p.last_status !== "ok";
           }).length;
-          b.textContent = remain > 0 ? `${icon} ${subLabel}（待ち${remain}）` : `${icon} ${subLabel}（合格済）`;
+          b.innerHTML = `<span>${icon} ${esc(subLabel)}</span><span class="tab-sub">${remain > 0 ? `待ち${remain}` : "合格済"}</span>`;
         } else {
           const remain = subItems.filter((q) => needsStudentReview(q)).length;
-          b.textContent = remain > 0 ? `${icon} ${subLabel}（残り${remain}）` : `${icon} ${subLabel}（クリア済）`;
+          b.innerHTML = `<span>${icon} ${esc(subLabel)}</span><span class="tab-sub">${remain > 0 ? `残り${remain}` : "クリア済"}</span>`;
         }
       } else {
         b.textContent = SUBJECT_LABELS[s] || s;
@@ -1912,6 +2186,19 @@
     cardDone = true;
     cardOutcome = { status, elapsedMs, wrongCount, gaveUp };
     sessionResults.push({ id: cur.id, status });
+
+    if (status !== "ok" && Array.isArray(cur.prereq_ids) && cur.prereq_ids.length > 0) {
+      const upcoming = new Set(sessionIds.slice(sessionIdx + 1));
+      const toInsert = cur.prereq_ids.filter(
+        (pid) => Boolean(getQuestionById(pid)) && !insertedPrereqIds.has(pid) && !upcoming.has(pid)
+      );
+      if (toInsert.length > 0) {
+        sessionIds.splice(sessionIdx + 1, 0, ...toInsert);
+        toInsert.forEach((pid) => insertedPrereqIds.add(pid));
+        cardInsertedPrereqs = toInsert;
+      }
+    }
+
     renderStats();
     renderTodayReviewBar();
     renderWeakUnits();
@@ -2052,8 +2339,9 @@
       return;
     }
 
-    const view = buildCardView(cur);
-    ensureCardState(cur, view);
+    ensureCardState(cur);
+    const activeQ = resolvedQuestion || cur;
+    const view = buildCardView(activeQ);
 
     const r = getRecord(cur.id);
     const p = getParentRecord(cur.id);
@@ -2064,11 +2352,11 @@
     const clsBadge = getClassificationBadge(cur);
 
     if (isParentMode()) {
-      renderParentCard(cur, view, r, p, st, statusBadgeClass, subjectBadgeClass, flagged, clsBadge);
+      renderParentCard(activeQ, view, r, p, st, statusBadgeClass, subjectBadgeClass, flagged, clsBadge);
       return;
     }
 
-    renderStudentCard(cur, view, r, st, statusBadgeClass, subjectBadgeClass, flagged, clsBadge);
+    renderStudentCard(activeQ, view, r, st, statusBadgeClass, subjectBadgeClass, flagged, clsBadge);
   }
 
   function renderStudentCard(cur, view, r, st, statusBadgeClass, subjectBadgeClass, flagged, clsBadge) {
@@ -2123,8 +2411,13 @@
         bannerText = `🔴 もう一回チャレンジしよう`;
       }
 
+      const prereqNoticeHtml = cardInsertedPrereqs.length > 0
+        ? `<div class="prereq-notice">🪜 まずは基本の考え方を確認しよう！（次の問題に基本ステップを追加しました）</div>`
+        : "";
+
       bodyHtml = `
         <div class="result-banner ${cardOutcome.status}">${esc(bannerText)}</div>
+        ${prereqNoticeHtml}
         <div class="ans">
           <div class="ans-head">
             <span class="word">${esc(view.answerMain)}</span>
@@ -2149,6 +2442,8 @@
             <span class="badge ${subjectBadgeClass}">${esc(SUBJECT_LABELS[cur.subject] || cur.subject)}</span>
             <span class="badge">${esc(cur.unit)}</span>
             ${cur.group ? `<span class="badge badge-group"># ${esc(cur.group)}</span>` : ""}
+            ${cur._isDynamic ? `<span class="badge badge-dynamic">🎲 数字ランダム</span>` : ""}
+            ${insertedPrereqIds.has(cur.id) ? `<span class="badge badge-prereq">🪜 基本ステップ</span>` : ""}
             ${isDueForReview(cur) ? `<span class="badge badge-due">🔁 思い出し復習</span>` : ""}
             ${view.isReverseActive ? `<span class="badge badge-reverse">🔄 逆モード（語句→意味）</span>` : ""}
           </div>
