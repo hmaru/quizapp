@@ -5280,6 +5280,750 @@
         "ちょしい",
         "あらしい"
       ]
+    },
+    {
+      "id": "kokugo-yoji-saisansaishi",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "四字熟語（語句の知識2）",
+      "check_mode": "write",
+      "flagged": true,
+      "priority": 1,
+      "tags": [
+        "四字熟語",
+        "表記注意",
+        "数字4"
+      ],
+      "question": "忘れ物をしないようにと、【　　】注意されたのに、また忘れてしまった。\n（意味：何度もくりかえすこと）",
+      "answer": "再三再四",
+      "reading": "さいさんさいし",
+      "meaning": "二度、三度、四度と何度もくりかえすこと。",
+      "trap_note": "『再・三・再・四』。数字は「三」と「四」！「再」の書き順・形も確認。",
+      "choice_traps": [
+        "四六時中",
+        "三三五五",
+        "四苦八苦"
+      ]
+    },
+    {
+      "id": "kokugo-yoji-sansangogo",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "四字熟語（語句の知識2）",
+      "check_mode": "write",
+      "flagged": true,
+      "priority": 1,
+      "tags": [
+        "四字熟語",
+        "表記注意",
+        "数字4"
+      ],
+      "question": "試合が終わり、観客が【　　】と帰り道についた。\n（意味：3人、5人とあちこちに少人数でまとまっているようす）",
+      "answer": "三三五五",
+      "reading": "さんさんごご",
+      "meaning": "3人、5人というように、あちこちに少しずつ集まったり歩いたりするようす。",
+      "trap_note": "『三・三・五・五』。3と5を2回ずつ並べる！",
+      "choice_traps": [
+        "再三再四",
+        "四角四面",
+        "千客万来"
+      ]
+    },
+    {
+      "id": "kokugo-yoji-shikakushimen",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "四字熟語（語句の知識2）",
+      "check_mode": "write",
+      "flagged": true,
+      "priority": 1,
+      "tags": [
+        "四字熟語",
+        "表記注意",
+        "数字4"
+      ],
+      "question": "彼はとても【　　】な性格なので、冗談が通じないことがある。\n（意味：きちょうめんでまじめすぎるようす。融通がきかないこと）",
+      "answer": "四角四面",
+      "reading": "しかくしめん",
+      "meaning": "非常にきちょうめんで、まじめすぎてかたくるしいようす。",
+      "trap_note": "『四・角・四・面』。四角い箱のようにカッチリ＝まじめすぎる！",
+      "choice_traps": [
+        "八方美人",
+        "四苦八苦",
+        "四六時中"
+      ]
+    },
+    {
+      "id": "kokugo-yoji-shikuhakku",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "四字熟語（語句の知識2）",
+      "check_mode": "write",
+      "flagged": true,
+      "priority": 1,
+      "tags": [
+        "四字熟語",
+        "表記注意",
+        "数字4"
+      ],
+      "question": "むずかしい算数の応用問題が解けず、【　　】している。\n（意味：あらゆる苦しみを味わうこと。とても苦労すること）",
+      "answer": "四苦八苦",
+      "reading": "しくはっく",
+      "meaning": "仏教の四つの苦しみと八つの苦しみから、非常に苦労すること。",
+      "trap_note": "『四・苦・八・苦』。「苦」を2回使う！七転八倒（ころげまわる苦しみ）と意味のニュアンスを区別。",
+      "choice_traps": [
+        "七転八倒",
+        "四六時中",
+        "九死一生"
+      ]
+    },
+    {
+      "id": "kokugo-yoji-shishagonyu",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "四字熟語（語句の知識2）",
+      "check_mode": "write",
+      "flagged": true,
+      "priority": 1,
+      "tags": [
+        "四字熟語",
+        "表記注意",
+        "数字4"
+      ],
+      "question": "小数第2位を【　　】して、およその数を求める。\n（意味：4以下を切りすて、5以上を切り上げること）",
+      "answer": "四捨五入",
+      "reading": "ししゃごにゅう",
+      "meaning": "計算で4以下をすて、5以上を上の位に1加えること。",
+      "trap_note": "『四・捨・五・入』。「捨」は手へん＋舎（吉にしない！）。",
+      "choice_traps": [
+        "三寒四温",
+        "二束三文",
+        "四通八達"
+      ]
+    },
+    {
+      "id": "kokugo-yoji-shitsuuhattatsu",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "四字熟語（語句の知識2）",
+      "check_mode": "write",
+      "flagged": true,
+      "priority": 1,
+      "tags": [
+        "四字熟語",
+        "表記注意",
+        "数字4"
+      ],
+      "question": "この都市は鉄道網が【　　】していて、どこへ行くにも便利だ。\n（意味：道や交通が四方八方に通じていること）",
+      "answer": "四通八達",
+      "reading": "しつうはったつ",
+      "meaning": "道が四方八方へよく通じていること。転じて、物事に広く通じていること。",
+      "trap_note": "『四・通・八・達』。「通」「達」どちらも しんにょう！上意下達と混同しない。",
+      "choice_traps": [
+        "上意下達",
+        "南船北馬",
+        "八方美人"
+      ]
+    },
+    {
+      "id": "kokugo-yoji-shirokujichu",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "四字熟語（語句の知識2）",
+      "check_mode": "write",
+      "flagged": true,
+      "priority": 1,
+      "tags": [
+        "四字熟語",
+        "表記注意",
+        "数字4"
+      ],
+      "question": "大会が近づいて、彼は【　　】サッカーのことばかり考えている。\n（意味：一日中、いつでも絶え間なく）",
+      "answer": "四六時中",
+      "reading": "しろくじちゅう",
+      "meaning": "昼も夜も、一日中ずっと。絶え間なく。",
+      "trap_note": "『四・六・時・中』。4×6＝24時間中ずっと、と覚えると忘れない！",
+      "choice_traps": [
+        "再三再四",
+        "十年一日",
+        "四苦八苦"
+      ]
+    },
+    {
+      "id": "kokugo-yoji-happoubijin",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "四字熟語（語句の知識2）",
+      "check_mode": "write",
+      "flagged": true,
+      "priority": 1,
+      "tags": [
+        "四字熟語",
+        "表記注意",
+        "数字4"
+      ],
+      "question": "だれにでもいい顔をする【　　】な態度では、かえって信用を失う。\n（意味：どの人からも悪く思われないようにうまくふるまう人）",
+      "answer": "八方美人",
+      "reading": "はっぽうびじん",
+      "meaning": "どの方面の人にも気に入られるよう、そつなくふるまうこと（多くは批判的な意味）。",
+      "trap_note": "『八・方・美・人』。どの方向（八方）から見ても愛想よく見せる人。",
+      "choice_traps": [
+        "四角四面",
+        "千両役者",
+        "十人十色"
+      ]
+    },
+    {
+      "id": "kokugo-yoji-jutchuhakku",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "四字熟語（語句の知識2）",
+      "check_mode": "write",
+      "flagged": true,
+      "priority": 1,
+      "tags": [
+        "四字熟語",
+        "表記注意",
+        "数字5"
+      ],
+      "question": "こんなに雲が厚いのだから、【　　】今夜は雨になるだろう。\n（意味：10のうち8〜9まで。ほとんど確実に）",
+      "answer": "十中八九",
+      "reading": "じっちゅうはっく",
+      "meaning": "10回のうち8〜9回まで。ほぼまちがいなく、たいてい。",
+      "trap_note": "『十・中・八・九』。百発百中（100%当たる）と区別して覚える！",
+      "choice_traps": [
+        "百発百中",
+        "九死一生",
+        "十人十色"
+      ]
+    },
+    {
+      "id": "kokugo-yoji-junenichijitsu",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "四字熟語（語句の知識2）",
+      "check_mode": "write",
+      "flagged": true,
+      "priority": 1,
+      "tags": [
+        "四字熟語",
+        "表記注意",
+        "数字5"
+      ],
+      "question": "祖父は【　　】のごとく、毎朝6時に起きて散歩を続けている。\n（意味：長い間、少しも変わらず同じ状態や行動が続くこと）",
+      "answer": "十年一日",
+      "reading": "じゅうねんいちじつ",
+      "meaning": "10年の長い間がまるで1日のように、ずっと変わらず同じようすであること。",
+      "trap_note": "『十・年・一・日』。「十年一昔（変化が激しい）」と意味が真逆なので要注意！",
+      "choice_traps": [
+        "十年一昔",
+        "千古不易",
+        "四六時中"
+      ]
+    },
+    {
+      "id": "kokugo-yoji-junenhitomukashi",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "四字熟語（語句の知識2）",
+      "check_mode": "write",
+      "flagged": true,
+      "priority": 1,
+      "tags": [
+        "四字熟語",
+        "表記注意",
+        "数字5"
+      ],
+      "question": "【　　】と言うように、10年前の駅前とはすっかり景色が変わった。\n（意味：10年もたてば世の中は大きく変わり、昔のことになってしまうこと）",
+      "answer": "十年一昔",
+      "reading": "じゅうねんひとむかし",
+      "meaning": "世の中の変化が速く、10年たてばもう昔のことのように感じられること。",
+      "trap_note": "『十・年・一・昔』。「十年一日（ずっと変わらない）」とセットで違いを整理！",
+      "choice_traps": [
+        "十年一日",
+        "千変万化",
+        "万物流転"
+      ]
+    },
+    {
+      "id": "kokugo-yoji-umisenyamasen",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "四字熟語（語句の知識2）",
+      "check_mode": "write",
+      "flagged": true,
+      "priority": 1,
+      "tags": [
+        "四字熟語",
+        "表記注意",
+        "数字5"
+      ],
+      "question": "あの商人は【　　】のつわものだから、うまい話には気をつけた方がいい。\n（意味：世の中の経験を積みすぎて、ずるがしこいこと）",
+      "answer": "海千山千",
+      "reading": "うみせんやません",
+      "meaning": "海に千年、山に千年住んだへびが竜になるという話から、世慣れてずる賢いこと。",
+      "trap_note": "『海・千・山・千』。海が先、山が後！",
+      "choice_traps": [
+        "千両役者",
+        "八方美人",
+        "山川草木"
+      ]
+    },
+    {
+      "id": "kokugo-yoji-senkyakubanrai",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "四字熟語（語句の知識2）",
+      "check_mode": "write",
+      "flagged": true,
+      "priority": 1,
+      "tags": [
+        "四字熟語",
+        "表記注意",
+        "数字5"
+      ],
+      "question": "新しく開店したパン屋は評判が良く、【　　】のにぎわいを見せている。\n（意味：大勢の客が次から次へとやって来て繁盛すること）",
+      "answer": "千客万来",
+      "reading": "せんきゃくばんらい",
+      "meaning": "ひっきりなしにたくさんの客が訪れ、店などが大いに繁盛するようす。",
+      "trap_note": "『千・客・万・来』。「客」はうかんむり＋各（富・官と間違えない！）。",
+      "choice_traps": [
+        "三三五五",
+        "千両役者",
+        "物見遊山"
+      ]
+    },
+    {
+      "id": "kokugo-yoji-senkofueki",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "四字熟語（語句の知識2）",
+      "check_mode": "write",
+      "flagged": true,
+      "priority": 1,
+      "tags": [
+        "四字熟語",
+        "表記注意",
+        "数字5"
+      ],
+      "question": "時代が移り変わっても、人を思いやる心の大切さは【　　】の真理だ。\n（意味：遠い昔から永遠に変わらないこと）",
+      "answer": "千古不易",
+      "reading": "せんこふえき",
+      "meaning": "大昔からいつまでも変わらないこと。「易」は「変わる」の意味。",
+      "trap_note": "『千・古・不・易』。「易」＝変わる→「不易」＝変わらない！万物流転（すべて変わる）の反対。",
+      "choice_traps": [
+        "万物流転",
+        "十年一日",
+        "千変万化"
+      ]
+    },
+    {
+      "id": "kokugo-yoji-senryouyakusha",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "四字熟語（語句の知識2）",
+      "check_mode": "write",
+      "flagged": true,
+      "priority": 1,
+      "tags": [
+        "四字熟語",
+        "表記注意",
+        "数字5"
+      ],
+      "question": "ここ一番の場面で逆転ゴールを決めるなんて、まさに【　　】だ。\n（意味：すぐれた実力と人気をもち、中心となって活躍する人）",
+      "answer": "千両役者",
+      "reading": "せんりょうやくしゃ",
+      "meaning": "江戸時代に1年で千両の給金をもらった一流の歌舞伎役者から、第一線で活躍する花形人物のこと。",
+      "trap_note": "『千・両・役・者』。「両」の字形（一＋冂＋山）を確認。",
+      "choice_traps": [
+        "海千山千",
+        "八方美人",
+        "立身出世"
+      ]
+    },
+    {
+      "id": "kokugo-yoji-banbutsuruten",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "四字熟語（語句の知識2）",
+      "check_mode": "write",
+      "flagged": true,
+      "priority": 1,
+      "tags": [
+        "四字熟語",
+        "表記注意",
+        "数字5"
+      ],
+      "question": "川の流れが絶えないように、世の中のあらゆるものは【　　】している。\n（意味：この世のすべてのものが絶えず移り変わっていくこと）",
+      "answer": "万物流転",
+      "reading": "ばんぶつるてん",
+      "meaning": "この世のすべてのものが、とどまることなく絶えず変化し続けること。",
+      "trap_note": "『万・物・流・転』。森羅万象（すべての物そのもの）や千古不易（変わらない）と区別！",
+      "choice_traps": [
+        "千古不易",
+        "森羅万象",
+        "千変万化"
+      ]
+    },
+    {
+      "id": "kokugo-yoji-jouikatatsu",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "四字熟語（語句の知識2）",
+      "check_mode": "write",
+      "flagged": true,
+      "priority": 1,
+      "tags": [
+        "四字熟語",
+        "表記注意",
+        "社会2"
+      ],
+      "question": "社長の方針が【　　】で全社員にすばやく伝えられた。\n（意味：上の者の意見や命令が下の者へよく伝わること）",
+      "answer": "上意下達",
+      "reading": "じょういかたつ",
+      "meaning": "上の立場にある人の考えや命令が、下の立場の人々へきちんと行きわたること。",
+      "trap_note": "『上・意・下・達』。「上」の「意」を「下」へ「達」する。四通八達と混同しない！",
+      "choice_traps": [
+        "四通八達",
+        "大義名分",
+        "朝令暮改"
+      ]
+    },
+    {
+      "id": "kokugo-yoji-shiyoumassetsu",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "四字熟語（語句の知識2）",
+      "check_mode": "write",
+      "flagged": true,
+      "priority": 1,
+      "tags": [
+        "四字熟語",
+        "表記注意",
+        "社会2"
+      ],
+      "question": "【　　】にとらわれず、問題のいちばん大切な中心を考えよう。\n（意味：木の枝や葉の先のように、どうでもよい細かな部分）",
+      "answer": "枝葉末節",
+      "reading": "しようまっせつ",
+      "meaning": "本質から外れた、重要でないささいな事柄。",
+      "trap_note": "『枝・葉・末・節』。「末（上が長い！未と逆にしない）」＋「節（たけかんむり）」。",
+      "choice_traps": [
+        "大同小異",
+        "理非曲直",
+        "大義名分"
+      ]
+    },
+    {
+      "id": "kokugo-yoji-taigimeibun",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "四字熟語（語句の知識2）",
+      "check_mode": "write",
+      "flagged": true,
+      "priority": 1,
+      "tags": [
+        "四字熟語",
+        "表記注意",
+        "社会2"
+      ],
+      "question": "どんなに立派な【　　】をかかげても、本当に正しい行動でなければ意味がない。\n（意味：人として守るべき正しい道すじ。行動を起こすための正当な理由）",
+      "answer": "大義名分",
+      "reading": "たいぎめいぶん",
+      "meaning": "守るべき大切な道義と立場。転じて、何かを行うときの正当な理由・よりどころ。",
+      "trap_note": "『大・義・名・分』。「義」は羊＋我。有名無実（名前だけ）と区別！",
+      "choice_traps": [
+        "有名無実",
+        "理非曲直",
+        "論功行賞"
+      ]
+    },
+    {
+      "id": "kokugo-yoji-daidoushoui",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "四字熟語（語句の知識2）",
+      "check_mode": "write",
+      "flagged": true,
+      "priority": 1,
+      "tags": [
+        "四字熟語",
+        "表記注意",
+        "社会2"
+      ],
+      "question": "二つの計画を見比べたが、細かなちがいはあっても【　　】だった。\n（意味：大筋は同じで、小さな部分だけが少しちがうこと）",
+      "answer": "大同小異",
+      "reading": "だいどうしょうい",
+      "meaning": "おおむね同じで、わずかなちがいしかないこと。",
+      "trap_note": "『大・同・小・異』。大きく「同」じ、小さく「異」なる。千差万別（まったく違う）と反対！",
+      "choice_traps": [
+        "千差万別",
+        "枝葉末節",
+        "理非曲直"
+      ]
+    },
+    {
+      "id": "kokugo-yoji-nansenhokuba",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "四字熟語（語句の知識2）",
+      "check_mode": "write",
+      "flagged": true,
+      "priority": 1,
+      "tags": [
+        "四字熟語",
+        "表記注意",
+        "社会2"
+      ],
+      "question": "父は仕事で全国をとび回り、【　　】の忙しい毎日を送っている。\n（意味：あちこち旅をして忙しく動き回ること）",
+      "answer": "南船北馬",
+      "reading": "なんせんほくば",
+      "meaning": "中国で南は船、北は馬で移動したことから、各地を絶えず旅して忙しく動き回ること。",
+      "trap_note": "『南・船・北・馬』。南＝船（川が多い）、北＝馬（平原が多い）とイメージで覚える！",
+      "choice_traps": [
+        "行雲流水",
+        "物見遊山",
+        "四通八達"
+      ]
+    },
+    {
+      "id": "kokugo-yoji-risshinshusse",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "四字熟語（語句の知識2）",
+      "check_mode": "write",
+      "flagged": true,
+      "priority": 1,
+      "tags": [
+        "四字熟語",
+        "表記注意",
+        "社会2"
+      ],
+      "question": "豊臣秀吉は足軽から天下人へと【　　】をとげた人物として知られる。\n（意味：社会的に高い地位につき、世の中に名をあげること）",
+      "answer": "立身出世",
+      "reading": "りっしんしゅっせ",
+      "meaning": "身を立て、高い地位にのぼって世に知られるようになること。",
+      "trap_note": "『立・身・出・世』。身を「立」てて「世」に「出」る。",
+      "choice_traps": [
+        "論功行賞",
+        "適材適所",
+        "千両役者"
+      ]
+    },
+    {
+      "id": "kokugo-yoji-ronkoukoushou",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "四字熟語（語句の知識2）",
+      "check_mode": "write",
+      "flagged": true,
+      "priority": 1,
+      "tags": [
+        "四字熟語",
+        "表記注意",
+        "社会2"
+      ],
+      "question": "戦いが終わったあと、武士たちの働きを調べて【　　】が行われた。\n（意味：てがらや功績の大きさを調べて、それに見合うほうびを与えること）",
+      "answer": "論功行賞",
+      "reading": "ろんこうこうしょう",
+      "meaning": "功績の大小を判定して、それに応じた賞（ほうび）を与えること。",
+      "trap_note": "『論・功・行・賞』。「功（工＋力）」と「行（行う）」の2つの『こう』を間違えない！",
+      "choice_traps": [
+        "立身出世",
+        "大義名分",
+        "適材適所"
+      ]
+    },
+    {
+      "id": "kokugo-yoji-kouunryusui",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "四字熟語（語句の知識2）",
+      "check_mode": "write",
+      "flagged": true,
+      "priority": 1,
+      "tags": [
+        "四字熟語",
+        "表記注意",
+        "自然"
+      ],
+      "question": "細かいことにこだわらず、【　　】のように自然体で生きていきたい。\n（意味：空を行く雲や流れる水のように、何にもとらわれず自然にまかせること）",
+      "answer": "行雲流水",
+      "reading": "こううんりゅうすい",
+      "meaning": "空をただよう雲や川を流れる水のように、執着せず自然の成り行きにまかせること。",
+      "trap_note": "『行・雲・流・水』。「落花流水」と『流水』が共通なので前半（行雲／落花）で区別！",
+      "choice_traps": [
+        "落花流水",
+        "花鳥風月",
+        "万物流転"
+      ]
+    },
+    {
+      "id": "kokugo-yoji-sansensoumoku",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "四字熟語（語句の知識2）",
+      "check_mode": "write",
+      "flagged": true,
+      "priority": 1,
+      "tags": [
+        "四字熟語",
+        "表記注意",
+        "自然"
+      ],
+      "question": "春になると、野山の【　　】がいっせいに芽ぶいて生き生きしてくる。\n（意味：山や川、草や木など、自然のすべてのもの）",
+      "answer": "山川草木",
+      "reading": "さんせんそうもく",
+      "meaning": "山・川・草・木。自然界の景色や自然のすべてのもの。",
+      "trap_note": "『山・川・草・木』。「山紫水明（景色が美しい）」「草根木皮（薬草）」と混同しない！",
+      "choice_traps": [
+        "山紫水明",
+        "草根木皮",
+        "花鳥風月"
+      ]
+    },
+    {
+      "id": "kokugo-yoji-shunkashutou",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "四字熟語（語句の知識2）",
+      "check_mode": "write",
+      "flagged": true,
+      "priority": 1,
+      "tags": [
+        "四字熟語",
+        "表記注意",
+        "自然"
+      ],
+      "question": "日本には【　　】それぞれの季節ごとの行事や食べ物の楽しみがある。\n（意味：春・夏・秋・冬の四季。一年中）",
+      "answer": "春夏秋冬",
+      "reading": "しゅんかしゅうとう",
+      "meaning": "春・夏・秋・冬の四つの季節。また、一年中。",
+      "trap_note": "『春・夏・秋・冬』。読みは音読みで「しゅん・か・しゅう・とう」！",
+      "choice_traps": [
+        "花鳥風月",
+        "三寒四温",
+        "四六時中"
+      ]
+    },
+    {
+      "id": "kokugo-yoji-soukonmokuhi",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "四字熟語（語句の知識2）",
+      "check_mode": "write",
+      "flagged": true,
+      "priority": 1,
+      "tags": [
+        "四字熟語",
+        "表記注意",
+        "自然"
+      ],
+      "question": "昔の人は、病気になると【　　】をせんじて薬として飲んでいた。\n（意味：草の根や木の皮。漢方薬の材料になるもの）",
+      "answer": "草根木皮",
+      "reading": "そうこんもくひ",
+      "meaning": "草の根と木の皮。漢方薬の原料のこと。",
+      "trap_note": "『草・根・木・皮』。草の「根」＋木の「皮」＝薬の材料！山川草木と区別。",
+      "choice_traps": [
+        "山川草木",
+        "花鳥風月",
+        "森羅万象"
+      ]
+    },
+    {
+      "id": "kokugo-yoji-hakushaseishou",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "四字熟語（語句の知識2）",
+      "check_mode": "write",
+      "flagged": true,
+      "priority": 1,
+      "tags": [
+        "四字熟語",
+        "表記注意",
+        "自然"
+      ],
+      "question": "天橋立や三保の松原は、【　　】の美しい海岸として知られている。\n（意味：白い砂浜と青い松林が続く、美しい海辺の景色）",
+      "answer": "白砂青松",
+      "reading": "はくしゃせいしょう",
+      "meaning": "白い砂浜と青々とした松並木が続く、日本の美しい海岸の風景。",
+      "trap_note": "『白・砂・青・松』。「砂」と「松」の漢字を確実に！風光明媚（景色が美しい全般）と区別。",
+      "choice_traps": [
+        "風光明媚",
+        "山紫水明",
+        "花鳥風月"
+      ]
+    },
+    {
+      "id": "kokugo-yoji-fukoumeibi",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "四字熟語（語句の知識2）",
+      "check_mode": "write",
+      "flagged": true,
+      "priority": 1,
+      "tags": [
+        "四字熟語",
+        "表記注意",
+        "自然"
+      ],
+      "question": "瀬戸内海は、おだやかな海と島々が広がる【　　】な土地だ。\n（意味：自然の景色が清らかでたいへん美しいこと）",
+      "answer": "風光明媚",
+      "reading": "ふうこうめいび",
+      "meaning": "山や海などの自然の眺めが清らかで美しいようす。",
+      "trap_note": "『風・光・明・媚』。「媚」は女へん＋眉（まゆ）！山紫水明・白砂青松と意味の広がりを整理。",
+      "choice_traps": [
+        "山紫水明",
+        "白砂青松",
+        "花鳥風月"
+      ]
+    },
+    {
+      "id": "kokugo-yoji-monomiyusan",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "四字熟語（語句の知識2）",
+      "check_mode": "write",
+      "flagged": true,
+      "priority": 1,
+      "tags": [
+        "四字熟語",
+        "表記注意",
+        "自然"
+      ],
+      "question": "仕事や勉強を忘れて、【　　】の旅に出かけたい。\n（意味：あちこち見物したり、山野に出かけて遊んだりすること）",
+      "answer": "物見遊山",
+      "reading": "ものみゆさん",
+      "meaning": "名所を見物したり山野で遊んだりして、のんびり気晴らしをすること。",
+      "trap_note": "『物・見・遊・山』。「遊山」は『ゆさん』と読む！南船北馬（忙しい移動）と真逆。",
+      "choice_traps": [
+        "南船北馬",
+        "花鳥風月",
+        "行雲流水"
+      ]
+    },
+    {
+      "id": "kokugo-yoji-rakkaryusui",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "四字熟語（語句の知識2）",
+      "check_mode": "write",
+      "flagged": true,
+      "priority": 1,
+      "tags": [
+        "四字熟語",
+        "表記注意",
+        "自然"
+      ],
+      "question": "散った花びらが川を流れていく、【　　】の風情ある春の終わりの景色だ。\n（意味：散り落ちる花と流れる水。春の暮れの風景や、互いに思い合うようす）",
+      "answer": "落花流水",
+      "reading": "らっかりゅうすい",
+      "meaning": "散る花と流れる水。ゆく春の情景や、男女が互いに思い合うようすをいう。",
+      "trap_note": "『落・花・流・水』。「行雲流水（自然にまかせる）」と『流水』が同じなので前半で区別！",
+      "choice_traps": [
+        "行雲流水",
+        "花鳥風月",
+        "山紫水明"
+      ]
     }
   ]
 }
