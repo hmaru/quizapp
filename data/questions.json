@@ -3637,6 +3637,145 @@
       "trap_note": "『高・飛・車』。将棋の飛車（ひしゃ）を高い位置に構えて威圧する様子が由来！",
       "check_mode": "write",
       "flagged": true
+    },
+    {
+      "id": "kokugo-sanji-seikatsu1-esoragoto",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "三字熟語（生活①／No.97）",
+      "tags": [
+        "三字熟語",
+        "表記注意",
+        "漢字語句テスト97"
+      ],
+      "priority": 1,
+      "question": "そんなうまい話があるわけがなく、ただの【　　】にすぎない。\n（意味：実際にはありえない作り話・現実ばなれしたこと）",
+      "answer": "絵空事",
+      "reading": "えそらごと",
+      "meaning": "実際にはありえない作り話や、現実ばなれした大げさなこと。",
+      "trap_note": "『絵・空・事』。「絵」の糸へん＋「会」を丁寧に確認。「そらごと（空事）」はうそ・作り話の意味。",
+      "check_mode": "write",
+      "flagged": true,
+      "choice_traps": [
+        "茶飯事"
+      ]
+    },
+    {
+      "id": "kokugo-sanji-seikatsu1-katatema",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "三字熟語（生活①／No.97）",
+      "tags": [
+        "三字熟語",
+        "表記注意",
+        "漢字語句テスト97"
+      ],
+      "priority": 1,
+      "question": "テレビを見ながらの【　　】で宿題をしても、なかなか頭に入らない。\n（意味：本業や別のことのあいまに、ついでにすること）",
+      "answer": "片手間",
+      "reading": "かたてま",
+      "meaning": "本来の仕事や別のことのついで・あいまにすること。",
+      "trap_note": "『片・手・間』。片方の手（あいま）でするイメージ。「方」ではなく「片」！",
+      "check_mode": "write",
+      "flagged": true
+    },
+    {
+      "id": "kokugo-sanji-seikatsu1-kabusoku",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "三字熟語（生活①／No.97）",
+      "tags": [
+        "三字熟語",
+        "表記注意",
+        "漢字語句テスト97"
+      ],
+      "priority": 1,
+      "question": "配ったプリントの枚数に【　　】がないか、全員分を数えて確認した。\n（意味：多すぎることと、足りなさすぎること）",
+      "answer": "過不足",
+      "reading": "かぶそく",
+      "meaning": "ありすぎること（過）と、足りないこと（不足）。",
+      "trap_note": "『過・不・足』。読みは「かぶそく」（「ぶ」に濁点）！算数の「過不足算」と同じ漢字。",
+      "check_mode": "write",
+      "flagged": true
+    },
+    {
+      "id": "kokugo-sanji-seikatsu1-kyoukougun",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "三字熟語（生活①／No.97）",
+      "tags": [
+        "三字熟語",
+        "表記注意",
+        "漢字語句テスト97"
+      ],
+      "priority": 1,
+      "question": "一日に三つの博物館を回る【　　】のスケジュールで、みんなヘトヘトになった。\n（意味：無理をおして急いで進めるきつい日程や行動）",
+      "answer": "強行軍",
+      "reading": "きょうこうぐん",
+      "meaning": "無理をして急ぎ進めるきつい日程や行動（もとは休まず急いで進む軍隊の行軍）。",
+      "trap_note": "『強・行・軍』。「強行（無理に押し通す）」＋「軍」。「恐」や「工」と取り違えないよう注意。",
+      "check_mode": "write",
+      "flagged": true
+    },
+    {
+      "id": "kokugo-sanji-seikatsu1-kozaiku",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "三字熟語（生活①／No.97）",
+      "tags": [
+        "三字熟語",
+        "表記注意",
+        "漢字語句テスト97"
+      ],
+      "priority": 1,
+      "question": "その場しのぎの【　　】をしても、すぐに本当のことがわかってしまう。\n（意味：ちょっとしたごまかしや、こざかしい工夫）",
+      "answer": "小細工",
+      "reading": "こざいく",
+      "meaning": "ちょっとしたごまかしや、こざかしい工夫・たくらみ。",
+      "trap_note": "『小・細・工』。「さいく（細工）」に「小」がつき、連濁で「こざいく」と読む。",
+      "check_mode": "write",
+      "flagged": true
+    },
+    {
+      "id": "kokugo-sanji-seikatsu1-gojitsudan",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "三字熟語（生活①／No.97）",
+      "tags": [
+        "三字熟語",
+        "表記注意",
+        "漢字語句テスト97"
+      ],
+      "priority": 1,
+      "question": "物語の本編が終わったあと、主人公たちのその後を描いた【　　】が発表された。\n（意味：ある出来事が終わったあとの話、その後のようすを語る話）",
+      "answer": "後日談",
+      "reading": "ごじつだん",
+      "meaning": "ある出来事が終わったあとの話。その後のようすを語ること。",
+      "trap_note": "『後・日・談』。「だん」は言べんに炎の「談」（相談の談）。「段」「団」と書かないよう注意！",
+      "check_mode": "write",
+      "flagged": true
+    },
+    {
+      "id": "kokugo-sanji-seikatsu1-sahanji",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "三字熟語（生活①／No.97）",
+      "tags": [
+        "三字熟語",
+        "表記注意",
+        "漢字語句テスト97"
+      ],
+      "priority": 1,
+      "question": "この地域では冬に大雪が降るのは日常【　　】なので、みんな慣れている。\n（意味：毎日の食事のように、ごくありふれていて珍しくないこと）",
+      "answer": "茶飯事",
+      "reading": "さはんじ",
+      "meaning": "お茶やご飯のように、ごく当たり前で珍しくない出来事。",
+      "trap_note": "『茶・飯・事』。読みは「ちゃはんじ」ではなく『さはんじ』！「飯」の食へん＋反も確認。",
+      "check_mode": "write",
+      "flagged": true,
+      "choice_traps": [
+        "絵空事"
+      ]
     }
   ]
 }
