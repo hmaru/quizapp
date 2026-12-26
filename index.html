@@ -797,7 +797,22 @@
 
   const FLAG_TAGS = new Set(["テスト間違い", "要復習", "印つき"]);
   const PARENT_REASONS = ["忘れた（空欄）", "同音・当て字", "字形ミス", "書き順・とめはね"];
-  const SLOW_MS = 8000;
+  const SLOW_MS_DEFAULT = 12000;
+
+  function getSlowThresholdMs(q) {
+    if (!q) return SLOW_MS_DEFAULT;
+    if (isKanjiPartsMode(q)) {
+      return 6000 + 2500 * String(q.answer || "").length;
+    }
+    if (
+      q.subject === "shakai" ||
+      String(q.answer || "").length >= 4 ||
+      String(q.question || "").length >= 45
+    ) {
+      return 15000;
+    }
+    return SLOW_MS_DEFAULT;
+  }
 
   // 共通の同音漢字辞書（将来の問題追加時に char_readings だけでも4択を自動生成できる）
   const HOMOPHONE_DICT = {
@@ -1410,10 +1425,12 @@
     return null;
   }
 
-  function getReviewIntervalDays(r, p) {
+  function getReviewIntervalDays(r, p, q) {
     const streak = Math.max(1, (r && r.streak_ok) || 1);
     if (p && p.last_status === "ok" && streak >= 2) return 30;
-    if (streak === 1) return 3;
+    if (streak === 1) {
+      return q && r && (r.last_ms || 0) >= getSlowThresholdMs(q) ? 2 : 3;
+    }
     if (streak === 2) return 7;
     if (streak === 3) return 14;
     return 30;
@@ -1424,7 +1441,7 @@
     if (!r || r.last_status !== "ok") return false;
     const days = daysSince(r.last_reviewed_at);
     const p = getParentRecord(q.id);
-    return days >= getReviewIntervalDays(r, p);
+    return days >= getReviewIntervalDays(r, p, q);
   }
 
   function needsStudentReview(q) {
@@ -1447,7 +1464,7 @@
     }
     const bNg = r.last_status === "ng" ? 4 : 0;
     const bWrite = q.check_mode === "write" && !isCleared ? 1 : 0;
-    const bSlow = (r.avg_ms || 0) >= SLOW_MS ? 1.5 : 0;
+    const bSlow = (r.avg_ms || 0) >= getSlowThresholdMs(q) ? 1.5 : 0;
     const days = daysSince(r.last_reviewed_at);
     const bDecay = days >= 7 ? 2 : days >= 3 ? 1 : 0;
     const bDue = isDueForReview(q) ? 1.5 : 0;
@@ -1827,7 +1844,7 @@
     let status;
     if (gaveUp || wrongCount >= 2) {
       status = "ng";
-    } else if (wrongCount === 1 || elapsedMs > SLOW_MS) {
+    } else if (wrongCount === 1) {
       status = "mid";
     } else {
       status = "ok";
@@ -2101,9 +2118,7 @@
       if (cardOutcome.status === "ok") {
         bannerText = `⭕ バッチリ！（1発・${sec}秒）`;
       } else if (cardOutcome.status === "mid") {
-        bannerText = cardOutcome.wrongCount === 0
-          ? `🟡 正解！（少し迷った：${sec}秒 → 次も確認）`
-          : `🟡 やり直しで正解！（次も確認）`;
+        bannerText = `🟡 やり直しで正解！（次も確認）`;
       } else {
         bannerText = `🔴 もう一回チャレンジしよう`;
       }
