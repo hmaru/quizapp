@@ -4,6 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex,nofollow" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="がんばり" />
+  <meta name="theme-color" content="#15803d" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png?v=32" />
+  <link rel="icon" type="image/svg+xml" href="./icons/favicon.svg?v=32" />
+  <link rel="icon" type="image/png" sizes="180x180" href="./icons/apple-touch-icon.png?v=32" />
   <title>弱点攻略がんばりドリル</title>
   <style>
     :root {
@@ -854,6 +861,113 @@
     .pri-memo-row input[type="text"] { flex: 1 1 auto; padding: 5px 8px; border: 1px solid #d1d5db; border-radius: 7px; font-size: 0.8rem; }
     .pri-memo-row button { padding: 4px 10px; font-size: 0.76rem; font-weight: 700; white-space: nowrap; }
     .pri-memo-time { font-size: 0.7rem; color: #6b7280; margin-top: 2px; }
+    .pri-saved-memo {
+      margin-top: 5px;
+      padding: 6px 9px;
+      border-radius: 8px;
+      background: #fefce8;
+      border: 1px solid #fde047;
+      font-size: 0.78rem;
+      color: #713f12;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .pri-saved-memo-text { flex: 1 1 auto; white-space: pre-wrap; word-break: break-word; line-height: 1.4; }
+    .btn-link-cancel {
+      background: transparent;
+      border: none;
+      color: #b45309;
+      text-decoration: underline;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0 2px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .btn-link-cancel:hover { color: #92400e; background: transparent; }
+
+    .pin-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #ecfdf5 0%, #dcfce7 100%);
+      border: 1.5px solid #16a34a;
+      color: #14532d;
+      font-size: 0.85rem;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+    .pin-banner button {
+      font-size: 0.78rem;
+      padding: 5px 10px;
+      border-color: #16a34a;
+      color: #166534;
+      background: #fff;
+      font-weight: 700;
+    }
+    .standalone-warn-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #fef2f2 0%, #ffedd5 100%);
+      border: 1.5px solid #ea580c;
+      color: #9a3412;
+      font-size: 0.84rem;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+    .standalone-warn-banner button {
+      font-size: 0.78rem;
+      padding: 5px 10px;
+      border-color: #ea580c;
+      color: #9a3412;
+      background: #fff;
+      font-weight: 700;
+    }
+    .step-pill {
+      display: inline-block;
+      margin: 2px 0 10px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+    }
+    .step-pill.step2 {
+      background: #ecfdf5;
+      color: #15803d;
+      border-color: #86efac;
+    }
+    .print-check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #374151;
+      cursor: pointer;
+    }
+    .print-check-label input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: #2563eb;
+      cursor: pointer;
+    }
 
     details.guide-details {
       background: #f8fafc;
@@ -903,7 +1017,7 @@
 <body>
 <div class="wrap">
   <header class="top">
-    <h1>弱点攻略がんばりドリル <span class="version-pill" id="versionPill">v3.1</span></h1>
+    <h1>弱点攻略がんばりドリル <span class="version-pill" id="versionPill">v3.2</span></h1>
     <div class="stats" id="stats">読み込み中…</div>
   </header>
   <div class="bar"><div id="prog" style="width:0%"></div></div>
@@ -916,6 +1030,16 @@
   <div class="demo-banner hidden" id="demoBanner">
     <span>🧪 お試しモード（記録OFF：ローカルにもクラウドにも保存されません）</span>
     <button type="button" id="exitDemoBtn">通常モードに戻る</button>
+  </div>
+
+  <div class="pin-banner hidden" id="pinBanner">
+    <span>📱 ホーム画面に追加する準備OK！このまま Safari の共有ボタン（□↑）→「ホーム画面に追加」を押してください（このアイコンは毎回自動で成績を同期します）</span>
+    <button type="button" id="exitPinBtn">準備を終了</button>
+  </div>
+
+  <div class="standalone-warn-banner hidden" id="standaloneWarnBanner">
+    <span>⚠️ ホーム画面アイコンのクラウド同期が未設定です（Keep の成績と同期されません）</span>
+    <button type="button" id="openSyncFromWarnBtn">設定を開く</button>
   </div>
 
   <div class="parent-banner hidden" id="parentBanner">
@@ -935,10 +1059,13 @@
     <div class="app-memo-box">
       <label for="appMemoInput">💬 アプリ全体への相談メモ（UI改善・出題方針・気になったことなど）</label>
       <div class="app-memo-row">
-        <textarea id="appMemoInput" placeholder="例：4文字熟語の秒数がきつそう／次回テスト範囲を追加したい など"></textarea>
-        <button type="button" id="saveAppMemoBtn" class="btn-primary" style="align-self:flex-end;">メモを保存</button>
+        <textarea id="appMemoInput" placeholder="新しい相談メモを入力（送信すると下の「確認待ち」へ追加され、入力欄は自動で空になります）"></textarea>
+        <div style="display:flex;flex-direction:column;gap:5px;align-self:flex-end;">
+          <button type="button" id="saveAppMemoBtn" class="btn-primary">メモを送信</button>
+          <button type="button" id="clearAppMemoDraftBtn" style="font-size:0.74rem;padding:4px 8px;">入力を消す</button>
+        </div>
       </div>
-      <div class="pri-memo-time" id="appMemoMeta"></div>
+      <div id="appMemoSavedBox" class="pri-saved-memo hidden"></div>
       <div class="toast" id="priorityToast" style="margin-top:4px;min-height:1em;"></div>
     </div>
     <div class="subject-tabs pri-subject-tabs" id="priSubjectTabs" aria-label="科目タブ"></div>
@@ -985,6 +1112,12 @@
         <option value="first_char">熟語ヒント：1文字目を表示（例：[試][ ][ ]）</option>
         <option value="reading">熟語ヒント：読みを表示</option>
       </select>
+    </div>
+    <div class="row">
+      <label class="print-check-label">
+        <input type="checkbox" id="printWriteOnlyCheck" />
+        <span>✍️ 書き取り対象（漢字・カタカナ等）のみに絞る</span>
+      </label>
     </div>
     <div class="row">
       <button type="button" id="printTestBtn" class="btn-primary">🖨️ 印刷 / PDF保存</button>
@@ -1048,6 +1181,7 @@
           <button type="button" id="advancedModeBtn">全科目・詳細フィルタを表示する（現在：テスト誤答に絞り込み中）</button>
         </div>
         <div class="row" style="margin-top:8px;">
+          <button type="button" id="shakaiKanjiToggleBtn">✍️ 社会の漢字ステップ：ON</button>
           <button type="button" id="motivationToggleBtn">🔥 強敵＆褒め演出：ON</button>
           <button type="button" id="bonusQuizToggleBtn">⚽ サッカー雑学ボーナス：ON</button>
         </div>
@@ -1081,7 +1215,7 @@
         <div class="toast" id="dataToast"></div>
       </div>
 
-      <div class="setting-group">
+      <div class="setting-group" id="syncSettingGroup">
         <h3>Google スプレッドシート クラウド同期（双方向）</h3>
         <div class="field">
           <label for="gasUrl">GAS Webアプリ URL（未設定ならこの端末内のみで動作）</label>
@@ -1104,13 +1238,23 @@
           <button type="button" id="copyStudentLinkBtn">生徒用リンクをコピー（同期設定つき）</button>
           <button type="button" id="copyParentLinkBtn">保護者用リンクをコピー（同期設定つき）</button>
         </div>
+        <div class="row" style="margin-top:8px;">
+          <button type="button" id="prepareHomeScreenBtn" class="btn-primary">📱 ホーム画面に追加する準備（同期つきアイコン作成）</button>
+        </div>
+        <div class="field" style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--border);">
+          <label for="pasteSyncLinkInput">同期リンクを貼り付けて一発設定（Keep のURLなど）</label>
+          <div class="row">
+            <input type="text" id="pasteSyncLinkInput" placeholder="https://...#sync=... または #sync=..." style="flex:1 1 200px;padding:7px 9px;border:1px solid #d1d5db;border-radius:8px;font-size:0.84rem;" />
+            <button type="button" id="applyPastedLinkBtn">取り込んで同期</button>
+          </div>
+        </div>
         <div class="row" style="margin-top:6px;">
           <span id="queueInfo" style="color:var(--muted);font-size:0.8rem;">未送信：0件 ／ 最終同期：未実施</span>
         </div>
-        <p class="hint">オフラインや失敗時はキューに保持し、次回起動時・復帰時に自動再送＆最新状態を取得します。コピーしたリンクには合言葉が含まれるため、家族内でのみ共有してください。</p>
+        <p class="hint">オフラインや失敗時はキューに保持し、次回起動時・復帰時に自動再送＆最新状態を取得します。iPhone でホーム画面に追加する場合は、同期済みの Safari から「ホーム画面に追加する準備」を押してそのまま追加すると、アップデートやデータ整理後も自動で成績が復元されます。コピーしたリンクには合言葉が含まれるため、家族内でのみ共有してください。</p>
         <div class="toast" id="syncToast"></div>
       </div>
-      <div class="version-foot" id="versionFoot">アプリバージョン：v3.1</div>
+      <div class="version-foot" id="versionFoot">アプリバージョン：v3.2</div>
     </div>
   </details>
 </div>
@@ -1119,7 +1263,7 @@
 
 <script>
 (() => {
-  const APP_VERSION = "v3.1";
+  const APP_VERSION = "v3.2";
   const APP_COMMENT_ID = "__APP__";
   const PROGRESS_KEY = "quiz_progress_v1";
   const PREFS_KEY = "quiz_prefs_v1";
@@ -1132,6 +1276,9 @@
 
   function getSlowThresholdMs(q) {
     if (!q) return SLOW_MS_DEFAULT;
+    if (isTwoStepKanjiMode(q)) {
+      return 10000 + 2500 * String(q.answer || "").length;
+    }
     if (isKanjiPartsMode(q)) {
       return 6000 + 2500 * String(q.answer || "").length;
     }
@@ -1250,7 +1397,14 @@
 
   const urlParams = new URLSearchParams(window.location.search);
   const isDemoMode = urlParams.get("demo") === "1" || urlParams.get("demo") === "true";
+  const isPinMode = urlParams.get("pin") === "1";
   let appMode = urlParams.get("mode") === "parent" ? "parent" : "student";
+  let pinPrepareActive = isPinMode && (window.location.hash || "").startsWith("#sync=");
+
+  function isStandaloneMode() {
+    return window.navigator.standalone === true ||
+      (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
+  }
 
   let allQuestions = [];
   let focusConfig = null;
@@ -1287,6 +1441,7 @@
   let cardStateKey = "";
   let resolvedQuestion = null;
   let cardShownAt = 0;
+  let twoStepPhase = 1;
   let charPos = 0;
   let filledChars = [];
   let currentOptions = [];
@@ -1314,6 +1469,10 @@
   const enterDemoTopBtnEl = document.getElementById("enterDemoTopBtn");
   const demoBannerEl = document.getElementById("demoBanner");
   const exitDemoBtnEl = document.getElementById("exitDemoBtn");
+  const pinBannerEl = document.getElementById("pinBanner");
+  const exitPinBtnEl = document.getElementById("exitPinBtn");
+  const standaloneWarnBannerEl = document.getElementById("standaloneWarnBanner");
+  const openSyncFromWarnBtnEl = document.getElementById("openSyncFromWarnBtn");
   const parentBannerEl = document.getElementById("parentBanner");
   const togglePriorityBtnEl = document.getElementById("togglePriorityBtn");
   const exitParentBtnEl = document.getElementById("exitParentBtn");
@@ -1322,7 +1481,8 @@
   const priorityHighlightsEl = document.getElementById("priorityHighlights");
   const appMemoInputEl = document.getElementById("appMemoInput");
   const saveAppMemoBtnEl = document.getElementById("saveAppMemoBtn");
-  const appMemoMetaEl = document.getElementById("appMemoMeta");
+  const clearAppMemoDraftBtnEl = document.getElementById("clearAppMemoDraftBtn");
+  const appMemoSavedBoxEl = document.getElementById("appMemoSavedBox");
   const priorityToastEl = document.getElementById("priorityToast");
   const priSubjectTabsEl = document.getElementById("priSubjectTabs");
   const priSortSelectEl = document.getElementById("priSortSelect");
@@ -1336,6 +1496,7 @@
   const printScopeSelectEl = document.getElementById("printScopeSelect");
   const printLimitSelectEl = document.getElementById("printLimitSelect");
   const printHintSelectEl = document.getElementById("printHintSelect");
+  const printWriteOnlyCheckEl = document.getElementById("printWriteOnlyCheck");
   const printTestBtnEl = document.getElementById("printTestBtn");
   const previewPrintBtnEl = document.getElementById("previewPrintBtn");
   const printToastEl = document.getElementById("printToast");
@@ -1357,8 +1518,14 @@
   const openPriorityFromSettingsBtnEl = document.getElementById("openPriorityFromSettingsBtn");
   const demoModeBtnEl = document.getElementById("demoModeBtn");
   const advancedModeBtnEl = document.getElementById("advancedModeBtn");
+  const shakaiKanjiToggleBtnEl = document.getElementById("shakaiKanjiToggleBtn");
   const motivationToggleBtnEl = document.getElementById("motivationToggleBtn");
   const bonusQuizToggleBtnEl = document.getElementById("bonusQuizToggleBtn");
+  const settingsDetailsEl = document.querySelector("details.settings");
+  const syncSettingGroupEl = document.getElementById("syncSettingGroup");
+  const prepareHomeScreenBtnEl = document.getElementById("prepareHomeScreenBtn");
+  const pasteSyncLinkInputEl = document.getElementById("pasteSyncLinkInput");
+  const applyPastedLinkBtnEl = document.getElementById("applyPastedLinkBtn");
   const cardEl = document.getElementById("card");
   const shortcutHintEl = document.getElementById("shortcutHint");
   const dataToastEl = document.getElementById("dataToast");
@@ -1399,6 +1566,7 @@
     return {
       reverseVocab: data && typeof data.reverseVocab === "boolean" ? data.reverseVocab : false,
       advancedMode: data && typeof data.advancedMode === "boolean" ? data.advancedMode : false,
+      shakaiKanjiStep: data && typeof data.shakaiKanjiStep === "boolean" ? data.shakaiKanjiStep : true,
       showMotivation: data && typeof data.showMotivation === "boolean" ? data.showMotivation : true,
       enableBonusQuiz: data && typeof data.enableBonusQuiz === "boolean" ? data.enableBonusQuiz : true
     };
@@ -1601,7 +1769,11 @@
           deviceLabel: syncConfig.deviceLabel || detectDeviceLabel()
         };
         localStorage.setItem(SYNC_CONFIG_KEY, JSON.stringify(syncConfig));
-        history.replaceState(null, "", window.location.pathname + window.location.search);
+        if (!isPinMode) {
+          history.replaceState(null, "", window.location.pathname + window.location.search);
+        } else {
+          pinPrepareActive = !isStandaloneMode();
+        }
         return true;
       }
     } catch {
@@ -1609,6 +1781,13 @@
       history.replaceState(null, "", window.location.pathname + window.location.search);
     }
     return false;
+  }
+
+  function updateSyncBanners() {
+    const showPin = pinPrepareActive && !isStandaloneMode() && (window.location.hash || "").startsWith("#sync=");
+    pinBannerEl.classList.toggle("hidden", !showPin);
+    const showStandaloneWarn = isStandaloneMode() && !isDemoMode && !syncConfig.url;
+    standaloneWarnBannerEl.classList.toggle("hidden", !showStandaloneWarn);
   }
 
   async function copyTextToClipboard(text) {
@@ -1759,8 +1938,22 @@
     return allQuestions.find((q) => q.id === id) || null;
   }
 
+  function isTwoStepKanjiMode(q) {
+    return (
+      prefs.shakaiKanjiStep &&
+      q.subject === "shakai" &&
+      q.check_mode === "write" &&
+      Boolean(q.reading) &&
+      Array.isArray(q.char_readings) &&
+      q.char_readings.length === String(q.answer || "").length &&
+      Array.isArray(q.choice_traps_readings) &&
+      q.choice_traps_readings.length >= 3
+    );
+  }
+
   function isKanjiPartsMode(q) {
     return (
+      q.subject !== "shakai" &&
       q.check_mode === "write" &&
       Array.isArray(q.char_readings) &&
       q.char_readings.length === String(q.answer || "").length
@@ -1806,6 +1999,7 @@
       answerMeaning = q.meaning && q.question && q.question !== q.meaning ? q.question : "";
     }
 
+    const isTwoStep = !isReverseActive && isTwoStepKanjiMode(q);
     return {
       isVocabLike,
       isReverseActive,
@@ -1813,7 +2007,8 @@
       answerMain,
       answerReading,
       answerMeaning,
-      isParts: !isReverseActive && isKanjiPartsMode(q)
+      isTwoStep,
+      isParts: !isReverseActive && !isTwoStep && isKanjiPartsMode(q)
     };
   }
 
@@ -2323,6 +2518,7 @@
     cardStateKey = "";
     resolvedQuestion = null;
     cardShownAt = 0;
+    twoStepPhase = 1;
     charPos = 0;
     filledChars = [];
     currentOptions = [];
@@ -2340,7 +2536,7 @@
   }
 
   function ensureCardState(cur) {
-    const key = `${appMode}:${sessionIdx}:${cur.id}:${prefs.reverseVocab ? "rev" : "norm"}`;
+    const key = `${appMode}:${sessionIdx}:${cur.id}:${prefs.reverseVocab ? "rev" : "norm"}:${prefs.shakaiKanjiStep ? "sk1" : "sk0"}`;
     if (cardStateKey === key) return;
     resetCardState();
     cardStateKey = key;
@@ -2348,7 +2544,10 @@
     const activeQ = resolvedQuestion || cur;
     const view = buildCardView(activeQ);
     cardShownAt = performance.now();
-    if (view.isParts) {
+    if (view.isTwoStep) {
+      twoStepPhase = 1;
+      currentOptions = shuffle([activeQ.reading, ...activeQ.choice_traps_readings.slice(0, 3)]);
+    } else if (view.isParts) {
       charPos = 0;
       filledChars = new Array(activeQ.answer.length).fill("");
       currentOptions = generateCharOptions(activeQ, 0);
@@ -2518,6 +2717,7 @@
     const showSubjects = !simple || simpleSubjects.length >= 2;
     demoEntryBarEl.classList.toggle("hidden", isDemoMode);
     demoBannerEl.classList.toggle("hidden", !isDemoMode);
+    updateSyncBanners();
     parentBannerEl.classList.toggle("hidden", !parent);
     if (simple) {
       subjectFiltersEl.className = showSubjects ? "subject-tabs" : "row hidden";
@@ -2643,6 +2843,8 @@
       : "シンプル表示に戻す（現在：全科目・詳細表示中）";
     advancedModeBtnEl.className = simple ? "" : "btn-primary";
 
+    shakaiKanjiToggleBtnEl.textContent = `✍️ 社会の漢字ステップ：${prefs.shakaiKanjiStep ? "ON" : "OFF"}`;
+    shakaiKanjiToggleBtnEl.className = prefs.shakaiKanjiStep ? "btn-primary" : "";
     motivationToggleBtnEl.textContent = `🔥 強敵＆褒め演出：${prefs.showMotivation ? "ON" : "OFF"}`;
     motivationToggleBtnEl.className = prefs.showMotivation ? "btn-primary" : "";
     bonusQuizToggleBtnEl.textContent = `⚽ サッカー雑学ボーナス：${prefs.enableBonusQuiz ? "ON" : "OFF"}`;
@@ -3100,7 +3302,20 @@
     let bodyHtml = "";
 
     if (!cardDone) {
-      if (view.isParts) {
+      if (view.isTwoStep && twoStepPhase === 1) {
+        const isWide = currentOptions.some((o) => String(o).length > 14);
+        const optsHtml = currentOptions.map((opt, idx) => {
+          const isWrong = disabledOptions.has(opt);
+          return `<button type="button" class="choice-btn ${isWrong ? "wrong" : ""}" data-yomi-idx="${idx}" ${isWrong ? "disabled" : ""}>${esc(opt)}</button>`;
+        }).join("");
+
+        bodyHtml = `
+          <div class="step-pill">ステップ 1/2：まずは読み（ひらがな）で用語を選ぼう</div>
+          <div class="choice-grid ${isWide ? "text-wide" : ""}">${optsHtml}</div>
+          <div class="feedback-line">${esc(cardFeedback)}</div>
+          <div class="giveup-wrap"><button type="button" class="btn-giveup" id="giveUpBtn">わからない（答えを見る）</button></div>
+        `;
+      } else if (view.isParts || (view.isTwoStep && twoStepPhase === 2)) {
         const slotsHtml = cur.answer.split("").map((ch, idx) => {
           const isFilled = idx < charPos;
           const isCurrent = idx === charPos;
@@ -3117,7 +3332,12 @@
           return `<button type="button" class="choice-btn ${isWrong ? "wrong" : ""}" data-char="${esc(ch)}" ${isWrong ? "disabled" : ""}>${esc(ch)}</button>`;
         }).join("");
 
+        const stepBanner = view.isTwoStep
+          ? `<div class="step-pill step2">✅ 用語OK！（${esc(cur.reading)}）→ ステップ 2/2：漢字を1文字ずつ選ぼう</div>`
+          : "";
+
         bodyHtml = `
+          ${stepBanner}
           <div class="char-slots">${slotsHtml}</div>
           <div class="char-prompt-label">${charPos + 1}文字目を選ぼう（読み：${esc(cur.char_readings[charPos] || "")}）</div>
           <div class="choice-grid kanji-grid">${optsHtml}</div>
@@ -3239,6 +3459,27 @@
 
     const nextBtn = document.getElementById("nextBtn");
     if (nextBtn) nextBtn.onclick = () => advanceNext();
+
+    cardEl.querySelectorAll("[data-yomi-idx]").forEach((btn) => {
+      btn.onclick = () => {
+        const idx = Number(btn.getAttribute("data-yomi-idx"));
+        const picked = currentOptions[idx];
+        if (picked === cur.reading) {
+          twoStepPhase = 2;
+          charPos = 0;
+          filledChars = new Array(cur.answer.length).fill("");
+          disabledOptions = new Set();
+          cardFeedback = "";
+          currentOptions = generateCharOptions(cur, 0);
+          renderCard();
+        } else {
+          disabledOptions.add(picked);
+          attemptWrongPicks.push(picked);
+          cardFeedback = "もう一度よく考えてみよう！";
+          renderCard();
+        }
+      };
+    });
 
     cardEl.querySelectorAll("[data-char]").forEach((btn) => {
       btn.onclick = () => {
@@ -3665,6 +3906,11 @@
       }
     }
 
+    if (printWriteOnlyCheckEl && printWriteOnlyCheckEl.checked) {
+      pool = pool.filter((q) => q.check_mode === "write");
+      scopeLabel += "（書き取り対象のみ）";
+    }
+
     const sorted = pool.slice().sort((a, b) => {
       const wa = calcWeakness(a);
       const wb = calcWeakness(b);
@@ -3730,7 +3976,7 @@
 
   function buildPrintAnswerBoxes(q, hintMode = "none") {
     const ans = typeof q.answer === "string" ? q.answer : "";
-    if (q.check_mode === "write" && ans.length >= 1 && ans.length <= 5) {
+    if (q.check_mode === "write" && ans.length >= 1 && ans.length <= 6 && !/[（(・]/.test(ans)) {
       const chars = Array.from(ans);
       return `<div class="print-box-row">${chars.map((ch, i) => {
         if (hintMode === "first_char" && i === 0 && chars.length >= 2) {
@@ -3895,14 +4141,32 @@
         : ""}
     `;
 
-    // 2. アプリ全体メモ欄（フォーカス中は上書きしない）
+    // 2. アプリ全体メモ欄（新規入力専用＋確認待ち表示）
     const appC = getComment(APP_COMMENT_ID);
-    if (document.activeElement !== appMemoInputEl) {
-      appMemoInputEl.value = appC ? appC.text || "" : "";
+    const appSavedText = appC ? String(appC.text || "").trim() : "";
+    if (appSavedText) {
+      appMemoSavedBoxEl.classList.remove("hidden");
+      const metaStr = appC.updated_at ? `（${formatShortDateTime(appC.updated_at)}）` : "";
+      appMemoSavedBoxEl.innerHTML = `
+        <span class="pri-saved-memo-text"><strong>📩 確認待ち（シート保存中）${esc(metaStr)}：</strong>${esc(appSavedText)}</span>
+        <button type="button" class="btn-link-cancel" id="cancelAppMemoBtn">取り消し</button>
+      `;
+      const cancelBtn = document.getElementById("cancelAppMemoBtn");
+      if (cancelBtn) {
+        cancelBtn.onclick = () => {
+          if (confirm("シート上の確認待ちメモを取り消しますか？")) {
+            saveReviewComment(APP_COMMENT_ID, "", { subject: "app", unit: "general" });
+            priorityToastEl.textContent = isDemoMode
+              ? "お試しモード：画面内の確認待ちメモを取り消しました。"
+              : "確認待ちメモを取り消しました（同期対象）。";
+            renderPriorityPanel();
+          }
+        };
+      }
+    } else {
+      appMemoSavedBoxEl.classList.add("hidden");
+      appMemoSavedBoxEl.innerHTML = "";
     }
-    appMemoMetaEl.textContent = appC && appC.updated_at
-      ? `前回保存：${formatShortDateTime(appC.updated_at)}`
-      : "まだメモはありません";
 
     // 3. 絞り込み・並び替え
     const subj = priSubject || "all";
@@ -3991,8 +4255,8 @@
 
       const flagged = isFlagged(q);
       const c = getComment(q.id);
-      const commentVal = c ? c.text || "" : "";
-      const commentMeta = c && c.updated_at ? `メモ更新：${formatShortDateTime(c.updated_at)}` : "";
+      const savedComment = c ? String(c.text || "").trim() : "";
+      const commentMeta = c && c.updated_at ? `（${formatShortDateTime(c.updated_at)}）` : "";
       const qSnippet = String(q.question || "").replace(/\s+/g, " ").slice(0, 62);
       const tagsHtml = reasons.map((t) => `<span class="pri-tag${t.warn ? " warn" : t.good ? " good" : ""}">${esc(t.text)}</span>`).join("");
 
@@ -4012,10 +4276,15 @@
           <div class="pri-q">${esc(qSnippet)}${String(q.question || "").length > 62 ? "…" : ""}</div>
           <div class="pri-reasons">${tagsHtml}</div>
           <div class="pri-memo-row">
-            <input type="text" data-pri-memo-input="${esc(q.id)}" placeholder="💬 相談メモ（例：問題文が紛らわしい／ワナ差し替えたい）" value="${esc(commentVal)}" />
-            <button type="button" data-pri-memo-save="${esc(q.id)}">保存</button>
+            <input type="text" data-pri-memo-input="${esc(q.id)}" placeholder="💬 新しい相談メモを追加（例：問題文が紛らわしい）" value="" />
+            <button type="button" data-pri-memo-save="${esc(q.id)}">送信</button>
           </div>
-          ${commentMeta ? `<div class="pri-memo-time">${esc(commentMeta)}</div>` : ""}
+          ${savedComment ? `
+            <div class="pri-saved-memo">
+              <span class="pri-saved-memo-text"><strong>📩 確認待ち${esc(commentMeta)}：</strong>${esc(savedComment)}</span>
+              <button type="button" class="btn-link-cancel" data-pri-memo-cancel="${esc(q.id)}">取り消し</button>
+            </div>
+          ` : ""}
         </div>
       `;
     }).join("");
@@ -4032,12 +4301,34 @@
         const qid = btn.getAttribute("data-pri-memo-save");
         const input = priorityListEl.querySelector(`[data-pri-memo-input="${CSS.escape(qid)}"]`);
         const q = getQuestionById(qid);
-        const val = input ? input.value : "";
-        saveReviewComment(qid, val, { subject: q ? q.subject : "", unit: q ? q.unit : "" });
+        const newVal = input ? input.value.trim() : "";
+        if (!newVal) {
+          priorityToastEl.textContent = "相談メモを入力してください。";
+          return;
+        }
+        const prevC = getComment(qid);
+        const prevText = prevC ? String(prevC.text || "").trim() : "";
+        const merged = prevText ? `${prevText} / ${newVal}` : newVal;
+        saveReviewComment(qid, merged, { subject: q ? q.subject : "", unit: q ? q.unit : "" });
+        if (input) input.value = "";
         priorityToastEl.textContent = isDemoMode
           ? `お試しモード：画面内に「${q ? q.answer : qid}」のメモを仮反映しました（保存されません）。`
-          : `「${q ? q.answer : qid}」の相談メモを保存しました（同期対象）。`;
+          : `「${q ? q.answer : qid}」の相談メモを送信しました（確認待ちに表示・同期対象）。`;
         renderPriorityPanel();
+      };
+    });
+
+    priorityListEl.querySelectorAll("[data-pri-memo-cancel]").forEach((btn) => {
+      btn.onclick = () => {
+        const qid = btn.getAttribute("data-pri-memo-cancel");
+        const q = getQuestionById(qid);
+        if (confirm("シート上の確認待ちメモを取り消しますか？")) {
+          saveReviewComment(qid, "", { subject: q ? q.subject : "", unit: q ? q.unit : "" });
+          priorityToastEl.textContent = isDemoMode
+            ? `お試しモード：「${q ? q.answer : qid}」の確認待ちメモを取り消しました。`
+            : `「${q ? q.answer : qid}」の確認待ちメモを取り消しました（同期対象）。`;
+          renderPriorityPanel();
+        }
       };
     });
   }
@@ -4062,6 +4353,18 @@
   function bindStaticEvents() {
     enterDemoTopBtnEl.onclick = () => navigateWithDemo(true);
     exitDemoBtnEl.onclick = () => navigateWithDemo(false);
+    exitPinBtnEl.onclick = () => {
+      pinPrepareActive = false;
+      const nextParams = new URLSearchParams(window.location.search);
+      nextParams.delete("pin");
+      const q = nextParams.toString();
+      history.replaceState(null, "", window.location.pathname + (q ? `?${q}` : ""));
+      updateSyncBanners();
+    };
+    openSyncFromWarnBtnEl.onclick = () => {
+      if (settingsDetailsEl) settingsDetailsEl.open = true;
+      if (syncSettingGroupEl) syncSettingGroupEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
     demoModeBtnEl.onclick = () => navigateWithDemo(!isDemoMode);
     exitParentBtnEl.onclick = () => switchAppMode("student");
     appModeBtnEl.onclick = () => switchAppMode(isParentMode() ? "student" : "parent");
@@ -4077,17 +4380,35 @@
     openPriorityFromSettingsBtnEl.onclick = () => openPriority(true);
 
     saveAppMemoBtnEl.onclick = () => {
-      saveReviewComment(APP_COMMENT_ID, appMemoInputEl.value, { subject: "app", unit: "general" });
+      const newText = (appMemoInputEl.value || "").trim();
+      if (!newText) {
+        priorityToastEl.textContent = "相談メモを入力してください。";
+        return;
+      }
+      const prevC = getComment(APP_COMMENT_ID);
+      const prevText = prevC ? String(prevC.text || "").trim() : "";
+      const merged = prevText ? `${prevText}\n${newText}` : newText;
+      saveReviewComment(APP_COMMENT_ID, merged, { subject: "app", unit: "general" });
+      appMemoInputEl.value = "";
       priorityToastEl.textContent = isDemoMode
         ? "お試しモード：画面内に仮反映しました（保存されません）。"
-        : "アプリ全体の相談メモを保存しました（同期対象）。";
+        : "アプリ全体の相談メモを送信しました（確認待ちに表示・同期対象）。";
       renderPriorityPanel();
+    };
+    clearAppMemoDraftBtnEl.onclick = () => {
+      appMemoInputEl.value = "";
+      priorityToastEl.textContent = "入力欄をクリアしました（シート上の確認待ちメモは残っています）。";
     };
     priSortSelectEl.onchange = () => { priLimit = 50; renderPriorityPanel(); };
     priFlaggedToggleEl.onclick = () => { priFlaggedOnly = !priFlaggedOnly; priLimit = 50; renderPriorityPanel(); };
     priSearchInputEl.oninput = () => { priLimit = 50; renderPriorityPanel(); };
     priShowMoreBtnEl.onclick = () => { priLimit += 50; renderPriorityPanel(); };
 
+    shakaiKanjiToggleBtnEl.onclick = () => {
+      prefs.shakaiKanjiStep = !prefs.shakaiKanjiStep;
+      savePrefs();
+      startNewSession();
+    };
     motivationToggleBtnEl.onclick = () => {
       prefs.showMotivation = !prefs.showMotivation;
       savePrefs();
@@ -4110,6 +4431,7 @@
     printScopeSelectEl.onchange = onPrintOptionChange;
     printLimitSelectEl.onchange = onPrintOptionChange;
     printHintSelectEl.onchange = onPrintOptionChange;
+    printWriteOnlyCheckEl.onchange = onPrintOptionChange;
     previewPrintBtnEl.onclick = () => {
       if (printSheetEl.classList.contains("preview-open")) {
         closePrintPreview();
@@ -4268,6 +4590,56 @@
     };
     document.getElementById("copyStudentLinkBtn").onclick = () => copySyncLink("student");
     document.getElementById("copyParentLinkBtn").onclick = () => copySyncLink("parent");
+    prepareHomeScreenBtnEl.onclick = () => {
+      if (isDemoMode) {
+        syncToastEl.textContent = "お試しモード中はホーム画面準備できません。通常モードで操作してください。";
+        return;
+      }
+      const url = (gasUrlEl.value || syncConfig.url || "").trim();
+      const token = (gasTokenEl.value || syncConfig.token || "").trim();
+      if (!url) {
+        syncToastEl.textContent = "先に GAS Webアプリ URL を入力して保存してください。";
+        return;
+      }
+      const nextParams = new URLSearchParams(window.location.search);
+      nextParams.set("pin", "1");
+      const nextUrl = `${window.location.pathname}?${nextParams.toString()}#sync=${encodeSyncHash(url, token)}`;
+      history.replaceState(null, "", nextUrl);
+      pinPrepareActive = true;
+      updateSyncBanners();
+      syncToastEl.textContent = "準備OK！このまま Safari の共有ボタン（□↑）→「ホーム画面に追加」を押してください。";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+    applyPastedLinkBtnEl.onclick = () => {
+      if (isDemoMode) {
+        syncToastEl.textContent = "お試しモード中は同期設定を変更できません。";
+        return;
+      }
+      const raw = (pasteSyncLinkInputEl.value || "").trim();
+      const match = raw.match(/#sync=([A-Za-z0-9\-_]+)/);
+      if (!match) {
+        syncToastEl.textContent = "「#sync=...」を含む同期リンクを貼り付けてください。";
+        return;
+      }
+      try {
+        const parsed = decodeSyncHash(match[1]);
+        if (!parsed || !parsed.url) throw new Error("形式が正しくありません");
+        syncConfig = {
+          url: parsed.url,
+          token: parsed.token,
+          deviceLabel: syncConfig.deviceLabel || detectDeviceLabel()
+        };
+        localStorage.setItem(SYNC_CONFIG_KEY, JSON.stringify(syncConfig));
+        gasUrlEl.value = syncConfig.url;
+        gasTokenEl.value = syncConfig.token;
+        pasteSyncLinkInputEl.value = "";
+        updateSyncBanners();
+        syncToastEl.textContent = "同期リンクから設定を取り込みました。同期中…";
+        syncWithCloud({ silent: false, refreshSessionIfIdle: true });
+      } catch (err) {
+        syncToastEl.textContent = `取り込み失敗：${err.message}`;
+      }
+    };
     window.addEventListener("online", () => {
       if (!isDemoMode) syncWithCloud({ silent: true, refreshSessionIfIdle: true });
     });
