@@ -44,7 +44,18 @@
       flex-wrap: wrap;
       margin-bottom: 8px;
     }
-    h1 { font-size: 1.2rem; margin: 0; letter-spacing: 0.01em; }
+    h1 { font-size: 1.18rem; margin: 0; letter-spacing: 0.01em; display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .version-pill {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: #e0e7ff;
+      color: #3730a3;
+      border: 1px solid #c7d2fe;
+      vertical-align: middle;
+      letter-spacing: 0.02em;
+    }
     .stats { font-size: 0.88rem; color: #374151; font-weight: 600; }
     .stats span { color: var(--accent); }
     .bar { height: 8px; background: #e5e7eb; border-radius: 999px; overflow: hidden; margin-bottom: 12px; }
@@ -95,6 +106,32 @@
       color: #312e81;
       background: #fff;
     }
+
+    .demo-entry-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      color: #475569;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .demo-entry-bar button {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-color: #6366f1;
+      color: #4338ca;
+      background: #eef2ff;
+      border-radius: 999px;
+    }
+    .demo-entry-bar button:hover { background: #e0e7ff; }
 
     .panel {
       background: var(--card);
@@ -290,6 +327,108 @@
     .badge-class-grad { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
     .badge-class-write { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
     .badge-class-focus { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .badge-focus { background: #fce7f3; color: #9d174d; border: 1px solid #f9a8d4; font-weight: 800; }
+    .badge-boss { background: linear-gradient(135deg, #fff7ed 0%, #fee2e2 100%); color: #b91c1c; border: 1.5px solid #f97316; font-weight: 800; }
+    .badge-flagged-ro { background: #ffe4e6; color: #be123c; border: 1px solid #fda4af; font-weight: 700; }
+    .badge-bonus-tag { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+
+    .result-banner.boss-clear {
+      background: linear-gradient(135deg, #fef08a 0%, #bbf7d0 100%);
+      border: 2px solid #16a34a;
+      color: #14532d;
+      font-size: 1.04rem;
+      box-shadow: 0 3px 10px rgba(22, 163, 74, 0.2);
+    }
+    .motivation-note {
+      margin: 6px 0 8px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #166534;
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-align: center;
+    }
+    .auto-flag-note {
+      margin: 4px 0 8px;
+      padding: 6px 10px;
+      border-radius: 9px;
+      background: #fff1f2;
+      border: 1px solid #fecdd3;
+      color: #be123c;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-align: center;
+    }
+    .summary-praise-box {
+      margin: 10px 0 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%);
+      border: 1.5px solid #93c5fd;
+      color: #1e3a8a;
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .summary-praise-box .big-record {
+      color: #b45309;
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+    .unit-clear-banner {
+      margin: 8px 0 10px;
+      padding: 12px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #dcfce7 0%, #fef9c3 100%);
+      border: 1.5px solid #22c55e;
+      color: #14532d;
+      font-size: 1rem;
+      font-weight: 800;
+      text-align: center;
+    }
+    .btn-bonus {
+      background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+      border: 1.5px solid #10b981;
+      color: #065f46;
+      font-weight: 800;
+    }
+    .btn-bonus:hover { background: #a7f3d0; }
+    .bonus-explain {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      color: #14532d;
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+    .btn-rand-all {
+      border-color: #8b5cf6;
+      color: #5b21b6;
+      background: #f5f3ff;
+    }
+    .btn-rand-all.active {
+      background: #7c3aed;
+      border-color: #6d28d9;
+      color: #fff;
+    }
+    .btn-focus-filter {
+      border-color: #ec4899;
+      color: #9d174d;
+      background: #fdf2f8;
+    }
+    .btn-focus-filter.active {
+      background: #db2777;
+      border-color: #be185d;
+      color: #fff;
+    }
 
     .flag-toggle {
       font-size: 0.74rem;
@@ -631,7 +770,98 @@
     .print-q-text { font-size: 10pt; font-weight: 600; white-space: pre-wrap; color: #111827; }
     .print-ans-col { flex: 0 0 auto; padding-top: 4px; }
     .print-box-row { display: flex; gap: 3px; }
-    .print-char-box { width: 11mm; height: 11mm; border: 1.2px solid #374151; background: #fff; }
+    .print-char-box { width: 11mm; height: 11mm; border: 1.2px solid #374151; background: #fff; display: flex; align-items: center; justify-content: center; font-size: 16pt; font-weight: 700; }
+    .print-char-box.prefilled { color: #6b7280; background: #f3f4f6; }
+
+    /* Priority Viewer & Parent Consultation Memo Panel */
+    #priorityPanel {
+      border-color: #93c5fd;
+      background: #ffffff;
+    }
+    .priority-highlights {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .hl-stat {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: 10px;
+      padding: 8px 10px;
+      text-align: center;
+    }
+    .hl-stat .hl-num { display: block; font-size: 1.15rem; font-weight: 800; color: #0369a1; }
+    .hl-stat .hl-lbl { font-size: 0.72rem; color: #475569; font-weight: 600; }
+    .hl-revenge-list {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.8rem;
+      color: #166534;
+      margin-bottom: 10px;
+    }
+    .app-memo-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    .app-memo-box label { display: block; font-size: 0.78rem; font-weight: 700; color: #92400e; margin-bottom: 5px; }
+    .app-memo-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: stretch; }
+    .app-memo-row textarea {
+      flex: 1 1 220px;
+      min-height: 44px;
+      padding: 6px 9px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      resize: vertical;
+    }
+    .priority-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; max-height: 620px; overflow-y: auto; padding-right: 2px; }
+    .pri-card {
+      border: 1px solid #e5e7eb;
+      border-left: 5px solid #9ca3af;
+      border-radius: 10px;
+      padding: 9px 11px;
+      background: #fff;
+      font-size: 0.84rem;
+    }
+    .pri-card.rank-critical { border-left-color: #dc2626; background: #fffafb; }
+    .pri-card.rank-high { border-left-color: #f97316; background: #fffcf8; }
+    .pri-card.rank-mid { border-left-color: #eab308; }
+    .pri-card.rank-low { border-left-color: #22c55e; background: #f9fefb; }
+    .pri-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; }
+    .pri-ans { font-size: 0.96rem; font-weight: 800; color: #111827; }
+    .pri-score { font-size: 0.76rem; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: #f3f4f6; color: #374151; }
+    .pri-rank-critical { background: #fee2e2; color: #991b1b; }
+    .pri-rank-high { background: #ffedd5; color: #9a3412; }
+    .pri-rank-mid { background: #fef9c3; color: #854d0e; }
+    .pri-rank-low { background: #dcfce7; color: #166534; }
+    .pri-meta { font-size: 0.76rem; color: #6b7280; margin-bottom: 4px; }
+    .pri-q { font-size: 0.8rem; color: #374151; margin-bottom: 5px; }
+    .pri-reasons { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
+    .pri-tag { font-size: 0.72rem; font-weight: 600; padding: 1px 7px; border-radius: 999px; background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+    .pri-tag.warn { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+    .pri-tag.good { background: #dcfce7; color: #166534; border-color: #86efac; }
+    .pri-memo-row { display: flex; gap: 6px; align-items: center; margin-top: 4px; }
+    .pri-memo-row input[type="text"] { flex: 1 1 auto; padding: 5px 8px; border: 1px solid #d1d5db; border-radius: 7px; font-size: 0.8rem; }
+    .pri-memo-row button { padding: 4px 10px; font-size: 0.76rem; font-weight: 700; white-space: nowrap; }
+    .pri-memo-time { font-size: 0.7rem; color: #6b7280; margin-top: 2px; }
+
+    details.guide-details {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 8px 11px;
+    }
+    details.guide-details summary { font-size: 0.84rem; font-weight: 700; color: #334155; cursor: pointer; }
+    .guide-list { margin: 8px 0 2px; padding-left: 18px; font-size: 0.8rem; color: #475569; line-height: 1.55; }
+    .guide-list li { margin-bottom: 4px; }
+    .version-foot { font-size: 0.75rem; color: var(--muted); text-align: right; }
     .print-wide-box { width: 38mm; height: 10.5mm; border: 1.2px solid #374151; background: #fff; }
     .print-grade-row { margin-top: 5px; font-size: 8.5pt; color: #374151; display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
     .print-memo-line { display: inline-block; min-width: 34mm; border-bottom: 1px solid #6b7280; height: 0.9em; }
@@ -670,10 +900,15 @@
 <body>
 <div class="wrap">
   <header class="top">
-    <h1>弱点攻略がんばりドリル</h1>
+    <h1>弱点攻略がんばりドリル <span class="version-pill" id="versionPill">v3.0</span></h1>
     <div class="stats" id="stats">読み込み中…</div>
   </header>
   <div class="bar"><div id="prog" style="width:0%"></div></div>
+
+  <div class="demo-entry-bar" id="demoEntryBar">
+    <span>👤 生徒本人以外が確認するときはこちら →</span>
+    <button type="button" id="enterDemoTopBtn">🧪 お試しモード（記録OFF）</button>
+  </div>
 
   <div class="demo-banner hidden" id="demoBanner">
     <span>🧪 お試しモード（記録OFF：ローカルにもクラウドにも保存されません）</span>
@@ -682,8 +917,52 @@
 
   <div class="parent-banner hidden" id="parentBanner">
     <span>👩‍🏫 保護者モード（紙に書いて採点）</span>
-    <button type="button" id="exitParentBtn">生徒モードに戻る</button>
+    <div class="row">
+      <button type="button" id="togglePriorityBtn">📊 苦手度一覧＆メモ</button>
+      <button type="button" id="exitParentBtn">生徒モードに戻る</button>
+    </div>
   </div>
+
+  <section class="panel hidden" id="priorityPanel">
+    <div class="panel-title">
+      <span>📊 苦手度（Priority）一覧 ＆ 相談メモ（agy確認用）</span>
+      <button type="button" id="closePriorityBtn" style="font-size:0.75rem;padding:3px 9px;">閉じる</button>
+    </div>
+    <div id="priorityHighlights"></div>
+    <div class="app-memo-box">
+      <label for="appMemoInput">💬 アプリ全体への相談メモ（UI改善・出題方針・気になったことなど）</label>
+      <div class="app-memo-row">
+        <textarea id="appMemoInput" placeholder="例：4文字熟語の秒数がきつそう／次回テスト範囲を追加したい など"></textarea>
+        <button type="button" id="saveAppMemoBtn" class="btn-primary" style="align-self:flex-end;">メモを保存</button>
+      </div>
+      <div class="pri-memo-time" id="appMemoMeta"></div>
+      <div class="toast" id="priorityToast" style="margin-top:4px;min-height:1em;"></div>
+    </div>
+    <div class="row">
+      <select id="priSubjectSelect" aria-label="科目フィルタ">
+        <option value="all">全科目</option>
+        <option value="kokugo">国語</option>
+        <option value="shakai">社会</option>
+        <option value="rika">理科</option>
+        <option value="sansu">算数</option>
+      </select>
+      <select id="priSortSelect" aria-label="並び順" style="flex:1 1 150px;">
+        <option value="weak" selected>苦手度が高い順</option>
+        <option value="ng_desc">生徒ミスが多い順</option>
+        <option value="parent_pending">紙チェック待ち優先</option>
+        <option value="comment_only">相談メモありのみ</option>
+      </select>
+      <button type="button" id="priFlaggedToggle" class="active" aria-pressed="true">要復習のみ</button>
+    </div>
+    <div class="row">
+      <input type="text" id="priSearchInput" placeholder="キーワード検索（答え・単元・問題文・メモ）" style="flex:1 1 200px;padding:6px 10px;border:1px solid #d1d5db;border-radius:8px;" />
+      <span id="priCountLabel" style="font-size:0.78rem;color:var(--muted);font-weight:600;">0問</span>
+    </div>
+    <div class="priority-list" id="priorityList"></div>
+    <div class="row" style="justify-content:center;margin-top:8px;">
+      <button type="button" id="priShowMoreBtn" class="hidden">さらに表示</button>
+    </div>
+  </section>
 
   <section class="panel hidden" id="parentPrintPanel">
     <div class="panel-title">
@@ -704,10 +983,17 @@
       </select>
     </div>
     <div class="row">
+      <select id="printHintSelect" aria-label="熟語ヒント" style="flex:1 1 220px;">
+        <option value="none" selected>熟語ヒント：なし（意味のみ）</option>
+        <option value="first_char">熟語ヒント：1文字目を表示（例：[試][ ][ ]）</option>
+        <option value="reading">熟語ヒント：読みを表示</option>
+      </select>
+    </div>
+    <div class="row">
       <button type="button" id="printTestBtn" class="btn-primary">🖨️ 印刷 / PDF保存</button>
       <button type="button" id="previewPrintBtn">👁️ プリントをプレビュー</button>
     </div>
-    <p class="hint">1ページ目：子ども用（問題＋解答枠＋採点・原因チェック欄）／ 2ページ目：保護者用（解答・チェックポイント）。印刷画面で「PDFに保存」を選ぶとファイル保存できます。</p>
+    <p class="hint">1ページ目：子ども用（短縮コード・問題＋解答枠＋採点・原因チェック欄）／ 2ページ目：保護者用（短縮コード＋完全ID・解答・チェックポイント）。印刷画面で「PDFに保存」を選ぶとファイル保存できます。</p>
     <div class="toast" id="printToast"></div>
   </section>
 
@@ -760,10 +1046,31 @@
         <h3>表示モード</h3>
         <div class="row">
           <button type="button" id="appModeBtn">👩‍🏫 保護者モードに切替（紙チェック記録）</button>
+          <button type="button" id="openPriorityFromSettingsBtn">📊 保護者用：苦手度一覧＆相談メモ</button>
           <button type="button" id="demoModeBtn">🧪 お試しモードで開く（記録OFF）</button>
           <button type="button" id="advancedModeBtn">全科目・詳細フィルタを表示する（現在：テスト誤答に絞り込み中）</button>
         </div>
-        <p class="hint">生徒モードは選択式で自動採点・記録します。保護者モードは紙に書かせた結果（○／×・原因チップ・メモ）を記録できます。他科目のデータも削除せず保持しています。</p>
+        <div class="row" style="margin-top:8px;">
+          <button type="button" id="motivationToggleBtn">🔥 強敵＆褒め演出：ON</button>
+          <button type="button" id="bonusQuizToggleBtn">⚽ サッカー雑学ボーナス：ON</button>
+        </div>
+        <p class="hint">生徒モードは選択式で自動採点・記録します。保護者モードは紙に書かせた結果（○／×・原因チップ・メモ）や相談メモを記録できます。他科目のデータも削除せず保持しています。</p>
+      </div>
+
+      <div class="setting-group">
+        <details class="guide-details">
+          <summary>❓ 使い方・ボタン説明</summary>
+          <ul class="guide-list">
+            <li><strong>生徒モード</strong>：選択式で自動採点・記録されます。間違えた問題は自動で「要復習」に入り、復習に回ります。</li>
+            <li><strong>国語「🎲 全範囲ランダム」</strong>：卒業済みをのぞく全問題からランダム出題し、間違えた語だけ自動で弱点リストへ昇格します。</li>
+            <li><strong>🧪 お試しモード（記録OFF）</strong>：保護者や確認者が試す用です。ローカルにもクラウドにも記録されません。</li>
+            <li><strong>👩‍🏫 保護者モード</strong>：紙に書かせた結果（○／×・原因・メモ）を登録し、A4・2ページの紙テストプリント（短縮コード入りでネタバレ防止）を作成できます。</li>
+            <li><strong>📊 苦手度一覧＆相談メモ</strong>：苦手な順の理由タグ・最近のハイライト表示と、問題別／アプリ全体のメモをクラウド同期して後で振り返れます。</li>
+            <li><strong>⚽ サッカー雑学ボーナス</strong>：3問以上のセット完走時に任意で1問遊べるごほうびです（成績には混ざりません）。</li>
+            <li><strong>同期リンクをコピー</strong>：他端末で開くだけでクラウド同期設定を自動取り込みします（合言葉を含むため家族内のみ）。</li>
+            <li><strong>初回移行ボタン</strong>：クラウド同期を最初に設定した端末で1回だけ、過去のローカル履歴をスプレッドシートへ統合するときに使います。</li>
+          </ul>
+        </details>
       </div>
 
       <div class="setting-group">
@@ -806,6 +1113,7 @@
         <p class="hint">オフラインや失敗時はキューに保持し、次回起動時・復帰時に自動再送＆最新状態を取得します。コピーしたリンクには合言葉が含まれるため、家族内でのみ共有してください。</p>
         <div class="toast" id="syncToast"></div>
       </div>
+      <div class="version-foot" id="versionFoot">アプリバージョン：v3.0</div>
     </div>
   </details>
 </div>
@@ -814,6 +1122,8 @@
 
 <script>
 (() => {
+  const APP_VERSION = "v3.0";
+  const APP_COMMENT_ID = "__APP__";
   const PROGRESS_KEY = "quiz_progress_v1";
   const PREFS_KEY = "quiz_prefs_v1";
   const SYNC_QUEUE_KEY = "quiz_sync_queue_v1";
@@ -946,6 +1256,13 @@
   let appMode = urlParams.get("mode") === "parent" ? "parent" : "student";
 
   let allQuestions = [];
+  let focusConfig = null;
+  let shortCodeMap = new Map();
+  let soccerBonusQuestions = [];
+  let usedBonusIds = new Set();
+  let activeBonus = null; // { question, options, picked, done }
+  let bonusPlayedInSession = false;
+
   let progress = loadProgress();
   let prefs = loadPrefs();
   let syncQueue = loadJson(SYNC_QUEUE_KEY, []);
@@ -960,8 +1277,13 @@
 
   let sessionIds = [];
   let sessionIdx = 0;
-  let sessionResults = []; // { id, status }
+  let sessionResults = []; // { id, status, wasBoss, wasRevenge }
   let insertedPrereqIds = new Set();
+
+  // Priority viewer state
+  let priorityOpen = false;
+  let priFlaggedOnly = true;
+  let priLimit = 50;
 
   // Per-card interactive state (student)
   let cardStateKey = "";
@@ -990,14 +1312,32 @@
 
   const statsEl = document.getElementById("stats");
   const progEl = document.getElementById("prog");
+  const demoEntryBarEl = document.getElementById("demoEntryBar");
+  const enterDemoTopBtnEl = document.getElementById("enterDemoTopBtn");
   const demoBannerEl = document.getElementById("demoBanner");
   const exitDemoBtnEl = document.getElementById("exitDemoBtn");
   const parentBannerEl = document.getElementById("parentBanner");
+  const togglePriorityBtnEl = document.getElementById("togglePriorityBtn");
   const exitParentBtnEl = document.getElementById("exitParentBtn");
+  const priorityPanelEl = document.getElementById("priorityPanel");
+  const closePriorityBtnEl = document.getElementById("closePriorityBtn");
+  const priorityHighlightsEl = document.getElementById("priorityHighlights");
+  const appMemoInputEl = document.getElementById("appMemoInput");
+  const saveAppMemoBtnEl = document.getElementById("saveAppMemoBtn");
+  const appMemoMetaEl = document.getElementById("appMemoMeta");
+  const priorityToastEl = document.getElementById("priorityToast");
+  const priSubjectSelectEl = document.getElementById("priSubjectSelect");
+  const priSortSelectEl = document.getElementById("priSortSelect");
+  const priFlaggedToggleEl = document.getElementById("priFlaggedToggle");
+  const priSearchInputEl = document.getElementById("priSearchInput");
+  const priCountLabelEl = document.getElementById("priCountLabel");
+  const priorityListEl = document.getElementById("priorityList");
+  const priShowMoreBtnEl = document.getElementById("priShowMoreBtn");
   const parentPrintPanelEl = document.getElementById("parentPrintPanel");
   const printCandidateCountEl = document.getElementById("printCandidateCount");
   const printScopeSelectEl = document.getElementById("printScopeSelect");
   const printLimitSelectEl = document.getElementById("printLimitSelect");
+  const printHintSelectEl = document.getElementById("printHintSelect");
   const printTestBtnEl = document.getElementById("printTestBtn");
   const previewPrintBtnEl = document.getElementById("previewPrintBtn");
   const printToastEl = document.getElementById("printToast");
@@ -1016,8 +1356,11 @@
   const modeRowEl = document.getElementById("modeRow");
   const reverseVocabBtnEl = document.getElementById("reverseVocabBtn");
   const appModeBtnEl = document.getElementById("appModeBtn");
+  const openPriorityFromSettingsBtnEl = document.getElementById("openPriorityFromSettingsBtn");
   const demoModeBtnEl = document.getElementById("demoModeBtn");
   const advancedModeBtnEl = document.getElementById("advancedModeBtn");
+  const motivationToggleBtnEl = document.getElementById("motivationToggleBtn");
+  const bonusQuizToggleBtnEl = document.getElementById("bonusQuizToggleBtn");
   const cardEl = document.getElementById("card");
   const shortcutHintEl = document.getElementById("shortcutHint");
   const dataToastEl = document.getElementById("dataToast");
@@ -1039,13 +1382,16 @@
   function loadProgress() {
     const data = loadJson(PROGRESS_KEY, null);
     if (!data || typeof data !== "object" || typeof data.records !== "object") {
-      return { version: 1, updated_at: "", records: {}, flags: {}, flag_updated_at: {} };
+      return { version: 1, updated_at: "", records: {}, flags: {}, flag_updated_at: {}, comments: {} };
     }
     if (!data.flags || typeof data.flags !== "object" || Array.isArray(data.flags)) {
       data.flags = {};
     }
     if (!data.flag_updated_at || typeof data.flag_updated_at !== "object" || Array.isArray(data.flag_updated_at)) {
       data.flag_updated_at = {};
+    }
+    if (!data.comments || typeof data.comments !== "object" || Array.isArray(data.comments)) {
+      data.comments = {};
     }
     return data;
   }
@@ -1054,7 +1400,9 @@
     const data = loadJson(PREFS_KEY, null);
     return {
       reverseVocab: data && typeof data.reverseVocab === "boolean" ? data.reverseVocab : false,
-      advancedMode: data && typeof data.advancedMode === "boolean" ? data.advancedMode : false
+      advancedMode: data && typeof data.advancedMode === "boolean" ? data.advancedMode : false,
+      showMotivation: data && typeof data.showMotivation === "boolean" ? data.showMotivation : true,
+      enableBonusQuiz: data && typeof data.enableBonusQuiz === "boolean" ? data.enableBonusQuiz : true
     };
   }
 
@@ -1081,6 +1429,108 @@
 
   function getBasePool() {
     return isSimpleMode() ? allQuestions.filter((q) => isFlagged(q)) : allQuestions;
+  }
+
+  function fnv1a16(str) {
+    let h = 0x811c9dc5;
+    const s = String(str || "");
+    for (let i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 0x01000193);
+    }
+    return (h >>> 0) & 0xffff;
+  }
+
+  function buildShortCodeMap(questions) {
+    const map = new Map();
+    const used = new Set();
+    const sorted = questions.slice().sort((a, b) => String(a.id).localeCompare(String(b.id)));
+    for (const q of sorted) {
+      let codeNum = fnv1a16(q.id);
+      let code = "#" + codeNum.toString(16).toUpperCase().padStart(4, "0");
+      while (used.has(code)) {
+        codeNum = (codeNum + 1) & 0xffff;
+        code = "#" + codeNum.toString(16).toUpperCase().padStart(4, "0");
+      }
+      used.add(code);
+      map.set(q.id, code);
+    }
+    return map;
+  }
+
+  function getShortQuestionCode(id) {
+    if (shortCodeMap.has(id)) return shortCodeMap.get(id);
+    return "#" + fnv1a16(id).toString(16).toUpperCase().padStart(4, "0");
+  }
+
+  function hasFocusConfig() {
+    if (!focusConfig || typeof focusConfig !== "object") return false;
+    const u = Array.isArray(focusConfig.units) && focusConfig.units.length > 0;
+    const t = Array.isArray(focusConfig.tags) && focusConfig.tags.length > 0;
+    const s = Array.isArray(focusConfig.subjects) && focusConfig.subjects.length > 0;
+    return u || t || s;
+  }
+
+  function isFocusQuestion(q) {
+    if (!hasFocusConfig() || !q) return false;
+    if (Array.isArray(focusConfig.units) && focusConfig.units.includes(q.unit)) return true;
+    if (Array.isArray(focusConfig.subjects) && focusConfig.subjects.includes(q.subject)) return true;
+    if (Array.isArray(focusConfig.tags) && Array.isArray(q.tags) && q.tags.some((t) => focusConfig.tags.includes(t))) return true;
+    return false;
+  }
+
+  function isGraduated(q) {
+    const r = getRecord(q.id);
+    const p = getParentRecord(q.id);
+    return Boolean(r && r.last_status === "ok" && p && p.last_status === "ok");
+  }
+
+  function getLocalDateStr(isoOrDate) {
+    if (!isoOrDate) return "";
+    const d = isoOrDate instanceof Date ? isoOrDate : new Date(isoOrDate);
+    if (isNaN(d.getTime())) return String(isoOrDate).slice(0, 10);
+    const pad = (n) => String(n).padStart(2, "0");
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  }
+
+  function getComment(qid) {
+    if (!progress.comments || typeof progress.comments !== "object") return null;
+    const c = progress.comments[qid];
+    return c && typeof c === "object" ? c : null;
+  }
+
+  function saveReviewComment(qid, text, meta = {}) {
+    if (!progress.comments || typeof progress.comments !== "object") {
+      progress.comments = {};
+    }
+    const clean = String(text || "").trim();
+    const ts = nowIso();
+    progress.comments[qid] = { text: clean, updated_at: ts };
+    saveProgress();
+
+    if (!isDemoMode && syncConfig.url) {
+      syncQueue.push({
+        event_id: makeEventId(),
+        question_id: qid,
+        subject: meta.subject || "",
+        unit: meta.unit || "",
+        mode: "comment",
+        memo: clean,
+        reviewed_at: ts,
+        device_label: syncConfig.deviceLabel || detectDeviceLabel()
+      });
+      saveSyncQueue();
+      syncWithCloud({ silent: true });
+    }
+    return ts;
+  }
+
+  function formatShortDateTime(iso) {
+    if (!iso) return "";
+    const d = new Date(iso);
+    if (isNaN(d.getTime())) return String(iso).slice(0, 16);
+    const pad = (n) => String(n).padStart(2, "0");
+    return `${d.getMonth() + 1}/${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
   }
 
   function saveProgress() {
@@ -1715,7 +2165,7 @@
     return q;
   }
 
-  function calcWeakness(q) {
+  function calcWeaknessBreakdown(q) {
     const r = getRecord(q.id);
     const p = getParentRecord(q.id);
     const basePri = Number(q.priority) || 0;
@@ -1725,18 +2175,47 @@
     const bParentNg = p && p.last_status === "ng" ? 5 : 0;
     const bParentGrad = p && p.last_status === "ok" && r && (r.streak_ok || 0) >= 2 ? -3 : 0;
     const bPrereq = isNeededPrereq(q.id) ? 2.5 : 0;
+    const bFocus = isFocusQuestion(q) && !isCleared ? (Number(focusConfig && focusConfig.boost) || 4) : 0;
+
+    const reasons = [];
+    if (basePri > 0) reasons.push({ text: `テスト×(p${basePri})`, warn: basePri >= 3 });
+    if (bFocus > 0) reasons.push({ text: `🎯 ${focusConfig.label || "重点対策"}`, warn: true });
+    if (p && p.last_status === "ng") {
+      const pr = Array.isArray(p.last_reasons) && p.last_reasons.length > 0 ? `:${p.last_reasons.join("・")}` : "";
+      reasons.push({ text: `紙×${pr}`, warn: true });
+    } else if (isGraduated(q)) {
+      reasons.push({ text: "🏆 卒業", good: true });
+    } else if (isCleared && (!p || p.last_status !== "ok")) {
+      reasons.push({ text: "紙チェック待ち", warn: false });
+    }
+    if (bPrereq > 0) reasons.push({ text: "🪜 基本ステップ要", warn: true });
 
     if (!r) {
-      return (q.check_mode === "write" ? 1 : 0) + bFlag + bParentNg + bPriority + bPrereq;
+      const score = (q.check_mode === "write" ? 1 : 0) + bFlag + bParentNg + bPriority + bPrereq + bFocus;
+      if (isFlagged(q)) reasons.push({ text: "未実施（要復習）", warn: false });
+      return { score, reasons };
     }
+
     const bNg = r.last_status === "ng" ? 4 : 0;
     const bWrite = q.check_mode === "write" && !isCleared ? 1 : 0;
-    const bSlow = (r.avg_ms || 0) >= getSlowThresholdMs(q) ? 1.5 : 0;
+    const slowMs = getSlowThresholdMs(q);
+    const bSlow = (r.avg_ms || 0) >= slowMs ? 1.5 : 0;
     const days = daysSince(r.last_reviewed_at);
     const bDecay = days >= 7 ? 2 : days >= 3 ? 1 : 0;
     const bDue = isDueForReview(q) ? 1.5 : 0;
 
-    return (
+    if ((r.ng_count || 0) > 0) reasons.push({ text: `生徒×${r.ng_count}回`, warn: true });
+    if ((r.mid_count || 0) > 0) reasons.push({ text: `あと少し${r.mid_count}回`, warn: false });
+    if (Array.isArray(r.wrong_picks) && r.wrong_picks.length > 0) {
+      reasons.push({ text: `誤タップ:${r.wrong_picks.slice(-3).join("・")}`, warn: true });
+    }
+    if (bSlow > 0) reasons.push({ text: `平均${((r.avg_ms || 0) / 1000).toFixed(1)}秒`, warn: false });
+    if (bDue > 0) reasons.push({ text: "🔁 思い出し期限", warn: false });
+    if ((r.ok_count || 0) >= 2 && isCleared && !bDue && !(p && p.last_status === "ng")) {
+      reasons.push({ text: `連続クリア${r.streak_ok || 1}`, good: true });
+    }
+
+    const score =
       3 * (r.ng_count || 0) +
       1.5 * (r.mid_count || 0) -
       (r.ok_count || 0) +
@@ -1749,8 +2228,23 @@
       bDue +
       bParentNg +
       bParentGrad +
-      bPrereq
-    );
+      bPrereq +
+      bFocus;
+
+    return { score, reasons };
+  }
+
+  function calcWeakness(q) {
+    return calcWeaknessBreakdown(q).score;
+  }
+
+  function isBossQuestion(q) {
+    if (isParentMode() || !prefs.showMotivation || !q) return false;
+    const r = getRecord(q.id);
+    const p = getParentRecord(q.id);
+    const isCleared = Boolean(r && r.last_status === "ok");
+    if (isCleared && !isDueForReview(q) && !(p && p.last_status === "ng")) return false;
+    return calcWeakness(q) >= 8 || Boolean(r && (r.ng_count || 0) >= 2) || Boolean(p && p.last_status === "ng");
   }
 
   function getAvailableSubjects() {
@@ -1789,12 +2283,27 @@
   }
 
   function getFilteredPool() {
-    const base = getBasePool();
     const parentMode = isParentMode();
+    if (!parentMode && statusFilter === "all_random" && subjectFilter === "kokugo") {
+      return allQuestions.filter((q) => {
+        if (q.subject !== "kokugo") return false;
+        if (unitFilter !== "all" && q.unit !== unitFilter) return false;
+        return !isGraduated(q);
+      });
+    }
+    const base = getBasePool();
     return base.filter((q) => {
       if (!isSimpleMode() && flaggedOnly && !isFlagged(q)) return false;
       if (subjectFilter !== "all" && q.subject !== subjectFilter) return false;
       if (unitFilter !== "all" && q.unit !== unitFilter) return false;
+      if (statusFilter === "focus") {
+        if (!isFocusQuestion(q)) return false;
+        if (parentMode) {
+          const p = getParentRecord(q.id);
+          return !p || p.last_status !== "ok";
+        }
+        return needsStudentReview(q);
+      }
       if (parentMode) {
         const p = getParentRecord(q.id);
         const pst = p ? p.last_status : "unseen";
@@ -1856,7 +2365,9 @@
       ids = customIds.slice();
     } else {
       let pool = getFilteredPool();
-      if (sortMode === "weak") {
+      if (statusFilter === "all_random" || sortMode === "random") {
+        pool = shuffle(pool);
+      } else if (sortMode === "weak") {
         pool = pool.slice().sort((a, b) => {
           const wa = calcWeakness(a);
           const wb = calcWeakness(b);
@@ -1867,8 +2378,6 @@
           const sb = rb ? (rb.last_status === "ng" ? 0 : rb.last_status === "mid" ? 1 : 2) : 1.2;
           return sa - sb;
         });
-      } else if (sortMode === "random") {
-        pool = shuffle(pool);
       }
       if (setSize !== "all") {
         const limit = Number(setSize);
@@ -1880,6 +2389,8 @@
     sessionIdx = 0;
     sessionResults = [];
     insertedPrereqIds = new Set();
+    activeBonus = null;
+    bonusPlayedInSession = false;
     resetCardState();
     renderAll();
   }
@@ -1923,14 +2434,21 @@
 
     let okCards = 0;
     let totalOkHits = 0;
+    let remainCount = 0;
+    let dueCount = 0;
     for (const q of base) {
       const r = getRecord(q.id);
-      if (!r) continue;
-      if (r.last_status === "ok") okCards++;
-      totalOkHits += r.ok_count || 0;
+      if (r) {
+        if (r.last_status === "ok") okCards++;
+        totalOkHits += r.ok_count || 0;
+      }
+      if (isDueForReview(q)) dueCount++;
+      if (needsStudentReview(q)) remainCount++;
     }
     const pct = total ? Math.round((okCards / total) * 100) : 0;
-    statsEl.innerHTML = `クリア <span>${okCards} / ${total}</span>（累計 ${totalOkHits}回）`;
+    statsEl.innerHTML = dueCount > 0
+      ? `クリア <span>${okCards} / ${total}</span>（残り${remainCount}・うち 🔁思い出し${dueCount}）`
+      : `クリア <span>${okCards} / ${total}</span>（累計 ${totalOkHits}回）`;
     progEl.style.width = `${pct}%`;
   }
 
@@ -2000,6 +2518,7 @@
     ensureDefaultSubject();
     const simpleSubjects = getSimpleSubjects();
     const showSubjects = !simple || simpleSubjects.length >= 2;
+    demoEntryBarEl.classList.toggle("hidden", isDemoMode);
     demoBannerEl.classList.toggle("hidden", !isDemoMode);
     parentBannerEl.classList.toggle("hidden", !parent);
     if (simple) {
@@ -2011,14 +2530,23 @@
     modeRowEl.classList.toggle("hidden", parent || subjectFilter !== "kokugo");
     const baseHint = parent
       ? "保護者モード：紙に書かせて ⭕書けた / ❌ミスあり で記録できます（F=要復習マーク）"
-      : "選んだ結果で自動採点・記録されます（PC：完了後に Space/Enter で次へ、F=要復習マーク）";
+      : "選んだ結果で自動採点・記録されます（PC：完了後に Space/Enter で次へ）";
     shortcutHintEl.textContent = isDemoMode
       ? `【お試し・記録OFF】ローカルにもクラウドにも保存されません（${parent ? "保護者画面" : "生徒画面"}の確認用）`
       : baseHint;
 
+    if (parent || subjectFilter !== "kokugo") {
+      if (statusFilter === "all_random") statusFilter = "review";
+    }
+    if (!hasFocusConfig() && statusFilter === "focus") {
+      statusFilter = "review";
+    }
     if (simple) {
       sortMode = "weak";
-      if (statusFilter !== "review" && statusFilter !== "all") {
+      const allowedSimple = new Set(["review", "all"]);
+      if (!parent && subjectFilter === "kokugo") allowedSimple.add("all_random");
+      if (hasFocusConfig()) allowedSimple.add("focus");
+      if (!allowedSimple.has(statusFilter)) {
         statusFilter = "review";
       }
     }
@@ -2074,12 +2602,21 @@
     unitSelectEl.value = unitFilter;
 
     statusFiltersEl.innerHTML = "";
-    const activeStatusFilters = simple ? SIMPLE_STATUS_FILTERS : STATUS_FILTERS;
+    const activeStatusFilters = (simple ? SIMPLE_STATUS_FILTERS : STATUS_FILTERS).slice();
+    if (simple && !parent && subjectFilter === "kokugo") {
+      activeStatusFilters.push(["all_random", "🎲 全範囲ランダム"]);
+    }
+    if (hasFocusConfig()) {
+      activeStatusFilters.push(["focus", `🎯 ${focusConfig.label || "重点対策"}`]);
+    }
     for (const [k, label] of activeStatusFilters) {
       const b = document.createElement("button");
       b.type = "button";
       b.textContent = k === "review" && parent ? "紙チェック待ち" : label;
-      b.className = statusFilter === k ? "active" : "";
+      let cls = statusFilter === k ? "active" : "";
+      if (k === "all_random") cls = `btn-rand-all${statusFilter === k ? " active" : ""}`;
+      if (k === "focus") cls = `btn-focus-filter${statusFilter === k ? " active" : ""}`;
+      b.className = cls;
       b.onclick = () => {
         statusFilter = k;
         startNewSession();
@@ -2107,6 +2644,11 @@
       ? "全科目・詳細フィルタを表示する（現在：テスト誤答に絞り込み中）"
       : "シンプル表示に戻す（現在：全科目・詳細表示中）";
     advancedModeBtnEl.className = simple ? "" : "btn-primary";
+
+    motivationToggleBtnEl.textContent = `🔥 強敵＆褒め演出：${prefs.showMotivation ? "ON" : "OFF"}`;
+    motivationToggleBtnEl.className = prefs.showMotivation ? "btn-primary" : "";
+    bonusQuizToggleBtnEl.textContent = `⚽ サッカー雑学ボーナス：${prefs.enableBonusQuiz ? "ON" : "OFF"}`;
+    bonusQuizToggleBtnEl.className = prefs.enableBonusQuiz ? "btn-primary" : "";
   }
 
   function recordStudentResult(cur) {
@@ -2137,6 +2679,10 @@
       last_reviewed_at: ""
     };
 
+    const wasBoss = isBossQuestion(cur);
+    const wasRevenge = Boolean(prev && (prev.last_status === "ng" || prev.last_status === "mid"));
+    let autoFlagged = false;
+
     const prevAttempts = (prev.ok_count || 0) + (prev.mid_count || 0) + (prev.ng_count || 0);
     const newAttempts = prevAttempts + 1;
     const newAvgMs = Math.round((((prev.avg_ms || 0) * prevAttempts) + elapsedMs) / newAttempts);
@@ -2161,6 +2707,15 @@
       last_reviewed_at: ts
     };
     progress.records[cur.id] = next;
+
+    // 誤答時は自動で「要復習 ON」へ昇格（全範囲ランダム・通常学習共通）
+    if ((status === "ng" || status === "mid") && !isFlagged(cur)) {
+      if (!progress.flags || typeof progress.flags !== "object") progress.flags = {};
+      if (!progress.flag_updated_at || typeof progress.flag_updated_at !== "object") progress.flag_updated_at = {};
+      progress.flags[cur.id] = true;
+      progress.flag_updated_at[cur.id] = ts;
+      autoFlagged = true;
+    }
     saveProgress();
 
     if (!isDemoMode && syncConfig.url) {
@@ -2179,13 +2734,25 @@
         reviewed_at: ts,
         device_label: syncConfig.deviceLabel || detectDeviceLabel()
       });
+      if (autoFlagged) {
+        syncQueue.push({
+          event_id: makeEventId(),
+          question_id: cur.id,
+          subject: cur.subject,
+          unit: cur.unit,
+          mode: "flag",
+          flag_value: true,
+          reviewed_at: ts,
+          device_label: syncConfig.deviceLabel || detectDeviceLabel()
+        });
+      }
       saveSyncQueue();
       syncWithCloud({ silent: true });
     }
 
     cardDone = true;
-    cardOutcome = { status, elapsedMs, wrongCount, gaveUp };
-    sessionResults.push({ id: cur.id, status });
+    cardOutcome = { status, elapsedMs, wrongCount, gaveUp, wasBoss, wasRevenge, autoFlagged };
+    sessionResults.push({ id: cur.id, status, wasBoss, wasRevenge });
 
     if (status !== "ok" && Array.isArray(cur.prereq_ids) && cur.prereq_ids.length > 0) {
       const upcoming = new Set(sessionIds.slice(sessionIdx + 1));
@@ -2271,8 +2838,134 @@
     renderAll();
   }
 
+  function getRemainingCounts() {
+    const parent = isParentMode();
+    const base = getBasePool();
+    const matchRemain = (q) => {
+      if (parent) {
+        const p = getParentRecord(q.id);
+        return !p || p.last_status !== "ok";
+      }
+      return needsStudentReview(q);
+    };
+    const remainInSubject = base.filter((q) => (subjectFilter === "all" || q.subject === subjectFilter) && matchRemain(q)).length;
+    const remainInUnit = unitFilter === "all"
+      ? remainInSubject
+      : base.filter((q) => (subjectFilter === "all" || q.subject === subjectFilter) && q.unit === unitFilter && matchRemain(q)).length;
+    return { remainInUnit, remainInSubject };
+  }
+
+  function renderBonusQuizView() {
+    const bq = activeBonus.question;
+    const optsHtml = activeBonus.options.map((opt, idx) => {
+      let cls = "choice-btn";
+      if (activeBonus.done) {
+        if (opt === bq.answer) cls += " correct";
+        else if (opt === activeBonus.picked) cls += " wrong";
+      }
+      return `<button type="button" class="${cls}" data-bonus-idx="${idx}" ${activeBonus.done ? "disabled" : ""}>${esc(opt)}</button>`;
+    }).join("");
+
+    const resultHtml = activeBonus.done
+      ? `
+        <div class="result-banner ${activeBonus.picked === bq.answer ? "ok" : "mid"}">
+          ${activeBonus.picked === bq.answer ? "⚽ ナイスゴール！正解！" : `⚽ おしい！正解は「${esc(bq.answer)}」`}
+        </div>
+        <div class="bonus-explain"><strong>豆知識：</strong>${esc(bq.explanation || "")}</div>
+        <button type="button" class="btn-next" id="bonusBackBtn">結果画面に戻る</button>
+      `
+      : `<div class="giveup-wrap"><button type="button" class="btn-giveup" id="bonusBackBtn">スキップして戻る</button></div>`;
+
+    cardEl.innerHTML = `
+      <div>
+        <div class="meta">
+          <div class="badges">
+            <span class="badge badge-bonus-tag">⚽ サッカー雑学ボーナス（成績には記録されません）</span>
+            <span class="badge">${esc(bq.tag || "雑学")}</span>
+          </div>
+          <span>1問ごほうび</span>
+        </div>
+        <div class="q">${esc(bq.question)}</div>
+        <div class="choice-grid text-wide">${optsHtml}</div>
+        ${resultHtml}
+      </div>
+    `;
+
+    cardEl.querySelectorAll("[data-bonus-idx]").forEach((btn) => {
+      btn.onclick = () => {
+        const idx = Number(btn.getAttribute("data-bonus-idx"));
+        activeBonus.picked = activeBonus.options[idx];
+        activeBonus.done = true;
+        bonusPlayedInSession = true;
+        renderBonusQuizView();
+      };
+    });
+    const backBtn = document.getElementById("bonusBackBtn");
+    if (backBtn) {
+      backBtn.onclick = () => {
+        activeBonus = null;
+        renderCard();
+      };
+    }
+  }
+
+  function startBonusQuiz() {
+    if (soccerBonusQuestions.length === 0) return;
+    let candidates = soccerBonusQuestions.filter((q) => !usedBonusIds.has(q.id));
+    if (candidates.length === 0) {
+      usedBonusIds.clear();
+      candidates = soccerBonusQuestions.slice();
+    }
+    const pickedQ = pickOne(candidates);
+    usedBonusIds.add(pickedQ.id);
+    activeBonus = {
+      question: pickedQ,
+      options: shuffle(pickedQ.choices || []),
+      picked: "",
+      done: false
+    };
+    renderBonusQuizView();
+  }
+
   function renderCard() {
+    if (activeBonus) {
+      renderBonusQuizView();
+      return;
+    }
+
+    const { remainInUnit, remainInSubject } = getRemainingCounts();
+    const isUnitCleared = unitFilter !== "all" && (statusFilter === "review" || statusFilter === "focus") && remainInUnit === 0;
+    const subjName = subjectFilter === "all" ? "全科目" : (SUBJECT_LABELS[subjectFilter] || subjectFilter);
+
     if (sessionIds.length === 0) {
+      if (isUnitCleared) {
+        const nextBtnLabel = remainInSubject > 0
+          ? `別の単元へ進む（${subjName}の残り ${remainInSubject}問）`
+          : `${subjName}はぜんぶクリア！全問を見直す`;
+        cardEl.innerHTML = `
+          <div>
+            <div class="unit-clear-banner">🎉 この単元はぜんぶクリア！</div>
+            <p style="font-size:0.9rem;color:var(--muted);margin-top:6px;text-align:center;">
+              ${esc(unitFilter)} は${isParentMode() ? "紙チェック合格済み" : "すべてクリア済み"}です。
+            </p>
+            <div class="summary-actions">
+              <button type="button" class="btn-primary" id="goOtherUnitBtn">${esc(nextBtnLabel)}</button>
+              <button type="button" id="showAllBtn">この単元の全問を見直す</button>
+            </div>
+          </div>
+        `;
+        document.getElementById("goOtherUnitBtn").onclick = () => {
+          unitFilter = "all";
+          statusFilter = remainInSubject > 0 ? "review" : "all";
+          startNewSession();
+        };
+        document.getElementById("showAllBtn").onclick = () => {
+          statusFilter = "all";
+          startNewSession();
+        };
+        return;
+      }
+
       cardEl.innerHTML = `
         <div>
           <div class="q">この条件にあてはまる問題はありません。</div>
@@ -2302,26 +2995,72 @@
       const midN = sessionResults.filter((x) => x.status === "mid").length;
       const ngN = sessionResults.filter((x) => x.status === "ng").length;
       const retryIds = sessionResults.filter((x) => x.status !== "ok").map((x) => x.id);
+      const bossClearN = sessionResults.filter((x) => x.wasBoss && x.status === "ok").length;
+      const revengeN = sessionResults.filter((x) => x.wasRevenge && x.status === "ok").length;
+
+      let praiseHtml = "";
+      if (!isParentMode() && prefs.showMotivation) {
+        const todayStr = getLocalDateStr(new Date());
+        const todayOkCount = Object.values(progress.records || {}).filter((rec) =>
+          rec && rec.last_status === "ok" && getLocalDateStr(rec.last_reviewed_at) === todayStr
+        ).length;
+        const lines = [];
+        const isBigRecord = (sessionIds.length >= 5 && okN === sessionIds.length) || bossClearN >= 2 || isUnitCleared;
+        if (isBigRecord) {
+          lines.push(`<div class="big-record">🏆 ナイス記録！記録シートに「絶好調」で残ったよ！おうちの人にも自慢しよう！</div>`);
+        }
+        if (revengeN > 0) {
+          lines.push(`<div>💪 前につまずいた問題を ${revengeN}問 リベンジできたね！確実に力がついてるよ！</div>`);
+        }
+        if (bossClearN > 0) {
+          lines.push(`<div>💥 強敵を ${bossClearN}問 撃破！かっこいい！</div>`);
+        }
+        if (todayOkCount > 0) {
+          lines.push(`<div>📈 今日は合計 ${todayOkCount}問 クリア！コツコツ積み上げてるね！</div>`);
+        }
+        if (lines.length > 0) {
+          praiseHtml = `<div class="summary-praise-box">${lines.join("")}</div>`;
+        }
+      }
+
+      const canOfferBonus = !isParentMode() && prefs.enableBonusQuiz && soccerBonusQuestions.length > 0 && sessionIds.length >= 3 && !bonusPlayedInSession;
+      const nextActionHtml = isUnitCleared
+        ? `<button type="button" class="btn-primary" id="goOtherUnitBtn">${esc(remainInSubject > 0 ? `別の単元へ進む（${subjName}の残り ${remainInSubject}問）` : `${subjName}はぜんぶクリア！全問を見直す`)}</button>`
+        : `<button type="button" id="nextSetBtn">次のセットへ</button>`;
 
       cardEl.innerHTML = `
         <div>
           <div class="meta"><span>セット完了！</span><span>${sessionIds.length}問おつかれさま</span></div>
+          ${isUnitCleared ? `<div class="unit-clear-banner">🎉 この単元はぜんぶクリア！</div>` : ""}
           <div class="q" style="margin:12px 0 4px;">今回の結果</div>
           <div class="summary-grid">
             <div class="summary-box ok"><span class="num">${okN}</span>${isParentMode() ? "書けた" : "1発クリア"}</div>
             <div class="summary-box mid"><span class="num">${midN}</span>あと少し</div>
             <div class="summary-box ng"><span class="num">${ngN}</span>${isParentMode() ? "ミスあり" : "要リベンジ"}</div>
           </div>
+          ${praiseHtml}
           <div class="summary-actions">
+            ${canOfferBonus ? `<button type="button" class="btn-bonus" id="startBonusBtn">⚽ 完走ごほうび！サッカー雑学クイズ（1問）</button>` : ""}
             ${retryIds.length > 0 ? `<button type="button" class="btn-primary" id="retryWeakBtn">ミス・あと少しだけやり直す（${retryIds.length}問）</button>` : ""}
-            <button type="button" id="nextSetBtn">次のセットへ</button>
+            ${nextActionHtml}
             <button type="button" id="changeUnitBtn">${isSimpleMode() ? "この科目の全単元からやり直す" : "全単元・苦手優先でやり直す"}</button>
           </div>
         </div>
       `;
+      const bonusBtn = document.getElementById("startBonusBtn");
+      if (bonusBtn) bonusBtn.onclick = () => startBonusQuiz();
       const retryBtn = document.getElementById("retryWeakBtn");
       if (retryBtn) retryBtn.onclick = () => startNewSession(retryIds);
-      document.getElementById("nextSetBtn").onclick = () => startNewSession();
+      const goOtherBtn = document.getElementById("goOtherUnitBtn");
+      if (goOtherBtn) {
+        goOtherBtn.onclick = () => {
+          unitFilter = "all";
+          statusFilter = remainInSubject > 0 ? "review" : "all";
+          startNewSession();
+        };
+      }
+      const nextSetBtn = document.getElementById("nextSetBtn");
+      if (nextSetBtn) nextSetBtn.onclick = () => startNewSession();
       document.getElementById("changeUnitBtn").onclick = () => {
         flaggedOnly = false;
         if (!isSimpleMode()) subjectFilter = "all";
@@ -2402,21 +3141,47 @@
       }
     } else {
       const sec = (cardOutcome.elapsedMs / 1000).toFixed(1);
+      let bannerCls = cardOutcome.status;
       let bannerText = "";
       if (cardOutcome.status === "ok") {
-        bannerText = `⭕ バッチリ！（1発・${sec}秒）`;
+        if (prefs.showMotivation && cardOutcome.wasBoss) {
+          bannerCls = "boss-clear";
+          bannerText = `💥 強敵撃破！！（1発・${sec}秒）`;
+        } else {
+          bannerText = `⭕ バッチリ！（1発・${sec}秒）`;
+        }
       } else if (cardOutcome.status === "mid") {
         bannerText = `🟡 やり直しで正解！（次も確認）`;
       } else {
         bannerText = `🔴 もう一回チャレンジしよう`;
       }
 
+      let motivationHtml = "";
+      if (prefs.showMotivation && cardOutcome.status === "ok") {
+        let sessionOkStreak = 0;
+        for (let i = sessionResults.length - 1; i >= 0; i--) {
+          if (sessionResults[i].status === "ok") sessionOkStreak++;
+          else break;
+        }
+        if (cardOutcome.wasRevenge) {
+          motivationHtml = `<div class="motivation-note">🔥 リベンジ成功！前回つまずいた問題を1発クリア！</div>`;
+        } else if (sessionOkStreak >= 3) {
+          motivationHtml = `<div class="motivation-note">⚡ ${sessionOkStreak}問連続1発クリア！キレキレだね！</div>`;
+        }
+      }
+
+      const autoFlagHtml = cardOutcome.autoFlagged
+        ? `<div class="auto-flag-note">📌 苦手リスト（要復習）に自動追加しました</div>`
+        : "";
+
       const prereqNoticeHtml = cardInsertedPrereqs.length > 0
         ? `<div class="prereq-notice">🪜 まずは基本の考え方を確認しよう！（次の問題に基本ステップを追加しました）</div>`
         : "";
 
       bodyHtml = `
-        <div class="result-banner ${cardOutcome.status}">${esc(bannerText)}</div>
+        <div class="result-banner ${bannerCls}">${esc(bannerText)}</div>
+        ${motivationHtml}
+        ${autoFlagHtml}
         ${prereqNoticeHtml}
         <div class="ans">
           <div class="ans-head">
@@ -2434,6 +3199,7 @@
     const footLeft = rNow
       ? `1発正解 ${rNow.first_try_ok_count || 0}回 ／ 平均 ${((rNow.avg_ms || 0) / 1000).toFixed(1)}秒`
       : "まだ記録なし";
+    const showBossBadge = cardDone ? Boolean(prefs.showMotivation && cardOutcome.wasBoss) : isBossQuestion(cur);
 
     cardEl.innerHTML = `
       <div>
@@ -2442,6 +3208,8 @@
             <span class="badge ${subjectBadgeClass}">${esc(SUBJECT_LABELS[cur.subject] || cur.subject)}</span>
             <span class="badge">${esc(cur.unit)}</span>
             ${cur.group ? `<span class="badge badge-group"># ${esc(cur.group)}</span>` : ""}
+            ${isFocusQuestion(cur) ? `<span class="badge badge-focus">🎯 ${esc(focusConfig.label || "重点対策")}</span>` : ""}
+            ${showBossBadge ? `<span class="badge badge-boss">🔥 強敵！</span>` : ""}
             ${cur._isDynamic ? `<span class="badge badge-dynamic">🎲 数字ランダム</span>` : ""}
             ${insertedPrereqIds.has(cur.id) ? `<span class="badge badge-prereq">🪜 基本ステップ</span>` : ""}
             ${isDueForReview(cur) ? `<span class="badge badge-due">🔁 思い出し復習</span>` : ""}
@@ -2450,7 +3218,7 @@
           <div class="badges">
             <span>${sessionIdx + 1} / ${sessionIds.length}</span>
             <span class="badge ${statusBadgeClass}">${STATUS_LABELS[st] || st}</span>
-            <button type="button" class="flag-toggle ${flagged ? "flagged" : ""}" id="flagToggleBtn" aria-pressed="${flagged ? "true" : "false"}">${flagged ? "📌 要復習 ON" : "☆ 要復習"}</button>
+            ${flagged ? `<span class="badge badge-flagged-ro">📌 要復習</span>` : ""}
           </div>
         </div>
         <div class="q">${esc(view.promptText)}</div>
@@ -2461,9 +3229,6 @@
         <span>${clsBadge ? `<span class="badge ${clsBadge.cls}">${esc(clsBadge.text)}</span>` : ""}</span>
       </div>
     `;
-
-    const flagToggleBtn = document.getElementById("flagToggleBtn");
-    if (flagToggleBtn) flagToggleBtn.onclick = () => toggleFlag(cur.id);
 
     const giveUpBtn = document.getElementById("giveUpBtn");
     if (giveUpBtn) {
@@ -2522,7 +3287,7 @@
   function renderParentCard(cur, view, r, p, st, statusBadgeClass, subjectBadgeClass, flagged, clsBadge) {
     const studentText = r
       ? `1発正解 ${r.first_try_ok_count || 0}回 ／ 平均 ${((r.avg_ms || 0) / 1000).toFixed(1)}秒 ／ 誤タップ履歴：${(r.wrong_picks && r.wrong_picks.length > 0) ? r.wrong_picks.join("・") : "なし"}`
-      : "まだ未実施";
+      : "未実施";
 
     let prevParentHtml = "";
     if (p) {
@@ -2544,6 +3309,7 @@
             <span class="badge ${subjectBadgeClass}">${esc(SUBJECT_LABELS[cur.subject] || cur.subject)}</span>
             <span class="badge">${esc(cur.unit)}</span>
             ${cur.group ? `<span class="badge badge-group"># ${esc(cur.group)}</span>` : ""}
+            ${isFocusQuestion(cur) ? `<span class="badge badge-focus">🎯 ${esc(focusConfig.label || "重点対策")}</span>` : ""}
           </div>
           <div class="badges">
             <span>${sessionIdx + 1} / ${sessionIds.length}</span>
@@ -2624,10 +3390,12 @@
     const cloudRecords = cloudState.records && typeof cloudState.records === "object" ? cloudState.records : {};
     const cloudFlags = cloudState.flags && typeof cloudState.flags === "object" ? cloudState.flags : {};
     const cloudFlagAt = cloudState.flag_updated_at && typeof cloudState.flag_updated_at === "object" ? cloudState.flag_updated_at : {};
+    const cloudComments = cloudState.comments && typeof cloudState.comments === "object" ? cloudState.comments : {};
 
     const pendingStudent = new Set();
     const pendingParent = new Set();
     const pendingFlag = new Set();
+    const pendingComment = new Set();
     for (const ev of syncQueue) {
       if (!ev || !ev.question_id) continue;
       const m = ev.mode || "student";
@@ -2637,11 +3405,16 @@
         if (ev.status !== "ok") pendingFlag.add(ev.question_id);
       } else if (m === "flag") {
         pendingFlag.add(ev.question_id);
+      } else if (m === "comment") {
+        pendingComment.add(ev.question_id);
       }
     }
 
     if (!progress.flag_updated_at || typeof progress.flag_updated_at !== "object") {
       progress.flag_updated_at = {};
+    }
+    if (!progress.comments || typeof progress.comments !== "object") {
+      progress.comments = {};
     }
 
     let changed = false;
@@ -2747,6 +3520,21 @@
       }
     }
 
+    for (const [qid, cObj] of Object.entries(cloudComments)) {
+      if (!cObj || typeof cObj !== "object" || pendingComment.has(qid)) continue;
+      const cMs = toEpochMs(cObj.updated_at);
+      const localC = progress.comments[qid];
+      const lMs = localC ? toEpochMs(localC.updated_at) : 0;
+      if (!localC || cMs >= lMs) {
+        const nextText = String(cObj.text || "");
+        const nextAt = String(cObj.updated_at || "");
+        if (!localC || localC.text !== nextText || localC.updated_at !== nextAt) {
+          progress.comments[qid] = { text: nextText, updated_at: nextAt };
+          changed = true;
+        }
+      }
+    }
+
     if (changed) saveProgress();
     return changed;
   }
@@ -2782,6 +3570,7 @@
             records: progress.records || {},
             flags: progress.flags || {},
             flag_updated_at: progress.flag_updated_at || {},
+            comments: progress.comments || {},
             meta
           }
         };
@@ -2913,7 +3702,7 @@
     }
   }
 
-  function buildPrintCardData(q) {
+  function buildPrintCardData(q, hintMode = "none") {
     let promptText = q.question || "";
     let answerMain = q.answer || "";
     let answerReading = q.reading || "";
@@ -2934,13 +3723,23 @@
       answerMeaning = q.meaning || "";
     }
 
+    if (hintMode === "reading" && answerReading && !promptText.includes(answerReading) && !promptText.includes("読み：")) {
+      promptText = `${promptText}\n（読み：${answerReading}）`;
+    }
+
     return { promptText, answerMain, answerReading, answerMeaning };
   }
 
-  function buildPrintAnswerBoxes(q) {
+  function buildPrintAnswerBoxes(q, hintMode = "none") {
     const ans = typeof q.answer === "string" ? q.answer : "";
     if (q.check_mode === "write" && ans.length >= 1 && ans.length <= 5) {
-      return `<div class="print-box-row">${Array.from(ans).map(() => `<span class="print-char-box"></span>`).join("")}</div>`;
+      const chars = Array.from(ans);
+      return `<div class="print-box-row">${chars.map((ch, i) => {
+        if (hintMode === "first_char" && i === 0 && chars.length >= 2) {
+          return `<span class="print-char-box prefilled">${esc(ch)}</span>`;
+        }
+        return `<span class="print-char-box"></span>`;
+      }).join("")}</div>`;
     }
     return `<div class="print-wide-box"></div>`;
   }
@@ -2958,23 +3757,26 @@
     }
     printToastEl.textContent = "";
 
+    const hintMode = (printHintSelectEl && printHintSelectEl.value) || "none";
+    const hintLabels = { none: "なし", first_char: "1文字目表示", reading: "読み表示" };
     const todayStr = nowIso().slice(0, 10);
     const unitLabel = unitFilter !== "all" ? ` ／ 単元：${unitFilter}` : "";
 
     const questionsHtml = items.map((q, idx) => {
-      const d = buildPrintCardData(q);
+      const d = buildPrintCardData(q, hintMode);
+      const shortCode = getShortQuestionCode(q.id);
       return `
         <div class="print-item">
           <div class="print-item-top">
             <div class="print-q-col">
               <div class="print-q-meta">
                 <span class="print-q-num">(${idx + 1})</span>
-                <span class="print-qid">[${esc(q.id)}]</span>
+                <span class="print-qid">[${esc(shortCode)}]</span>
                 <span>${esc(q.unit)}</span>
               </div>
               <div class="print-q-text">${esc(d.promptText)}</div>
             </div>
-            <div class="print-ans-col">${buildPrintAnswerBoxes(q)}</div>
+            <div class="print-ans-col">${buildPrintAnswerBoxes(q, hintMode)}</div>
           </div>
           <div class="print-grade-row">
             <span>採点： ○ ・ ×</span>
@@ -2986,10 +3788,11 @@
     }).join("");
 
     const answersHtml = items.map((q, idx) => {
-      const d = buildPrintCardData(q);
+      const d = buildPrintCardData(q, "none");
+      const shortCode = getShortQuestionCode(q.id);
       return `
         <tr>
-          <td style="width:24mm;white-space:nowrap;"><strong>(${idx + 1})</strong><br><span class="print-qid">[${esc(q.id)}]</span></td>
+          <td style="width:30mm;white-space:nowrap;"><strong>(${idx + 1})</strong> <span class="print-qid">[${esc(shortCode)}]</span><br><span class="print-qid">[${esc(q.id)}]</span></td>
           <td style="width:42mm;">
             <div class="print-ans-word">${esc(d.answerMain)}</div>
             ${d.answerReading ? `<div class="print-ans-yomi">（${esc(d.answerReading)}）</div>` : ""}
@@ -3004,7 +3807,7 @@
 
     printSheetEl.innerHTML = `
       <div class="print-preview-bar no-print">
-        <span class="print-preview-title">🖨️ プリントプレビュー（${items.length}問・2ページ構成）</span>
+        <span class="print-preview-title">🖨️ プリントプレビュー（${items.length}問・2ページ構成・ヒント：${esc(hintLabels[hintMode] || "なし")}）</span>
         <div class="row">
           <button type="button" id="printFromPreviewBtn" class="btn-primary">🖨️ このまま印刷 / PDF保存</button>
           <button type="button" id="closePreviewBtn">プレビューを閉じる</button>
@@ -3017,7 +3820,7 @@
             <h2>弱点攻略 書き取り確認プリント</h2>
             <span class="print-head-meta">作成日：${esc(todayStr)} ／ 実施日：　　／　　 ／ 得点：　　／ ${items.length}</span>
           </div>
-          <div class="print-head-sub">抽出：${esc(scopeLabel)}${esc(unitLabel)} ／ ×のときは原因（忘れた・同音・字形・書順）に ✓ を入れて、必要なら一言メモを残してください。</div>
+          <div class="print-head-sub">抽出：${esc(scopeLabel)}${esc(unitLabel)} ／ ヒント：${esc(hintLabels[hintMode] || "なし")} ／ ×のときは原因（忘れた・同音・字形・書順）に ✓ を入れてください。</div>
         </div>
         ${questionsHtml}
       </div>
@@ -3028,12 +3831,12 @@
             <h2>弱点攻略 書き取り確認プリント【保護者用 解答・チェックポイント】</h2>
             <span class="print-head-meta">${esc(todayStr)} ／ ${items.length}問</span>
           </div>
-          <div class="print-head-sub">採点後は「保護者モード」で入力するか、採点済み写真を共有すると記録に反映できます（[ID] で照合）。</div>
+          <div class="print-head-sub">採点後は「保護者モード」で入力するか、採点済み写真を共有すると記録に反映できます（短縮コード / [ID] で照合）。</div>
         </div>
         <table class="print-ans-table">
           <thead>
             <tr>
-              <th>番号 / ID</th>
+              <th>番号 / 短縮コード / ID</th>
               <th>解答</th>
               <th>意味・チェックポイント</th>
             </tr>
@@ -3053,6 +3856,171 @@
     return true;
   }
 
+  function renderPriorityPanel() {
+    priorityPanelEl.classList.toggle("hidden", !priorityOpen);
+    if (!priorityOpen) return;
+
+    // 1. 最近の学習ハイライト
+    const todayStr = getLocalDateStr(new Date());
+    let todayAnswered = 0;
+    let todayOk = 0;
+    let maxStreak = 0;
+    let parentPending = 0;
+    const revenged = [];
+
+    for (const q of allQuestions) {
+      const r = getRecord(q.id);
+      const p = getParentRecord(q.id);
+      if (isFlagged(q) && (!p || p.last_status !== "ok")) parentPending++;
+      if (!r) continue;
+      if ((r.streak_ok || 0) > maxStreak) maxStreak = r.streak_ok || 0;
+      if (getLocalDateStr(r.last_reviewed_at) === todayStr) {
+        todayAnswered++;
+        if (r.last_status === "ok") todayOk++;
+      }
+      if ((r.ng_count || 0) > 0 && r.last_status === "ok" && r.last_reviewed_at) {
+        revenged.push({ answer: q.answer, at: r.last_reviewed_at });
+      }
+    }
+    revenged.sort((a, b) => toEpochMs(b.at) - toEpochMs(a.at));
+    const topRevenged = revenged.slice(0, 5);
+
+    priorityHighlightsEl.innerHTML = `
+      <div class="priority-highlights">
+        <div class="hl-stat"><span class="hl-num">${todayAnswered}問</span><span class="hl-lbl">今日とりくんだ問題</span></div>
+        <div class="hl-stat"><span class="hl-num">${todayOk}問</span><span class="hl-lbl">今日の1発クリア</span></div>
+        <div class="hl-stat"><span class="hl-num">${maxStreak}連続</span><span class="hl-lbl">最高連続クリア</span></div>
+        <div class="hl-stat"><span class="hl-num">${parentPending}問</span><span class="hl-lbl">紙チェック待ち</span></div>
+      </div>
+      ${topRevenged.length > 0
+        ? `<div class="hl-revenge-list"><strong>🎉 最近リベンジ成功した語句：</strong>${topRevenged.map((x) => esc(x.answer)).join("・")}</div>`
+        : ""}
+    `;
+
+    // 2. アプリ全体メモ欄（フォーカス中は上書きしない）
+    const appC = getComment(APP_COMMENT_ID);
+    if (document.activeElement !== appMemoInputEl) {
+      appMemoInputEl.value = appC ? appC.text || "" : "";
+    }
+    appMemoMetaEl.textContent = appC && appC.updated_at
+      ? `前回保存：${formatShortDateTime(appC.updated_at)}`
+      : "まだメモはありません";
+
+    // 3. 絞り込み・並び替え
+    const subj = priSubjectSelectEl.value || "all";
+    const sortBy = priSortSelectEl.value || "weak";
+    const keyword = (priSearchInputEl.value || "").trim().toLowerCase();
+
+    priFlaggedToggleEl.className = priFlaggedOnly ? "active" : "";
+    priFlaggedToggleEl.setAttribute("aria-pressed", priFlaggedOnly ? "true" : "false");
+    priFlaggedToggleEl.textContent = priFlaggedOnly ? "要復習のみ" : "全問題";
+
+    let items = allQuestions.filter((q) => {
+      if (priFlaggedOnly && !isFlagged(q)) return false;
+      if (subj !== "all" && q.subject !== subj) return false;
+      const c = getComment(q.id);
+      const commentText = c ? String(c.text || "") : "";
+      if (sortBy === "comment_only" && !commentText.trim()) return false;
+      if (keyword) {
+        const hay = `${q.answer || ""} ${q.reading || ""} ${q.unit || ""} ${q.question || ""} ${q.trap_note || ""} ${commentText}`.toLowerCase();
+        if (!hay.includes(keyword)) return false;
+      }
+      return true;
+    }).map((q) => {
+      const bd = calcWeaknessBreakdown(q);
+      const r = getRecord(q.id);
+      const p = getParentRecord(q.id);
+      return { q, score: bd.score, reasons: bd.reasons, r, p };
+    });
+
+    if (sortBy === "ng_desc") {
+      items.sort((a, b) => ((b.r && b.r.ng_count) || 0) - ((a.r && a.r.ng_count) || 0) || b.score - a.score);
+    } else if (sortBy === "parent_pending") {
+      const pRank = (x) => (x.p && x.p.last_status === "ng" ? 0 : !x.p || x.p.last_status !== "ok" ? 1 : 2);
+      items.sort((a, b) => pRank(a) - pRank(b) || b.score - a.score);
+    } else if (sortBy === "comment_only") {
+      items.sort((a, b) => {
+        const ca = getComment(a.q.id);
+        const cb = getComment(b.q.id);
+        return toEpochMs(cb && cb.updated_at) - toEpochMs(ca && ca.updated_at);
+      });
+    } else {
+      items.sort((a, b) => b.score - a.score);
+    }
+
+    priCountLabelEl.textContent = `${items.length}問`;
+    const visible = items.slice(0, priLimit);
+    priShowMoreBtnEl.classList.toggle("hidden", items.length <= priLimit);
+    if (items.length > priLimit) {
+      priShowMoreBtnEl.textContent = `さらに表示（残り ${items.length - priLimit}問）`;
+    }
+
+    if (visible.length === 0) {
+      priorityListEl.innerHTML = `<div class="weak-empty">該当する問題はありません。</div>`;
+      return;
+    }
+
+    priorityListEl.innerHTML = visible.map(({ q, score, reasons }) => {
+      let rankCls = "rank-low";
+      let rankBadgeCls = "pri-rank-low";
+      let rankLabel = "🟢 安定";
+      if (score >= 10) { rankCls = "rank-critical"; rankBadgeCls = "pri-rank-critical"; rankLabel = "🔴 最優先"; }
+      else if (score >= 6) { rankCls = "rank-high"; rankBadgeCls = "pri-rank-high"; rankLabel = "🟠 要注意"; }
+      else if (score >= 2) { rankCls = "rank-mid"; rankBadgeCls = "pri-rank-mid"; rankLabel = "🟡 確認中"; }
+
+      const flagged = isFlagged(q);
+      const c = getComment(q.id);
+      const commentVal = c ? c.text || "" : "";
+      const commentMeta = c && c.updated_at ? `メモ更新：${formatShortDateTime(c.updated_at)}` : "";
+      const qSnippet = String(q.question || "").replace(/\s+/g, " ").slice(0, 62);
+      const tagsHtml = reasons.map((t) => `<span class="pri-tag${t.warn ? " warn" : t.good ? " good" : ""}">${esc(t.text)}</span>`).join("");
+
+      return `
+        <div class="pri-card ${rankCls}">
+          <div class="pri-head">
+            <div>
+              <span class="pri-ans">${esc(q.answer)}</span>
+              ${q.reading ? `<span style="font-size:0.76rem;color:#6b7280;">（${esc(q.reading)}）</span>` : ""}
+            </div>
+            <div class="badges">
+              <span class="pri-score ${rankBadgeCls}">${rankLabel} ${score.toFixed(1)}</span>
+              <button type="button" class="flag-toggle ${flagged ? "flagged" : ""}" data-pri-flag="${esc(q.id)}">${flagged ? "📌 ON" : "☆ OFF"}</button>
+            </div>
+          </div>
+          <div class="pri-meta">${esc(SUBJECT_LABELS[q.subject] || q.subject)} ／ ${esc(q.unit)}</div>
+          <div class="pri-q">${esc(qSnippet)}${String(q.question || "").length > 62 ? "…" : ""}</div>
+          <div class="pri-reasons">${tagsHtml}</div>
+          <div class="pri-memo-row">
+            <input type="text" data-pri-memo-input="${esc(q.id)}" placeholder="💬 相談メモ（例：問題文が紛らわしい／ワナ差し替えたい）" value="${esc(commentVal)}" />
+            <button type="button" data-pri-memo-save="${esc(q.id)}">保存</button>
+          </div>
+          ${commentMeta ? `<div class="pri-memo-time">${esc(commentMeta)}</div>` : ""}
+        </div>
+      `;
+    }).join("");
+
+    priorityListEl.querySelectorAll("[data-pri-flag]").forEach((btn) => {
+      btn.onclick = () => {
+        const qid = btn.getAttribute("data-pri-flag");
+        toggleFlag(qid);
+      };
+    });
+
+    priorityListEl.querySelectorAll("[data-pri-memo-save]").forEach((btn) => {
+      btn.onclick = () => {
+        const qid = btn.getAttribute("data-pri-memo-save");
+        const input = priorityListEl.querySelector(`[data-pri-memo-input="${CSS.escape(qid)}"]`);
+        const q = getQuestionById(qid);
+        const val = input ? input.value : "";
+        saveReviewComment(qid, val, { subject: q ? q.subject : "", unit: q ? q.unit : "" });
+        priorityToastEl.textContent = isDemoMode
+          ? `お試しモード：画面内に「${q ? q.answer : qid}」のメモを仮反映しました（保存されません）。`
+          : `「${q ? q.answer : qid}」の相談メモを保存しました（同期対象）。`;
+        renderPriorityPanel();
+      };
+    });
+  }
+
   function renderAll() {
     renderStats();
     renderTodayReviewBar();
@@ -3061,6 +4029,7 @@
     renderCard();
     updateQueueInfo();
     updatePrintPanel();
+    renderPriorityPanel();
   }
 
   function switchAppMode(nextMode) {
@@ -3070,10 +4039,47 @@
   }
 
   function bindStaticEvents() {
+    enterDemoTopBtnEl.onclick = () => navigateWithDemo(true);
     exitDemoBtnEl.onclick = () => navigateWithDemo(false);
     demoModeBtnEl.onclick = () => navigateWithDemo(!isDemoMode);
     exitParentBtnEl.onclick = () => switchAppMode("student");
     appModeBtnEl.onclick = () => switchAppMode(isParentMode() ? "student" : "parent");
+
+    const openPriority = (open) => {
+      priorityOpen = open;
+      if (open) priLimit = 50;
+      renderPriorityPanel();
+      if (open) priorityPanelEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    togglePriorityBtnEl.onclick = () => openPriority(!priorityOpen);
+    closePriorityBtnEl.onclick = () => openPriority(false);
+    openPriorityFromSettingsBtnEl.onclick = () => openPriority(true);
+
+    saveAppMemoBtnEl.onclick = () => {
+      saveReviewComment(APP_COMMENT_ID, appMemoInputEl.value, { subject: "app", unit: "general" });
+      priorityToastEl.textContent = isDemoMode
+        ? "お試しモード：画面内に仮反映しました（保存されません）。"
+        : "アプリ全体の相談メモを保存しました（同期対象）。";
+      renderPriorityPanel();
+    };
+    priSubjectSelectEl.onchange = () => { priLimit = 50; renderPriorityPanel(); };
+    priSortSelectEl.onchange = () => { priLimit = 50; renderPriorityPanel(); };
+    priFlaggedToggleEl.onclick = () => { priFlaggedOnly = !priFlaggedOnly; priLimit = 50; renderPriorityPanel(); };
+    priSearchInputEl.oninput = () => { priLimit = 50; renderPriorityPanel(); };
+    priShowMoreBtnEl.onclick = () => { priLimit += 50; renderPriorityPanel(); };
+
+    motivationToggleBtnEl.onclick = () => {
+      prefs.showMotivation = !prefs.showMotivation;
+      savePrefs();
+      renderFilters();
+      renderCard();
+    };
+    bonusQuizToggleBtnEl.onclick = () => {
+      prefs.enableBonusQuiz = !prefs.enableBonusQuiz;
+      savePrefs();
+      renderFilters();
+      renderCard();
+    };
 
     const onPrintOptionChange = () => {
       updatePrintPanel();
@@ -3083,6 +4089,7 @@
     };
     printScopeSelectEl.onchange = onPrintOptionChange;
     printLimitSelectEl.onchange = onPrintOptionChange;
+    printHintSelectEl.onchange = onPrintOptionChange;
     previewPrintBtnEl.onclick = () => {
       if (printSheetEl.classList.contains("preview-open")) {
         closePrintPreview();
@@ -3172,7 +4179,8 @@
           updated_at: nowIso(),
           records: parsed.records,
           flags: parsed.flags && typeof parsed.flags === "object" && !Array.isArray(parsed.flags) ? parsed.flags : {},
-          flag_updated_at: parsed.flag_updated_at && typeof parsed.flag_updated_at === "object" && !Array.isArray(parsed.flag_updated_at) ? parsed.flag_updated_at : {}
+          flag_updated_at: parsed.flag_updated_at && typeof parsed.flag_updated_at === "object" && !Array.isArray(parsed.flag_updated_at) ? parsed.flag_updated_at : {},
+          comments: parsed.comments && typeof parsed.comments === "object" && !Array.isArray(parsed.comments) ? parsed.comments : {}
         };
         saveProgress();
         dataToastEl.textContent = isDemoMode
@@ -3188,13 +4196,13 @@
 
     document.getElementById("resetBtn").onclick = () => {
       if (isDemoMode) {
-        progress = { version: 1, updated_at: nowIso(), records: {}, flags: {}, flag_updated_at: {} };
+        progress = { version: 1, updated_at: nowIso(), records: {}, flags: {}, flag_updated_at: {}, comments: {} };
         dataToastEl.textContent = "お試しモード画面内の表示のみリセットしました（保存データは変更されません）。";
         startNewSession();
         return;
       }
       if (confirm("学習履歴をすべてリセットしますか？（元に戻せません）")) {
-        progress = { version: 1, updated_at: nowIso(), records: {}, flags: {}, flag_updated_at: {} };
+        progress = { version: 1, updated_at: nowIso(), records: {}, flags: {}, flag_updated_at: {}, comments: {} };
         localStorage.removeItem(PROGRESS_KEY);
         dataToastEl.textContent = "学習履歴をリセットしました。";
         startNewSession();
@@ -3255,6 +4263,7 @@
       if (sessionIdx >= sessionIds.length || sessionIds.length === 0) return;
 
       if (e.key === "f" || e.key === "F") {
+        if (!isParentMode()) return;
         const cur = getQuestionById(sessionIds[sessionIdx]);
         if (cur) {
           e.preventDefault();
@@ -3284,6 +4293,17 @@
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       allQuestions = Array.isArray(data.questions) ? data.questions : [];
+      focusConfig = data && data.focus && typeof data.focus === "object" ? data.focus : null;
+      shortCodeMap = buildShortCodeMap(allQuestions);
+      fetch("./data/soccer_bonus.json", { cache: "no-store" })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((bd) => {
+          if (bd && Array.isArray(bd.questions)) {
+            soccerBonusQuestions = bd.questions;
+            if (sessionIdx >= sessionIds.length && sessionIds.length > 0) renderCard();
+          }
+        })
+        .catch(() => {});
       subjectFilter = isSimpleMode() ? "kokugo" : "all";
       ensureDefaultSubject();
       startNewSession();
