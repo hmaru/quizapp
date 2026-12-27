@@ -555,6 +555,67 @@
     }
     .btn-giveup:hover { background: #f3f4f6; color: #374151; }
 
+    .help-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .btn-hint, .btn-giveup-kind {
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      line-height: 1.3;
+      transition: box-shadow 0.25s ease, border-color 0.25s ease, background 0.15s ease;
+    }
+    .btn-hint {
+      background: #eff6ff;
+      border: 1.5px solid #93c5fd;
+      color: #1d4ed8;
+    }
+    .btn-hint:hover:not(:disabled) { background: #dbeafe; }
+    .btn-hint.active, .btn-hint:disabled {
+      background: #f0f9ff;
+      border-color: #7dd3fc;
+      color: #0369a1;
+      opacity: 0.9;
+    }
+    .btn-hint.pulse-soft {
+      border-color: #2563eb;
+      background: #dbeafe;
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.28);
+    }
+    .btn-giveup-kind {
+      background: #f0fdf4;
+      border: 1.5px solid #86efac;
+      color: #166534;
+    }
+    .btn-giveup-kind:hover { background: #dcfce7; }
+    .hint-box {
+      margin: 8px 0 2px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: #f0f9ff;
+      border: 1.5px solid #7dd3fc;
+      color: #0c4a6e;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+    .slow-nudge {
+      margin-top: 8px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: #fefce8;
+      border: 1px solid #fde047;
+      color: #713f12;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.4;
+    }
+
     .result-banner {
       padding: 10px 13px;
       border-radius: 11px;
@@ -566,6 +627,7 @@
     .result-banner.ok { background: var(--ok-bg); border: 1px solid var(--ok-border); color: var(--ok-text); }
     .result-banner.mid { background: var(--mid-bg); border: 1px solid var(--mid-border); color: var(--mid-text); }
     .result-banner.ng { background: var(--ng-bg); border: 1px solid var(--ng-border); color: var(--ng-text); }
+    .result-banner.learn { background: #ecfeff; border: 1.5px solid #67e8f9; color: #155e75; }
 
     .ans {
       border-top: 1px dashed #d1d5db;
@@ -1017,7 +1079,7 @@
 <body>
 <div class="wrap">
   <header class="top">
-    <h1>弱点攻略がんばりドリル <span class="version-pill" id="versionPill">v3.2</span></h1>
+    <h1>弱点攻略がんばりドリル <span class="version-pill" id="versionPill">v3.3</span></h1>
     <div class="stats" id="stats">読み込み中…</div>
   </header>
   <div class="bar"><div id="prog" style="width:0%"></div></div>
@@ -1254,7 +1316,7 @@
         <p class="hint">オフラインや失敗時はキューに保持し、次回起動時・復帰時に自動再送＆最新状態を取得します。iPhone でホーム画面に追加する場合は、同期済みの Safari から「ホーム画面に追加する準備」を押してそのまま追加すると、アップデートやデータ整理後も自動で成績が復元されます。コピーしたリンクには合言葉が含まれるため、家族内でのみ共有してください。</p>
         <div class="toast" id="syncToast"></div>
       </div>
-      <div class="version-foot" id="versionFoot">アプリバージョン：v3.2</div>
+      <div class="version-foot" id="versionFoot">アプリバージョン：v3.3</div>
     </div>
   </details>
 </div>
@@ -1263,7 +1325,7 @@
 
 <script>
 (() => {
-  const APP_VERSION = "v3.2";
+  const APP_VERSION = "v3.3";
   const APP_COMMENT_ID = "__APP__";
   const PROGRESS_KEY = "quiz_progress_v1";
   const PREFS_KEY = "quiz_prefs_v1";
@@ -1273,6 +1335,7 @@
   const FLAG_TAGS = new Set(["テスト間違い", "要復習", "印つき"]);
   const PARENT_REASONS = ["忘れた（空欄）", "同音・当て字", "字形ミス", "書き順・とめはね"];
   const SLOW_MS_DEFAULT = 12000;
+  const SLOW_NUDGE_MS = 15000;
 
   function getSlowThresholdMs(q) {
     if (!q) return SLOW_MS_DEFAULT;
@@ -1448,6 +1511,9 @@
   let disabledOptions = new Set();
   let attemptWrongPicks = [];
   let gaveUp = false;
+  let hintUsed = false;
+  let hintVisible = false;
+  let slowNudgeTimer = null;
   let cardDone = false;
   let cardRecorded = false;
   let cardOutcome = null; // { status, elapsedMs, wrongCount }
@@ -2171,6 +2237,37 @@
     return out;
   }
 
+  function toCircledNum(n) {
+    const k = Math.round(Number(n));
+    if (k >= 1 && k <= 20) return String.fromCharCode(0x2460 + k - 1);
+    return `(${k})`;
+  }
+
+  function clearSlowNudgeTimer() {
+    if (slowNudgeTimer !== null) {
+      clearTimeout(slowNudgeTimer);
+      slowNudgeTimer = null;
+    }
+  }
+
+  function getCardHint(cur, view) {
+    if (cur && cur.hint) return String(cur.hint);
+    if (view && (view.isParts || (view.isTwoStep && twoStepPhase === 2))) {
+      const yomi = (cur.char_readings && cur.char_readings[charPos]) || "";
+      return `問題文の文脈と読み「${yomi}」に合う漢字を、形や意味から考えてみよう！（迷ったら2つにしぼってもOK）`;
+    }
+    if (view && view.isTwoStep && twoStepPhase === 1) {
+      return "問題文の時代・場所・キーワードに注目して、関係なさそうなひらがなから消してみよう！";
+    }
+    if (cur && cur.subject === "kokugo") {
+      return "問題文のキーワードに注目して、「意味がちがうな」と思う選択肢から消してみよう！";
+    }
+    if (cur && cur.subject === "shakai") {
+      return "問題文の時代・場所・出来事のキーワードを手がかりに、1つずつ選択肢を見くらべてみよう！";
+    }
+    return "問題文の条件やキーワードに注目して、「これはちがうな」と思う選択肢から消してみよう！";
+  }
+
   function resolveDynamicQuestion(q) {
     if (!q || !q.dynamic || !q.dynamic.type || isParentMode()) return q;
     const t = q.dynamic.type;
@@ -2188,7 +2285,8 @@
         question: `同じ道のりを進むとき、AとBの速さの比が ${a}：${b} なら、かかる時間の比（A：B）は？`,
         answer: ans,
         choice_traps: traps,
-        meaning: `速さが速いほど時間は短くなるため、速さの比 ${a}：${b} の逆比 ${b}：${a} になる。`,
+        hint: `同じ道のりなら「速さが速いほど時間は短い」よ！ 速さ ${toCircledNum(a)}：${toCircledNum(b)} をひっくり返した「逆比」を考えてみよう。`,
+        meaning: `同じ道のりでは速さの比 ${toCircledNum(a)}：${toCircledNum(b)} の逆比 ${ans} が時間の比になるよ。`,
         trap_note: `同じ道のりでは「速さの比の逆比＝時間の比」！ ${a}：${b} をそのまま選ばない。`,
         _isDynamic: true
       };
@@ -2223,7 +2321,8 @@
         question: `A：B＝${a}：${b}、B：C＝${c}：${d} のとき、A：C を最も簡単な整数の比で表すと？`,
         answer: ans,
         choice_traps: traps,
-        meaning: `Bを最小公倍数にそろえて連比にすると A：C＝(${a}×${c})：(${b}×${d})＝${xRaw}：${yRaw}＝${ans}。`,
+        hint: `まず B の数（${b} と ${c}）をそろえるか、分数のイメージで (${a}×${c})：(${b}×${d}) を作って約分してみよう！`,
+        meaning: `Bをそろえて連比にすると A：C＝(${a}×${c})：(${b}×${d})＝${xRaw}：${yRaw}＝${ans}。`,
         trap_note: `Bをそろえてから計算する（または分数 ${a}/${b} × ${c}/${d} を約分しても一発！）。`,
         _isDynamic: true
       };
@@ -2242,6 +2341,7 @@
         question: `相似な2つの図形の辺の長さの比が ${a}：${b} のとき、面積の比は？`,
         answer: ans,
         choice_traps: traps,
+        hint: `面積は「たて×よこ」の2回かけ算！ ${a}×${a} と ${b}×${b} を計算してみよう。`,
         meaning: `面積は「たて×よこ」の2回かけ算なので、(${a}×${a})：(${b}×${b})＝${ans}。`,
         trap_note: `「2倍」ではなく「2回かける（2乗）」！相似比 ${a}：${b} → 面積比 ${ans}。`,
         _isDynamic: true
@@ -2261,6 +2361,7 @@
         question: `相似な2つの立体の辺の長さの比が ${a}：${b} のとき、体積の比は？`,
         answer: ans,
         choice_traps: traps,
+        hint: `体積は「たて×よこ×高さ」の3回かけ算！ ${a}×${a}×${a} と ${b}×${b}×${b} を計算してみよう。`,
         meaning: `体積は「たて×よこ×高さ」の3回かけ算なので、(${a}×${a}×${a})：(${b}×${b}×${b})＝${ans}。`,
         trap_note: `面積比（2乗）と混同しない！体積比は「3回かける（3乗）」＝ ${ans}。`,
         _isDynamic: true
@@ -2268,8 +2369,8 @@
     }
 
     if (t === "ratio_part_alloc") {
-      const [a, b] = pickOne([[2, 3], [3, 4], [3, 5], [4, 5], [2, 5], [5, 7]]);
-      const k = randInt(3, 12);
+      const [a, b] = pickOne([[1, 2], [1, 3], [1, 4], [2, 3], [2, 5], [3, 4], [3, 5], [4, 5]]);
+      const k = randInt(2, 8);
       const total = (a + b) * k;
       const ansNum = a * k;
       const ans = `${ansNum}個`;
@@ -2280,11 +2381,75 @@
       );
       return {
         ...q,
-        question: `合計 ${total} 個のあめを、兄と弟で ${a}：${b} に分けると、兄は何個になるか？`,
+        question: `合計 ${total} 個のあめを、兄と弟で ${a}：${b}（兄${toCircledNum(a)}：弟${toCircledNum(b)}）に分けると、兄は何個になるか？`,
         answer: ans,
         choice_traps: traps,
-        meaning: `全体を ${a}＋${b}＝${a + b} 個に分けた1つ分が ${total}÷${a + b}＝${k} 個。兄は ${k}×${a}＝${ansNum} 個。`,
-        trap_note: `合計 ${total} を「兄の比 ${a}」で割らない！まず和 ${a + b} で割って1つ分を出す。`,
+        hint: `まず比の合計 ${toCircledNum(a)}＋${toCircledNum(b)}＝${toCircledNum(a + b)} を出そう！ ${total}÷${a + b} で ① つ分がわかれば、兄は ${toCircledNum(a)} 倍するだけ！`,
+        meaning: `${toCircledNum(a)}＋${toCircledNum(b)}＝${toCircledNum(a + b)} が ${total} 個なので、①＝${total}÷${a + b}＝${k} 個。兄は ${toCircledNum(a)}＝${k}×${a}＝${ansNum} 個！`,
+        trap_note: `合計 ${total} を兄の ${a} で割らない！まず合計の比 ${toCircledNum(a + b)} で割って ① を出すよ。`,
+        _isDynamic: true
+      };
+    }
+
+    if (t === "ratio_basic_alloc_one") {
+      const [a, b] = pickOne([[1, 2], [1, 3], [1, 4], [2, 3], [2, 5], [3, 4], [3, 5]]);
+      const k = randInt(2, 8);
+      const sum = a + b;
+      const total = sum * k;
+      const ans = `${k}個`;
+      const traps = makeUniqueTraps(
+        ans,
+        [`${a * k}個`, `${b * k}個`, `${sum}個`, `${k + 1}個`],
+        (i) => `${k + i + 1}個`
+      );
+      return {
+        ...q,
+        question: `合計 ${total} 個のあめを、兄${toCircledNum(a)}：弟${toCircledNum(b)} に分けるとき、合計は ${toCircledNum(sum)} です。① つ分は何個？`,
+        answer: ans,
+        choice_traps: traps,
+        hint: `${toCircledNum(sum)} が ${total} 個だから、${total} ÷ ${sum} を計算するだけで ① が出るよ！`,
+        meaning: `合計の比 ${toCircledNum(sum)} が ${total} 個なので、①＝${total}÷${sum}＝${k} 個！これが比例配分の第一歩だよ。`,
+        trap_note: `① つ分が出せれば、あとは兄の ${toCircledNum(a)} や弟の ${toCircledNum(b)} をかけるだけ！`,
+        _isDynamic: true
+      };
+    }
+
+    if (t === "ratio_basic_area_mult") {
+      const n = pickOne([2, 3, 4, 5]);
+      const ans = `${n * n}倍`;
+      const traps = makeUniqueTraps(
+        ans,
+        [`${n}倍`, `${n * 2}倍`, `${n * n * n}倍`, `${n * n + 1}倍`],
+        (i) => `${n * n + i + 1}倍`
+      );
+      return {
+        ...q,
+        question: `1辺の長さを ${n} 倍にした正方形の面積は、もとの何倍？（たて ${n} 倍 × よこ ${n} 倍）`,
+        answer: ans,
+        choice_traps: traps,
+        hint: `面積は「たて × よこ」だよ！ ${n} × ${n} を計算してみよう。`,
+        meaning: `たてが ${n} 倍、よこも ${n} 倍になるので、面積は ${n}×${n}＝${n * n} 倍になるよ！`,
+        trap_note: `${n} 倍や ${n * 2} 倍ではなく「同じ数を2回かける（2乗）」！`,
+        _isDynamic: true
+      };
+    }
+
+    if (t === "ratio_basic_volume_mult") {
+      const n = pickOne([2, 3, 4]);
+      const ans = `${n * n * n}倍`;
+      const traps = makeUniqueTraps(
+        ans,
+        [`${n * n}倍`, `${n * 3}倍`, `${n}倍`, `${n * n * n + 2}倍`],
+        (i) => `${n * n * n + i + 1}倍`
+      );
+      return {
+        ...q,
+        question: `1辺の長さを ${n} 倍にした立方体の体積は、もとの何倍？（たて ${n} 倍 × よこ ${n} 倍 × 高さ ${n} 倍）`,
+        answer: ans,
+        choice_traps: traps,
+        hint: `体積は「たて × よこ × 高さ」の3回かけ算！ ${n} × ${n} × ${n} を計算してみよう。`,
+        meaning: `たて・よこ・高さがぜんぶ ${n} 倍になるので、体積は ${n}×${n}×${n}＝${n * n * n} 倍！`,
+        trap_note: `面積は2回かけ算（${n * n}倍）、体積は3回かけ算（${n * n * n}倍）だよ！`,
         _isDynamic: true
       };
     }
@@ -2304,6 +2469,7 @@
         question: `定価 ${base} 円の品物を ${d} 割引きで買うと、代金はいくらになるか？`,
         answer: ans,
         choice_traps: traps,
+        hint: `${d}割引きで買うとき、実際に払うのは残りの「${10 - d}割（0.${10 - d}倍）」だよ！ ${base}×0.${10 - d} を計算してみよう。`,
         meaning: `${d}割引き＝もとの（1−0.${d}）＝0.${10 - d}倍。${base}×0.${10 - d}＝${ansNum}円。`,
         trap_note: `値引き額（${(base * d) / 10}円）をそのまま答えない！「払うのは残りの ${10 - d} 割」で一発！`,
         _isDynamic: true
@@ -2327,6 +2493,7 @@
         question: `水 ${water}g に食塩 ${salt}g をとかした食塩水のこさは何％か？`,
         answer: ans,
         choice_traps: traps,
+        hint: `まず食塩水ぜんぶの重さ（水 ${water}g ＋ 食塩 ${salt}g ＝ ${total}g）を出そう！ その中で食塩 ${salt}g が何％かな？`,
         meaning: `水溶液全体は ${water}＋${salt}＝${total}g。${salt}÷${total}×100＝${pct}％。`,
         trap_note: `分母は「水 ${water}g」ではなく「食塩水全体 ${total}g」！ ${wrongPct}％ のワナに注意。`,
         _isDynamic: true
@@ -2349,6 +2516,7 @@
         question: `ある仕事を終わらせるのに、Aは ${tA} 日、Bは ${tB} 日かかります。1日あたりの仕事量の比（A：B）を最も簡単な整数で表すと？`,
         answer: ans,
         choice_traps: traps,
+        hint: `少ない日数で終わる方が、1日のパワー（仕事量）は大きいよ！ 日数 ${tA}：${tB} を簡単にしてからひっくり返してみよう。`,
         meaning: `少ない日数で終わるほど1日の仕事量は大きいので、日数の比 ${tA}：${tB}（＝${rB}：${rA}）の逆比 ${ans} になる。`,
         trap_note: `日数の比と仕事量の比は「逆比」！約分して最も簡単な整数比にする。`,
         _isDynamic: true
@@ -2515,6 +2683,7 @@
   }
 
   function resetCardState() {
+    clearSlowNudgeTimer();
     cardStateKey = "";
     resolvedQuestion = null;
     cardShownAt = 0;
@@ -2525,6 +2694,8 @@
     disabledOptions = new Set();
     attemptWrongPicks = [];
     gaveUp = false;
+    hintUsed = false;
+    hintVisible = false;
     cardDone = false;
     cardRecorded = false;
     cardOutcome = null;
@@ -2853,6 +3024,7 @@
 
   function recordStudentResult(cur) {
     if (cardRecorded) return;
+    clearSlowNudgeTimer();
     cardRecorded = true;
     const elapsedMs = Math.max(0, Math.round(performance.now() - cardShownAt));
     const wrongCount = attemptWrongPicks.length;
@@ -2860,7 +3032,7 @@
     let status;
     if (gaveUp || wrongCount >= 2) {
       status = "ng";
-    } else if (wrongCount === 1) {
+    } else if (wrongCount === 1 || hintUsed) {
       status = "mid";
     } else {
       status = "ok";
@@ -2873,6 +3045,7 @@
       ng_count: 0,
       streak_ok: 0,
       first_try_ok_count: 0,
+      hint_count: 0,
       last_ms: 0,
       avg_ms: 0,
       wrong_picks: [],
@@ -2886,7 +3059,7 @@
     const prevAttempts = (prev.ok_count || 0) + (prev.mid_count || 0) + (prev.ng_count || 0);
     const newAttempts = prevAttempts + 1;
     const newAvgMs = Math.round((((prev.avg_ms || 0) * prevAttempts) + elapsedMs) / newAttempts);
-    const isFirstTry = !gaveUp && wrongCount === 0;
+    const isFirstTry = !gaveUp && wrongCount === 0 && !hintUsed;
 
     const mergedWrong = Array.from(
       new Set([...(Array.isArray(prev.wrong_picks) ? prev.wrong_picks : []), ...attemptWrongPicks])
@@ -2901,6 +3074,7 @@
       ng_count: (prev.ng_count || 0) + (status === "ng" ? 1 : 0),
       streak_ok: status === "ok" ? (prev.streak_ok || 0) + 1 : 0,
       first_try_ok_count: (prev.first_try_ok_count || 0) + (isFirstTry ? 1 : 0),
+      hint_count: (prev.hint_count || 0) + (hintUsed ? 1 : 0),
       last_ms: elapsedMs,
       avg_ms: newAvgMs,
       wrong_picks: mergedWrong,
@@ -2951,18 +3125,23 @@
     }
 
     cardDone = true;
-    cardOutcome = { status, elapsedMs, wrongCount, gaveUp, wasBoss, wasRevenge, autoFlagged };
+    cardOutcome = { status, elapsedMs, wrongCount, gaveUp, hintUsed, wasBoss, wasRevenge, autoFlagged };
     sessionResults.push({ id: cur.id, status, wasBoss, wasRevenge });
 
     if (status !== "ok" && Array.isArray(cur.prereq_ids) && cur.prereq_ids.length > 0) {
       const upcoming = new Set(sessionIds.slice(sessionIdx + 1));
-      const toInsert = cur.prereq_ids.filter(
+      const candidates = cur.prereq_ids.filter(
         (pid) => Boolean(getQuestionById(pid)) && !insertedPrereqIds.has(pid) && !upcoming.has(pid)
       );
-      if (toInsert.length > 0) {
-        sessionIds.splice(sessionIdx + 1, 0, ...toInsert);
-        toInsert.forEach((pid) => insertedPrereqIds.add(pid));
-        cardInsertedPrereqs = toInsert;
+      if (candidates.length > 0) {
+        const uncleared = candidates.find((pid) => {
+          const pr = getRecord(pid);
+          return !pr || pr.last_status !== "ok";
+        });
+        const pickPid = uncleared || candidates[0];
+        sessionIds.splice(sessionIdx + 1, 0, pickPid);
+        insertedPrereqIds.add(pickPid);
+        cardInsertedPrereqs = [pickPid];
       }
     }
 
@@ -3110,6 +3289,7 @@
   }
 
   function startBonusQuiz() {
+    clearSlowNudgeTimer();
     if (soccerBonusQuestions.length === 0) return;
     let candidates = soccerBonusQuestions.filter((q) => !usedBonusIds.has(q.id));
     if (candidates.length === 0) {
@@ -3302,6 +3482,19 @@
     let bodyHtml = "";
 
     if (!cardDone) {
+      const hintBoxHtml = hintVisible
+        ? `<div class="hint-box"><strong>💡 ヒント：</strong>${esc(getCardHint(cur, view))}</div>`
+        : "";
+      const showNudgeNow = !hintVisible && (performance.now() - cardShownAt) >= SLOW_NUDGE_MS;
+      const helpHtml = `
+        ${hintBoxHtml}
+        <div class="slow-nudge ${showNudgeNow ? "" : "hidden"}" id="slowNudge">🐢 じっくり考えててえらい！迷ったら「💡 ヒントを見る」や「🌱 考え方を見る」を使っても大丈夫だよ</div>
+        <div class="help-actions">
+          <button type="button" class="btn-hint ${hintVisible ? "active" : showNudgeNow ? "pulse-soft" : ""}" id="hintBtn" ${hintVisible ? "disabled" : ""}>${hintVisible ? "💡 ヒント表示中" : "💡 ヒントを見る"}</button>
+          <button type="button" class="btn-giveup-kind" id="giveUpBtn">🌱 考え方を見る（わからなくてもOK！）</button>
+        </div>
+      `;
+
       if (view.isTwoStep && twoStepPhase === 1) {
         const isWide = currentOptions.some((o) => String(o).length > 14);
         const optsHtml = currentOptions.map((opt, idx) => {
@@ -3313,7 +3506,7 @@
           <div class="step-pill">ステップ 1/2：まずは読み（ひらがな）で用語を選ぼう</div>
           <div class="choice-grid ${isWide ? "text-wide" : ""}">${optsHtml}</div>
           <div class="feedback-line">${esc(cardFeedback)}</div>
-          <div class="giveup-wrap"><button type="button" class="btn-giveup" id="giveUpBtn">わからない（答えを見る）</button></div>
+          ${helpHtml}
         `;
       } else if (view.isParts || (view.isTwoStep && twoStepPhase === 2)) {
         const slotsHtml = cur.answer.split("").map((ch, idx) => {
@@ -3342,7 +3535,7 @@
           <div class="char-prompt-label">${charPos + 1}文字目を選ぼう（読み：${esc(cur.char_readings[charPos] || "")}）</div>
           <div class="choice-grid kanji-grid">${optsHtml}</div>
           <div class="feedback-line">${esc(cardFeedback)}</div>
-          <div class="giveup-wrap"><button type="button" class="btn-giveup" id="giveUpBtn">わからない（答えを見る）</button></div>
+          ${helpHtml}
         `;
       } else {
         const isWide = currentOptions.some((o) => String(o).length > 14);
@@ -3354,7 +3547,7 @@
         bodyHtml = `
           <div class="choice-grid ${isWide ? "text-wide" : ""}">${optsHtml}</div>
           <div class="feedback-line">${esc(cardFeedback)}</div>
-          <div class="giveup-wrap"><button type="button" class="btn-giveup" id="giveUpBtn">わからない（答えを見る）</button></div>
+          ${helpHtml}
         `;
       }
     } else {
@@ -3369,9 +3562,18 @@
           bannerText = `⭕ バッチリ！（1発・${sec}秒）`;
         }
       } else if (cardOutcome.status === "mid") {
-        bannerText = `🟡 やり直しで正解！（次も確認）`;
+        if (cardOutcome.hintUsed && cardOutcome.wrongCount === 0) {
+          bannerText = `💡 ヒントで自力クリア！（次はヒントなしで挑戦しよう！）`;
+        } else {
+          bannerText = `🟡 やり直しで正解！（次も確認しよう）`;
+        }
       } else {
-        bannerText = `🔴 もう一回チャレンジしよう`;
+        bannerCls = "learn";
+        if (cardOutcome.gaveUp) {
+          bannerText = `🌱 わからなくてもOK！いま考え方を確認できたのが前進！`;
+        } else {
+          bannerText = `🌱 おしい！いま確認できたから次はバッチリいけるよ！`;
+        }
       }
 
       let motivationHtml = "";
@@ -3393,7 +3595,7 @@
         : "";
 
       const prereqNoticeHtml = cardInsertedPrereqs.length > 0
-        ? `<div class="prereq-notice">🪜 まずは基本の考え方を確認しよう！（次の問題に基本ステップを追加しました）</div>`
+        ? `<div class="prereq-notice">🪜 まずは超やさしい基本ステップでコツをつかもう！（次の問題に追加しました）</div>`
         : "";
 
       bodyHtml = `
@@ -3448,6 +3650,16 @@
       </div>
     `;
 
+    const hintBtn = document.getElementById("hintBtn");
+    if (hintBtn) {
+      hintBtn.onclick = () => {
+        hintUsed = true;
+        hintVisible = true;
+        clearSlowNudgeTimer();
+        renderCard();
+      };
+    }
+
     const giveUpBtn = document.getElementById("giveUpBtn");
     if (giveUpBtn) {
       giveUpBtn.onclick = () => {
@@ -3455,6 +3667,18 @@
         recordStudentResult(cur);
         renderCard();
       };
+    }
+
+    if (!cardDone && !hintVisible && slowNudgeTimer === null) {
+      const waitMs = Math.max(0, SLOW_NUDGE_MS - (performance.now() - cardShownAt));
+      slowNudgeTimer = setTimeout(() => {
+        slowNudgeTimer = null;
+        if (cardDone || isParentMode() || activeBonus || hintVisible) return;
+        const nudgeEl = document.getElementById("slowNudge");
+        if (nudgeEl) nudgeEl.classList.remove("hidden");
+        const hb = document.getElementById("hintBtn");
+        if (hb && !hb.disabled) hb.classList.add("pulse-soft");
+      }, waitMs);
     }
 
     const nextBtn = document.getElementById("nextBtn");
