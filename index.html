@@ -1079,7 +1079,7 @@
 <body>
 <div class="wrap">
   <header class="top">
-    <h1>弱点攻略がんばりドリル <span class="version-pill" id="versionPill">v3.4</span></h1>
+    <h1>弱点攻略がんばりドリル <span class="version-pill" id="versionPill">v3.5</span></h1>
     <div class="stats" id="stats">読み込み中…</div>
   </header>
   <div class="bar"><div id="prog" style="width:0%"></div></div>
@@ -1316,7 +1316,7 @@
         <p class="hint">オフラインや失敗時はキューに保持し、次回起動時・復帰時に自動再送＆最新状態を取得します。iPhone でホーム画面に追加する場合は、同期済みの Safari から「ホーム画面に追加する準備」を押してそのまま追加すると、アップデートやデータ整理後も自動で成績が復元されます。コピーしたリンクには合言葉が含まれるため、家族内でのみ共有してください。</p>
         <div class="toast" id="syncToast"></div>
       </div>
-      <div class="version-foot" id="versionFoot">アプリバージョン：v3.4</div>
+      <div class="version-foot" id="versionFoot">アプリバージョン：v3.5</div>
     </div>
   </details>
 </div>
@@ -1325,7 +1325,7 @@
 
 <script>
 (() => {
-  const APP_VERSION = "v3.4";
+  const APP_VERSION = "v3.5";
   const APP_COMMENT_ID = "__APP__";
   const PROGRESS_KEY = "quiz_progress_v1";
   const PREFS_KEY = "quiz_prefs_v1";
@@ -2618,6 +2618,269 @@
         hint: "「行きなら行きの速さ×行きの時間」、「帰りなら帰りの速さ×帰りの時間」と、同じ向きのペア同士をかけるよ！",
         meaning: `道のり＝速さ×時間！ 「${side === "go" ? "行き" : "帰り"}の速さ（時速${v}km）× ${side === "go" ? "行き" : "帰り"}の時間（${tMin}分＝${tMin}/60時間）」のように、かならず同じ向きのペアをかけよう。`,
         trap_note: "「帰りの速さ × 行きの時間」などのたすきがけミスがテストで超おきやすい！ 指さしでペアを確認しよう。",
+        _isDynamic: true
+      };
+    }
+
+    if (t === "ratio_basic_speed_time") {
+      const cfg = pickOne([
+        { L: 12, vA: 6, vB: 4 },
+        { L: 12, vA: 3, vB: 4 },
+        { L: 20, vA: 5, vB: 4 },
+        { L: 24, vA: 8, vB: 6 },
+        { L: 24, vA: 4, vB: 6 },
+        { L: 30, vA: 6, vB: 5 },
+        { L: 30, vA: 5, vB: 10 },
+        { L: 36, vA: 9, vB: 6 }
+      ]);
+      const tA = cfg.L / cfg.vA;
+      const tB = cfg.L / cfg.vB;
+      const ans = `A：${tA}時間、B：${tB}時間`;
+      const traps = makeUniqueTraps(
+        ans,
+        [
+          `A：${tB}時間、B：${tA}時間`,
+          `A：${cfg.vA}時間、B：${cfg.vB}時間`,
+          `A：${tA + 1}時間、B：${tB + 1}時間`
+        ],
+        (i) => `A：${tA + i + 1}時間、B：${tB + i}時間`
+      );
+      return {
+        ...q,
+        question: `同じ ${cfg.L}km の道のりを、Aは時速 ${cfg.vA}km、Bは時速 ${cfg.vB}km で進みます。AとBのかかる時間の組み合わせはどれ？（道のり÷速さ）`,
+        answer: ans,
+        choice_traps: traps,
+        hint: `時間＝道のり÷速さだよ！ Aは ${cfg.L}÷${cfg.vA}、Bは ${cfg.L}÷${cfg.vB} を計算してみよう。`,
+        meaning: `時間＝道のり÷速さ。Aは ${cfg.L}÷${cfg.vA}＝${tA}時間、Bは ${cfg.L}÷${cfg.vB}＝${tB}時間！速い方が時間は短くなる（逆比）よ。`,
+        trap_note: `速さが速い方が、かかる時間は「短く」なる！AとBを取りちがえないようにしよう。`,
+        _isDynamic: true
+      };
+    }
+
+    if (t === "ratio_basic_compound_align") {
+      const [a, b] = pickOne([[1, 2], [2, 3], [3, 4], [2, 5], [3, 5], [4, 5]]);
+      const m = pickOne([2, 3]);
+      const targetB = b * m;
+      const dCands = [5, 7, 11].filter((x) => x !== targetB);
+      const d = pickOne(dCands);
+      const targetA = a * m;
+      const ans = `${targetA}：${targetB}`;
+      const traps = makeUniqueTraps(
+        ans,
+        [
+          `${a}：${targetB}`,
+          `${a + m}：${targetB}`,
+          `${targetB}：${targetA}`
+        ],
+        (i) => `${targetA + i}：${targetB}`
+      );
+      return {
+        ...q,
+        question: `A：B＝${a}：${b}、B：C＝${targetB}：${d} のとき、Bを ${targetB} にそろえると、A：B はいくつになる？（両方 ${m} 倍しよう）`,
+        answer: ans,
+        choice_traps: traps,
+        hint: `Bを ${b} から ${targetB}（${m}倍）にしたよ！同じ比のままにするには、Aの ${a} も ${m} 倍するだけ！`,
+        meaning: `Bを ${b}→${targetB}（${m}倍）にしたので、Aも ${a}×${m}＝${targetA} にして ${ans}！これで B：C＝${targetB}：${d} とつながるよ。`,
+        trap_note: `Bだけ変えない！AとBの「両方」に同じ数 ${m} をかけるのが連比の第一歩だよ。`,
+        _isDynamic: true
+      };
+    }
+
+    if (t === "ratio_basic_discount_remain") {
+      const d = randInt(1, 4);
+      const rem = 10 - d;
+      const ans = `${rem}割（0.${rem}倍）`;
+      const traps = makeUniqueTraps(
+        ans,
+        [
+          `${d}割（0.${d}倍）`,
+          `${rem - 1}割（0.${rem - 1}倍）`,
+          `1${d}割（1.${d}倍）`
+        ],
+        (i) => `${Math.max(1, rem - i - 1)}割（0.${Math.max(1, rem - i - 1)}倍）`
+      );
+      return {
+        ...q,
+        question: `品物を ${d} 割引き（${d * 10}％引き）で買うとき、実際に払うのはもとの値段の何割（何倍）？`,
+        answer: ans,
+        choice_traps: traps,
+        hint: `もとの値段はぜんぶで「10割（1）」だよ！そこから ${d} 割を引いた残りはいくつかな？`,
+        meaning: `${d}割引き＝もとの10割から ${d} 割を安くしてもらうので、払うのは残りの 10−${d}＝${rem}割（0.${rem}倍）！`,
+        trap_note: `「値引きされる分（${d}割）」ではなく、「実際に払う残りの分（${rem}割）」を使うよ！`,
+        _isDynamic: true
+      };
+    }
+
+    if (t === "ratio_basic_conc_total") {
+      const pct = pickOne([5, 10, 15, 20, 25]);
+      const total = pickOne([100, 200, 300, 400]);
+      const salt = (total * pct) / 100;
+      const water = total - salt;
+      const ans = `${total}g`;
+      const traps = makeUniqueTraps(
+        ans,
+        [`${water}g`, `${water - salt}g`, `${salt}g`],
+        (i) => `${total + i * 50}g`
+      );
+      return {
+        ...q,
+        question: `水 ${water}g に食塩 ${salt}g をとかしました。こさ（％）を求めるときに、分母（全体）にする「食塩水の重さ」は何g？`,
+        answer: ans,
+        choice_traps: traps,
+        hint: `食塩水は「水」と「食塩」をあわせた全体の重さだよ！ ${water} ＋ ${salt} を計算してみよう。`,
+        meaning: `食塩水＝水＋食塩＝${water}＋${salt}＝${total}g！これがこさ（％）の計算の分母になるよ。`,
+        trap_note: `分母は「水だけ（${water}g）」ではなく、「水＋食塩の全体（${total}g）」！`,
+        _isDynamic: true
+      };
+    }
+
+    if (t === "ratio_basic_work_perday") {
+      const cfg = pickOne([
+        { total: 12, tA: 3, tB: 4 },
+        { total: 12, tA: 6, tB: 4 },
+        { total: 18, tA: 6, tB: 9 },
+        { total: 20, tA: 4, tB: 5 },
+        { total: 24, tA: 8, tB: 6 },
+        { total: 30, tA: 10, tB: 15 },
+        { total: 30, tA: 6, tB: 10 }
+      ]);
+      const wA = cfg.total / cfg.tA;
+      const wB = cfg.total / cfg.tB;
+      const ans = `A：${wA}、B：${wB}`;
+      const traps = makeUniqueTraps(
+        ans,
+        [
+          `A：${wB}、B：${wA}`,
+          `A：${cfg.tA}、B：${cfg.tB}`,
+          `A：${wA + 1}、B：${wB + 1}`
+        ],
+        (i) => `A：${wA + i + 1}、B：${wB + i}`
+      );
+      return {
+        ...q,
+        question: `全体の仕事量を ${cfg.total} とすると、Aは ${cfg.tA} 日、Bは ${cfg.tB} 日で終わります。AとBの「1日あたりの仕事量」の組み合わせはどれ？（全体÷日数）`,
+        answer: ans,
+        choice_traps: traps,
+        hint: `1日あたりの仕事量＝全体÷日数だよ！ Aは ${cfg.total}÷${cfg.tA}、Bは ${cfg.total}÷${cfg.tB} を計算してみよう。`,
+        meaning: `Aは ${cfg.total}÷${cfg.tA}＝${wA}、Bは ${cfg.total}÷${cfg.tB}＝${wB}！だから1日の仕事量の比は ${wA}：${wB}（日数の逆比）になるよ。`,
+        trap_note: `短い日数で終わる方が、1日あたりの仕事量は「大きい」よ！`,
+        _isDynamic: true
+      };
+    }
+
+    if (t === "speed_basic_midpoint_each") {
+      const half = pickOne([300, 400, 500, 600]);
+      const d = pickOne([50, 80, 100, 120]);
+      const total = half * 2;
+      const fast = half + d;
+      const slow = half - d;
+      const ans = `${fast}m と ${slow}m`;
+      const traps = makeUniqueTraps(
+        ans,
+        [
+          `${fast}m と ${half}m`,
+          `${half}m と ${slow}m`,
+          `${half + d * 2}m と ${slow}m`
+        ],
+        (i) => `${fast + i * 20}m と ${Math.max(10, slow - i * 20)}m`
+      );
+      return {
+        ...q,
+        question: `AB間が ${total}m（まん中まで ${half}m）のとき、まん中を ${d}m すぎた地点で出会いました。2人の進んだ距離の組み合わせは？（速い方 ／ おそい方）`,
+        answer: ans,
+        choice_traps: traps,
+        hint: `速い方はまん中（${half}m）より ${d}m 多く、おそい方はまん中より ${d}m 手前にいるよ！たし算とひき算をしてみよう。`,
+        meaning: `速い方は ${half}＋${d}＝${fast}m、おそい方は ${half}−${d}＝${slow}m！だから2人の差は ${d}×2＝${d * 2}m になるよ。`,
+        trap_note: `片方がまん中を +${d}m すぎると、もう片方はまん中より −${d}m 手前にいるよ！`,
+        _isDynamic: true
+      };
+    }
+
+    if (t === "speed_basic_roundtrip_step") {
+      const prev = pickOne([1, 2, 3]);
+      const prevTrips = 2 * prev - 1;
+      const nextTrips = prevTrips + 2;
+      const ans = `${nextTrips}本分`;
+      const traps = makeUniqueTraps(
+        ans,
+        [
+          `${prevTrips + 1}本分`,
+          `${prevTrips * 2}本分`,
+          `${prev + 1}本分`
+        ],
+        (i) => `${nextTrips + i + 1}本分`
+      );
+      return {
+        ...q,
+        question: `往復で出会うたびに、2人あわせて進む距離は 2本分ずつ ふえます。${prev}度目に出会うまでが「${prevTrips}本分」なら、次の ${prev + 1}度目 に出会うまで合計何本分？（＋2本分）`,
+        answer: ans,
+        choice_traps: traps,
+        hint: `さっきの「${prevTrips}本分」に、往復ぶんの「2本分」をそのまま足してみよう！`,
+        meaning: `${prevTrips}本分 ＋ 2本分 ＝ ${nextTrips}本分！出会うたびに往復（＋2本分）ずつふえるから、ずっと奇数（1, 3, 5, 7…）だよ。`,
+        trap_note: `「＋1本分」ではなく「＋2本分」ずつふえるよ！`,
+        _isDynamic: true
+      };
+    }
+
+    if (t === "speed_basic_catchup_op") {
+      const [a, b] = pickOne([[2, 3], [3, 4], [4, 5], [2, 5], [3, 5], [3, 7], [4, 7], [5, 7]]);
+      const diff = b - a;
+      const sum = a + b;
+      const ans = `ひき算（${toCircledNum(b)} − ${toCircledNum(a)}＝${toCircledNum(diff)}）`;
+      const traps = makeUniqueTraps(
+        ans,
+        [
+          `たし算（${toCircledNum(b)} ＋ ${toCircledNum(a)}＝${toCircledNum(sum)}）`,
+          `Bそのまま（${toCircledNum(b)}）`,
+          `Aそのまま（${toCircledNum(a)}）`
+        ],
+        (i) => `かけ算（${toCircledNum(b)} × ${toCircledNum(a + i)}）`
+      );
+      return {
+        ...q,
+        question: `同じ時間にAが ${toCircledNum(a)}、Bが ${toCircledNum(b)} 進むとき、BがうしろからAに追いつく問題では、縮まる距離（はじめの差）は比をどう計算する？`,
+        answer: ans,
+        choice_traps: traps,
+        hint: "同じ向きに追いかけるときは、2人の進んだ距離の「差」がはじめのはなれていた距離になるよ！",
+        meaning: `追いつき問題は「差」を使うので、${toCircledNum(b)}−${toCircledNum(a)}＝${toCircledNum(diff)}！反対向きに出会う問題が「たし算（和）」だよ。`,
+        trap_note: "追いつき＝ひき算（差）、出会い＝たし算（和）！向きで計算方法をすぐ切り替えよう。",
+        _isDynamic: true
+      };
+    }
+
+    if (t === "speed_basic_pair_match") {
+      const pair = pickOne([
+        { vGo: 20, vBack: 12, tGo: 12, tBack: 20 },
+        { vGo: 15, vBack: 10, tGo: 12, tBack: 18 },
+        { vGo: 24, vBack: 16, tGo: 10, tBack: 15 },
+        { vGo: 30, vBack: 20, tGo: 10, tBack: 15 },
+        { vGo: 18, vBack: 12, tGo: 20, tBack: 30 },
+        { vGo: 40, vBack: 30, tGo: 15, tBack: 20 }
+      ]);
+      const side = pickOne(["go", "back"]);
+      const sideLabel = side === "go" ? "行き" : "帰り";
+      const otherLabel = side === "go" ? "帰り" : "行き";
+      const vSame = side === "go" ? pair.vGo : pair.vBack;
+      const tSame = side === "go" ? pair.tGo : pair.tBack;
+      const tOther = side === "go" ? pair.tBack : pair.tGo;
+      const ans = `${sideLabel}の時間（${tSame}分）`;
+      const traps = makeUniqueTraps(
+        ans,
+        [
+          `${otherLabel}の時間（${tOther}分）`,
+          `往復の合計時間（${pair.tGo + pair.tBack}分）`,
+          `時間の差（${Math.abs(pair.tBack - pair.tGo)}分）`
+        ],
+        (i) => `時間の半分（${Math.round((tSame + i * 2) / 2)}分）`
+      );
+      return {
+        ...q,
+        question: `行きは時速 ${pair.vGo}km で ${pair.tGo}分、帰りは時速 ${pair.vBack}km で ${pair.tBack}分 かかりました。「${sideLabel}の速さ（時速${vSame}km）」とペアにしてかけるべき時間はどれ？`,
+        answer: ans,
+        choice_traps: traps,
+        hint: "同じ向きの速さと時間をペアにするよ！問題文の同じ側にある時間を指さしで探してみよう。",
+        meaning: `「${sideLabel}の速さ」にかけるのは、かならず同じ向きの「${sideLabel}の時間（${tSame}分）」！ペアをそろえれば片道の道のりが出るよ。`,
+        trap_note: "行きと帰りをまぜる「たすきがけ」ミスに注意！同じ向きのペアを指さしで確認しよう。",
         _isDynamic: true
       };
     }
