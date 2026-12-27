@@ -7755,7 +7755,10 @@
       "priority": 2,
       "dynamic": {
         "type": "ratio_speed_time"
-      }
+      },
+      "prereq_ids": [
+        "sansu-basic-speed-time"
+      ]
     },
     {
       "id": "sansu-ratio-compound",
@@ -7783,7 +7786,10 @@
       "priority": 2,
       "dynamic": {
         "type": "ratio_compound"
-      }
+      },
+      "prereq_ids": [
+        "sansu-basic-compound-align"
+      ]
     },
     {
       "id": "sansu-ratio-area",
@@ -7907,7 +7913,10 @@
       "priority": 2,
       "dynamic": {
         "type": "ratio_discount"
-      }
+      },
+      "prereq_ids": [
+        "sansu-basic-discount-remain"
+      ]
     },
     {
       "id": "sansu-ratio-conc",
@@ -7935,7 +7944,10 @@
       "priority": 2,
       "dynamic": {
         "type": "ratio_concentration"
-      }
+      },
+      "prereq_ids": [
+        "sansu-basic-conc-total"
+      ]
     },
     {
       "id": "sansu-ratio-work",
@@ -7962,6 +7974,7 @@
       "flagged": true,
       "priority": 2,
       "prereq_ids": [
+        "sansu-basic-work-perday",
         "sansu-ratio-speed-time"
       ],
       "dynamic": {
@@ -9664,7 +9677,10 @@
       "priority": 3,
       "dynamic": {
         "type": "speed_midpoint_diff"
-      }
+      },
+      "prereq_ids": [
+        "sansu-basic-midpoint-each"
+      ]
     },
     {
       "id": "sansu-speed-roundtrip-count",
@@ -9693,7 +9709,10 @@
       "priority": 3,
       "dynamic": {
         "type": "speed_roundtrip_count"
-      }
+      },
+      "prereq_ids": [
+        "sansu-basic-roundtrip-step"
+      ]
     },
     {
       "id": "sansu-speed-catchup-ratio",
@@ -9722,7 +9741,10 @@
       "priority": 3,
       "dynamic": {
         "type": "speed_catchup_ratio"
-      }
+      },
+      "prereq_ids": [
+        "sansu-basic-catchup-op"
+      ]
     },
     {
       "id": "sansu-speed-pair-check",
@@ -9751,6 +9773,264 @@
       "priority": 3,
       "dynamic": {
         "type": "speed_pair_check"
+      },
+      "prereq_ids": [
+        "sansu-basic-pair-match"
+      ]
+    },
+    {
+      "id": "sansu-basic-speed-time",
+      "subject": "sansu",
+      "category": "ratio",
+      "unit": "比・割合パパッと暗算",
+      "tags": [
+        "算数",
+        "比",
+        "速さ",
+        "基礎ステップ"
+      ],
+      "question": "同じ 12km の道のりを、Aは時速 6km、Bは時速 4km で進みます。AとBのかかる時間の組み合わせはどれ？（道のり÷速さ）",
+      "answer": "A：2時間、B：3時間",
+      "reading": "",
+      "choice_traps": [
+        "A：3時間、B：2時間",
+        "A：6時間、B：4時間",
+        "A：3時間、B：4時間"
+      ],
+      "meaning": "時間＝道のり÷速さ。Aは 12÷6＝2時間、Bは 12÷4＝3時間！速いAの方が時間が短い（逆比）ことがわかるね。",
+      "trap_note": "速さが速い方が、かかる時間は『短く』なるよ！",
+      "check_mode": "oral",
+      "flagged": false,
+      "priority": 1,
+      "dynamic": {
+        "type": "ratio_basic_speed_time"
+      }
+    },
+    {
+      "id": "sansu-basic-compound-align",
+      "subject": "sansu",
+      "category": "ratio",
+      "unit": "比・割合パパッと暗算",
+      "tags": [
+        "算数",
+        "比",
+        "連比",
+        "基礎ステップ"
+      ],
+      "question": "A：B＝2：3、B：C＝6：5 のとき、Bを 6 にそろえると、A：B はいくつになる？（両方 2 倍しよう）",
+      "answer": "4：6",
+      "reading": "",
+      "choice_traps": [
+        "2：6",
+        "4：3",
+        "6：4"
+      ],
+      "meaning": "Bを 3→6（2倍）にしたので、同じ比になるよう A も 2×2＝4 にして 4：6！これで B：C＝6：5 とつながるよ。",
+      "trap_note": "Bだけ変えない！AとBの『両方』に同じ数をかけるのが連比の第一歩！",
+      "check_mode": "oral",
+      "flagged": false,
+      "priority": 1,
+      "dynamic": {
+        "type": "ratio_basic_compound_align"
+      }
+    },
+    {
+      "id": "sansu-basic-discount-remain",
+      "subject": "sansu",
+      "category": "ratio",
+      "unit": "比・割合パパッと暗算",
+      "tags": [
+        "算数",
+        "割合",
+        "売買",
+        "基礎ステップ"
+      ],
+      "question": "品物を 2 割引き（20％引き）で買うとき、実際に払うのはもとの値段の何割（何倍）？",
+      "answer": "8割（0.8倍）",
+      "reading": "",
+      "choice_traps": [
+        "2割（0.2倍）",
+        "7割（0.7倍）",
+        "12割（1.2倍）"
+      ],
+      "meaning": "もとの値段はぜんぶで 10割（1）。2割引き＝2割安くしてもらうので、払うのは残りの 10−2＝8割（0.8倍）！",
+      "trap_note": "『値引きされる分（2割）』ではなく、『実際に払う残りの分』を考えるよ！",
+      "check_mode": "oral",
+      "flagged": false,
+      "priority": 1,
+      "dynamic": {
+        "type": "ratio_basic_discount_remain"
+      }
+    },
+    {
+      "id": "sansu-basic-conc-total",
+      "subject": "sansu",
+      "category": "ratio",
+      "unit": "比・割合パパッと暗算",
+      "tags": [
+        "算数",
+        "割合",
+        "食塩水",
+        "基礎ステップ"
+      ],
+      "question": "水 160g に食塩 40g をとかしました。こさ（％）を求めるときに、分母（全体）にする「食塩水の重さ」は何g？",
+      "answer": "200g",
+      "reading": "",
+      "choice_traps": [
+        "160g",
+        "120g",
+        "40g"
+      ],
+      "meaning": "食塩水＝水＋食塩！ 160g＋40g＝200g が全体の重さになるよ。あとは 食塩÷食塩水 でこさが出るね。",
+      "trap_note": "分母は『水だけ（160g）』ではなく、『水＋食塩の全体（200g）』！",
+      "check_mode": "oral",
+      "flagged": false,
+      "priority": 1,
+      "dynamic": {
+        "type": "ratio_basic_conc_total"
+      }
+    },
+    {
+      "id": "sansu-basic-work-perday",
+      "subject": "sansu",
+      "category": "ratio",
+      "unit": "比・割合パパッと暗算",
+      "tags": [
+        "算数",
+        "比",
+        "仕事算",
+        "基礎ステップ"
+      ],
+      "question": "全体の仕事量を 18 とすると、Aは 6 日、Bは 9 日で終わります。AとBの「1日あたりの仕事量」の組み合わせはどれ？（全体÷日数）",
+      "answer": "A：3、B：2",
+      "reading": "",
+      "choice_traps": [
+        "A：2、B：3",
+        "A：6、B：9",
+        "A：4、B：3"
+      ],
+      "meaning": "1日あたりの仕事量＝全体÷日数。Aは 18÷6＝3、Bは 18÷9＝2！だから比も A：B＝3：2（日数の逆比）になるよ。",
+      "trap_note": "短い日数で終わるAの方が、1日あたりの仕事量は『大きい』！",
+      "check_mode": "oral",
+      "flagged": false,
+      "priority": 1,
+      "dynamic": {
+        "type": "ratio_basic_work_perday"
+      }
+    },
+    {
+      "id": "sansu-basic-midpoint-each",
+      "subject": "sansu",
+      "category": "speed_ratio",
+      "unit": "速さと比・考え方ステップ",
+      "tags": [
+        "算数",
+        "比",
+        "速さ",
+        "基礎ステップ"
+      ],
+      "question": "AB間が 1000m（まん中まで 500m）のとき、まん中を 100m すぎた地点で出会いました。2人の進んだ距離の組み合わせは？（速い方 ／ おそい方）",
+      "answer": "600m と 400m",
+      "reading": "",
+      "choice_traps": [
+        "600m と 500m",
+        "500m と 400m",
+        "700m と 400m"
+      ],
+      "meaning": "速い方は 500＋100＝600m、おそい方は 500−100＝400m 進んだよ！だから差は 600−400＝200m（100mの2倍）になるね。",
+      "trap_note": "片方がまん中を +100m すぎると、もう片方はまん中より −100m 手前にいるよ！",
+      "check_mode": "oral",
+      "flagged": false,
+      "priority": 1,
+      "dynamic": {
+        "type": "speed_basic_midpoint_each"
+      }
+    },
+    {
+      "id": "sansu-basic-roundtrip-step",
+      "subject": "sansu",
+      "category": "speed_ratio",
+      "unit": "速さと比・考え方ステップ",
+      "tags": [
+        "算数",
+        "比",
+        "速さ",
+        "往復",
+        "基礎ステップ"
+      ],
+      "question": "往復で出会うたびに、2人あわせて進む距離は 2本分ずつ ふえます。1度目に出会うまでが「1本分」なら、次の 2度目 に出会うまで合計何本分？（＋2本分）",
+      "answer": "3本分",
+      "reading": "",
+      "choice_traps": [
+        "2本分",
+        "4本分",
+        "1本分"
+      ],
+      "meaning": "1本分 ＋ 2本分 ＝ 3本分！出会ってから次に出会うまでに2人で往復するから、毎回『＋2本分』ずつ足せばOK！",
+      "trap_note": "『＋1本分』ではなく『＋2本分』ずつふえるので、合計は 1, 3, 5, 7… の奇数になるよ！",
+      "check_mode": "oral",
+      "flagged": false,
+      "priority": 1,
+      "dynamic": {
+        "type": "speed_basic_roundtrip_step"
+      }
+    },
+    {
+      "id": "sansu-basic-catchup-op",
+      "subject": "sansu",
+      "category": "speed_ratio",
+      "unit": "速さと比・考え方ステップ",
+      "tags": [
+        "算数",
+        "比",
+        "速さ",
+        "追いつき",
+        "基礎ステップ"
+      ],
+      "question": "同じ時間にAが ②、Bが ③ 進むとき、BがうしろからAに追いつく問題では、縮まる距離（はじめの差）は比をどう計算する？",
+      "answer": "ひき算（③ − ②＝①）",
+      "reading": "",
+      "choice_traps": [
+        "たし算（③ ＋ ②＝⑤）",
+        "Bそのまま（③）",
+        "Aそのまま（②）"
+      ],
+      "meaning": "同じ向きに進んで追いつくときは『ひき算（③−②＝①）』！反対向きに出会うときが『たし算（和）』だよ。",
+      "trap_note": "追いつき＝ひき算（差）、出会い＝たし算（和）！向きで計算方法をすぐ切り替えよう。",
+      "check_mode": "oral",
+      "flagged": false,
+      "priority": 1,
+      "dynamic": {
+        "type": "speed_basic_catchup_op"
+      }
+    },
+    {
+      "id": "sansu-basic-pair-match",
+      "subject": "sansu",
+      "category": "speed_ratio",
+      "unit": "速さと比・考え方ステップ",
+      "tags": [
+        "算数",
+        "比",
+        "速さ",
+        "往復",
+        "基礎ステップ"
+      ],
+      "question": "行きは時速 20km で 12分、帰りは時速 12km で 20分 かかりました。「行きの速さ（時速20km）」とペアにしてかけるべき時間はどれ？",
+      "answer": "行きの時間（12分）",
+      "reading": "",
+      "choice_traps": [
+        "帰りの時間（20分）",
+        "往復の合計時間（32分）",
+        "時間の差（8分）"
+      ],
+      "meaning": "『行きの速さ』にかけるのは、かならず同じ向きの『行きの時間（12分）』！ペアをそろえれば片道の道のりが出るよ。",
+      "trap_note": "行きと帰りをまぜる『たすきがけ』ミスに注意！同じ向きのペアを指さしで確認しよう。",
+      "check_mode": "oral",
+      "flagged": false,
+      "priority": 1,
+      "dynamic": {
+        "type": "speed_basic_pair_match"
       }
     }
   ]
