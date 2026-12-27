@@ -659,7 +659,12 @@
       "reading": "えんがんぎょぎょう",
       "meaning": "海岸近くの海で日帰りで行う漁業。",
       "trap_note": "「沿」はさんずい＋几＋口。漢字4字で正確に書けるか確認。",
-      "check_mode": "write"
+      "check_mode": "write",
+      "choice_traps": [
+        "沖合漁業",
+        "遠洋漁業",
+        "栽培漁業"
+      ]
     },
     {
       "id": "shakai-geo-suisan-okiai",
@@ -675,7 +680,12 @@
       "reading": "おきあいぎょぎょう",
       "meaning": "数日間かけて日本近海の沖合で行う漁業。",
       "trap_note": "「沖」はさんずい＋「中」。「沿岸→沖合→遠洋」の順で距離が広がる。",
-      "check_mode": "write"
+      "check_mode": "write",
+      "choice_traps": [
+        "沿岸漁業",
+        "遠洋漁業",
+        "養殖漁業"
+      ]
     },
     {
       "id": "shakai-geo-suisan-enyo",
@@ -691,7 +701,12 @@
       "reading": "えんようぎょぎょう",
       "meaning": "大型船で遠方の外洋に出て数ヶ月かけて行う漁業。",
       "trap_note": "「遠」＋「洋」（太平洋・大西洋の洋）。",
-      "check_mode": "write"
+      "check_mode": "write",
+      "choice_traps": [
+        "沖合漁業",
+        "沿岸漁業",
+        "栽培漁業"
+      ]
     },
     {
       "id": "shakai-geo-suisan-enyo-decline",
@@ -706,7 +721,12 @@
       "answer": "①石油危機（オイルショック） ②200海里水域の設定",
       "meaning": "燃料費の値上がりと、排他的経済水域（200海里）による漁場の制限が重なった。",
       "trap_note": "「1973年＝オイルショック」の年号とセットで覚えると歴史でも使える。",
-      "check_mode": "recall"
+      "check_mode": "recall",
+      "choice_traps": [
+        "①地球温暖化 ②エルニーニョ現象",
+        "①赤潮の拡大 ②埋め立ての増加",
+        "①魚価の暴落 ②漁船の小型化"
+      ]
     },
     {
       "id": "shakai-geo-suisan-saibai",
@@ -722,7 +742,12 @@
       "reading": "さいばいぎょぎょう",
       "meaning": "稚魚を放流して自然の海で育ててから漁獲する漁業。",
       "trap_note": "「養殖」（いけす等でずっと育てる）と混同しない。放流したら「栽培」。",
-      "check_mode": "write"
+      "check_mode": "write",
+      "choice_traps": [
+        "養殖漁業",
+        "遠洋漁業",
+        "沖合漁業"
+      ]
     },
     {
       "id": "shakai-geo-suisan-akashio",
@@ -736,7 +761,12 @@
       "question": "海が赤褐色ににごる「赤潮」の原因は、何の異常発生？",
       "answer": "プランクトン",
       "meaning": "海水温の上昇や栄養塩の増加などでプランクトンが大量に増える現象。",
-      "check_mode": "recall"
+      "check_mode": "recall",
+      "choice_traps": [
+        "サンゴ",
+        "こんぶ（海そう）",
+        "クラゲ"
+      ]
     },
     {
       "id": "shakai-geo-suisan-import-top3",
@@ -751,7 +781,12 @@
       "answer": "中国、チリ、アメリカ（ロシアが続く）",
       "meaning": "サケ・マスなどはチリやロシア、加工品などは中国からの輸入が多い。",
       "trap_note": "「中・チ・ア（＋ロ）」の順でリズムよく覚える。",
-      "check_mode": "recall"
+      "check_mode": "recall",
+      "choice_traps": [
+        "アメリカ、オーストラリア、カナダ（中国が続く）",
+        "韓国、インドネシア、ブラジル（チリが続く）",
+        "ノルウェー、フランス、イタリア（アメリカが続く）"
+      ]
     },
     {
       "id": "shakai-geo-suisan-tororu",
@@ -767,7 +802,12 @@
       "reading": "とろーるりょう",
       "meaning": "ふくろ状の網を船で海底に沿って引いて魚をとる漁法。",
       "trap_note": "カタカナの表記ミスに注意。「トロール」＋「底引き網」。",
-      "check_mode": "recall"
+      "check_mode": "recall",
+      "choice_traps": [
+        "まき網漁",
+        "はえなわ漁",
+        "一本釣り"
+      ]
     },
     {
       "id": "shakai-geo-suisan-makiami",
@@ -782,7 +822,12 @@
       "answer": "まき網漁",
       "reading": "まきあみりょう",
       "meaning": "大きな網で魚群のまわりをぐるっと囲い込む漁法。",
-      "check_mode": "recall"
+      "check_mode": "recall",
+      "choice_traps": [
+        "トロール漁（底引き網）",
+        "はえなわ漁",
+        "定置網漁"
+      ]
     },
     {
       "id": "shakai-geo-suisan-haenawa",
@@ -797,7 +842,12 @@
       "answer": "はえなわ漁",
       "reading": "はえなわりょう",
       "meaning": "長い幹縄に枝縄と釣り針を多数つけて行う漁法。",
-      "check_mode": "recall"
+      "check_mode": "recall",
+      "choice_traps": [
+        "一本釣り",
+        "まき網漁",
+        "トロール漁（底引き網）"
+      ]
     },
     {
       "id": "shakai-geo-suisan-ipponzuri",
@@ -812,7 +862,12 @@
       "answer": "一本釣り",
       "reading": "いっぽんづり",
       "meaning": "釣り竿で魚を1匹ずつ釣る漁法。魚体が傷つきにくい。",
-      "check_mode": "recall"
+      "check_mode": "recall",
+      "choice_traps": [
+        "はえなわ漁",
+        "まき網漁",
+        "トロール漁（底引き網）"
+      ]
     },
     {
       "id": "rika-earth-star-kousei",
@@ -828,7 +883,12 @@
       "reading": "こうせい",
       "meaning": "自分で光を出している天体。夜空に見える星のほとんど。",
       "trap_note": "惑星（反射して光る）・衛星（惑星のまわりを回る）と区別する。",
-      "check_mode": "recall"
+      "check_mode": "recall",
+      "choice_traps": [
+        "惑星",
+        "衛星",
+        "すい星"
+      ]
     },
     {
       "id": "rika-earth-star-wakusei",
@@ -843,7 +903,12 @@
       "answer": "惑星",
       "reading": "わくせい",
       "meaning": "恒星のまわりを公転し、その光を反射して光る天体（水金地火木土天海）。",
-      "check_mode": "recall"
+      "check_mode": "recall",
+      "choice_traps": [
+        "恒星",
+        "衛星",
+        "流星"
+      ]
     },
     {
       "id": "rika-earth-star-eisei",
@@ -858,7 +923,12 @@
       "answer": "衛星",
       "reading": "えいせい",
       "meaning": "惑星のまわりを公転する天体（例：月、タイタン）。",
-      "check_mode": "recall"
+      "check_mode": "recall",
+      "choice_traps": [
+        "惑星",
+        "恒星",
+        "小惑星"
+      ]
     },
     {
       "id": "rika-earth-star-mag-diff",
@@ -873,7 +943,12 @@
       "answer": "100倍",
       "meaning": "1等級変わるごとに約2.5倍。5等級離れるとちょうど100倍明るい。",
       "trap_note": "「1等級＝約2.5倍、5等級＝100倍」をセットで暗記。",
-      "check_mode": "recall"
+      "check_mode": "recall",
+      "choice_traps": [
+        "10倍",
+        "25倍",
+        "1000倍"
+      ]
     },
     {
       "id": "rika-earth-star-mag-order",
@@ -888,7 +963,12 @@
       "answer": "明るい",
       "meaning": "1等星より明るい星は0等級、マイナス等級（シリウス-1.5、太陽-26.7）で表す。",
       "trap_note": "かけっこの順位と同じで「数字が小さい（マイナス）ほど上＝明るい」。",
-      "check_mode": "recall"
+      "check_mode": "recall",
+      "choice_traps": [
+        "暗い",
+        "明るさは変わらない",
+        "色だけで明るさが決まる"
+      ]
     },
     {
       "id": "rika-earth-star-color-hot",
@@ -904,7 +984,12 @@
       "reading": "あおじろ",
       "meaning": "約10000℃以上で青白色（例：シリウス、リゲル）。",
       "trap_note": "ガスコンロの炎と同じで「青い方が熱い、赤い方が温度が低い」。",
-      "check_mode": "recall"
+      "check_mode": "recall",
+      "choice_traps": [
+        "赤",
+        "黄",
+        "オレンジ"
+      ]
     },
     {
       "id": "rika-earth-star-color-red",
@@ -919,7 +1004,12 @@
       "answer": "赤",
       "reading": "あか",
       "meaning": "表面温度は約3000℃と低く、赤く見える1等星。",
-      "check_mode": "recall"
+      "check_mode": "recall",
+      "choice_traps": [
+        "青白",
+        "白",
+        "黄"
+      ]
     },
     {
       "id": "rika-earth-star-summer-tri",
@@ -934,7 +1024,12 @@
       "answer": "ベガ（こと座）、アルタイル（わし座）、デネブ（はくちょう座）",
       "meaning": "夏から秋にかけて夜空の高いところに見える3つの1等星を結んだ三角形。",
       "trap_note": "「べ・ア・デ」と「こ・わ・は」のペアで覚える。",
-      "check_mode": "recall"
+      "check_mode": "recall",
+      "choice_traps": [
+        "シリウス（おおいぬ座）、プロキオン（こいぬ座）、ベテルギウス（オリオン座）",
+        "アークトゥルス（うしかい座）、スピカ（おとめ座）、デネボラ（しし座）",
+        "ベガ（はくちょう座）、アルタイル（こと座）、デネブ（わし座）"
+      ]
     },
     {
       "id": "rika-earth-star-orion",
@@ -948,7 +1043,12 @@
       "question": "冬の星座で、赤色のベテルギウスと青白色のリゲルがある星座は何？",
       "answer": "オリオン座",
       "meaning": "真ん中の三つ星が目印の冬の代表的な星座。",
-      "check_mode": "recall"
+      "check_mode": "recall",
+      "choice_traps": [
+        "さそり座",
+        "はくちょう座",
+        "カシオペヤ座"
+      ]
     },
     {
       "id": "rika-earth-star-sirius",
@@ -963,7 +1063,12 @@
       "answer": "シリウス",
       "meaning": "おおいぬ座の青白い1等星で、明るさは-1.5等級。",
       "trap_note": "冬の大三角（ベテルギウス・シリウス・プロキオン）の1つでもある。",
-      "check_mode": "recall"
+      "check_mode": "recall",
+      "choice_traps": [
+        "ベテルギウス",
+        "ベガ",
+        "北極星（ポラリス）"
+      ]
     },
     {
       "id": "kokugo-kanyo-karada-atama-kakaeru",
@@ -1489,7 +1594,23 @@
       "reading": "はくあい",
       "meaning": "分け隔てなく、すべての人を広く愛する心。",
       "trap_note": "『博』の右上の点（丶）を絶対に忘れない！博物館の『博』も同じ。",
-      "check_mode": "write"
+      "check_mode": "write",
+      "char_readings": [
+        "はく",
+        "あい"
+      ],
+      "char_traps": [
+        [
+          "薄",
+          "拍",
+          "白"
+        ],
+        [
+          "相",
+          "合",
+          "哀"
+        ]
+      ]
     },
     {
       "id": "kokugo-kanji-shibutoi-motomeru",
@@ -1507,7 +1628,12 @@
       "reading": "もとめる",
       "meaning": "ほしいと思う、探し出す、要求する。",
       "trap_note": "右上の点（丶）を忘れやすいので最後にしっかり確認。",
-      "check_mode": "write"
+      "check_mode": "write",
+      "choice_traps": [
+        "求る",
+        "求とめる",
+        "球める"
+      ]
     },
     {
       "id": "kokugo-kanji-shibutoi-wa",
@@ -1525,7 +1651,17 @@
       "reading": "わ・りん",
       "meaning": "丸い形のもの、タイヤ。",
       "trap_note": "右側の下（冊）の縦棒の数に注意！縦棒は2本。",
-      "check_mode": "write"
+      "check_mode": "write",
+      "char_readings": [
+        "わ"
+      ],
+      "char_traps": [
+        [
+          "和",
+          "話",
+          "環"
+        ]
+      ]
     },
     {
       "id": "kokugo-kanji-shibutoi-tango",
@@ -1543,7 +1679,23 @@
       "reading": "たんご",
       "meaning": "意味を持つ言葉の最小単位。",
       "trap_note": "『単』の上のパーツは『ツ』の形（点2つ＋払い）。",
-      "check_mode": "write"
+      "check_mode": "write",
+      "char_readings": [
+        "たん",
+        "ご"
+      ],
+      "char_traps": [
+        [
+          "短",
+          "探",
+          "炭"
+        ],
+        [
+          "五",
+          "後",
+          "誤"
+        ]
+      ]
     },
     {
       "id": "kokugo-kanji-shibutoi-furusu",
@@ -1561,7 +1713,23 @@
       "reading": "ふるす",
       "meaning": "鳥が以前に住んでいた巣。転じて、以前いた学校やチーム。",
       "trap_note": "『巣』の上のパーツも『ツ』の形！『単』とセットで覚える。",
-      "check_mode": "write"
+      "check_mode": "write",
+      "char_readings": [
+        "ふる",
+        "す"
+      ],
+      "char_traps": [
+        [
+          "旧",
+          "故",
+          "降"
+        ],
+        [
+          "素",
+          "州",
+          "数"
+        ]
+      ]
     },
     {
       "id": "kokugo-kanji-shibutoi-tantochokunyu",
@@ -1579,7 +1747,35 @@
       "reading": "たんとうちょくにゅう",
       "meaning": "まわりくどい言い方をせず、一気に核心を突くこと。",
       "trap_note": "『刀』を『投』と書き間違えない！『単』の上は『ツ』。",
-      "check_mode": "write"
+      "check_mode": "write",
+      "char_readings": [
+        "たん",
+        "とう",
+        "ちょく",
+        "にゅう"
+      ],
+      "char_traps": [
+        [
+          "短",
+          "端",
+          "炭"
+        ],
+        [
+          "頭",
+          "当",
+          "投"
+        ],
+        [
+          "勅",
+          "値",
+          "置"
+        ],
+        [
+          "乳",
+          "柔",
+          "人"
+        ]
+      ]
     },
     {
       "id": "kokugo-kanji-shibutoi-sonawaru",
@@ -1597,7 +1793,12 @@
       "reading": "そなわる",
       "meaning": "必要なものがじゅうぶんに整っている、身についている。",
       "trap_note": "『備』はにんべん＋草かんむり＋厂＋用。右側の形を分解して確認。",
-      "check_mode": "write"
+      "check_mode": "write",
+      "choice_traps": [
+        "備る",
+        "備なわる",
+        "供わる"
+      ]
     },
     {
       "id": "kokugo-kanji-shibutoi-nihonshi",
@@ -1615,7 +1816,29 @@
       "reading": "にほんし",
       "meaning": "日本の歴史。",
       "trap_note": "『史』は『口』を縦の棒（ノ）がつらぬいて左右にはらう形。中央と区別。",
-      "check_mode": "write"
+      "check_mode": "write",
+      "char_readings": [
+        "に",
+        "ほん",
+        "し"
+      ],
+      "char_traps": [
+        [
+          "二",
+          "似",
+          "荷"
+        ],
+        [
+          "元",
+          "木",
+          "体"
+        ],
+        [
+          "誌",
+          "市",
+          "士"
+        ]
+      ]
     },
     {
       "id": "kokugo-kanji-shibutoi-shoten",
@@ -1633,7 +1856,23 @@
       "reading": "しょうてん",
       "meaning": "品物を売る店。",
       "trap_note": "『商』の中は『ハ』と『口』。『古』や『日』にしないよう注意。",
-      "check_mode": "write"
+      "check_mode": "write",
+      "char_readings": [
+        "しょう",
+        "てん"
+      ],
+      "char_traps": [
+        [
+          "小",
+          "正",
+          "勝"
+        ],
+        [
+          "点",
+          "転",
+          "天"
+        ]
+      ]
     },
     {
       "id": "kokugo-kanji-shibutoi-haitatsu",
@@ -1651,7 +1890,23 @@
       "reading": "はいたつ",
       "meaning": "郵便物や品物をそれぞれの家に届けること。",
       "trap_note": "『達』のしんにょうの中は『土＋羊（下が短い）』の形に注意。",
-      "check_mode": "write"
+      "check_mode": "write",
+      "char_readings": [
+        "はい",
+        "たつ"
+      ],
+      "char_traps": [
+        [
+          "拝",
+          "敗",
+          "排"
+        ],
+        [
+          "立",
+          "建",
+          "発"
+        ]
+      ]
     },
     {
       "id": "kokugo-kanji-shibutoi-kikai",
@@ -1669,7 +1924,23 @@
       "reading": "きかい",
       "meaning": "動力を使って仕事をする装置。",
       "trap_note": "『機』と『械』の書き順・パーツを確認（『械』の右側は『戒』）。",
-      "check_mode": "write"
+      "check_mode": "write",
+      "char_readings": [
+        "き",
+        "かい"
+      ],
+      "char_traps": [
+        [
+          "器",
+          "木",
+          "期"
+        ],
+        [
+          "界",
+          "会",
+          "開"
+        ]
+      ]
     },
     {
       "id": "kokugo-kanji-shibutoi-shurui",
@@ -1687,7 +1958,23 @@
       "reading": "しゅるい",
       "meaning": "性質や特徴による区別・グループ。",
       "trap_note": "『類』は『米＋大＋頁』。左下の『犬』にしない（点はいらない）。",
-      "check_mode": "write"
+      "check_mode": "write",
+      "char_readings": [
+        "しゅ",
+        "るい"
+      ],
+      "char_traps": [
+        [
+          "主",
+          "手",
+          "取"
+        ],
+        [
+          "累",
+          "涙",
+          "頭"
+        ]
+      ]
     },
     {
       "id": "kokugo-kanji-shibutoi-kadai",
@@ -1705,7 +1992,23 @@
       "reading": "かだい",
       "meaning": "やりとげるべき問題や宿題。",
       "trap_note": "『題』は『是＋頁』。『是』の足がのびて『頁』の下に入る。",
-      "check_mode": "write"
+      "check_mode": "write",
+      "char_readings": [
+        "か",
+        "だい"
+      ],
+      "char_traps": [
+        [
+          "科",
+          "過",
+          "果"
+        ],
+        [
+          "代",
+          "台",
+          "第"
+        ]
+      ]
     },
     {
       "id": "kokugo-kanji-shibutoi-arasou",
@@ -1723,7 +2026,12 @@
       "reading": "あらそう",
       "meaning": "勝ち負けを競い合う、言い合いをする。",
       "trap_note": "送りがなは『う』だけ！『争そう』にしない。",
-      "check_mode": "write"
+      "check_mode": "write",
+      "choice_traps": [
+        "争そう",
+        "争ぐ",
+        "戦う"
+      ]
     },
     {
       "id": "kokugo-kanji-shibutoi-chirasu",
@@ -1741,7 +2049,12 @@
       "reading": "ちらす",
       "meaning": "ぱっとまき広げる、ばらばらにする。",
       "trap_note": "送りがなは『らす』（『散す』ではなく『散らす』）。",
-      "check_mode": "write"
+      "check_mode": "write",
+      "choice_traps": [
+        "散す",
+        "散らます",
+        "散るす"
+      ]
     },
     {
       "id": "kokugo-kanji-shibutoi-kanarazu",
@@ -1759,7 +2072,12 @@
       "reading": "かならず",
       "meaning": "例外なく、たしかに。",
       "trap_note": "送りがなは『ず』だけ！『必らず』にしない。",
-      "check_mode": "write"
+      "check_mode": "write",
+      "choice_traps": [
+        "必らず",
+        "必す",
+        "必っず"
+      ]
     },
     {
       "id": "kokugo-kanji-shibutoi-shizukana",
@@ -1777,7 +2095,12 @@
       "reading": "しずかな",
       "meaning": "物音がなく落ち着いたようす。",
       "trap_note": "送りがなは『かな』！『静な』にしない。",
-      "check_mode": "write"
+      "check_mode": "write",
+      "choice_traps": [
+        "静な",
+        "静ずかな",
+        "清かな"
+      ]
     },
     {
       "id": "kokugo-kanji-shibutoi-ushinau",
@@ -1795,7 +2118,12 @@
       "reading": "うしなう",
       "meaning": "持っていたものをなくす。",
       "trap_note": "送りがなは『う』だけ！『失なう』にしない。",
-      "check_mode": "write"
+      "check_mode": "write",
+      "choice_traps": [
+        "失なう",
+        "失わう",
+        "矢う"
+      ]
     },
     {
       "id": "kokugo-kanji-shibutoi-nenbutsu",
@@ -1813,7 +2141,23 @@
       "reading": "ねんぶつ",
       "meaning": "仏の名を口にとなえること。",
       "trap_note": "『念』＝今＋心。『仏』＝イ＋ム。",
-      "check_mode": "write"
+      "check_mode": "write",
+      "char_readings": [
+        "ねん",
+        "ぶつ"
+      ],
+      "char_traps": [
+        [
+          "年",
+          "燃",
+          "粘"
+        ],
+        [
+          "物",
+          "払",
+          "沸"
+        ]
+      ]
     },
     {
       "id": "kokugo-kanji-shibutoi-rodosha",
@@ -1831,7 +2175,29 @@
       "reading": "ろうどうしゃ",
       "meaning": "賃金を得て働く人。",
       "trap_note": "『労』は上3つ点＋ワ＋力。『働』はにんべん＋『動』。",
-      "check_mode": "write"
+      "check_mode": "write",
+      "char_readings": [
+        "ろう",
+        "どう",
+        "しゃ"
+      ],
+      "char_traps": [
+        [
+          "老",
+          "郎",
+          "朗"
+        ],
+        [
+          "同",
+          "道",
+          "導"
+        ],
+        [
+          "社",
+          "車",
+          "写"
+        ]
+      ]
     },
     {
       "id": "kokugo-kanji-shibutoi-hofu",
@@ -1849,7 +2215,23 @@
       "reading": "ほうふ",
       "meaning": "量が多くゆたかなようす。",
       "trap_note": "『富』の上のウかんむりの下の『一』を忘れずに。",
-      "check_mode": "write"
+      "check_mode": "write",
+      "char_readings": [
+        "ほう",
+        "ふ"
+      ],
+      "char_traps": [
+        [
+          "方",
+          "放",
+          "報"
+        ],
+        [
+          "不",
+          "布",
+          "負"
+        ]
+      ]
     },
     {
       "id": "kokugo-kanji-shibutoi-tsugu",
@@ -1867,7 +2249,12 @@
       "reading": "つぐ",
       "meaning": "すぐあとに続く。",
       "trap_note": "『接ぐ』『継ぐ』との混同に注意。「すぐ後」は『次ぐ』。",
-      "check_mode": "write"
+      "check_mode": "write",
+      "choice_traps": [
+        "次つぐ",
+        "継ぐ",
+        "告ぐ"
+      ]
     },
     {
       "id": "kokugo-kanji-shibutoi-kiten",
@@ -1885,7 +2272,23 @@
       "reading": "きてん",
       "meaning": "その場のようすに合わせてすぐ働く知恵や判断。",
       "trap_note": "『機』（機械）＋『転』（回転）。",
-      "check_mode": "write"
+      "check_mode": "write",
+      "char_readings": [
+        "き",
+        "てん"
+      ],
+      "char_traps": [
+        [
+          "起",
+          "気",
+          "器"
+        ],
+        [
+          "点",
+          "天",
+          "店"
+        ]
+      ]
     },
     {
       "id": "kokugo-kanji-shibutoi-hyakkajiten",
@@ -1903,7 +2306,35 @@
       "reading": "ひゃっかじてん",
       "meaning": "歴史・科学・文化など幅広い事柄を解説した本。",
       "trap_note": "「こと柄」をしらべるので『辞典』ではなく『事典』！",
-      "check_mode": "write"
+      "check_mode": "write",
+      "char_readings": [
+        "ひゃく",
+        "か",
+        "じ",
+        "てん"
+      ],
+      "char_traps": [
+        [
+          "白",
+          "伯",
+          "拍"
+        ],
+        [
+          "課",
+          "花",
+          "果"
+        ],
+        [
+          "辞",
+          "字",
+          "時"
+        ],
+        [
+          "点",
+          "天",
+          "店"
+        ]
+      ]
     },
     {
       "id": "kokugo-kanji-shibutoi-kokugojiten",
@@ -1921,7 +2352,35 @@
       "reading": "こくごじてん",
       "meaning": "言葉の意味・読み・使い方をまとめた本。",
       "trap_note": "「こと葉」をしらべるので『事典』ではなく『辞典』！",
-      "check_mode": "write"
+      "check_mode": "write",
+      "char_readings": [
+        "こく",
+        "ご",
+        "じ",
+        "てん"
+      ],
+      "char_traps": [
+        [
+          "黒",
+          "刻",
+          "告"
+        ],
+        [
+          "後",
+          "誤",
+          "互"
+        ],
+        [
+          "事",
+          "字",
+          "時"
+        ],
+        [
+          "点",
+          "天",
+          "店"
+        ]
+      ]
     },
     {
       "id": "kokugo-kanji-shibutoi-shinpen",
@@ -1939,7 +2398,23 @@
       "reading": "しんぺん",
       "meaning": "自分の身のまわり。",
       "trap_note": "『辺』はしんにょう＋『刀』。",
-      "check_mode": "write"
+      "check_mode": "write",
+      "char_readings": [
+        "しん",
+        "ぺん"
+      ],
+      "char_traps": [
+        [
+          "心",
+          "新",
+          "進"
+        ],
+        [
+          "編",
+          "返",
+          "変"
+        ]
+      ]
     },
     {
       "id": "kokugo-kanji-shibutoi-hoboku",
@@ -1957,7 +2432,23 @@
       "reading": "ほうぼく",
       "meaning": "家畜を牧草地に放して育てること。",
       "trap_note": "『牧』はうしへん（牜）＋『攵』（のぶん）。社会でもよく出る漢字。",
-      "check_mode": "write"
+      "check_mode": "write",
+      "char_readings": [
+        "ほう",
+        "ぼく"
+      ],
+      "char_traps": [
+        [
+          "方",
+          "報",
+          "法"
+        ],
+        [
+          "木",
+          "僕",
+          "墨"
+        ]
+      ]
     },
     {
       "id": "kokugo-kanji-shibutoi-fukohei",
@@ -1974,7 +2465,29 @@
       "answer": "不公平",
       "reading": "ふこうへい",
       "meaning": "かたよりがあり、平等ではないこと。",
-      "check_mode": "write"
+      "check_mode": "write",
+      "char_readings": [
+        "ふ",
+        "こう",
+        "へい"
+      ],
+      "char_traps": [
+        [
+          "布",
+          "負",
+          "富"
+        ],
+        [
+          "高",
+          "校",
+          "行"
+        ],
+        [
+          "兵",
+          "閉",
+          "並"
+        ]
+      ]
     },
     {
       "id": "kokugo-kanji-shibutoi-burei",
@@ -1992,7 +2505,23 @@
       "reading": "ぶれい",
       "meaning": "礼儀がなく失礼なこと。",
       "trap_note": "『礼』のへんはしめすへん（礻）。点を2つにしない。",
-      "check_mode": "write"
+      "check_mode": "write",
+      "char_readings": [
+        "ぶ",
+        "れい"
+      ],
+      "char_traps": [
+        [
+          "不",
+          "武",
+          "部"
+        ],
+        [
+          "例",
+          "令",
+          "冷"
+        ]
+      ]
     },
     {
       "id": "kokugo-kanji-shibutoi-hyoshiki",
@@ -2010,7 +2539,35 @@
       "reading": "どうろひょうしき",
       "meaning": "交通のルールや案内を示す目印。",
       "trap_note": "『識』はごんべん＋音＋戈。『標』はきへん＋票。",
-      "check_mode": "write"
+      "check_mode": "write",
+      "char_readings": [
+        "どう",
+        "ろ",
+        "ひょう",
+        "しき"
+      ],
+      "char_traps": [
+        [
+          "導",
+          "動",
+          "同"
+        ],
+        [
+          "炉",
+          "露",
+          "呂"
+        ],
+        [
+          "表",
+          "評",
+          "票"
+        ],
+        [
+          "式",
+          "色",
+          "織"
+        ]
+      ]
     },
     {
       "id": "kokugo-kanji-shibutoi-choin",
@@ -2064,7 +2621,12 @@
       "reading": "とむ",
       "meaning": "たくさん持っている、ゆたかである。",
       "trap_note": "『富』の上の『一』を忘れずに。送りがなは『む』。",
-      "check_mode": "write"
+      "check_mode": "write",
+      "choice_traps": [
+        "富とむ",
+        "富ぬ",
+        "留む"
+      ]
     },
     {
       "id": "kokugo-kanji-shibutoi-eisai",
@@ -2082,7 +2644,23 @@
       "reading": "えいさい",
       "meaning": "人並みはずれてすぐれた才能（を持つ人）。",
       "trap_note": "『英』（英語の英）＋『才』（才能の才）。",
-      "check_mode": "write"
+      "check_mode": "write",
+      "char_readings": [
+        "えい",
+        "さい"
+      ],
+      "char_traps": [
+        [
+          "栄",
+          "永",
+          "映"
+        ],
+        [
+          "歳",
+          "最",
+          "際"
+        ]
+      ]
     },
     {
       "id": "kokugo-kanji-shibutoi-seiryu",
@@ -2100,7 +2678,23 @@
       "reading": "せいりゅう",
       "meaning": "すきとおって清らかな川の流れ。",
       "trap_note": "『清』はさんずい＋『青』。『晴』（日へん）と混同しない。",
-      "check_mode": "write"
+      "check_mode": "write",
+      "char_readings": [
+        "せい",
+        "りゅう"
+      ],
+      "char_traps": [
+        [
+          "静",
+          "正",
+          "青"
+        ],
+        [
+          "留",
+          "粒",
+          "龍"
+        ]
+      ]
     },
     {
       "id": "kokugo-kanji-shibutoi-kokoromiru",
@@ -2118,7 +2712,12 @@
       "reading": "こころみる",
       "meaning": "ためしにやってみる。",
       "trap_note": "『試』の右側は『式』。左下の『工』と右の『弋』の形を確認。",
-      "check_mode": "write"
+      "check_mode": "write",
+      "choice_traps": [
+        "試る",
+        "試ろみる",
+        "心みる"
+      ]
     },
     {
       "id": "kokugo-kanji-shibutoi-shukuji",
@@ -2135,7 +2734,13 @@
       "reading": "しゅくじ",
       "meaning": "卒業式や入学式などで述べるお祝いの言葉。",
       "trap_note": "「祝」は「しゅく」。「じ」は『辞』（言葉）。",
-      "check_mode": "recall"
+      "check_mode": "recall",
+      "reading_choices": [
+        "しゅくじ",
+        "しゅくし",
+        "いわいじ",
+        "じゅくじ"
+      ]
     },
     {
       "id": "kokugo-kanji-shibutoi-rakkanteki",
@@ -2152,7 +2757,13 @@
       "reading": "らっかんてき",
       "meaning": "物事を明るく考え、なんとかなるだろうと思うようす。",
       "trap_note": "小さい『っ』が入って「らっかんてき」（「らくかんてき」ではない）。",
-      "check_mode": "recall"
+      "check_mode": "recall",
+      "reading_choices": [
+        "らっかんてき",
+        "らくかんてき",
+        "がっかんてき",
+        "らっきんてき"
+      ]
     },
     {
       "id": "kokugo-kanji-shibutoi-tooasa",
@@ -2169,7 +2780,13 @@
       "reading": "とおあさ",
       "meaning": "海や川などで、岸から遠くまで浅い状態が続いていること。",
       "trap_note": "「とうあさ」ではなく「とおあさ」（『遠い』の『とお』）。",
-      "check_mode": "recall"
+      "check_mode": "recall",
+      "reading_choices": [
+        "とおあさ",
+        "えんせん",
+        "とおせん",
+        "えんあさ"
+      ]
     },
     {
       "id": "kokugo-kanji-t94-ishou",
