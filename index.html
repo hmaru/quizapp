@@ -821,6 +821,9 @@
       font-size: 0.84rem;
       resize: vertical;
     }
+    .pri-subject-tabs { margin-bottom: 8px; }
+    .pri-subject-tabs button { font-size: 0.78rem; padding: 6px 2px; border-radius: 10px; }
+    .pri-subject-tabs .tab-sub { font-size: 0.7rem; }
     .priority-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; max-height: 620px; overflow-y: auto; padding-right: 2px; }
     .pri-card {
       border: 1px solid #e5e7eb;
@@ -900,7 +903,7 @@
 <body>
 <div class="wrap">
   <header class="top">
-    <h1>弱点攻略がんばりドリル <span class="version-pill" id="versionPill">v3.0</span></h1>
+    <h1>弱点攻略がんばりドリル <span class="version-pill" id="versionPill">v3.1</span></h1>
     <div class="stats" id="stats">読み込み中…</div>
   </header>
   <div class="bar"><div id="prog" style="width:0%"></div></div>
@@ -938,14 +941,8 @@
       <div class="pri-memo-time" id="appMemoMeta"></div>
       <div class="toast" id="priorityToast" style="margin-top:4px;min-height:1em;"></div>
     </div>
+    <div class="subject-tabs pri-subject-tabs" id="priSubjectTabs" aria-label="科目タブ"></div>
     <div class="row">
-      <select id="priSubjectSelect" aria-label="科目フィルタ">
-        <option value="all">全科目</option>
-        <option value="kokugo">国語</option>
-        <option value="shakai">社会</option>
-        <option value="rika">理科</option>
-        <option value="sansu">算数</option>
-      </select>
       <select id="priSortSelect" aria-label="並び順" style="flex:1 1 150px;">
         <option value="weak" selected>苦手度が高い順</option>
         <option value="ng_desc">生徒ミスが多い順</option>
@@ -1113,7 +1110,7 @@
         <p class="hint">オフラインや失敗時はキューに保持し、次回起動時・復帰時に自動再送＆最新状態を取得します。コピーしたリンクには合言葉が含まれるため、家族内でのみ共有してください。</p>
         <div class="toast" id="syncToast"></div>
       </div>
-      <div class="version-foot" id="versionFoot">アプリバージョン：v3.0</div>
+      <div class="version-foot" id="versionFoot">アプリバージョン：v3.1</div>
     </div>
   </details>
 </div>
@@ -1122,7 +1119,7 @@
 
 <script>
 (() => {
-  const APP_VERSION = "v3.0";
+  const APP_VERSION = "v3.1";
   const APP_COMMENT_ID = "__APP__";
   const PROGRESS_KEY = "quiz_progress_v1";
   const PREFS_KEY = "quiz_prefs_v1";
@@ -1282,6 +1279,7 @@
 
   // Priority viewer state
   let priorityOpen = false;
+  let priSubject = "all";
   let priFlaggedOnly = true;
   let priLimit = 50;
 
@@ -1326,7 +1324,7 @@
   const saveAppMemoBtnEl = document.getElementById("saveAppMemoBtn");
   const appMemoMetaEl = document.getElementById("appMemoMeta");
   const priorityToastEl = document.getElementById("priorityToast");
-  const priSubjectSelectEl = document.getElementById("priSubjectSelect");
+  const priSubjectTabsEl = document.getElementById("priSubjectTabs");
   const priSortSelectEl = document.getElementById("priSortSelect");
   const priFlaggedToggleEl = document.getElementById("priFlaggedToggle");
   const priSearchInputEl = document.getElementById("priSearchInput");
@@ -3907,7 +3905,7 @@
       : "まだメモはありません";
 
     // 3. 絞り込み・並び替え
-    const subj = priSubjectSelectEl.value || "all";
+    const subj = priSubject || "all";
     const sortBy = priSortSelectEl.value || "weak";
     const keyword = (priSearchInputEl.value || "").trim().toLowerCase();
 
@@ -3915,9 +3913,8 @@
     priFlaggedToggleEl.setAttribute("aria-pressed", priFlaggedOnly ? "true" : "false");
     priFlaggedToggleEl.textContent = priFlaggedOnly ? "要復習のみ" : "全問題";
 
-    let items = allQuestions.filter((q) => {
+    const baseFiltered = allQuestions.filter((q) => {
       if (priFlaggedOnly && !isFlagged(q)) return false;
-      if (subj !== "all" && q.subject !== subj) return false;
       const c = getComment(q.id);
       const commentText = c ? String(c.text || "") : "";
       if (sortBy === "comment_only" && !commentText.trim()) return false;
@@ -3926,7 +3923,31 @@
         if (!hay.includes(keyword)) return false;
       }
       return true;
-    }).map((q) => {
+    });
+
+    const priTabDefs = [
+      ["all", "📋", "すべて"],
+      ["kokugo", SUBJECT_ICONS.kokugo || "📖", SUBJECT_LABELS.kokugo || "国語"],
+      ["shakai", SUBJECT_ICONS.shakai || "🌏", SUBJECT_LABELS.shakai || "社会"],
+      ["rika", SUBJECT_ICONS.rika || "🔬", SUBJECT_LABELS.rika || "理科"],
+      ["sansu", SUBJECT_ICONS.sansu || "📐", SUBJECT_LABELS.sansu || "算数"]
+    ];
+    priSubjectTabsEl.innerHTML = "";
+    for (const [k, icon, label] of priTabDefs) {
+      const cnt = k === "all" ? baseFiltered.length : baseFiltered.filter((q) => q.subject === k).length;
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = subj === k ? "active" : "";
+      b.innerHTML = `<span>${icon} ${esc(label)}</span><span class="tab-sub">${cnt}問</span>`;
+      b.onclick = () => {
+        priSubject = k;
+        priLimit = 50;
+        renderPriorityPanel();
+      };
+      priSubjectTabsEl.appendChild(b);
+    }
+
+    let items = baseFiltered.filter((q) => subj === "all" || q.subject === subj).map((q) => {
       const bd = calcWeaknessBreakdown(q);
       const r = getRecord(q.id);
       const p = getParentRecord(q.id);
@@ -4062,7 +4083,6 @@
         : "アプリ全体の相談メモを保存しました（同期対象）。";
       renderPriorityPanel();
     };
-    priSubjectSelectEl.onchange = () => { priLimit = 50; renderPriorityPanel(); };
     priSortSelectEl.onchange = () => { priLimit = 50; renderPriorityPanel(); };
     priFlaggedToggleEl.onclick = () => { priFlaggedOnly = !priFlaggedOnly; priLimit = 50; renderPriorityPanel(); };
     priSearchInputEl.oninput = () => { priLimit = 50; renderPriorityPanel(); };
