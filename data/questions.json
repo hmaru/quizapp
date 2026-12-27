@@ -7812,7 +7812,10 @@
       "priority": 2,
       "dynamic": {
         "type": "ratio_scale_area"
-      }
+      },
+      "prereq_ids": [
+        "sansu-basic-area-mult"
+      ]
     },
     {
       "id": "sansu-ratio-volume",
@@ -7840,6 +7843,7 @@
       "flagged": true,
       "priority": 2,
       "prereq_ids": [
+        "sansu-basic-volume-mult",
         "sansu-ratio-area"
       ],
       "dynamic": {
@@ -7872,7 +7876,10 @@
       "priority": 2,
       "dynamic": {
         "type": "ratio_part_alloc"
-      }
+      },
+      "prereq_ids": [
+        "sansu-basic-alloc-one"
+      ]
     },
     {
       "id": "sansu-ratio-discount",
@@ -9544,6 +9551,92 @@
       "prereq_ids": [
         "rika-tenki-wind-low"
       ]
+    },
+    {
+      "id": "sansu-basic-alloc-one",
+      "subject": "sansu",
+      "category": "ratio",
+      "unit": "比・割合パパッと暗算",
+      "tags": [
+        "算数",
+        "比",
+        "比例配分",
+        "基礎ステップ"
+      ],
+      "question": "合計 35 個のあめを、兄③：弟④ の比で分けると、全体は合計 ⑦ になります。① つ分は何個？",
+      "answer": "5個",
+      "reading": "",
+      "choice_traps": [
+        "7個",
+        "3個",
+        "4個"
+      ],
+      "meaning": "全体 35 個を、合計の比（③＋④＝⑦）の 7 で割ると、①＝35÷7＝5個になるよ。",
+      "trap_note": "まずは『① つ分を出す』だけ！これができれば比例配分はもう勝ったも同然！",
+      "check_mode": "oral",
+      "flagged": false,
+      "priority": 1,
+      "dynamic": {
+        "type": "ratio_basic_alloc_one"
+      }
+    },
+    {
+      "id": "sansu-basic-area-mult",
+      "subject": "sansu",
+      "category": "ratio",
+      "unit": "比・割合パパッと暗算",
+      "tags": [
+        "算数",
+        "比",
+        "相似",
+        "面積",
+        "基礎ステップ"
+      ],
+      "question": "1辺の長さを 3 倍にした正方形の面積は、もとの何倍になるか？（たて 3 倍 × よこ 3 倍）",
+      "answer": "9倍",
+      "reading": "",
+      "choice_traps": [
+        "3倍",
+        "6倍",
+        "27倍"
+      ],
+      "meaning": "面積は『たて×よこ』なので、3×3＝9倍。2倍ではなく『2回かける』のがポイント！",
+      "trap_note": "面積は2次元（たて・よこ）→ 同じ数を2回かける！",
+      "check_mode": "oral",
+      "flagged": false,
+      "priority": 1,
+      "dynamic": {
+        "type": "ratio_basic_area_mult"
+      }
+    },
+    {
+      "id": "sansu-basic-volume-mult",
+      "subject": "sansu",
+      "category": "ratio",
+      "unit": "比・割合パパッと暗算",
+      "tags": [
+        "算数",
+        "比",
+        "相似",
+        "体積",
+        "基礎ステップ"
+      ],
+      "question": "1辺の長さを 2 倍にした立方体の体積は、もとの何倍になるか？（たて 2 倍 × よこ 2 倍 × 高さ 2 倍）",
+      "answer": "8倍",
+      "reading": "",
+      "choice_traps": [
+        "4倍",
+        "6倍",
+        "2倍"
+      ],
+      "meaning": "体積は『たて×よこ×高さ』なので、2×2×2＝8倍。同じ数を3回かけるよ！",
+      "trap_note": "面積は2回かけ算、体積は3回かけ算！",
+      "check_mode": "oral",
+      "flagged": false,
+      "priority": 1,
+      "dynamic": {
+        "type": "ratio_basic_volume_mult"
+      }
     }
   ]
 }
