@@ -1079,7 +1079,7 @@
 <body>
 <div class="wrap">
   <header class="top">
-    <h1>弱点攻略がんばりドリル <span class="version-pill" id="versionPill">v3.3</span></h1>
+    <h1>弱点攻略がんばりドリル <span class="version-pill" id="versionPill">v3.4</span></h1>
     <div class="stats" id="stats">読み込み中…</div>
   </header>
   <div class="bar"><div id="prog" style="width:0%"></div></div>
@@ -1316,7 +1316,7 @@
         <p class="hint">オフラインや失敗時はキューに保持し、次回起動時・復帰時に自動再送＆最新状態を取得します。iPhone でホーム画面に追加する場合は、同期済みの Safari から「ホーム画面に追加する準備」を押してそのまま追加すると、アップデートやデータ整理後も自動で成績が復元されます。コピーしたリンクには合言葉が含まれるため、家族内でのみ共有してください。</p>
         <div class="toast" id="syncToast"></div>
       </div>
-      <div class="version-foot" id="versionFoot">アプリバージョン：v3.3</div>
+      <div class="version-foot" id="versionFoot">アプリバージョン：v3.4</div>
     </div>
   </details>
 </div>
@@ -1325,7 +1325,7 @@
 
 <script>
 (() => {
-  const APP_VERSION = "v3.3";
+  const APP_VERSION = "v3.4";
   const APP_COMMENT_ID = "__APP__";
   const PROGRESS_KEY = "quiz_progress_v1";
   const PREFS_KEY = "quiz_prefs_v1";
@@ -2519,6 +2519,105 @@
         hint: `少ない日数で終わる方が、1日のパワー（仕事量）は大きいよ！ 日数 ${tA}：${tB} を簡単にしてからひっくり返してみよう。`,
         meaning: `少ない日数で終わるほど1日の仕事量は大きいので、日数の比 ${tA}：${tB}（＝${rB}：${rA}）の逆比 ${ans} になる。`,
         trap_note: `日数の比と仕事量の比は「逆比」！約分して最も簡単な整数比にする。`,
+        _isDynamic: true
+      };
+    }
+
+    if (t === "speed_midpoint_diff") {
+      const d = pickOne([60, 80, 90, 100, 120, 150, 180, 200, 250]);
+      const ans = `${d * 2}m`;
+      const traps = makeUniqueTraps(
+        ans,
+        [`${d}m`, `${d / 2}m`, `${d * 3}m`, `${d * 4}m`],
+        (i) => `${d * 2 + i * 20}m`
+      );
+      return {
+        ...q,
+        question: `AとBが反対方向から同時に出発し、AB間のちょうどまん中より ${d}m はなれた地点で出会いました。2人の進んだ道のりの「差」は何m？（計算は1回だけ！）`,
+        answer: ans,
+        choice_traps: traps,
+        hint: `速い方はまん中より ${d}m 多く進み、おそい方はまん中より ${d}m 手前にいるよ！ まん中をはさんで両側をたしてみよう。`,
+        meaning: `速い方は「まん中＋${d}m」、おそい方は「まん中−${d}m」進んでいるので、2人の差は ${d}×2＝${d * 2}m！`,
+        trap_note: `『まん中より ${d}m はなれた地点』の差は ${d}m ではなく、かならず「2倍の ${d * 2}m」！`,
+        _isDynamic: true
+      };
+    }
+
+    if (t === "speed_roundtrip_count") {
+      const k = pickOne([2, 2, 3, 3, 4]);
+      const totalTrips = 2 * k - 1;
+      const ans = `${totalTrips}本分`;
+      const traps = makeUniqueTraps(
+        ans,
+        [`${k}本分`, `${k * 2}本分`, `${totalTrips + 2}本分`, `${Math.max(1, totalTrips - 2)}本分`],
+        (i) => `${totalTrips + i + 1}本分`
+      );
+      return {
+        ...q,
+        question: `A地とB地の間を2人が反対方向から同時に出発して何度も往復するとき、「${k}度目」に出会うまでに2人あわせてAB間を何本分進んだことになる？`,
+        answer: ans,
+        choice_traps: traps,
+        hint: "1度目に出会うときは合計「1本分」。そのあとは、出会うたびに往復ぶん（＋2本分）ずつふえていくよ！ 1度目から順番に2ずつたしてみよう。",
+        meaning: `1度目＝1本分、2度目＝3本分、3度目＝5本分、4度目＝7本分（2×${k}−1＝${totalTrips}本分）！出会うたびに2本分ずつふえるよ。`,
+        trap_note: `「${k}度目＝${k}本分」と答えるミスに注意！ 1回目(1本)＋往復(2本)ずつふえるので奇数（1, 3, 5, 7…）になるよ。`,
+        _isDynamic: true
+      };
+    }
+
+    if (t === "speed_catchup_ratio") {
+      const [a, b] = pickOne([[2, 3], [3, 4], [4, 5], [2, 5], [3, 5], [3, 7], [4, 7], [5, 7]]);
+      const dist = pickOne([200, 300, 400, 500, 600]);
+      const diff = b - a;
+      const sum = a + b;
+      const ans = toCircledNum(diff);
+      const traps = makeUniqueTraps(
+        ans,
+        [toCircledNum(a), toCircledNum(b), toCircledNum(sum), toCircledNum(b + 1)],
+        (i) => toCircledNum(sum + i)
+      );
+      return {
+        ...q,
+        question: `AとBの速さの比が ${a}：${b}（A${toCircledNum(a)}：B${toCircledNum(b)}）のとき、BがAの ${dist}m うしろから同時に追いかけて追いつきました。はじめの差 ${dist}m は比のいくつ分にあたる？`,
+        answer: ans,
+        choice_traps: traps,
+        hint: `同じ時間に進む距離の比も、速さの比そのまま ${toCircledNum(a)}：${toCircledNum(b)} だよ！ 追いつくには、BがAより「差のぶん」だけ多く進めばOK！`,
+        meaning: `同じ時間でAは ${toCircledNum(a)}、Bは ${toCircledNum(b)} 進むので、縮まる差は ${toCircledNum(b)}−${toCircledNum(a)}＝${toCircledNum(diff)}！ 前の話は忘れて、差の ${toCircledNum(diff)} だけ見ればOKだよ。`,
+        trap_note: `追いつきは「引き算（差）」、出会いは「たし算（和）」！ 速さの比が出たら差の ${toCircledNum(diff)} をパッと見つけよう。`,
+        _isDynamic: true
+      };
+    }
+
+    if (t === "speed_pair_check") {
+      const pair = pickOne([
+        { vGo: 20, vBack: 12, tGo: 12, tBack: 20 },
+        { vGo: 15, vBack: 10, tGo: 12, tBack: 18 },
+        { vGo: 24, vBack: 16, tGo: 10, tBack: 15 },
+        { vGo: 30, vBack: 20, tGo: 10, tBack: 15 },
+        { vGo: 18, vBack: 12, tGo: 20, tBack: 30 },
+        { vGo: 40, vBack: 30, tGo: 15, tBack: 20 }
+      ]);
+      const side = pickOne(["go", "back"]);
+      const v = side === "go" ? pair.vGo : pair.vBack;
+      const tMin = side === "go" ? pair.tGo : pair.tBack;
+      const tSum = pair.tGo + pair.tBack;
+      const ans = `時速${v}km × ${tMin}分（${tMin}/60時間）`;
+      const traps = makeUniqueTraps(
+        ans,
+        [
+          `時速${pair.vBack}km × ${pair.tGo}分（${pair.tGo}/60時間）`,
+          `時速${pair.vGo}km × ${pair.tBack}分（${pair.tBack}/60時間）`,
+          `時速${v}km × ${tSum}分（${tSum}/60時間）`
+        ],
+        (i) => `時速${v}km × ${tSum + i * 5}分（${tSum + i * 5}/60時間）`
+      );
+      return {
+        ...q,
+        question: `行きは時速 ${pair.vGo}km で ${pair.tGo}分、帰りは時速 ${pair.vBack}km で ${pair.tBack}分 かかりました。片道の道のりを出す正しいかけ算の組み合わせはどれ？（計算しなくてOK！）`,
+        answer: ans,
+        choice_traps: traps,
+        hint: "「行きなら行きの速さ×行きの時間」、「帰りなら帰りの速さ×帰りの時間」と、同じ向きのペア同士をかけるよ！",
+        meaning: `道のり＝速さ×時間！ 「${side === "go" ? "行き" : "帰り"}の速さ（時速${v}km）× ${side === "go" ? "行き" : "帰り"}の時間（${tMin}分＝${tMin}/60時間）」のように、かならず同じ向きのペアをかけよう。`,
+        trap_note: "「帰りの速さ × 行きの時間」などのたすきがけミスがテストで超おきやすい！ 指さしでペアを確認しよう。",
         _isDynamic: true
       };
     }
