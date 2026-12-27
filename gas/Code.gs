@@ -1,5 +1,5 @@
 /**
- * 弱点攻略がんばりドリル（v2）クラウド双方向同期用 Google Apps Script
+ * 弱点攻略がんばりドリル（v3）クラウド双方向同期用 Google Apps Script
  *
  * セットアップ手順:
  * 1. 新しい Google スプレッドシートを作成し、「拡張機能 → Apps Script」を開く
@@ -7,14 +7,16 @@
  * 3. 合言葉を設定する（推奨）: プロジェクト設定 → スクリプト プロパティに
  *    QUIZ_SYNC_TOKEN = （任意の文字列）を追加する
  * 4. 「デプロイ → 新しいデプロイ → 種類: ウェブアプリ」
+ *    （既存更新時は「デプロイ → デプロイを管理 → 編集 → バージョン: 新バージョン → デプロイ」）
  *    - 実行するユーザー: 自分
  *    - アクセスできるユーザー: 全員
  * 5. 発行された URL と合言葉をアプリの「設定 → クラウド同期」欄へ入力して保存する
  *    （既存履歴がある場合は「ローカル履歴を送信（初回移行）」を1回実行）
  *
- * シート構成（初回同期時に自動作成）:
- * - quiz_logs  : 学習・チェック・フラグ変更イベントの追記ログ（event_id で重複排除）
- * - quiz_state : 1問1行の最新状態マスター（生徒スコア・保護者チェック・フラグを独立管理）
+ * シート構成（初回同期時に自動作成・不足列はヘッダー自動拡張）:
+ * - quiz_logs  : 学習・チェック・フラグ変更・相談メモイベントの追記ログ（event_id で重複排除）
+ * - quiz_state : 1問1行の最新状態マスター（生徒スコア・保護者チェック・フラグ・相談メモを独立管理）
+ *                ※ question_id = "__APP__" 行にアプリ全体への保護者メモを保存
  */
 
 const LOGS_SHEET_NAME = 'quiz_logs';
@@ -59,11 +61,13 @@ const STATE_HEADERS = [
   'parent_reviewed_at',
   'flag_override',
   'flag_updated_at',
-  'updated_at'
+  'updated_at',
+  'review_comment',
+  'review_comment_at'
 ];
 
 function doGet() {
-  return jsonOut({ ok: true, service: 'quiz-sync-v2', version: 2 });
+  return jsonOut({ ok: true, service: 'quiz-sync-v3', version: 3 });
 }
 
 function doPost(e) {
@@ -245,7 +249,9 @@ function createEmptyStateRow_(qid) {
     parent_reviewed_at: '',
     flag_override: '',
     flag_updated_at: '',
-    updated_at: ''
+    updated_at: '',
+    review_comment: '',
+    review_comment_at: ''
   };
 }
 
@@ -330,6 +336,16 @@ function applyEventToState_(stateMap, ev, nowIso) {
     return false;
   }
 
+  if (mode === 'comment') {
+    if (evMs >= toEpochMs_(row.review_comment_at)) {
+      row.review_comment = String(ev.memo || '').trim();
+      row.review_comment_at = reviewedAt;
+      row.updated_at = nowIso;
+      return true;
+    }
+    return false;
+  }
+
   return false;
 }
 
@@ -337,6 +353,7 @@ function applySeedToState_(stateMap, seed, nowIso) {
   const records = seed && seed.records && typeof seed.records === 'object' ? seed.records : {};
   const flags = seed && seed.flags && typeof seed.flags === 'object' ? seed.flags : {};
   const flagTimes = seed && seed.flag_updated_at && typeof seed.flag_updated_at === 'object' ? seed.flag_updated_at : {};
+  const comments = seed && seed.comments && typeof seed.comments === 'object' ? seed.comments : {};
   const meta = seed && seed.meta && typeof seed.meta === 'object' ? seed.meta : {};
 
   let changedCount = 0;
@@ -408,6 +425,22 @@ function applySeedToState_(stateMap, seed, nowIso) {
     }
   });
 
+  Object.keys(comments).forEach(function (qid) {
+    const cObj = comments[qid];
+    if (!qid || !cObj || typeof cObj !== 'object') return;
+    const m = meta[qid] || {};
+    const row = getOrCreateStateRow_(stateMap, qid, m.subject, m.unit);
+    const cAt = asIsoString_(cObj.updated_at) || nowIso;
+    const cMs = toEpochMs_(cAt);
+    const rowCMs = toEpochMs_(row.review_comment_at);
+    if (!row.review_comment_at || cMs > rowCMs) {
+      row.review_comment = String(cObj.text || '').trim();
+      row.review_comment_at = cAt;
+      row.updated_at = nowIso;
+      changedCount += 1;
+    }
+  });
+
   return changedCount;
 }
 
@@ -415,6 +448,7 @@ function buildClientState_(stateMap) {
   const records = {};
   const flags = {};
   const flagUpdatedAt = {};
+  const comments = {};
 
   Object.keys(stateMap).forEach(function (qid) {
     const row = stateMap[qid];
@@ -463,9 +497,16 @@ function buildClientState_(stateMap) {
       flags[qid] = flagStr === 'true';
       if (row.flag_updated_at) flagUpdatedAt[qid] = row.flag_updated_at;
     }
+
+    if (row.review_comment || row.review_comment_at) {
+      comments[qid] = {
+        text: row.review_comment || '',
+        updated_at: row.review_comment_at || ''
+      };
+    }
   });
 
-  return { records: records, flags: flags, flag_updated_at: flagUpdatedAt };
+  return { records: records, flags: flags, flag_updated_at: flagUpdatedAt, comments: comments };
 }
 
 function getOrCreateSheet_(name, headers) {
@@ -523,7 +564,9 @@ function loadStateMap_(sheet) {
       parent_reviewed_at: asIsoString_(r[19]),
       flag_override: asFlagStr_(r[20]),
       flag_updated_at: asIsoString_(r[21]),
-      updated_at: asIsoString_(r[22])
+      updated_at: asIsoString_(r[22]),
+      review_comment: String(r[23] || ''),
+      review_comment_at: asIsoString_(r[24])
     };
   });
   return stateMap;
@@ -558,7 +601,9 @@ function saveStateMap_(sheet, stateMap) {
       r.parent_reviewed_at,
       r.flag_override,
       r.flag_updated_at,
-      r.updated_at
+      r.updated_at,
+      r.review_comment || '',
+      r.review_comment_at || ''
     ];
   });
 
