@@ -9637,6 +9637,121 @@
       "dynamic": {
         "type": "ratio_basic_volume_mult"
       }
+    },
+    {
+      "id": "sansu-speed-midpoint-diff",
+      "subject": "sansu",
+      "category": "speed_ratio",
+      "unit": "速さと比・考え方ステップ",
+      "tags": [
+        "算数",
+        "比",
+        "速さ",
+        "考え方"
+      ],
+      "question": "AとBが反対方向から同時に出発し、AB間のちょうどまん中より 120m はなれた地点で出会いました。2人の進んだ道のりの「差」は何m？（計算は1回だけ！）",
+      "answer": "240m",
+      "reading": "",
+      "choice_traps": [
+        "120m",
+        "60m",
+        "360m"
+      ],
+      "meaning": "速い方は『まん中＋120m』、おそい方は『まん中−120m』進んでいるので、2人の差は 120×2＝240m！",
+      "trap_note": "『まん中より ○m はなれた地点』の差は ○m ではなく、かならず『2倍』！",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 3,
+      "dynamic": {
+        "type": "speed_midpoint_diff"
+      }
+    },
+    {
+      "id": "sansu-speed-roundtrip-count",
+      "subject": "sansu",
+      "category": "speed_ratio",
+      "unit": "速さと比・考え方ステップ",
+      "tags": [
+        "算数",
+        "比",
+        "速さ",
+        "往復",
+        "考え方"
+      ],
+      "question": "A地とB地の間を2人が反対方向から同時に出発して何度も往復するとき、「2度目」に出会うまでに2人あわせてAB間を何本分進んだことになる？",
+      "answer": "3本分",
+      "reading": "",
+      "choice_traps": [
+        "2本分",
+        "4本分",
+        "1本分"
+      ],
+      "meaning": "1度目＝1本分、2度目＝3本分、3度目＝5本分、4度目＝7本分。出会うたびに往復（2本分）ずつふえるよ。",
+      "trap_note": "2度目で『2本分』と答えるミスに注意！ 1回目(1本)＋往復(2本)＝3本分、と奇数（1, 3, 5, 7…）で覚えよう。",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 3,
+      "dynamic": {
+        "type": "speed_roundtrip_count"
+      }
+    },
+    {
+      "id": "sansu-speed-catchup-ratio",
+      "subject": "sansu",
+      "category": "speed_ratio",
+      "unit": "速さと比・考え方ステップ",
+      "tags": [
+        "算数",
+        "比",
+        "速さ",
+        "追いつき",
+        "考え方"
+      ],
+      "question": "AとBの速さの比が 2：3（A②：B③）のとき、BがAの 500m うしろから同時に追いかけて追いつきました。はじめの差 500m は比のいくつ分にあたる？",
+      "answer": "①",
+      "reading": "",
+      "choice_traps": [
+        "②",
+        "③",
+        "⑤"
+      ],
+      "meaning": "同じ時間でAは②、Bは③進むので、縮まる差は ③−②＝①！ 前の話は忘れて、差の①だけ見ればOKだよ。",
+      "trap_note": "追いつきは『引き算（差）』、出会いは『たし算（和）』！ 速さの比が出たら差の比をパッと見つけよう。",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 3,
+      "dynamic": {
+        "type": "speed_catchup_ratio"
+      }
+    },
+    {
+      "id": "sansu-speed-pair-check",
+      "subject": "sansu",
+      "category": "speed_ratio",
+      "unit": "速さと比・考え方ステップ",
+      "tags": [
+        "算数",
+        "比",
+        "速さ",
+        "往復",
+        "考え方"
+      ],
+      "question": "行きは時速 20km で 12分、帰りは時速 12km で 20分 かかりました。片道の道のりを出す正しいかけ算の組み合わせはどれ？（計算しなくてOK！）",
+      "answer": "時速20km × 12分（12/60時間）",
+      "reading": "",
+      "choice_traps": [
+        "時速12km × 12分（12/60時間）",
+        "時速20km × 20分（20/60時間）",
+        "時速20km × 32分（32/60時間）"
+      ],
+      "meaning": "道のり＝速さ×時間！『行きの速さ（時速20km）× 行きの時間（12分）』のように、かならず同じ向きのペアをかけよう。",
+      "trap_note": "『帰りの速さ × 行きの時間』のたすきがけミスがテストで超おきやすい！ 指さしでペアを確認しよう。",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 3,
+      "dynamic": {
+        "type": "speed_pair_check"
+      }
     }
   ]
 }
