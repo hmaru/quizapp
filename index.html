@@ -1041,6 +1041,135 @@
     .guide-list { margin: 8px 0 2px; padding-left: 18px; font-size: 0.8rem; color: #475569; line-height: 1.55; }
     .guide-list li { margin-bottom: 4px; }
     .version-foot { font-size: 0.75rem; color: var(--muted); text-align: right; }
+
+    /* v3.6 Cognitive & developmental learning optimizations */
+    .stats-main { display: block; line-height: 1.3; }
+    .stats-sub { display: block; font-size: 0.74rem; color: var(--muted); font-weight: 600; margin-top: 2px; }
+    .tactic-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+    .tactic-btn {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 7px 8px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      line-height: 1.25;
+      text-align: center;
+    }
+    .tactic-btn.active {
+      background: #eff6ff;
+      border-color: #2563eb;
+      color: #1d4ed8;
+      box-shadow: 0 1px 6px rgba(37, 99, 235, 0.16);
+    }
+    .tactic-btn.boss-tactic.active {
+      background: #fff7ed;
+      border-color: #ea580c;
+      color: #c2410c;
+      box-shadow: 0 1px 6px rgba(234, 88, 12, 0.18);
+    }
+    .choice-grid.pre-reading {
+      opacity: 0.18;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .choice-grid { transition: opacity 0.25s ease; }
+    .preread-hint {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #1d4ed8;
+      text-align: center;
+      margin: -6px 0 6px;
+      min-height: 1.2em;
+    }
+    .q.q-refocus {
+      background: #fef9c3;
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin: 12px -4px 12px;
+      transition: background 0.2s ease;
+      box-shadow: inset 0 0 0 1.5px #facc15;
+    }
+    .choice-grid.in-cooldown {
+      opacity: 0.45;
+      pointer-events: none;
+    }
+    .cooldown-track {
+      height: 5px;
+      width: 100%;
+      background: #fee2e2;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 2px 0 6px;
+    }
+    .cooldown-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #f59e0b, #ef4444);
+      transform-origin: left center;
+      animation-name: cooldownShrink;
+      animation-timing-function: linear;
+      animation-fill-mode: forwards;
+    }
+    @keyframes cooldownShrink {
+      from { transform: scaleX(1); }
+      to { transform: scaleX(0); }
+    }
+    .badge-revenge-retry {
+      background: #ede9fe;
+      color: #5b21b6;
+      border: 1.5px solid #c4b5fd;
+      font-weight: 800;
+    }
+    .revenge-queue-notice {
+      margin: 6px 0 8px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: #f5f3ff;
+      border: 1px solid #c4b5fd;
+      color: #5b21b6;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-align: center;
+    }
+    .kuusho-box {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: #f0f9ff;
+      border: 1.5px dashed #38bdf8;
+      color: #0c4a6e;
+      font-size: 0.86rem;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+    .style-preset-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .style-preset-row button {
+      font-size: 0.78rem;
+      padding: 7px 4px;
+      font-weight: 700;
+      line-height: 1.25;
+      text-align: center;
+    }
+    .milestone-banner {
+      color: #0f766e;
+      background: #f0fdfa;
+      border: 1px solid #5eead4;
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
     .print-wide-box { width: 38mm; height: 10.5mm; border: 1.2px solid #374151; background: #fff; }
     .print-grade-row { margin-top: 5px; font-size: 8.5pt; color: #374151; display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
     .print-memo-line { display: inline-block; min-width: 34mm; border-bottom: 1px solid #6b7280; height: 0.9em; }
@@ -1079,7 +1208,7 @@
 <body>
 <div class="wrap">
   <header class="top">
-    <h1>弱点攻略がんばりドリル <span class="version-pill" id="versionPill">v3.5</span></h1>
+    <h1>弱点攻略がんばりドリル <span class="version-pill" id="versionPill">v3.6</span></h1>
     <div class="stats" id="stats">読み込み中…</div>
   </header>
   <div class="bar"><div id="prog" style="width:0%"></div></div>
@@ -1221,6 +1350,10 @@
       </select>
     </div>
     <div class="row" id="statusFilters"></div>
+    <div class="tactic-row" id="tacticRow">
+      <button type="button" class="tactic-btn active" id="tacticStandardBtn">⚡ サクッと標準（おすすめ）</button>
+      <button type="button" class="tactic-btn boss-tactic" id="tacticBoss3Btn">🔥 強敵リベンジ 3問</button>
+    </div>
     <div class="row" id="modeRow" style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--border);">
       <button type="button" id="reverseVocabBtn" class="mode-btn">🔄 語句：意味→語句</button>
     </div>
@@ -1246,6 +1379,15 @@
           <button type="button" id="shakaiKanjiToggleBtn">✍️ 社会の漢字ステップ：ON</button>
           <button type="button" id="motivationToggleBtn">🔥 強敵＆褒め演出：ON</button>
           <button type="button" id="bonusQuizToggleBtn">⚽ サッカー雑学ボーナス：ON</button>
+        </div>
+        <div style="margin-top:10px;padding-top:8px;border-top:1px dashed var(--border);">
+          <div style="font-size:0.8rem;font-weight:700;color:#374151;margin-bottom:6px;">学習スタイル（教育心理学プリセット）</div>
+          <div class="style-preset-row">
+            <button type="button" id="styleGentleBtn">🌱 安心<br>ステップ型</button>
+            <button type="button" id="styleBalancedBtn">⚖️ バランス<br>標準型</button>
+            <button type="button" id="styleCoolBtn">⚡ 実戦<br>クール型</button>
+          </div>
+          <p class="hint" id="learningStyleDesc" style="margin-top:6px;">ウォームアップ1＋苦手3＋締め1／文脈プリリード0.55秒／誤タップクールダウン1.3秒／遅延リベンジON</p>
         </div>
         <p class="hint">生徒モードは選択式で自動採点・記録します。保護者モードは紙に書かせた結果（○／×・原因チップ・メモ）や相談メモを記録できます。他科目のデータも削除せず保持しています。</p>
       </div>
@@ -1316,7 +1458,7 @@
         <p class="hint">オフラインや失敗時はキューに保持し、次回起動時・復帰時に自動再送＆最新状態を取得します。iPhone でホーム画面に追加する場合は、同期済みの Safari から「ホーム画面に追加する準備」を押してそのまま追加すると、アップデートやデータ整理後も自動で成績が復元されます。コピーしたリンクには合言葉が含まれるため、家族内でのみ共有してください。</p>
         <div class="toast" id="syncToast"></div>
       </div>
-      <div class="version-foot" id="versionFoot">アプリバージョン：v3.5</div>
+      <div class="version-foot" id="versionFoot">アプリバージョン：v3.6</div>
     </div>
   </details>
 </div>
@@ -1325,7 +1467,7 @@
 
 <script>
 (() => {
-  const APP_VERSION = "v3.5";
+  const APP_VERSION = "v3.6";
   const APP_COMMENT_ID = "__APP__";
   const PROGRESS_KEY = "quiz_progress_v1";
   const PREFS_KEY = "quiz_prefs_v1";
@@ -1336,6 +1478,39 @@
   const PARENT_REASONS = ["忘れた（空欄）", "同音・当て字", "字形ミス", "書き順・とめはね"];
   const SLOW_MS_DEFAULT = 12000;
   const SLOW_NUDGE_MS = 15000;
+
+  const LEARNING_PRESETS = {
+    gentle: {
+      id: "gentle",
+      label: "🌱 安心ステップ型",
+      desc: "ウォームアップ＆締め厚め／文脈プリリード0.65秒／誤タップクールダウン1.4秒／15秒ヒント声かけON",
+      cooldownMs: 1400,
+      preReadMs: 650,
+      delayedRetryMax: 1,
+      slowNudgeMs: 15000,
+      praiseTone: "warm"
+    },
+    balanced: {
+      id: "balanced",
+      label: "⚖️ バランス標準型",
+      desc: "ウォームアップ1＋苦手3＋締め1／文脈プリリード0.55秒／誤タップクールダウン1.3秒／遅延リベンジON",
+      cooldownMs: 1300,
+      preReadMs: 550,
+      delayedRetryMax: 2,
+      slowNudgeMs: 15000,
+      praiseTone: "balanced"
+    },
+    cool: {
+      id: "cool",
+      label: "⚡ 実戦クール型",
+      desc: "苦手上位シャッフル交互配置／プリリードなし／誤タップクールダウン0.9秒／客観データ中心の控えめ演出",
+      cooldownMs: 900,
+      preReadMs: 0,
+      delayedRetryMax: 2,
+      slowNudgeMs: 0,
+      praiseTone: "cool"
+    }
+  };
 
   function getSlowThresholdMs(q) {
     if (!q) return SLOW_MS_DEFAULT;
@@ -1490,9 +1665,13 @@
   let sortMode = "weak";
 
   let sessionIds = [];
+  let sessionMeta = []; // { isDelayedRetry: boolean, isPrereq: boolean }
   let sessionIdx = 0;
   let sessionResults = []; // { id, status, wasBoss, wasRevenge }
   let insertedPrereqIds = new Set();
+  let delayedRetryQueued = new Set();
+  let delayedRetryCount = 0;
+  let sessionTactic = "standard"; // "standard" | "boss3"
 
   // Priority viewer state
   let priorityOpen = false;
@@ -1514,9 +1693,13 @@
   let hintUsed = false;
   let hintVisible = false;
   let slowNudgeTimer = null;
+  let wrongCooldownTimer = null;
+  let preReadTimer = null;
+  let preReadPending = false;
+  let inWrongCooldown = false;
   let cardDone = false;
   let cardRecorded = false;
-  let cardOutcome = null; // { status, elapsedMs, wrongCount }
+  let cardOutcome = null;
   let cardFeedback = "";
   let cardInsertedPrereqs = [];
 
@@ -1578,6 +1761,9 @@
   const setSizeSelectEl = document.getElementById("setSizeSelect");
   const sortSelectEl = document.getElementById("sortSelect");
   const statusFiltersEl = document.getElementById("statusFilters");
+  const tacticRowEl = document.getElementById("tacticRow");
+  const tacticStandardBtnEl = document.getElementById("tacticStandardBtn");
+  const tacticBoss3BtnEl = document.getElementById("tacticBoss3Btn");
   const modeRowEl = document.getElementById("modeRow");
   const reverseVocabBtnEl = document.getElementById("reverseVocabBtn");
   const appModeBtnEl = document.getElementById("appModeBtn");
@@ -1587,6 +1773,10 @@
   const shakaiKanjiToggleBtnEl = document.getElementById("shakaiKanjiToggleBtn");
   const motivationToggleBtnEl = document.getElementById("motivationToggleBtn");
   const bonusQuizToggleBtnEl = document.getElementById("bonusQuizToggleBtn");
+  const styleGentleBtnEl = document.getElementById("styleGentleBtn");
+  const styleBalancedBtnEl = document.getElementById("styleBalancedBtn");
+  const styleCoolBtnEl = document.getElementById("styleCoolBtn");
+  const learningStyleDescEl = document.getElementById("learningStyleDesc");
   const settingsDetailsEl = document.querySelector("details.settings");
   const syncSettingGroupEl = document.getElementById("syncSettingGroup");
   const prepareHomeScreenBtnEl = document.getElementById("prepareHomeScreenBtn");
@@ -1613,7 +1803,7 @@
   function loadProgress() {
     const data = loadJson(PROGRESS_KEY, null);
     if (!data || typeof data !== "object" || typeof data.records !== "object") {
-      return { version: 1, updated_at: "", records: {}, flags: {}, flag_updated_at: {}, comments: {} };
+      return { version: 1, updated_at: "", records: {}, flags: {}, flag_updated_at: {}, comments: {}, daily_history: {} };
     }
     if (!data.flags || typeof data.flags !== "object" || Array.isArray(data.flags)) {
       data.flags = {};
@@ -1624,18 +1814,28 @@
     if (!data.comments || typeof data.comments !== "object" || Array.isArray(data.comments)) {
       data.comments = {};
     }
+    if (!data.daily_history || typeof data.daily_history !== "object" || Array.isArray(data.daily_history)) {
+      data.daily_history = {};
+    }
     return data;
   }
 
   function loadPrefs() {
     const data = loadJson(PREFS_KEY, null);
+    const rawStyle = data && typeof data.learningStyle === "string" ? data.learningStyle : "balanced";
+    const validStyle = LEARNING_PRESETS[rawStyle] ? rawStyle : "balanced";
     return {
       reverseVocab: data && typeof data.reverseVocab === "boolean" ? data.reverseVocab : false,
       advancedMode: data && typeof data.advancedMode === "boolean" ? data.advancedMode : false,
       shakaiKanjiStep: data && typeof data.shakaiKanjiStep === "boolean" ? data.shakaiKanjiStep : true,
       showMotivation: data && typeof data.showMotivation === "boolean" ? data.showMotivation : true,
-      enableBonusQuiz: data && typeof data.enableBonusQuiz === "boolean" ? data.enableBonusQuiz : true
+      enableBonusQuiz: data && typeof data.enableBonusQuiz === "boolean" ? data.enableBonusQuiz : true,
+      learningStyle: validStyle
     };
+  }
+
+  function getLearningPreset() {
+    return LEARNING_PRESETS[prefs.learningStyle] || LEARNING_PRESETS.balanced;
   }
 
   function navigateWithDemo(enable) {
@@ -2163,8 +2363,17 @@
     return null;
   }
 
+  function getEffectiveSpacedStreak(r) {
+    if (!r) return 0;
+    if (typeof r.spaced_streak === "number" && isFinite(r.spaced_streak)) {
+      return Math.max(0, Math.round(r.spaced_streak));
+    }
+    return Math.max(0, Math.round(r.streak_ok || 0));
+  }
+
   function getReviewIntervalDays(r, p, q) {
-    const streak = Math.max(1, (r && r.streak_ok) || 1);
+    if (r && r.same_day_revenge) return 1;
+    const streak = Math.max(1, getEffectiveSpacedStreak(r));
     if (p && p.last_status === "ok" && streak >= 2) return 30;
     if (streak === 1) {
       return q && r && (r.last_ms || 0) >= getSlowThresholdMs(q) ? 2 : 3;
@@ -2179,7 +2388,52 @@
     if (!r || r.last_status !== "ok") return false;
     const days = daysSince(r.last_reviewed_at);
     const p = getParentRecord(q.id);
-    return days >= getReviewIntervalDays(r, p, q);
+    const interval = getReviewIntervalDays(r, p, q);
+    if (interval === 1) {
+      const todayStr = getLocalDateStr(new Date());
+      const lastDateStr = getLocalDateStr(r.last_reviewed_at);
+      return days >= 1 || (Boolean(lastDateStr) && todayStr > lastDateStr);
+    }
+    return days >= interval;
+  }
+
+  function getDailyStats() {
+    const todayStr = getLocalDateStr(new Date());
+    const dh = progress.daily_history && typeof progress.daily_history === "object" ? progress.daily_history : {};
+    const dhTodayOk = dh[todayStr] && Number(dh[todayStr].ok) > 0 ? Math.round(Number(dh[todayStr].ok)) : 0;
+    let uniqueTodayOk = 0;
+    const daysSet = new Set();
+    for (const [dk, entry] of Object.entries(dh)) {
+      if (dk && entry && (Number(entry.total) > 0 || Number(entry.ok) > 0)) daysSet.add(dk);
+    }
+    for (const rec of Object.values(progress.records || {})) {
+      if (!rec) continue;
+      const dStr = getLocalDateStr(rec.last_reviewed_at);
+      if (dStr) {
+        daysSet.add(dStr);
+        if (dStr === todayStr && rec.last_status === "ok") uniqueTodayOk++;
+      }
+    }
+    const todayOk = Math.max(dhTodayOk, uniqueTodayOk);
+    const studyDays = Math.max(todayOk > 0 ? 1 : 0, daysSet.size);
+    return { todayStr, todayOk, studyDays };
+  }
+
+  function getDailyMilestone(todayOk) {
+    const n = Math.max(0, Math.round(Number(todayOk) || 0));
+    let prev = 0;
+    let next = 5;
+    if (n >= 10) {
+      const tens = Math.floor(n / 10);
+      prev = tens * 10;
+      next = (tens + 1) * 10;
+    } else if (n >= 5) {
+      prev = 5;
+      next = 10;
+    }
+    const span = Math.max(1, next - prev);
+    const pct = Math.max(0, Math.min(100, Math.round(((n - prev) / span) * 100)));
+    return { prev, next, remain: Math.max(0, next - n), pct };
   }
 
   function needsStudentReview(q) {
@@ -2248,6 +2502,27 @@
       clearTimeout(slowNudgeTimer);
       slowNudgeTimer = null;
     }
+  }
+
+  function clearWrongCooldown() {
+    if (wrongCooldownTimer !== null) {
+      clearTimeout(wrongCooldownTimer);
+      wrongCooldownTimer = null;
+    }
+    inWrongCooldown = false;
+  }
+
+  function clearPreReadTimer() {
+    if (preReadTimer !== null) {
+      clearTimeout(preReadTimer);
+      preReadTimer = null;
+    }
+  }
+
+  function clearCardTimers() {
+    clearSlowNudgeTimer();
+    clearWrongCooldown();
+    clearPreReadTimer();
   }
 
   function getCardHint(cur, view) {
@@ -2927,6 +3202,9 @@
     const bDecay = days >= 7 ? 2 : days >= 3 ? 1 : 0;
     const bDue = isDueForReview(q) ? 1.5 : 0;
 
+    const effStreak = getEffectiveSpacedStreak(r);
+    const ngDecayFactor = isCleared ? (effStreak >= 3 ? 0.35 : effStreak >= 2 ? 0.55 : 0.8) : 1.0;
+
     if ((r.ng_count || 0) > 0) reasons.push({ text: `生徒×${r.ng_count}回`, warn: true });
     if ((r.mid_count || 0) > 0) reasons.push({ text: `あと少し${r.mid_count}回`, warn: false });
     if (Array.isArray(r.wrong_picks) && r.wrong_picks.length > 0) {
@@ -2935,11 +3213,11 @@
     if (bSlow > 0) reasons.push({ text: `平均${((r.avg_ms || 0) / 1000).toFixed(1)}秒`, warn: false });
     if (bDue > 0) reasons.push({ text: "🔁 思い出し期限", warn: false });
     if ((r.ok_count || 0) >= 2 && isCleared && !bDue && !(p && p.last_status === "ng")) {
-      reasons.push({ text: `連続クリア${r.streak_ok || 1}`, good: true });
+      reasons.push({ text: `連続クリア${effStreak || 1}`, good: true });
     }
 
     const score =
-      3 * (r.ng_count || 0) +
+      3 * (r.ng_count || 0) * ngDecayFactor +
       1.5 * (r.mid_count || 0) -
       (r.ok_count || 0) +
       bNg +
@@ -3045,7 +3323,7 @@
   }
 
   function resetCardState() {
-    clearSlowNudgeTimer();
+    clearCardTimers();
     cardStateKey = "";
     resolvedQuestion = null;
     cardShownAt = 0;
@@ -3058,6 +3336,8 @@
     gaveUp = false;
     hintUsed = false;
     hintVisible = false;
+    preReadPending = false;
+    inWrongCooldown = false;
     cardDone = false;
     cardRecorded = false;
     cardOutcome = null;
@@ -3077,6 +3357,9 @@
     const activeQ = resolvedQuestion || cur;
     const view = buildCardView(activeQ);
     cardShownAt = performance.now();
+    if (!isParentMode() && getLearningPreset().preReadMs > 0) {
+      preReadPending = true;
+    }
     if (view.isTwoStep) {
       twoStepPhase = 1;
       currentOptions = shuffle([activeQ.reading, ...activeQ.choice_traps_readings.slice(0, 3)]);
@@ -3089,6 +3372,133 @@
     }
   }
 
+  function interleaveQuestions(list) {
+    if (!Array.isArray(list) || list.length <= 2) return list ? list.slice() : [];
+    const remaining = list.slice();
+    const out = [remaining.shift()];
+    while (remaining.length > 0) {
+      const prev = out[out.length - 1];
+      let pickIdx = remaining.findIndex((item) => {
+        const diffGroup = !prev.group || !item.group || item.group !== prev.group;
+        const diffUnit = item.unit !== prev.unit;
+        return diffGroup && diffUnit;
+      });
+      if (pickIdx === -1) {
+        pickIdx = remaining.findIndex((item) => !prev.group || !item.group || item.group !== prev.group);
+      }
+      if (pickIdx === -1) pickIdx = 0;
+      out.push(remaining.splice(pickIdx, 1)[0]);
+    }
+    return out;
+  }
+
+  function buildSmartSessionPool(pool, limit) {
+    const scored = pool.slice().sort((a, b) => {
+      const wa = calcWeakness(a);
+      const wb = calcWeakness(b);
+      if (wb !== wa) return wb - wa;
+      const ra = getRecord(a.id);
+      const rb = getRecord(b.id);
+      const sa = ra ? (ra.last_status === "ng" ? 0 : ra.last_status === "mid" ? 1 : 2) : 1.2;
+      const sb = rb ? (rb.last_status === "ng" ? 0 : rb.last_status === "mid" ? 1 : 2) : 1.2;
+      return sa - sb;
+    });
+
+    if (sessionTactic === "boss3") {
+      const bossLimit = Math.min(3, scored.length);
+      const topSlice = scored.slice(0, Math.min(scored.length, 6));
+      return interleaveQuestions(shuffle(topSlice).slice(0, bossLimit));
+    }
+
+    if (limit <= 0 || scored.length <= 2) {
+      return limit > 0 ? scored.slice(0, limit) : scored;
+    }
+
+    const style = getLearningPreset();
+    if (style.id === "cool") {
+      const takePool = scored.slice(0, Math.min(scored.length, Math.max(limit * 2, limit + 4)));
+      return interleaveQuestions(shuffle(takePool).slice(0, limit));
+    }
+
+    if (scored.length < 3 || limit < 3) {
+      return interleaveQuestions(scored.slice(0, limit));
+    }
+
+    const targetLen = Math.min(limit, scored.length);
+    const used = new Set();
+    const takeFrom = (arr) => {
+      for (const item of arr) {
+        if (item && !used.has(item.id)) {
+          used.add(item.id);
+          return item;
+        }
+      }
+      return null;
+    };
+
+    const dueList = scored.filter((q) => isDueForReview(q));
+    const midList = scored.filter((q) => {
+      const r = getRecord(q.id);
+      return r && r.last_status === "mid";
+    });
+    const tailList = scored.slice(Math.floor(scored.length / 2)).reverse();
+    const easyCandidates = [];
+    const easySeen = new Set();
+    for (const src of [dueList, midList, tailList]) {
+      for (const q of src) {
+        if (!easySeen.has(q.id)) {
+          easySeen.add(q.id);
+          easyCandidates.push(q);
+        }
+      }
+    }
+
+    const warmupPool = shuffle(easyCandidates.slice(0, Math.min(4, easyCandidates.length)));
+    const warmup = takeFrom(warmupPool) || takeFrom(scored.slice().reverse());
+
+    let finishes = [];
+    const finishNeed = style.id === "gentle" && targetLen >= 5 ? 2 : (targetLen >= 4 ? 1 : 0);
+    if (finishNeed > 0) {
+      const finishPool = shuffle(easyCandidates.filter((q) => !used.has(q.id)).slice(0, Math.min(6, easyCandidates.length)));
+      for (let i = 0; i < finishNeed; i++) {
+        const f = takeFrom(finishPool) || takeFrom(easyCandidates);
+        if (f) finishes.push(f);
+      }
+    }
+
+    const coreNeed = Math.max(0, targetLen - (warmup ? 1 : 0) - finishes.length);
+    const coreCandidates = scored.filter((q) => !used.has(q.id));
+    let core = [];
+    if (coreNeed > 0) {
+      const topWindow = Math.min(coreCandidates.length, Math.max(coreNeed, Math.ceil(coreNeed * 1.8)));
+      const tier1 = coreCandidates.slice(0, Math.min(topWindow, Math.ceil(coreNeed * 0.6) + 1));
+      const tier2 = coreCandidates.slice(tier1.length, topWindow);
+      const picked = [...shuffle(tier1), ...shuffle(tier2)].slice(0, coreNeed);
+      for (const item of picked) {
+        if (!used.has(item.id)) {
+          used.add(item.id);
+          core.push(item);
+        }
+      }
+      core = interleaveQuestions(core);
+    }
+
+    let result = [];
+    if (warmup) result.push(warmup);
+    result = result.concat(core, finishes);
+
+    if (result.length < targetLen) {
+      for (const q of scored) {
+        if (result.length >= targetLen) break;
+        if (!used.has(q.id)) {
+          used.add(q.id);
+          result.push(q);
+        }
+      }
+    }
+    return result;
+  }
+
   function startNewSession(customIds = null) {
     let ids;
     if (customIds) {
@@ -3097,28 +3507,45 @@
       let pool = getFilteredPool();
       if (statusFilter === "all_random" || sortMode === "random") {
         pool = shuffle(pool);
+        if (sessionTactic === "boss3") {
+          pool = pool.slice(0, 3);
+        } else if (setSize !== "all") {
+          const limit = Number(setSize);
+          if (limit > 0) pool = pool.slice(0, limit);
+        }
       } else if (sortMode === "weak") {
-        pool = pool.slice().sort((a, b) => {
-          const wa = calcWeakness(a);
-          const wb = calcWeakness(b);
-          if (wb !== wa) return wb - wa;
-          const ra = getRecord(a.id);
-          const rb = getRecord(b.id);
-          const sa = ra ? (ra.last_status === "ng" ? 0 : ra.last_status === "mid" ? 1 : 2) : 1.2;
-          const sb = rb ? (rb.last_status === "ng" ? 0 : rb.last_status === "mid" ? 1 : 2) : 1.2;
-          return sa - sb;
-        });
-      }
-      if (setSize !== "all") {
+        if (!isParentMode()) {
+          const limit = sessionTactic === "boss3" ? 3 : (setSize === "all" ? 0 : Number(setSize) || 0);
+          pool = buildSmartSessionPool(pool, limit);
+        } else {
+          pool = pool.slice().sort((a, b) => {
+            const wa = calcWeakness(a);
+            const wb = calcWeakness(b);
+            if (wb !== wa) return wb - wa;
+            const ra = getRecord(a.id);
+            const rb = getRecord(b.id);
+            const sa = ra ? (ra.last_status === "ng" ? 0 : ra.last_status === "mid" ? 1 : 2) : 1.2;
+            const sb = rb ? (rb.last_status === "ng" ? 0 : rb.last_status === "mid" ? 1 : 2) : 1.2;
+            return sa - sb;
+          });
+          if (setSize !== "all") {
+            const limit = Number(setSize);
+            if (limit > 0) pool = pool.slice(0, limit);
+          }
+        }
+      } else if (setSize !== "all") {
         const limit = Number(setSize);
         if (limit > 0) pool = pool.slice(0, limit);
       }
       ids = pool.map((q) => q.id);
     }
     sessionIds = ids;
+    sessionMeta = ids.map(() => ({ isDelayedRetry: false, isPrereq: false }));
     sessionIdx = 0;
     sessionResults = [];
     insertedPrereqIds = new Set();
+    delayedRetryQueued = new Set();
+    delayedRetryCount = 0;
     activeBonus = null;
     bonusPlayedInSession = false;
     resetCardState();
@@ -3163,23 +3590,21 @@
     }
 
     let okCards = 0;
-    let totalOkHits = 0;
     let remainCount = 0;
     let dueCount = 0;
     for (const q of base) {
       const r = getRecord(q.id);
-      if (r) {
-        if (r.last_status === "ok") okCards++;
-        totalOkHits += r.ok_count || 0;
-      }
+      if (r && r.last_status === "ok") okCards++;
       if (isDueForReview(q)) dueCount++;
       if (needsStudentReview(q)) remainCount++;
     }
-    const pct = total ? Math.round((okCards / total) * 100) : 0;
-    statsEl.innerHTML = dueCount > 0
-      ? `クリア <span>${okCards} / ${total}</span>（残り${remainCount}・うち 🔁思い出し${dueCount}）`
-      : `クリア <span>${okCards} / ${total}</span>（累計 ${totalOkHits}回）`;
-    progEl.style.width = `${pct}%`;
+    const { todayOk, studyDays } = getDailyStats();
+    const ms = getDailyMilestone(todayOk);
+    const subParts = [`全体 ${okCards}/${total}（残り${remainCount}）`];
+    if (dueCount > 0) subParts.push(`🔁思い出し${dueCount}`);
+    if (studyDays > 0) subParts.push(`📅累計${studyDays}日目`);
+    statsEl.innerHTML = `<span class="stats-main">🎯 今日 <span>${todayOk}問</span>クリア（次${ms.next}問まであと${ms.remain}）</span><span class="stats-sub">${subParts.join(" ・ ")}</span>`;
+    progEl.style.width = `${ms.pct}%`;
   }
 
   function renderWeakUnits() {
@@ -3258,6 +3683,9 @@
       subjectFiltersEl.className = "row";
     }
     sortSelectEl.classList.toggle("hidden", simple);
+    tacticRowEl.classList.toggle("hidden", parent);
+    tacticStandardBtnEl.className = `tactic-btn${sessionTactic === "standard" ? " active" : ""}`;
+    tacticBoss3BtnEl.className = `tactic-btn boss-tactic${sessionTactic === "boss3" ? " active" : ""}`;
     modeRowEl.classList.toggle("hidden", parent || subjectFilter !== "kokugo");
     const baseHint = parent
       ? "保護者モード：紙に書かせて ⭕書けた / ❌ミスあり で記録できます（F=要復習マーク）"
@@ -3382,14 +3810,21 @@
     motivationToggleBtnEl.className = prefs.showMotivation ? "btn-primary" : "";
     bonusQuizToggleBtnEl.textContent = `⚽ サッカー雑学ボーナス：${prefs.enableBonusQuiz ? "ON" : "OFF"}`;
     bonusQuizToggleBtnEl.className = prefs.enableBonusQuiz ? "btn-primary" : "";
+
+    const curStyle = getLearningPreset();
+    styleGentleBtnEl.className = curStyle.id === "gentle" ? "btn-primary" : "";
+    styleBalancedBtnEl.className = curStyle.id === "balanced" ? "btn-primary" : "";
+    styleCoolBtnEl.className = curStyle.id === "cool" ? "btn-primary" : "";
+    learningStyleDescEl.textContent = curStyle.desc;
   }
 
   function recordStudentResult(cur) {
     if (cardRecorded) return;
-    clearSlowNudgeTimer();
+    clearCardTimers();
     cardRecorded = true;
     const elapsedMs = Math.max(0, Math.round(performance.now() - cardShownAt));
     const wrongCount = attemptWrongPicks.length;
+    const curMeta = sessionMeta[sessionIdx] || { isDelayedRetry: false, isPrereq: false };
 
     let status;
     if (gaveUp || wrongCount >= 2) {
@@ -3413,9 +3848,12 @@
       wrong_picks: [],
       last_reviewed_at: ""
     };
-
+    const prevLastMs = prev.last_ms || 0;
+    const prevWrongPicks = Array.isArray(prev.wrong_picks) ? prev.wrong_picks.slice() : [];
+    const todayStr = getLocalDateStr(new Date());
     const wasBoss = isBossQuestion(cur);
     const wasRevenge = Boolean(prev && (prev.last_status === "ng" || prev.last_status === "mid"));
+    const isDelayedRetrySuccess = Boolean(curMeta.isDelayedRetry && status === "ok");
     let autoFlagged = false;
 
     const prevAttempts = (prev.ok_count || 0) + (prev.mid_count || 0) + (prev.ng_count || 0);
@@ -3424,10 +3862,36 @@
     const isFirstTry = !gaveUp && wrongCount === 0 && !hintUsed;
 
     const mergedWrong = Array.from(
-      new Set([...(Array.isArray(prev.wrong_picks) ? prev.wrong_picks : []), ...attemptWrongPicks])
+      new Set([...prevWrongPicks, ...attemptWrongPicks])
     ).slice(-10);
 
     const ts = nowIso();
+    const prevEffStreak = getEffectiveSpacedStreak(prev);
+    let nextSpacedStreak = prevEffStreak;
+    let nextSameDayRevenge = Boolean(prev.same_day_revenge);
+    let nextLastOkDate = prev.last_ok_date || "";
+    let nextLastNgDate = prev.last_ng_date || "";
+
+    if (status === "ok") {
+      const missedToday =
+        curMeta.isDelayedRetry ||
+        prev.last_ng_date === todayStr ||
+        ((prev.last_status === "ng" || prev.last_status === "mid") && getLocalDateStr(prev.last_reviewed_at) === todayStr);
+      nextSameDayRevenge = missedToday;
+      if (missedToday) {
+        nextSpacedStreak = 1;
+      } else if (prev.last_ok_date === todayStr) {
+        nextSpacedStreak = prevEffStreak;
+      } else {
+        nextSpacedStreak = prevEffStreak + 1;
+      }
+      nextLastOkDate = todayStr;
+    } else {
+      nextSpacedStreak = 0;
+      nextSameDayRevenge = false;
+      nextLastNgDate = todayStr;
+    }
+
     const next = {
       ...prev,
       last_status: status,
@@ -3435,14 +3899,27 @@
       mid_count: (prev.mid_count || 0) + (status === "mid" ? 1 : 0),
       ng_count: (prev.ng_count || 0) + (status === "ng" ? 1 : 0),
       streak_ok: status === "ok" ? (prev.streak_ok || 0) + 1 : 0,
+      spaced_streak: nextSpacedStreak,
+      last_ok_date: nextLastOkDate,
+      last_ng_date: nextLastNgDate,
+      same_day_revenge: nextSameDayRevenge,
       first_try_ok_count: (prev.first_try_ok_count || 0) + (isFirstTry ? 1 : 0),
       hint_count: (prev.hint_count || 0) + (hintUsed ? 1 : 0),
+      prev_ms: prevLastMs,
       last_ms: elapsedMs,
       avg_ms: newAvgMs,
       wrong_picks: mergedWrong,
       last_reviewed_at: ts
     };
     progress.records[cur.id] = next;
+
+    if (!progress.daily_history || typeof progress.daily_history !== "object" || Array.isArray(progress.daily_history)) {
+      progress.daily_history = {};
+    }
+    const dayEntry = progress.daily_history[todayStr] || { ok: 0, total: 0 };
+    dayEntry.total = (Number(dayEntry.total) || 0) + 1;
+    if (status === "ok") dayEntry.ok = (Number(dayEntry.ok) || 0) + 1;
+    progress.daily_history[todayStr] = dayEntry;
 
     // 誤答時は自動で「要復習 ON」へ昇格（全範囲ランダム・通常学習共通）
     if ((status === "ng" || status === "mid") && !isFlagged(cur)) {
@@ -3486,8 +3963,44 @@
       syncWithCloud({ silent: true });
     }
 
+    let avoidedWrongPick = "";
+    let speedDeltaSec = "";
+    let prevSec = "";
+    let curSec = (elapsedMs / 1000).toFixed(1);
+    let milestoneHit = 0;
+    if (status === "ok") {
+      if (prevWrongPicks.length > 0) {
+        const lastWp = String(prevWrongPicks[prevWrongPicks.length - 1] || "");
+        if (lastWp && lastWp.length <= 12) avoidedWrongPick = lastWp;
+      }
+      if (prevLastMs > 0 && (prevLastMs - elapsedMs) >= 2000 && elapsedMs < prevLastMs * 0.85) {
+        speedDeltaSec = ((prevLastMs - elapsedMs) / 1000).toFixed(1);
+        prevSec = (prevLastMs / 1000).toFixed(1);
+      }
+      const { todayOk } = getDailyStats();
+      if (todayOk === 5 || (todayOk >= 10 && todayOk % 10 === 0)) {
+        milestoneHit = todayOk;
+      }
+    }
+
     cardDone = true;
-    cardOutcome = { status, elapsedMs, wrongCount, gaveUp, hintUsed, wasBoss, wasRevenge, autoFlagged };
+    cardOutcome = {
+      status,
+      elapsedMs,
+      wrongCount,
+      gaveUp,
+      hintUsed,
+      wasBoss,
+      wasRevenge,
+      isDelayedRetrySuccess,
+      autoFlagged,
+      avoidedWrongPick,
+      speedDeltaSec,
+      prevSec,
+      curSec,
+      milestoneHit,
+      queuedDelayedRetry: false
+    };
     sessionResults.push({ id: cur.id, status, wasBoss, wasRevenge });
 
     if (status !== "ok" && Array.isArray(cur.prereq_ids) && cur.prereq_ids.length > 0) {
@@ -3502,9 +4015,27 @@
         });
         const pickPid = uncleared || candidates[0];
         sessionIds.splice(sessionIdx + 1, 0, pickPid);
+        sessionMeta.splice(sessionIdx + 1, 0, { isDelayedRetry: false, isPrereq: true });
         insertedPrereqIds.add(pickPid);
         cardInsertedPrereqs = [pickPid];
       }
+    }
+
+    const style = getLearningPreset();
+    if (
+      status !== "ok" &&
+      !curMeta.isDelayedRetry &&
+      !curMeta.isPrereq &&
+      delayedRetryCount < style.delayedRetryMax &&
+      !delayedRetryQueued.has(cur.id) &&
+      sessionIdx + 1 < sessionIds.length
+    ) {
+      const insertAt = Math.min(sessionIds.length, sessionIdx + 3);
+      sessionIds.splice(insertAt, 0, cur.id);
+      sessionMeta.splice(insertAt, 0, { isDelayedRetry: true, isPrereq: false });
+      delayedRetryQueued.add(cur.id);
+      delayedRetryCount++;
+      cardOutcome.queuedDelayedRetry = true;
     }
 
     renderStats();
@@ -3651,7 +4182,7 @@
   }
 
   function startBonusQuiz() {
-    clearSlowNudgeTimer();
+    clearCardTimers();
     if (soccerBonusQuestions.length === 0) return;
     let candidates = soccerBonusQuestions.filter((q) => !usedBonusIds.has(q.id));
     if (candidates.length === 0) {
@@ -3742,14 +4273,21 @@
 
       let praiseHtml = "";
       if (!isParentMode() && prefs.showMotivation) {
-        const todayStr = getLocalDateStr(new Date());
-        const todayOkCount = Object.values(progress.records || {}).filter((rec) =>
-          rec && rec.last_status === "ok" && getLocalDateStr(rec.last_reviewed_at) === todayStr
-        ).length;
+        const curStyle = getLearningPreset();
+        const { todayOk } = getDailyStats();
+        const ms = getDailyMilestone(todayOk);
         const lines = [];
         const isBigRecord = (sessionIds.length >= 5 && okN === sessionIds.length) || bossClearN >= 2 || isUnitCleared;
         if (isBigRecord) {
-          lines.push(`<div class="big-record">🏆 ナイス記録！記録シートに「絶好調」で残ったよ！おうちの人にも自慢しよう！</div>`);
+          lines.push(
+            curStyle.praiseTone === "cool"
+              ? `<div class="big-record">🏆 ナイス記録！高正答率でセッション完了（${okN}/${sessionIds.length}）</div>`
+              : `<div class="big-record">🏆 ナイス記録！記録シートに「絶好調」で残ったよ！おうちの人にも自慢しよう！</div>`
+          );
+        }
+        const reachedMilestone = sessionResults.some((x) => x.status === "ok") && (todayOk === 5 || (todayOk >= 10 && todayOk % 10 === 0));
+        if (reachedMilestone) {
+          lines.push(`<div class="milestone-banner">🎉 今日 ${todayOk}問クリア達成！次は ${ms.next}問 チャレンジ！</div>`);
         }
         if (revengeN > 0) {
           lines.push(`<div>💪 前につまずいた問題を ${revengeN}問 リベンジできたね！確実に力がついてるよ！</div>`);
@@ -3757,8 +4295,8 @@
         if (bossClearN > 0) {
           lines.push(`<div>💥 強敵を ${bossClearN}問 撃破！かっこいい！</div>`);
         }
-        if (todayOkCount > 0) {
-          lines.push(`<div>📈 今日は合計 ${todayOkCount}問 クリア！コツコツ積み上げてるね！</div>`);
+        if (todayOk > 0) {
+          lines.push(`<div>📈 今日は合計 ${todayOk}問 クリア！コツコツ積み上げてるね！</div>`);
         }
         if (lines.length > 0) {
           praiseHtml = `<div class="summary-praise-box">${lines.join("")}</div>`;
@@ -3768,7 +4306,10 @@
       const canOfferBonus = !isParentMode() && prefs.enableBonusQuiz && soccerBonusQuestions.length > 0 && sessionIds.length >= 3 && !bonusPlayedInSession;
       const nextActionHtml = isUnitCleared
         ? `<button type="button" class="btn-primary" id="goOtherUnitBtn">${esc(remainInSubject > 0 ? `別の単元へ進む（${subjName}の残り ${remainInSubject}問）` : `${subjName}はぜんぶクリア！全問を見直す`)}</button>`
-        : `<button type="button" id="nextSetBtn">次のセットへ</button>`;
+        : `<button type="button" class="${retryIds.length === 0 ? "btn-primary" : ""}" id="nextSetBtn">⚡ 次の標準セットへ</button>`;
+      const bossNextHtml = !isParentMode() && !isUnitCleared
+        ? `<button type="button" class="tactic-btn boss-tactic" id="nextBoss3Btn">🔥 強敵リベンジ 3問に挑む</button>`
+        : "";
 
       cardEl.innerHTML = `
         <div>
@@ -3785,6 +4326,7 @@
             ${canOfferBonus ? `<button type="button" class="btn-bonus" id="startBonusBtn">⚽ 完走ごほうび！サッカー雑学クイズ（1問）</button>` : ""}
             ${retryIds.length > 0 ? `<button type="button" class="btn-primary" id="retryWeakBtn">ミス・あと少しだけやり直す（${retryIds.length}問）</button>` : ""}
             ${nextActionHtml}
+            ${bossNextHtml}
             <button type="button" id="changeUnitBtn">${isSimpleMode() ? "この科目の全単元からやり直す" : "全単元・苦手優先でやり直す"}</button>
           </div>
         </div>
@@ -3802,7 +4344,19 @@
         };
       }
       const nextSetBtn = document.getElementById("nextSetBtn");
-      if (nextSetBtn) nextSetBtn.onclick = () => startNewSession();
+      if (nextSetBtn) {
+        nextSetBtn.onclick = () => {
+          sessionTactic = "standard";
+          startNewSession();
+        };
+      }
+      const nextBoss3Btn = document.getElementById("nextBoss3Btn");
+      if (nextBoss3Btn) {
+        nextBoss3Btn.onclick = () => {
+          sessionTactic = "boss3";
+          startNewSession();
+        };
+      }
       document.getElementById("changeUnitBtn").onclick = () => {
         flaggedOnly = false;
         if (!isSimpleMode()) subjectFilter = "all";
@@ -3841,13 +4395,16 @@
   }
 
   function renderStudentCard(cur, view, r, st, statusBadgeClass, subjectBadgeClass, flagged, clsBadge) {
+    const curStyle = getLearningPreset();
+    const curMeta = sessionMeta[sessionIdx] || { isDelayedRetry: false, isPrereq: false };
+    const nudgeEnabled = curStyle.slowNudgeMs > 0;
     let bodyHtml = "";
 
     if (!cardDone) {
       const hintBoxHtml = hintVisible
         ? `<div class="hint-box"><strong>💡 ヒント：</strong>${esc(getCardHint(cur, view))}</div>`
         : "";
-      const showNudgeNow = !hintVisible && (performance.now() - cardShownAt) >= SLOW_NUDGE_MS;
+      const showNudgeNow = nudgeEnabled && !hintVisible && (performance.now() - cardShownAt) >= curStyle.slowNudgeMs;
       const helpHtml = `
         ${hintBoxHtml}
         <div class="slow-nudge ${showNudgeNow ? "" : "hidden"}" id="slowNudge">🐢 じっくり考えててえらい！迷ったら「💡 ヒントを見る」や「🌱 考え方を見る」を使っても大丈夫だよ</div>
@@ -3856,18 +4413,28 @@
           <button type="button" class="btn-giveup-kind" id="giveUpBtn">🌱 考え方を見る（わからなくてもOK！）</button>
         </div>
       `;
+      const preReadHintHtml = preReadPending
+        ? `<div class="preread-hint" id="preReadHint">📖 まず問題文を読もう…</div>`
+        : "";
+      const gridStateCls = `${preReadPending ? " pre-reading" : ""}${inWrongCooldown ? " in-cooldown" : ""}`;
+      const cooldownBarHtml = inWrongCooldown
+        ? `<div class="cooldown-track" id="cooldownTrack"><div class="cooldown-fill" style="animation-duration:${curStyle.cooldownMs}ms;"></div></div>`
+        : "";
 
       if (view.isTwoStep && twoStepPhase === 1) {
         const isWide = currentOptions.some((o) => String(o).length > 14);
         const optsHtml = currentOptions.map((opt, idx) => {
           const isWrong = disabledOptions.has(opt);
-          return `<button type="button" class="choice-btn ${isWrong ? "wrong" : ""}" data-yomi-idx="${idx}" ${isWrong ? "disabled" : ""}>${esc(opt)}</button>`;
+          const isDis = isWrong || inWrongCooldown;
+          return `<button type="button" class="choice-btn ${isWrong ? "wrong" : ""}" data-yomi-idx="${idx}" ${isDis ? "disabled" : ""}>${esc(opt)}</button>`;
         }).join("");
 
         bodyHtml = `
           <div class="step-pill">ステップ 1/2：まずは読み（ひらがな）で用語を選ぼう</div>
-          <div class="choice-grid ${isWide ? "text-wide" : ""}">${optsHtml}</div>
-          <div class="feedback-line">${esc(cardFeedback)}</div>
+          ${preReadHintHtml}
+          <div class="choice-grid ${isWide ? "text-wide" : ""}${gridStateCls}">${optsHtml}</div>
+          <div class="feedback-line" id="feedbackLine">${esc(cardFeedback)}</div>
+          ${cooldownBarHtml}
           ${helpHtml}
         `;
       } else if (view.isParts || (view.isTwoStep && twoStepPhase === 2)) {
@@ -3884,7 +4451,8 @@
 
         const optsHtml = currentOptions.map((ch) => {
           const isWrong = disabledOptions.has(ch);
-          return `<button type="button" class="choice-btn ${isWrong ? "wrong" : ""}" data-char="${esc(ch)}" ${isWrong ? "disabled" : ""}>${esc(ch)}</button>`;
+          const isDis = isWrong || inWrongCooldown;
+          return `<button type="button" class="choice-btn ${isWrong ? "wrong" : ""}" data-char="${esc(ch)}" ${isDis ? "disabled" : ""}>${esc(ch)}</button>`;
         }).join("");
 
         const stepBanner = view.isTwoStep
@@ -3895,20 +4463,25 @@
           ${stepBanner}
           <div class="char-slots">${slotsHtml}</div>
           <div class="char-prompt-label">${charPos + 1}文字目を選ぼう（読み：${esc(cur.char_readings[charPos] || "")}）</div>
-          <div class="choice-grid kanji-grid">${optsHtml}</div>
-          <div class="feedback-line">${esc(cardFeedback)}</div>
+          ${preReadHintHtml}
+          <div class="choice-grid kanji-grid${gridStateCls}">${optsHtml}</div>
+          <div class="feedback-line" id="feedbackLine">${esc(cardFeedback)}</div>
+          ${cooldownBarHtml}
           ${helpHtml}
         `;
       } else {
         const isWide = currentOptions.some((o) => String(o).length > 14);
         const optsHtml = currentOptions.map((opt, idx) => {
           const isWrong = disabledOptions.has(opt);
-          return `<button type="button" class="choice-btn ${isWrong ? "wrong" : ""}" data-opt-idx="${idx}" ${isWrong ? "disabled" : ""}>${esc(opt)}</button>`;
+          const isDis = isWrong || inWrongCooldown;
+          return `<button type="button" class="choice-btn ${isWrong ? "wrong" : ""}" data-opt-idx="${idx}" ${isDis ? "disabled" : ""}>${esc(opt)}</button>`;
         }).join("");
 
         bodyHtml = `
-          <div class="choice-grid ${isWide ? "text-wide" : ""}">${optsHtml}</div>
-          <div class="feedback-line">${esc(cardFeedback)}</div>
+          ${preReadHintHtml}
+          <div class="choice-grid ${isWide ? "text-wide" : ""}${gridStateCls}">${optsHtml}</div>
+          <div class="feedback-line" id="feedbackLine">${esc(cardFeedback)}</div>
+          ${cooldownBarHtml}
           ${helpHtml}
         `;
       }
@@ -3945,12 +4518,28 @@
           if (sessionResults[i].status === "ok") sessionOkStreak++;
           else break;
         }
-        if (cardOutcome.wasRevenge) {
-          motivationHtml = `<div class="motivation-note">🔥 リベンジ成功！前回つまずいた問題を1発クリア！</div>`;
+        let mText = "";
+        if (cardOutcome.isDelayedRetrySuccess) {
+          mText = "🔥 今日のリベンジ成功！さっきのやり直しを自力で1発クリア！";
+        } else if (cardOutcome.avoidedWrongPick) {
+          mText = `🛡️ 前に迷った「${cardOutcome.avoidedWrongPick}」のワナを今日は1発で見抜いた！`;
+        } else if (cardOutcome.speedDeltaSec) {
+          mText = `⚡ 前回より ${cardOutcome.speedDeltaSec}秒 速く即答！（${cardOutcome.prevSec}秒 → ${cardOutcome.curSec}秒）`;
+        } else if (cardOutcome.wasRevenge) {
+          mText = "🔥 リベンジ成功！前回つまずいた問題を1発クリア！";
         } else if (sessionOkStreak >= 3) {
-          motivationHtml = `<div class="motivation-note">⚡ ${sessionOkStreak}問連続1発クリア！キレキレだね！</div>`;
+          mText = curStyle.praiseTone === "cool"
+            ? `⚡ ${sessionOkStreak}連続1発クリア`
+            : `⚡ ${sessionOkStreak}問連続1発クリア！キレキレだね！`;
+        }
+        if (mText) {
+          motivationHtml = `<div class="motivation-note">${esc(mText)}</div>`;
         }
       }
+
+      const milestoneHtml = cardOutcome.milestoneHit
+        ? `<div class="milestone-banner" style="margin:6px 0 8px;text-align:center;font-weight:800;font-size:0.86rem;">🎯 今日 ${cardOutcome.milestoneHit}問クリア達成！</div>`
+        : "";
 
       const autoFlagHtml = cardOutcome.autoFlagged
         ? `<div class="auto-flag-note">📌 苦手リスト（要復習）に自動追加しました</div>`
@@ -3960,11 +4549,28 @@
         ? `<div class="prereq-notice">🪜 まずは超やさしい基本ステップでコツをつかもう！（次の問題に追加しました）</div>`
         : "";
 
+      const revengeQueueHtml = cardOutcome.queuedDelayedRetry
+        ? `<div class="revenge-queue-notice">🔄 2〜3問あとに「今日のリベンジ」でもう1回だけ出題するよ！</div>`
+        : "";
+
+      const pRec = getParentRecord(cur.id);
+      let kuushoHtml = "";
+      if (cur.check_mode === "write" && (cardOutcome.status !== "ok" || (pRec && pRec.last_status === "ng"))) {
+        if (pRec && pRec.last_status === "ng") {
+          const memoPart = pRec.memo ? `（ポイント：${esc(pRec.memo)}）` : "";
+          kuushoHtml = `<div class="kuusho-box">✋ 紙チェックでミスがあった語句だよ！机や手のひらに指で1回「${esc(view.answerMain)}」と書いてから「つぎへ」を押そう！${memoPart}</div>`;
+        } else {
+          kuushoHtml = `<div class="kuusho-box">✋ 机や手のひらに指で1回「${esc(view.answerMain)}」と書いてから「つぎへ」を押そう！</div>`;
+        }
+      }
+
       bodyHtml = `
         <div class="result-banner ${bannerCls}">${esc(bannerText)}</div>
         ${motivationHtml}
+        ${milestoneHtml}
         ${autoFlagHtml}
         ${prereqNoticeHtml}
+        ${revengeQueueHtml}
         <div class="ans">
           <div class="ans-head">
             <span class="word">${esc(view.answerMain)}</span>
@@ -3972,6 +4578,7 @@
           </div>
           ${view.answerMeaning ? `<div class="meaning">${esc(view.answerMeaning)}</div>` : ""}
           ${cur.trap_note ? `<div class="trap"><strong>チェックポイント：</strong>${esc(cur.trap_note)}</div>` : ""}
+          ${kuushoHtml}
           <button type="button" class="btn-next" id="nextBtn">つぎへ →</button>
         </div>
       `;
@@ -3992,8 +4599,9 @@
             ${cur.group ? `<span class="badge badge-group"># ${esc(cur.group)}</span>` : ""}
             ${isFocusQuestion(cur) ? `<span class="badge badge-focus">🎯 ${esc(focusConfig.label || "重点対策")}</span>` : ""}
             ${showBossBadge ? `<span class="badge badge-boss">🔥 強敵！</span>` : ""}
+            ${curMeta.isDelayedRetry ? `<span class="badge badge-revenge-retry">🔄 さっきのリベンジ！</span>` : ""}
             ${cur._isDynamic ? `<span class="badge badge-dynamic">🎲 数字ランダム</span>` : ""}
-            ${insertedPrereqIds.has(cur.id) ? `<span class="badge badge-prereq">🪜 基本ステップ</span>` : ""}
+            ${curMeta.isPrereq || insertedPrereqIds.has(cur.id) ? `<span class="badge badge-prereq">🪜 基本ステップ</span>` : ""}
             ${isDueForReview(cur) ? `<span class="badge badge-due">🔁 思い出し復習</span>` : ""}
             ${view.isReverseActive ? `<span class="badge badge-reverse">🔄 逆モード（語句→意味）</span>` : ""}
           </div>
@@ -4003,7 +4611,7 @@
             ${flagged ? `<span class="badge badge-flagged-ro">📌 要復習</span>` : ""}
           </div>
         </div>
-        <div class="q">${esc(view.promptText)}</div>
+        <div class="q${!cardDone && inWrongCooldown ? " q-refocus" : ""}" id="cardQuestionText">${esc(view.promptText)}</div>
         ${bodyHtml}
       </div>
       <div class="card-foot">
@@ -4017,7 +4625,8 @@
       hintBtn.onclick = () => {
         hintUsed = true;
         hintVisible = true;
-        clearSlowNudgeTimer();
+        preReadPending = false;
+        clearCardTimers();
         renderCard();
       };
     }
@@ -4031,8 +4640,19 @@
       };
     }
 
-    if (!cardDone && !hintVisible && slowNudgeTimer === null) {
-      const waitMs = Math.max(0, SLOW_NUDGE_MS - (performance.now() - cardShownAt));
+    if (!cardDone && preReadPending && preReadTimer === null) {
+      preReadTimer = setTimeout(() => {
+        preReadTimer = null;
+        preReadPending = false;
+        const grid = cardEl.querySelector(".choice-grid");
+        if (grid) grid.classList.remove("pre-reading");
+        const ph = document.getElementById("preReadHint");
+        if (ph) ph.classList.add("hidden");
+      }, Math.max(0, curStyle.preReadMs));
+    }
+
+    if (!cardDone && nudgeEnabled && !hintVisible && slowNudgeTimer === null) {
+      const waitMs = Math.max(0, curStyle.slowNudgeMs - (performance.now() - cardShownAt));
       slowNudgeTimer = setTimeout(() => {
         slowNudgeTimer = null;
         if (cardDone || isParentMode() || activeBonus || hintVisible) return;
@@ -4046,8 +4666,40 @@
     const nextBtn = document.getElementById("nextBtn");
     if (nextBtn) nextBtn.onclick = () => advanceNext();
 
+    const triggerWrongTap = (picked, isContextFocus) => {
+      if (inWrongCooldown || preReadPending) return;
+      disabledOptions.add(picked);
+      attemptWrongPicks.push(picked);
+      inWrongCooldown = true;
+      cardFeedback = isContextFocus
+        ? "👀 ちょっとストップ！問題文の文脈を見直そう…"
+        : "👀 ちょっとストップ！問題文のキーワードを見直そう…";
+      renderCard();
+      clearWrongCooldown();
+      inWrongCooldown = true;
+      wrongCooldownTimer = setTimeout(() => {
+        wrongCooldownTimer = null;
+        inWrongCooldown = false;
+        if (cardDone || isParentMode() || activeBonus) return;
+        const qEl = document.getElementById("cardQuestionText");
+        if (qEl) qEl.classList.remove("q-refocus");
+        const grid = cardEl.querySelector(".choice-grid");
+        if (grid) {
+          grid.classList.remove("in-cooldown");
+          grid.querySelectorAll("button.choice-btn").forEach((b) => {
+            if (!b.classList.contains("wrong")) b.disabled = false;
+          });
+        }
+        const track = document.getElementById("cooldownTrack");
+        if (track) track.remove();
+        const fb = document.getElementById("feedbackLine");
+        if (fb) fb.textContent = "✨ OK！もう一度選んでみよう";
+      }, curStyle.cooldownMs);
+    };
+
     cardEl.querySelectorAll("[data-yomi-idx]").forEach((btn) => {
       btn.onclick = () => {
+        if (inWrongCooldown || preReadPending) return;
         const idx = Number(btn.getAttribute("data-yomi-idx"));
         const picked = currentOptions[idx];
         if (picked === cur.reading) {
@@ -4059,16 +4711,14 @@
           currentOptions = generateCharOptions(cur, 0);
           renderCard();
         } else {
-          disabledOptions.add(picked);
-          attemptWrongPicks.push(picked);
-          cardFeedback = "もう一度よく考えてみよう！";
-          renderCard();
+          triggerWrongTap(picked, false);
         }
       };
     });
 
     cardEl.querySelectorAll("[data-char]").forEach((btn) => {
       btn.onclick = () => {
+        if (inWrongCooldown || preReadPending) return;
         const picked = btn.getAttribute("data-char");
         const target = cur.answer[charPos];
         if (picked === target) {
@@ -4083,16 +4733,14 @@
           }
           renderCard();
         } else {
-          disabledOptions.add(picked);
-          attemptWrongPicks.push(picked);
-          cardFeedback = "文脈をよく見て選び直そう！";
-          renderCard();
+          triggerWrongTap(picked, true);
         }
       };
     });
 
     cardEl.querySelectorAll("[data-opt-idx]").forEach((btn) => {
       btn.onclick = () => {
+        if (inWrongCooldown || preReadPending) return;
         const idx = Number(btn.getAttribute("data-opt-idx"));
         const picked = currentOptions[idx];
         if (picked === view.answerMain) {
@@ -4100,10 +4748,7 @@
           recordStudentResult(cur);
           renderCard();
         } else {
-          disabledOptions.add(picked);
-          attemptWrongPicks.push(picked);
-          cardFeedback = "もう一度よく考えてみよう！";
-          renderCard();
+          triggerWrongTap(picked, cur.subject === "kokugo");
         }
       };
     });
@@ -4280,6 +4925,18 @@
             next.last_reviewed_at === (cRec.last_reviewed_at || "") &&
             JSON.stringify(next.wrong_picks || []) === JSON.stringify(Array.isArray(cRec.wrong_picks) ? cRec.wrong_picks : []);
           if (!sameStudent) {
+            if (cMs > lMs) {
+              const cDate = getLocalDateStr(cRec.last_reviewed_at);
+              if (cRec.last_status !== "ok") {
+                next.spaced_streak = 0;
+                next.same_day_revenge = false;
+                if (cDate) next.last_ng_date = cDate;
+              } else if (cDate && cDate !== next.last_ok_date) {
+                next.spaced_streak = getEffectiveSpacedStreak(next) + 1;
+                next.last_ok_date = cDate;
+                next.same_day_revenge = false;
+              }
+            }
             next.last_status = cRec.last_status || "unseen";
             next.ok_count = cRec.ok_count || 0;
             next.mid_count = cRec.mid_count || 0;
@@ -5008,6 +5665,25 @@
       renderCard();
     };
 
+    const setLearningStyle = (styleId) => {
+      if (!LEARNING_PRESETS[styleId]) return;
+      prefs.learningStyle = styleId;
+      savePrefs();
+      startNewSession();
+    };
+    styleGentleBtnEl.onclick = () => setLearningStyle("gentle");
+    styleBalancedBtnEl.onclick = () => setLearningStyle("balanced");
+    styleCoolBtnEl.onclick = () => setLearningStyle("cool");
+
+    tacticStandardBtnEl.onclick = () => {
+      sessionTactic = "standard";
+      startNewSession();
+    };
+    tacticBoss3BtnEl.onclick = () => {
+      sessionTactic = "boss3";
+      startNewSession();
+    };
+
     const onPrintOptionChange = () => {
       updatePrintPanel();
       if (printSheetEl.classList.contains("preview-open")) {
@@ -5108,7 +5784,8 @@
           records: parsed.records,
           flags: parsed.flags && typeof parsed.flags === "object" && !Array.isArray(parsed.flags) ? parsed.flags : {},
           flag_updated_at: parsed.flag_updated_at && typeof parsed.flag_updated_at === "object" && !Array.isArray(parsed.flag_updated_at) ? parsed.flag_updated_at : {},
-          comments: parsed.comments && typeof parsed.comments === "object" && !Array.isArray(parsed.comments) ? parsed.comments : {}
+          comments: parsed.comments && typeof parsed.comments === "object" && !Array.isArray(parsed.comments) ? parsed.comments : {},
+          daily_history: parsed.daily_history && typeof parsed.daily_history === "object" && !Array.isArray(parsed.daily_history) ? parsed.daily_history : {}
         };
         saveProgress();
         dataToastEl.textContent = isDemoMode
@@ -5124,13 +5801,13 @@
 
     document.getElementById("resetBtn").onclick = () => {
       if (isDemoMode) {
-        progress = { version: 1, updated_at: nowIso(), records: {}, flags: {}, flag_updated_at: {}, comments: {} };
+        progress = { version: 1, updated_at: nowIso(), records: {}, flags: {}, flag_updated_at: {}, comments: {}, daily_history: {} };
         dataToastEl.textContent = "お試しモード画面内の表示のみリセットしました（保存データは変更されません）。";
         startNewSession();
         return;
       }
       if (confirm("学習履歴をすべてリセットしますか？（元に戻せません）")) {
-        progress = { version: 1, updated_at: nowIso(), records: {}, flags: {}, flag_updated_at: {}, comments: {} };
+        progress = { version: 1, updated_at: nowIso(), records: {}, flags: {}, flag_updated_at: {}, comments: {}, daily_history: {} };
         localStorage.removeItem(PROGRESS_KEY);
         dataToastEl.textContent = "学習履歴をリセットしました。";
         startNewSession();
