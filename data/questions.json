@@ -652,7 +652,8 @@
       "unit": "日本の水産業",
       "tags": [
         "地理",
-        "水産業"
+        "水産業",
+        "地理復習テスト7"
       ],
       "question": "海岸近くで、日帰りで行う漁業の種類を漢字4字で？",
       "answer": "沿岸漁業",
@@ -697,7 +698,9 @@
         "おきあいぎょぎょう",
         "えんようぎょぎょう",
         "さいばいぎょぎょう"
-      ]
+      ],
+      "flagged": true,
+      "priority": 2
     },
     {
       "id": "shakai-geo-suisan-okiai",
@@ -706,7 +709,8 @@
       "unit": "日本の水産業",
       "tags": [
         "地理",
-        "水産業"
+        "水産業",
+        "地理復習テスト7"
       ],
       "question": "10トン以上の船で、50kmくらいまでの範囲を数日間かけて行う漁業は？",
       "answer": "沖合漁業",
@@ -751,7 +755,9 @@
         "えんがんぎょぎょう",
         "えんようぎょぎょう",
         "ようしょくぎょぎょう"
-      ]
+      ],
+      "flagged": true,
+      "priority": 2
     },
     {
       "id": "shakai-geo-suisan-enyo",
@@ -760,7 +766,8 @@
       "unit": "日本の水産業",
       "tags": [
         "地理",
-        "水産業"
+        "水産業",
+        "地理復習テスト7"
       ],
       "question": "大型船で遠くの海洋に出かけ、数ヶ月かけて行う漁業は？",
       "answer": "遠洋漁業",
@@ -805,7 +812,9 @@
         "おきあいぎょぎょう",
         "えんがんぎょぎょう",
         "さいばいぎょぎょう"
-      ]
+      ],
+      "flagged": true,
+      "priority": 2
     },
     {
       "id": "shakai-geo-suisan-enyo-decline",
@@ -814,7 +823,8 @@
       "unit": "日本の水産業",
       "tags": [
         "地理",
-        "水産業"
+        "水産業",
+        "地理復習テスト7"
       ],
       "question": "遠洋漁業の漁獲量が1973年ごろから激減した主な理由は？（2つ）",
       "answer": "①石油危機（オイルショック） ②200海里水域の設定",
@@ -825,7 +835,9 @@
         "①地球温暖化 ②エルニーニョ現象",
         "①赤潮の拡大 ②埋め立ての増加",
         "①魚価の暴落 ②漁船の小型化"
-      ]
+      ],
+      "flagged": true,
+      "priority": 2
     },
     {
       "id": "shakai-geo-suisan-saibai",
@@ -834,7 +846,8 @@
       "unit": "日本の水産業",
       "tags": [
         "地理",
-        "水産業"
+        "水産業",
+        "地理復習テスト7"
       ],
       "question": "卵を人工的にかえし、ある程度まで育ててから放流し、成長してからとる漁業は？",
       "answer": "栽培漁業",
@@ -879,7 +892,9 @@
         "ようしょくぎょぎょう",
         "えんようぎょぎょう",
         "おきあいぎょぎょう"
-      ]
+      ],
+      "flagged": true,
+      "priority": 2
     },
     {
       "id": "shakai-geo-suisan-akashio",
@@ -888,7 +903,8 @@
       "unit": "日本の水産業",
       "tags": [
         "地理",
-        "水産業"
+        "水産業",
+        "地理復習テスト7"
       ],
       "question": "海が赤褐色ににごる「赤潮」の原因は、何の異常発生？",
       "answer": "プランクトン",
@@ -898,7 +914,9 @@
         "サンゴ",
         "こんぶ（海そう）",
         "クラゲ"
-      ]
+      ],
+      "flagged": true,
+      "priority": 2
     },
     {
       "id": "shakai-geo-suisan-import-top3",
@@ -907,7 +925,8 @@
       "unit": "日本の水産業",
       "tags": [
         "地理",
-        "水産業"
+        "水産業",
+        "地理復習テスト7"
       ],
       "question": "日本の水産物の輸入相手国、上位3か国は？（続けて4位も）",
       "answer": "中国、チリ、アメリカ（ロシアが続く）",
@@ -918,7 +937,9 @@
         "アメリカ、オーストラリア、カナダ（中国が続く）",
         "韓国、インドネシア、ブラジル（チリが続く）",
         "ノルウェー、フランス、イタリア（アメリカが続く）"
-      ]
+      ],
+      "flagged": true,
+      "priority": 2
     },
     {
       "id": "shakai-geo-suisan-tororu",
@@ -927,7 +948,8 @@
       "unit": "日本の水産業",
       "tags": [
         "地理",
-        "水産業"
+        "水産業",
+        "地理復習テスト7"
       ],
       "question": "網を海底に引いて、カレイやヒラメなどをとる漁法は？",
       "answer": "トロール漁（底引き網）",
@@ -939,7 +961,9 @@
         "まき網漁",
         "はえなわ漁",
         "一本釣り"
-      ]
+      ],
+      "flagged": true,
+      "priority": 2
     },
     {
       "id": "shakai-geo-suisan-makiami",
@@ -948,7 +972,8 @@
       "unit": "日本の水産業",
       "tags": [
         "地理",
-        "水産業"
+        "水産業",
+        "地理復習テスト7"
       ],
       "question": "魚群を網で囲い込んで、アジ・サバ・イワシなどをとる漁法は？",
       "answer": "まき網漁",
@@ -959,7 +984,9 @@
         "トロール漁（底引き網）",
         "はえなわ漁",
         "定置網漁"
-      ]
+      ],
+      "flagged": true,
+      "priority": 2
     },
     {
       "id": "shakai-geo-suisan-haenawa",
@@ -968,7 +995,8 @@
       "unit": "日本の水産業",
       "tags": [
         "地理",
-        "水産業"
+        "水産業",
+        "地理復習テスト7"
       ],
       "question": "長い縄に多くの針をつけて、マグロなどをとる漁法は？",
       "answer": "はえなわ漁",
@@ -979,7 +1007,9 @@
         "一本釣り",
         "まき網漁",
         "トロール漁（底引き網）"
-      ]
+      ],
+      "flagged": true,
+      "priority": 2
     },
     {
       "id": "shakai-geo-suisan-ipponzuri",
@@ -988,7 +1018,8 @@
       "unit": "日本の水産業",
       "tags": [
         "地理",
-        "水産業"
+        "水産業",
+        "地理復習テスト7"
       ],
       "question": "竿で一匹ずつ、カツオなどを釣り上げる漁法は？",
       "answer": "一本釣り",
@@ -999,7 +1030,9 @@
         "はえなわ漁",
         "まき網漁",
         "トロール漁（底引き網）"
-      ]
+      ],
+      "flagged": true,
+      "priority": 2
     },
     {
       "id": "rika-earth-star-kousei",
@@ -10511,6 +10544,492 @@
       "check_mode": "oral",
       "flagged": true,
       "priority": 2
+    },
+    {
+      "id": "shakai-geo-suisan-okiai-decline",
+      "subject": "shakai",
+      "category": "geography",
+      "unit": "日本の水産業",
+      "tags": [
+        "地理",
+        "水産業",
+        "地理復習テスト7"
+      ],
+      "question": "沖合漁業の漁獲量が1980年代後半に比べて激減している最大の理由は？",
+      "answer": "いわしの不漁（海洋環境の変化や乱獲）",
+      "meaning": "かつて漁獲量全体の多くをしめていたいわしが、海洋環境の変化やとりすぎ（乱獲）で大きく減ったため。",
+      "trap_note": "遠洋漁業＝オイルショック・200海里、沖合漁業＝いわしの不漁。理由を取り違えない。",
+      "check_mode": "recall",
+      "flagged": true,
+      "priority": 2,
+      "choice_traps": [
+        "石油危機（オイルショック）による燃料費高騰",
+        "200海里水域の設定による漁場制限",
+        "工場廃水や埋め立てによる赤潮の多発"
+      ]
+    },
+    {
+      "id": "shakai-geo-suisan-bouuke",
+      "subject": "shakai",
+      "category": "geography",
+      "unit": "日本の水産業",
+      "tags": [
+        "地理",
+        "水産業",
+        "地理復習テスト7"
+      ],
+      "question": "夜間、光に集まる習性のあるサンマを集魚灯で集め、大きな四角い網で一気にとる漁法は？",
+      "answer": "棒受け網漁法",
+      "reading": "ぼううけあみりょうほう",
+      "meaning": "強い集魚灯でサンマを網の上に誘導し、一気にすくい上げる漁法。",
+      "trap_note": "サンマ＝棒受け網、サケ＝定置網、アジ・サバ・イワシ＝まき網。",
+      "check_mode": "recall",
+      "flagged": true,
+      "priority": 2,
+      "choice_traps": [
+        "定置網漁法",
+        "まき網漁法",
+        "かごあみ漁法"
+      ]
+    },
+    {
+      "id": "shakai-geo-suisan-yoshoku",
+      "subject": "shakai",
+      "category": "geography",
+      "unit": "日本の水産業",
+      "tags": [
+        "地理",
+        "水産業",
+        "地理復習テスト7"
+      ],
+      "question": "稚魚を海や湖のいけすなどで、成魚に成長するまでずっとえさを与えて育てる漁業を漢字4字で？",
+      "answer": "養殖漁業",
+      "reading": "ようしょくぎょぎょう",
+      "meaning": "稚魚から親魚になるまで、いけすの中で育ててから出荷する漁業。",
+      "trap_note": "「栽培」（放流して自然の海で育てる）と混同しない。いけすで最後まで育てるのは「養殖」。",
+      "check_mode": "write",
+      "flagged": true,
+      "priority": 2,
+      "choice_traps": [
+        "栽培漁業",
+        "沿岸漁業",
+        "沖合漁業"
+      ],
+      "char_readings": [
+        "よう",
+        "しょく",
+        "ぎょ",
+        "ぎょう"
+      ],
+      "char_traps": [
+        [
+          "様",
+          "洋",
+          "要"
+        ],
+        [
+          "食",
+          "色",
+          "職"
+        ],
+        [
+          "魚",
+          "御",
+          "許"
+        ],
+        [
+          "協",
+          "強",
+          "教"
+        ]
+      ],
+      "choice_traps_readings": [
+        "さいばいぎょぎょう",
+        "えんがんぎょぎょう",
+        "おきあいぎょぎょう"
+      ]
+    },
+    {
+      "id": "shakai-geo-suisan-hotate",
+      "subject": "shakai",
+      "category": "geography",
+      "unit": "日本の水産業",
+      "tags": [
+        "地理",
+        "水産業",
+        "地理復習テスト7"
+      ],
+      "question": "北海道のサロマ湖や青森県の陸奥湾でさかんに養殖されている魚介類は？",
+      "answer": "ほたて貝",
+      "meaning": "冷たい海を好むため、北日本のサロマ湖・陸奥湾などで養殖がさかん。",
+      "trap_note": "北の冷たい海（サロマ湖・陸奥湾）＝ほたて貝。",
+      "check_mode": "recall",
+      "flagged": true,
+      "priority": 2,
+      "choice_traps": [
+        "かき",
+        "しんじゅ",
+        "のり"
+      ]
+    },
+    {
+      "id": "shakai-geo-suisan-kaki",
+      "subject": "shakai",
+      "category": "geography",
+      "unit": "日本の水産業",
+      "tags": [
+        "地理",
+        "水産業",
+        "地理復習テスト7"
+      ],
+      "question": "広島県の広島湾や宮城県の仙台湾（松島湾）でさかんに養殖されている魚介類は？",
+      "answer": "かき",
+      "meaning": "波のおだやかな湾内で、いかだにつるして養殖される。",
+      "trap_note": "広島湾・仙台湾＝かき。",
+      "check_mode": "recall",
+      "flagged": true,
+      "priority": 2,
+      "choice_traps": [
+        "ほたて貝",
+        "しんじゅ",
+        "うなぎ"
+      ]
+    },
+    {
+      "id": "shakai-geo-suisan-nori",
+      "subject": "shakai",
+      "category": "geography",
+      "unit": "日本の水産業",
+      "tags": [
+        "地理",
+        "水産業",
+        "地理復習テスト7"
+      ],
+      "question": "佐賀県・福岡県の有明海や兵庫県の瀬戸内海などでさかんに養殖されているものは？",
+      "answer": "のり",
+      "meaning": "干満の差が大きく栄養ゆたかな有明海などで養殖がさかん。",
+      "trap_note": "有明海＝のり（大村湾＝しんじゅ と混同注意）。",
+      "check_mode": "recall",
+      "flagged": true,
+      "priority": 2,
+      "choice_traps": [
+        "しんじゅ",
+        "かき",
+        "ほたて貝"
+      ]
+    },
+    {
+      "id": "shakai-geo-suisan-shinju",
+      "subject": "shakai",
+      "category": "geography",
+      "unit": "日本の水産業",
+      "tags": [
+        "地理",
+        "水産業",
+        "地理復習テスト7"
+      ],
+      "question": "長崎県の大村湾・三重県の志摩半島・愛媛県の宇和海などでさかんに養殖されているものは？",
+      "answer": "しんじゅ",
+      "meaning": "リアス海岸の波がおだやかな湾（あこや貝の養殖）で生産される。",
+      "trap_note": "大村湾・志摩半島・宇和海＝しんじゅ。",
+      "check_mode": "recall",
+      "flagged": true,
+      "priority": 2,
+      "choice_traps": [
+        "のり",
+        "かき",
+        "ほたて貝"
+      ]
+    },
+    {
+      "id": "shakai-geo-suisan-unagi",
+      "subject": "shakai",
+      "category": "geography",
+      "unit": "日本の水産業",
+      "tags": [
+        "地理",
+        "水産業",
+        "地理復習テスト7"
+      ],
+      "question": "鹿児島県・愛知県・宮崎県・静岡県の浜名湖などで内水面養殖がさかんな魚は？",
+      "answer": "うなぎ",
+      "meaning": "池や湖（内水面）で育てる代表的な魚。浜名湖が有名。",
+      "trap_note": "浜名湖・鹿児島・愛知＝うなぎ。びわ湖＝あゆ、霞ヶ浦＝こい。",
+      "check_mode": "recall",
+      "flagged": true,
+      "priority": 2,
+      "choice_traps": [
+        "あゆ",
+        "こい",
+        "さけ"
+      ]
+    },
+    {
+      "id": "shakai-geo-suisan-uotsukirin",
+      "subject": "shakai",
+      "category": "geography",
+      "unit": "日本の水産業",
+      "tags": [
+        "地理",
+        "水産業",
+        "地理復習テスト7"
+      ],
+      "question": "森の栄養分を海に流し魚介類を育てるため、海岸近くに植林された森林を漢字3字で？",
+      "answer": "魚付林",
+      "reading": "うおつきりん",
+      "meaning": "落ち葉の栄養を川から海へ流し、プランクトンを育てて魚を集めるための海岸の森林。",
+      "trap_note": "「魚」＋「付」＋「林」（「漁」ではない・送り仮名なし）。",
+      "check_mode": "write",
+      "flagged": true,
+      "priority": 2,
+      "choice_traps": [
+        "防潮林",
+        "防風林",
+        "保安林"
+      ],
+      "char_readings": [
+        "うお",
+        "つき",
+        "りん"
+      ],
+      "char_traps": [
+        [
+          "漁",
+          "池",
+          "島"
+        ],
+        [
+          "月",
+          "築",
+          "着"
+        ],
+        [
+          "輪",
+          "臨",
+          "森"
+        ]
+      ],
+      "choice_traps_readings": [
+        "ぼうちょうりん",
+        "ぼうふうりん",
+        "ほあんりん"
+      ]
+    },
+    {
+      "id": "shakai-geo-suisan-mangrove",
+      "subject": "shakai",
+      "category": "geography",
+      "unit": "日本の水産業",
+      "tags": [
+        "地理",
+        "水産業",
+        "地理復習テスト7"
+      ],
+      "question": "東南アジアでえびの養殖池をつくるために伐採され、環境破壊が問題となっている森林は？",
+      "answer": "マングローブ",
+      "meaning": "熱帯・亜熱帯の河口などに生える樹木の総称。伐採による水質悪化や津波被害拡大が問題。",
+      "trap_note": "カタカナ正確に「マングローブ」（東南アジアのえび養殖池づくりが原因）。",
+      "check_mode": "recall",
+      "flagged": true,
+      "priority": 2,
+      "choice_traps": [
+        "タイガ（針葉樹林）",
+        "サバナ（熱帯草原）",
+        "ステップ（乾燥草原）"
+      ]
+    },
+    {
+      "id": "shakai-geo-suisan-shiome",
+      "subject": "shakai",
+      "category": "geography",
+      "unit": "日本の水産業",
+      "tags": [
+        "地理",
+        "水産業",
+        "地理復習テスト7"
+      ],
+      "question": "黒潮（暖流）と親潮（寒流）がぶつかり、プランクトンや魚が集まる好漁場を漢字2字で？",
+      "answer": "潮目",
+      "reading": "しおめ",
+      "meaning": "暖流と寒流がぶつかる場所。夏は三陸沖に北上し、冬〜春は銚子沖まで南下する。",
+      "trap_note": "「潮」（さんずい＋朝）＋「目」。暖流×寒流がぶつかる場所＝潮目。",
+      "check_mode": "write",
+      "flagged": true,
+      "priority": 2,
+      "choice_traps": [
+        "海溝",
+        "海流",
+        "干潟"
+      ],
+      "char_readings": [
+        "しお",
+        "め"
+      ],
+      "char_traps": [
+        [
+          "塩",
+          "朝",
+          "湖"
+        ],
+        [
+          "眼",
+          "芽",
+          "女"
+        ]
+      ],
+      "choice_traps_readings": [
+        "かいこう",
+        "かいりゅう",
+        "ひがた"
+      ]
+    },
+    {
+      "id": "shakai-geo-suisan-tairikudana",
+      "subject": "shakai",
+      "category": "geography",
+      "unit": "日本の水産業",
+      "tags": [
+        "地理",
+        "水産業",
+        "地理復習テスト7"
+      ],
+      "question": "東シナ海などに広がる、水深200m以内の浅くて平らな海底地形を漢字3字で？",
+      "answer": "大陸棚",
+      "reading": "たいりくだな",
+      "meaning": "太陽光が海底まで届き海草やプランクトンが育つため、世界的に良い漁場になる。",
+      "trap_note": "「棚」は木へん＋朋。「たいりく『だ』な」と濁る。",
+      "check_mode": "write",
+      "flagged": true,
+      "priority": 2,
+      "choice_traps": [
+        "海溝",
+        "日本海溝",
+        "扇状地"
+      ],
+      "char_readings": [
+        "たい",
+        "りく",
+        "だな"
+      ],
+      "char_traps": [
+        [
+          "太",
+          "体",
+          "台"
+        ],
+        [
+          "立",
+          "六",
+          "力"
+        ],
+        [
+          "田",
+          "店",
+          "種"
+        ]
+      ],
+      "choice_traps_readings": [
+        "かいこう",
+        "にほんかいこう",
+        "せんじょうち"
+      ]
+    },
+    {
+      "id": "shakai-geo-suisan-yaizu",
+      "subject": "shakai",
+      "category": "geography",
+      "unit": "日本の水産業",
+      "tags": [
+        "地理",
+        "水産業",
+        "地理復習テスト7"
+      ],
+      "question": "遠洋漁業の基地で大きな冷凍倉庫が並び、かつお・まぐろの水揚げが多い静岡県の漁港は？（漢字2字）",
+      "answer": "焼津",
+      "reading": "やいづ",
+      "meaning": "静岡県の代表的な漁港。遠洋漁業でとったかつお・まぐろを扱う。",
+      "trap_note": "「焼」＋「津」。読みは「やいづ」（×やいず）。",
+      "check_mode": "write",
+      "flagged": true,
+      "priority": 2,
+      "choice_traps": [
+        "銚子",
+        "八戸",
+        "境港"
+      ],
+      "char_readings": [
+        "やい",
+        "づ"
+      ],
+      "char_traps": [
+        [
+          "屋",
+          "八",
+          "矢"
+        ],
+        [
+          "都",
+          "図",
+          "水"
+        ]
+      ],
+      "choice_traps_readings": [
+        "ちょうし",
+        "はちのへ",
+        "さかいみなと"
+      ]
+    },
+    {
+      "id": "shakai-geo-suisan-choshi",
+      "subject": "shakai",
+      "category": "geography",
+      "unit": "日本の水産業",
+      "tags": [
+        "地理",
+        "水産業",
+        "地理復習テスト7"
+      ],
+      "question": "沖合を黒潮が流れ冬〜春に潮目が南下し、いわし・さばの水揚げが日本一クラスの千葉県の漁港は？（漢字2字）",
+      "answer": "銚子",
+      "reading": "ちょうし",
+      "meaning": "利根川河口にある千葉県の漁港。いわし・さばの水揚げが全国トップクラス。",
+      "trap_note": "「銚」はかねへん＋兆。読みは「ちょうし」。",
+      "check_mode": "write",
+      "flagged": true,
+      "priority": 2,
+      "choice_traps": [
+        "焼津",
+        "釧路",
+        "八戸"
+      ],
+      "char_readings": [
+        "ちょう",
+        "し"
+      ],
+      "char_traps": [
+        [
+          "超",
+          "朝",
+          "町"
+        ],
+        [
+          "市",
+          "紙",
+          "指"
+        ]
+      ],
+      "choice_traps_readings": [
+        "やいづ",
+        "くしろ",
+        "はちのへ"
+      ]
     }
-  ]
+  ],
+  "focus": {
+    "label": "1/5テスト対策",
+    "units": [
+      "日本の水産業"
+    ],
+    "boost": 4
+  }
 }
