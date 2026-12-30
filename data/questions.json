@@ -11023,12 +11023,1485 @@
         "くしろ",
         "はちのへ"
       ]
+    },
+    {
+      "id": "kokugo-kanji-t98-yusou",
+      "subject": "kokugo",
+      "category": "kanji",
+      "unit": "漢字語句テスト No.98（漢4-15）",
+      "tags": [
+        "漢字書き取り",
+        "表記注意",
+        "漢字語句テスト98",
+        "漢4-15"
+      ],
+      "error_type": "writing",
+      "priority": 2,
+      "question": "遠くの親せきに、手作りのクッキーを【ユウソウ】した。\n（意味：手紙や荷物を郵便で送り届けること）",
+      "answer": "郵送",
+      "reading": "ゆうそう",
+      "meaning": "手紙や小包などを郵便を使って送ること。",
+      "trap_note": "『郵』は「垂」＋おおざと（阝）。右がわはおおざと（3画・2画目の下が大きい）。",
+      "check_mode": "write",
+      "flagged": true,
+      "char_readings": [
+        "ゆう",
+        "そう"
+      ],
+      "char_traps": [
+        [
+          "優",
+          "遊",
+          "由"
+        ],
+        [
+          "走",
+          "総",
+          "相"
+        ]
+      ]
+    },
+    {
+      "id": "kokugo-kanji-t98-houshin",
+      "subject": "kokugo",
+      "category": "kanji",
+      "unit": "漢字語句テスト No.98（漢4-15）",
+      "tags": [
+        "漢字書き取り",
+        "表記注意",
+        "漢字語句テスト98",
+        "漢4-15"
+      ],
+      "error_type": "writing",
+      "priority": 2,
+      "question": "話し合いで決めた【ホウシン】にしたがって準備を進める。\n（意味：これから進むべき方向や進め方の決めごと）",
+      "answer": "方針",
+      "reading": "ほうしん",
+      "meaning": "これから物事を進めていくための目標や方向。",
+      "trap_note": "『針』はかねへん＋「十」。方位磁石の針が示す方向というイメージから『方＋針』。",
+      "check_mode": "write",
+      "flagged": true,
+      "char_readings": [
+        "ほう",
+        "しん"
+      ],
+      "char_traps": [
+        [
+          "法",
+          "放",
+          "報"
+        ],
+        [
+          "信",
+          "新",
+          "真"
+        ]
+      ]
+    },
+    {
+      "id": "kokugo-kanji-t98-harishigoto",
+      "subject": "kokugo",
+      "category": "kanji",
+      "unit": "漢字語句テスト No.98（漢4-15）",
+      "tags": [
+        "漢字書き取り",
+        "表記注意",
+        "漢字語句テスト98",
+        "漢4-15"
+      ],
+      "error_type": "writing",
+      "priority": 2,
+      "question": "ほころびたそでを直すため、おばあちゃんが【ハリシゴト】をしている。\n（意味：針と糸を使ってぬったり繕ったりする作業）",
+      "answer": "針仕事",
+      "reading": "はりしごと",
+      "meaning": "衣服をぬったり直したりする裁縫の作業。",
+      "trap_note": "『針』のかねへんの最後の画は右へはね上げる。『仕事』と合わせて3字で正確に書く。",
+      "check_mode": "write",
+      "flagged": true,
+      "char_readings": [
+        "はり",
+        "し",
+        "ごと"
+      ],
+      "char_traps": [
+        [
+          "張",
+          "貼",
+          "治"
+        ],
+        [
+          "市",
+          "支",
+          "資"
+        ],
+        [
+          "言",
+          "毎",
+          "語"
+        ]
+      ]
+    },
+    {
+      "id": "kokugo-kanji-t98-koutetsu",
+      "subject": "kokugo",
+      "category": "kanji",
+      "unit": "漢字語句テスト No.98（漢4-15）",
+      "tags": [
+        "漢字書き取り",
+        "表記注意",
+        "漢字語句テスト98",
+        "漢4-15"
+      ],
+      "error_type": "writing",
+      "priority": 2,
+      "question": "じょうぶな橋をつくるため、【コウテツ】の柱を組み合わせる。\n（意味：きたえてとてもかたくした鉄）",
+      "answer": "鋼鉄",
+      "reading": "こうてつ",
+      "meaning": "はがねと鉄。とてもかたくて強い鉄の材料。",
+      "trap_note": "『鋼』はかねへん＋「岡」（綱のいとへんと混同しない！）。",
+      "check_mode": "write",
+      "flagged": true,
+      "char_readings": [
+        "こう",
+        "てつ"
+      ],
+      "char_traps": [
+        [
+          "剛",
+          "綱",
+          "硬"
+        ],
+        [
+          "哲",
+          "徹",
+          "迭"
+        ]
+      ]
+    },
+    {
+      "id": "kokugo-kanji-t98-seikou",
+      "subject": "kokugo",
+      "category": "kanji",
+      "unit": "漢字語句テスト No.98（漢4-15）",
+      "tags": [
+        "漢字書き取り",
+        "表記注意",
+        "漢字語句テスト98",
+        "漢4-15"
+      ],
+      "error_type": "writing",
+      "priority": 2,
+      "question": "大きな工場で、鉄を強くきたえる【セイコウ】の作業が行われている。\n（意味：鉄からかたいはがねをつくること）",
+      "answer": "製鋼",
+      "reading": "せいこう",
+      "meaning": "鉄を加工して、強くてねばりのある鋼をつくること。",
+      "trap_note": "『製』（衣が下）＋『鋼』（かねへん＋岡）。『精鉱』や『精工』と書かない。",
+      "check_mode": "write",
+      "flagged": true,
+      "char_readings": [
+        "せい",
+        "こう"
+      ],
+      "char_traps": [
+        [
+          "制",
+          "生",
+          "清"
+        ],
+        [
+          "工",
+          "鉱",
+          "硬"
+        ]
+      ]
+    },
+    {
+      "id": "kokugo-kanji-t98-heikou",
+      "subject": "kokugo",
+      "category": "kanji",
+      "unit": "漢字語句テスト No.98（漢4-15）",
+      "tags": [
+        "漢字書き取り",
+        "表記注意",
+        "漢字語句テスト98",
+        "漢4-15"
+      ],
+      "error_type": "writing",
+      "priority": 2,
+      "question": "いつまでも終わらない彼の長話には、みんなすっかり【ヘイコウ】した。\n（意味：困り果てて、もう何も言えなくなること）",
+      "answer": "閉口",
+      "reading": "へいこう",
+      "meaning": "困り果ててしまうこと。あきれて言葉が出なくなること。",
+      "trap_note": "『閉』はもんがまえの中に「才」（「木」や「井」にしない！）。口を閉じる→困って黙る。",
+      "check_mode": "write",
+      "flagged": true,
+      "char_readings": [
+        "へい",
+        "こう"
+      ],
+      "char_traps": [
+        [
+          "開",
+          "閑",
+          "平"
+        ],
+        [
+          "向",
+          "交",
+          "行"
+        ]
+      ]
+    },
+    {
+      "id": "kokugo-kanji-t98-tenshukaku",
+      "subject": "kokugo",
+      "category": "kanji",
+      "unit": "漢字語句テスト No.98（漢4-15）",
+      "tags": [
+        "漢字書き取り",
+        "表記注意",
+        "漢字語句テスト98",
+        "漢4-15"
+      ],
+      "error_type": "writing",
+      "priority": 2,
+      "question": "修学旅行で、城の一番高い【テンシュカク】から町並みを見わたした。\n（意味：城の中心にそびえる最も高い建物）",
+      "answer": "天守閣",
+      "reading": "てんしゅかく",
+      "meaning": "城の中心に建てられた、最も高くてりっぱなやぐら。",
+      "trap_note": "『閣』はもんがまえの中に「各」（「格」のきへんではない！）。真ん中は「守」。",
+      "check_mode": "write",
+      "flagged": true,
+      "char_readings": [
+        "てん",
+        "しゅ",
+        "かく"
+      ],
+      "char_traps": [
+        [
+          "点",
+          "展",
+          "転"
+        ],
+        [
+          "手",
+          "主",
+          "種"
+        ],
+        [
+          "格",
+          "角",
+          "客"
+        ]
+      ]
+    },
+    {
+      "id": "kokugo-kanji-t98-bukkaku",
+      "subject": "kokugo",
+      "category": "kanji",
+      "unit": "漢字語句テスト No.98（漢4-15）",
+      "tags": [
+        "漢字書き取り",
+        "表記注意",
+        "漢字語句テスト98",
+        "漢4-15"
+      ],
+      "error_type": "writing",
+      "priority": 2,
+      "question": "古都には、長い歴史をもつ神社や【ブッカク】が数多く残っている。\n（意味：仏さまをまつるりっぱなお寺の建物）",
+      "answer": "仏閣",
+      "reading": "ぶっかく",
+      "meaning": "仏をまつるりっぱなお寺。よく「神社仏閣」のように使う。",
+      "trap_note": "『仏』はにんべん＋「ム」。『閣』はもんがまえ＋「各」。",
+      "check_mode": "write",
+      "flagged": true,
+      "char_readings": [
+        "ぶっ",
+        "かく"
+      ],
+      "char_traps": [
+        [
+          "物",
+          "払",
+          "沸"
+        ],
+        [
+          "格",
+          "確",
+          "角"
+        ]
+      ]
+    },
+    {
+      "id": "kokugo-kanji-t98-kakou",
+      "subject": "kokugo",
+      "category": "kanji",
+      "unit": "漢字語句テスト No.98（漢4-15）",
+      "tags": [
+        "漢字書き取り",
+        "表記注意",
+        "漢字語句テスト98",
+        "漢4-15"
+      ],
+      "error_type": "writing",
+      "priority": 2,
+      "question": "夕方になると、山の気温がみるみる【カコウ】してきた。\n（意味：高いところから下へおりること・数値が下がること）",
+      "answer": "下降",
+      "reading": "かこう",
+      "meaning": "下へくだること。気温や成績、順位などが下がること。",
+      "trap_note": "『降』はこざとへん＋「夂（ふゆがしら）」＋「牛」に似た形（最後の縦棒は突きぬけない）。",
+      "check_mode": "write",
+      "flagged": true,
+      "char_readings": [
+        "か",
+        "こう"
+      ],
+      "char_traps": [
+        [
+          "可",
+          "化",
+          "果"
+        ],
+        [
+          "向",
+          "高",
+          "行"
+        ]
+      ]
+    },
+    {
+      "id": "kokugo-kanji-t98-jokyo",
+      "subject": "kokugo",
+      "category": "kanji",
+      "unit": "漢字語句テスト No.98（漢4-15）",
+      "tags": [
+        "漢字書き取り",
+        "表記注意",
+        "漢字語句テスト98",
+        "漢4-15"
+      ],
+      "error_type": "writing",
+      "priority": 2,
+      "question": "台風で道にふさいだ倒木を、作業員が重機で【ジョキョ】した。\n（意味：じゃまなものや不要なものをとり除くこと）",
+      "answer": "除去",
+      "reading": "じょきょ",
+      "meaning": "じゃまなものや危険なものをとりのぞいて消すこと。",
+      "trap_note": "『除』はこざとへん＋「余」（1画目は人、中の横棒は2本！）。『去』は土＋ム。",
+      "check_mode": "write",
+      "flagged": true,
+      "char_readings": [
+        "じょ",
+        "きょ"
+      ],
+      "char_traps": [
+        [
+          "序",
+          "助",
+          "徐"
+        ],
+        [
+          "挙",
+          "居",
+          "巨"
+        ]
+      ]
+    },
+    {
+      "id": "kokugo-kanji-t98-heika",
+      "subject": "kokugo",
+      "category": "kanji",
+      "unit": "漢字語句テスト No.98（漢4-15）",
+      "tags": [
+        "漢字書き取り",
+        "表記注意",
+        "漢字語句テスト98",
+        "漢4-15"
+      ],
+      "error_type": "writing",
+      "priority": 2,
+      "question": "式典には、国の代表として国王【ヘイカ】がご出席された。\n（意味：天皇や国王・皇后などを敬ってつける呼び名）",
+      "answer": "陛下",
+      "reading": "へいか",
+      "meaning": "天皇や皇后、国王などをうやまって呼ぶ敬称。",
+      "trap_note": "『陛』は「こざとへん（阝）」＋「比」＋「土」！右下の「土」を忘れたり『陸』と混同しない。",
+      "check_mode": "write",
+      "flagged": true,
+      "char_readings": [
+        "へい",
+        "か"
+      ],
+      "char_traps": [
+        [
+          "陸",
+          "階",
+          "閉"
+        ],
+        [
+          "可",
+          "化",
+          "家"
+        ]
+      ]
+    },
+    {
+      "id": "kokugo-kanji-t98-hoshou",
+      "subject": "kokugo",
+      "category": "kanji",
+      "unit": "漢字語句テスト No.98（漢4-15）",
+      "tags": [
+        "漢字書き取り",
+        "表記注意",
+        "漢字語句テスト98",
+        "漢4-15"
+      ],
+      "error_type": "writing",
+      "priority": 2,
+      "question": "すべての人の安全と安心な生活が【ホショウ】される社会をめざす。\n（意味：安全や権利をそこなわないようにしっかり守ること）",
+      "answer": "保障",
+      "reading": "ほしょう",
+      "meaning": "権利や安全などが守られるように取り決め、ささえること。",
+      "trap_note": "「安全保障」は『障』（こざとへん＋章）。お金をつぐなう「補償」や保証書の「保証」と区別する。",
+      "check_mode": "write",
+      "flagged": true,
+      "char_readings": [
+        "ほ",
+        "しょう"
+      ],
+      "char_traps": [
+        [
+          "補",
+          "歩",
+          "捕"
+        ],
+        [
+          "証",
+          "償",
+          "賞"
+        ]
+      ]
+    },
+    {
+      "id": "kokugo-kanji-t98-shouji",
+      "subject": "kokugo",
+      "category": "kanji",
+      "unit": "漢字語句テスト No.98（漢4-15）",
+      "tags": [
+        "漢字書き取り",
+        "表記注意",
+        "漢字語句テスト98",
+        "漢4-15"
+      ],
+      "error_type": "writing",
+      "priority": 2,
+      "question": "年末の大そうじで、破れた和室の【ショウジ】をきれいに張りかえた。\n（意味：木の枠に白い和紙を貼った、部屋をしきる建具）",
+      "answer": "障子",
+      "reading": "しょうじ",
+      "meaning": "木の格子に白い和紙を貼った引き戸や仕切り。",
+      "trap_note": "『障』はこざとへん＋「章」（立＋日＋十）。「へだてる」という意味をもつ。",
+      "check_mode": "write",
+      "flagged": true,
+      "char_readings": [
+        "しょう",
+        "じ"
+      ],
+      "char_traps": [
+        [
+          "証",
+          "小",
+          "正"
+        ],
+        [
+          "字",
+          "事",
+          "自"
+        ]
+      ]
+    },
+    {
+      "id": "kokugo-kanji-t98-hinan",
+      "subject": "kokugo",
+      "category": "kanji",
+      "unit": "漢字語句テスト No.98（漢4-15）",
+      "tags": [
+        "漢字書き取り",
+        "表記注意",
+        "漢字語句テスト98",
+        "漢4-15"
+      ],
+      "error_type": "writing",
+      "priority": 2,
+      "question": "ルールを守らない態度に対して、まわりから強い【ヒナン】の声が上がった。\n（意味：相手の失敗や悪い点をきびしくせめること）",
+      "answer": "非難",
+      "reading": "ひなん",
+      "meaning": "人の欠点やあやまちを取り上げてきびしくせめること。",
+      "trap_note": "「せめる」ときは『非難』（×避難）。危険から逃げるのが『避難』。『難』は右側がふるとり（隹）。",
+      "check_mode": "write",
+      "flagged": true,
+      "char_readings": [
+        "ひ",
+        "なん"
+      ],
+      "char_traps": [
+        [
+          "避",
+          "悲",
+          "比"
+        ],
+        [
+          "南",
+          "軟",
+          "男"
+        ]
+      ]
+    },
+    {
+      "id": "kokugo-kanji-t98-kaikaku",
+      "subject": "kokugo",
+      "category": "kanji",
+      "unit": "漢字語句テスト No.98（漢4-15）",
+      "tags": [
+        "漢字書き取り",
+        "表記注意",
+        "漢字語句テスト98",
+        "漢4-15"
+      ],
+      "error_type": "writing",
+      "priority": 2,
+      "question": "古い仕組みを見直し、よりよくするために大胆な【カイカク】を行う。\n（意味：従来の制度ややり方を新しく改めること）",
+      "answer": "改革",
+      "reading": "かいかく",
+      "meaning": "古い制度や習慣をあらためて、新しく作りかえること。",
+      "trap_note": "『革』は「廿（くさかんむり風の形）」＋「口」＋「十」（一番下の縦棒は口の中まで突き通す）。",
+      "check_mode": "write",
+      "flagged": true,
+      "char_readings": [
+        "かい",
+        "かく"
+      ],
+      "char_traps": [
+        [
+          "開",
+          "回",
+          "解"
+        ],
+        [
+          "格",
+          "画",
+          "確"
+        ]
+      ]
+    },
+    {
+      "id": "kokugo-kanji-t98-choujou",
+      "subject": "kokugo",
+      "category": "kanji",
+      "unit": "漢字語句テスト No.98（漢4-15）",
+      "tags": [
+        "漢字書き取り",
+        "表記注意",
+        "漢字語句テスト98",
+        "漢4-15"
+      ],
+      "error_type": "writing",
+      "priority": 2,
+      "question": "急な山道を3時間歩き、ついに山の【チョウジョウ】に到着した。\n（意味：山などのいちばん高い場所）",
+      "answer": "頂上",
+      "reading": "ちょうじょう",
+      "meaning": "山や建物のいちばん高いところ。てっぺん。",
+      "trap_note": "『頂』は「丁」＋「頁（おおがい）」。「丁」の1画目は横棒から。最後の「頁」の足は左右にはらう。",
+      "check_mode": "write",
+      "flagged": true,
+      "char_readings": [
+        "ちょう",
+        "じょう"
+      ],
+      "char_traps": [
+        [
+          "長",
+          "庁",
+          "町"
+        ],
+        [
+          "場",
+          "状",
+          "乗"
+        ]
+      ]
+    },
+    {
+      "id": "kokugo-kanji-t98-kokkaku",
+      "subject": "kokugo",
+      "category": "kanji",
+      "unit": "漢字語句テスト No.98（漢4-15）",
+      "tags": [
+        "漢字書き取り",
+        "表記注意",
+        "漢字語句テスト98",
+        "漢4-15"
+      ],
+      "error_type": "writing",
+      "priority": 2,
+      "question": "兄はスポーツできたえており、がっしりとした【コッカク】をしている。\n（意味：体をささえる骨の組みたてや体つき）",
+      "answer": "骨格",
+      "reading": "こっかく",
+      "meaning": "体全体の骨組みや、そこから決まる体つき。転じて物事の土台。",
+      "trap_note": "『骨』の上部は右に折れ曲がる箱、下は「月」（月の中は横棒2本）。『格』はきへん＋各。",
+      "check_mode": "write",
+      "flagged": true,
+      "char_readings": [
+        "こっ",
+        "かく"
+      ],
+      "char_traps": [
+        [
+          "国",
+          "刻",
+          "黒"
+        ],
+        [
+          "閣",
+          "革",
+          "角"
+        ]
+      ]
+    },
+    {
+      "id": "kokugo-kanji-t98-hagane",
+      "subject": "kokugo",
+      "category": "kanji",
+      "unit": "漢字語句テスト No.98（漢4-15）",
+      "tags": [
+        "漢字読み",
+        "漢字語句テスト98",
+        "漢4-15"
+      ],
+      "error_type": "reading",
+      "priority": 2,
+      "question": "刀や工具に使われる、かたくきたえた『鋼』。（『』の漢字の訓読みをひらがなで）",
+      "answer": "はがね",
+      "reading": "はがね",
+      "meaning": "鉄をきたえて、かたく強くした金属。",
+      "trap_note": "音読みは『こう』（鋼鉄）、訓読みは『はがね』。ちなみに銅（どう）は「あかがね」。",
+      "check_mode": "recall",
+      "flagged": true,
+      "reading_choices": [
+        "はがね",
+        "こう",
+        "あかがね",
+        "しろがね"
+      ]
+    },
+    {
+      "id": "kokugo-sanji-seikatsu2-jikadanpan",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "三字熟語（生活②／No.99）",
+      "tags": [
+        "三字熟語",
+        "表記注意",
+        "漢字語句テスト99"
+      ],
+      "priority": 1,
+      "question": "係の人を通さず、社長にじかに【　　】して新しい企画を認めてもらった。\n（意味：人を間に入れず、本人どうしで話し合って決めようとすること）",
+      "answer": "直談判",
+      "reading": "じかだんぱん",
+      "meaning": "取り次ぎを入れずに、当人と直接かけ合って話し合うこと。",
+      "trap_note": "「直」の読みはここでは「じか」。『直・談・判』。『判』は「りっとう（刂）」。",
+      "check_mode": "write",
+      "flagged": true
+    },
+    {
+      "id": "kokugo-sanji-seikatsu2-shikishidai",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "三字熟語（生活②／No.99）",
+      "tags": [
+        "三字熟語",
+        "表記注意",
+        "漢字語句テスト99"
+      ],
+      "priority": 1,
+      "question": "実行委員がセレモニーの【　　】を黒板に書き出して確認している。\n（意味：行事やセレモニーを進める順番）",
+      "answer": "式次第",
+      "reading": "しきしだい",
+      "meaning": "式典を行うためのプログラムや順番のこと。",
+      "trap_note": "『式・次・第』。「次第」は順番・流れの意味。同じ「し」の音がつながるのに注意。",
+      "check_mode": "write",
+      "flagged": true
+    },
+    {
+      "id": "kokugo-sanji-seikatsu2-shuutaisei",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "三字熟語（生活②／No.99）",
+      "tags": [
+        "三字熟語",
+        "表記注意",
+        "漢字語句テスト99"
+      ],
+      "priority": 1,
+      "question": "小学校六年間の自由研究の【　　】として、一冊の図鑑にまとめた。\n（意味：多くのものをひとつにまとめあげて、りっぱな形にしあげること）",
+      "answer": "集大成",
+      "reading": "しゅうたいせい",
+      "meaning": "たくさんのものを一つにまとめあげ、大きく完成させること。",
+      "trap_note": "『集・大・成』。読みは「しゅうだいせい」ではなく「しゅうたいせい」（清音）。",
+      "check_mode": "write",
+      "flagged": true
+    },
+    {
+      "id": "kokugo-sanji-seikatsu2-shintenchi",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "三字熟語（生活②／No.99）",
+      "tags": [
+        "三字熟語",
+        "表記注意",
+        "漢字語句テスト99"
+      ],
+      "priority": 1,
+      "question": "海外のクラブへ移籍した選手は、【　　】でさっそく活躍している。\n（意味：これまでの環境とはちがう、あたらしい場所や世界）",
+      "answer": "新天地",
+      "reading": "しんてんち",
+      "meaning": "新しい活躍の場や、新しく暮らし始める土地や世界。",
+      "trap_note": "『新・天・地』。「天地」は空と大地＝世界全体を指す。",
+      "check_mode": "write",
+      "flagged": true
+    },
+    {
+      "id": "kokugo-sanji-seikatsu2-sukanpin",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "三字熟語（生活②／No.99）",
+      "tags": [
+        "三字熟語",
+        "表記注意",
+        "漢字語句テスト99"
+      ],
+      "priority": 1,
+      "question": "さいふを落としたうえに自転車までこわれて、すっかり【　　】だ。\n（意味：お金をまったく持っていないこと）",
+      "answer": "素寒貧",
+      "reading": "すかんぴん",
+      "meaning": "お金や持ち物がまったくなく、とても貧しい状態。",
+      "trap_note": "『素・寒・貧』。「素」（もと・まったく）＋「寒」（さびしい・乏しい）＋「貧」（まずしい）。",
+      "check_mode": "write",
+      "flagged": true
+    },
+    {
+      "id": "kokugo-sanji-seikatsu2-tenyamono",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "三字熟語（生活②／No.99）",
+      "tags": [
+        "三字熟語",
+        "表記注意",
+        "漢字語句テスト99"
+      ],
+      "priority": 1,
+      "question": "今日はみんな忙しくて料理ができなかったので、夕食は【　　】をたのんだ。\n（意味：外食のみせから出前などで取り寄せる料理）",
+      "answer": "店屋物",
+      "reading": "てんやもの",
+      "meaning": "飲食店に注文して届けてもらう食べ物。出前の料理。",
+      "trap_note": "『店・屋・物』。「てんや」＝食べ物屋。「物」はモノ・料理のこと。",
+      "check_mode": "write",
+      "flagged": true
+    },
+    {
+      "id": "kokugo-sanji-seikatsu2-toushindai",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "三字熟語（生活②／No.99）",
+      "tags": [
+        "三字熟語",
+        "表記注意",
+        "漢字語句テスト99"
+      ],
+      "priority": 1,
+      "question": "むりに背伸びをせず、【　　】の自分でチャレンジしよう。\n（意味：かざり立てていない、ありのままの姿）",
+      "answer": "等身大",
+      "reading": "とうしんだい",
+      "meaning": "本物と同じ大きさ。転じて、見栄をはらないありのままの姿。",
+      "trap_note": "『等・身・大』。体（身）の大きさと等しい→ありのまま。",
+      "check_mode": "write",
+      "flagged": true
+    },
+    {
+      "id": "kokugo-sanji-seikatsu2-nagachouba",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "三字熟語（生活②／No.99）",
+      "tags": [
+        "三字熟語",
+        "表記注意",
+        "漢字語句テスト99"
+      ],
+      "priority": 1,
+      "question": "今日の話し合いは【　　】になりそうなので、飲み物を用意しておこう。\n（意味：物事が終わるまでながい時間がかかること）",
+      "answer": "長丁場",
+      "reading": "ながちょうば",
+      "meaning": "一つの仕事や行事が、終わるまでに長くかかること。",
+      "trap_note": "真ん中の「ちょう」は『丁』（×町・×長）。『長・丁・場』。",
+      "check_mode": "write",
+      "flagged": true
+    },
+    {
+      "id": "kokugo-sanji-seikatsu2-hakuchuumu",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "三字熟語（生活②／No.99）",
+      "tags": [
+        "三字熟語",
+        "表記注意",
+        "漢字語句テスト99"
+      ],
+      "priority": 1,
+      "question": "試合の前の日、優勝トロフィーをかかげる【　　】にひたっていた。\n（意味：ひるまにぼんやりと、現実ではないことを思い浮かべること）",
+      "answer": "白昼夢",
+      "reading": "はくちゅうむ",
+      "meaning": "昼間なのに夢を見ているように、非現実的なことを考えること。",
+      "trap_note": "『白・昼・夢』。「白昼」＝真っ昼間。『絵空事』（ありえない作り話）と区別する。",
+      "check_mode": "write",
+      "flagged": true,
+      "choice_traps": [
+        "絵空事"
+      ]
+    },
+    {
+      "id": "kokugo-sanji-seikatsu2-fuubutsushi",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "三字熟語（生活②／No.99）",
+      "tags": [
+        "三字熟語",
+        "表記注意",
+        "漢字語句テスト99"
+      ],
+      "priority": 1,
+      "question": "セミの声が聞こえてくると、いよいよ夏らしい【　　】だと感じる。\n（意味：その季節らしさをよく表しているもの）",
+      "answer": "風物詩",
+      "reading": "ふうぶつし",
+      "meaning": "季節ごとの景色や行事など、その時季を感じさせるもの。",
+      "trap_note": "『風・物・詩』。「風物」＝その季節の景色やようす。最後の「詩」（うた・ごんべん＋寺）を忘れずに。",
+      "check_mode": "write",
+      "flagged": true
+    },
+    {
+      "id": "kokugo-sanji-seikatsu2-bureikou",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "三字熟語（生活②／No.99）",
+      "tags": [
+        "三字熟語",
+        "表記注意",
+        "漢字語句テスト99"
+      ],
+      "priority": 1,
+      "question": "優勝祝いの食事会は【　　】なので、先輩も後輩もえんりょなく笑い合った。\n（意味：ふだんの身分や上下関係をとり払って楽しむ集まり）",
+      "answer": "無礼講",
+      "reading": "ぶれいこう",
+      "meaning": "地位や上下の礼儀にとらわれず、気楽に楽しむ会。",
+      "trap_note": "最後の「こう」は『講』（ごんべん＋構の右側）。『校』や『好』と書かない。",
+      "check_mode": "write",
+      "flagged": true
+    },
+    {
+      "id": "kokugo-sanji-seikatsu2-mimigakumon",
+      "subject": "kokugo",
+      "category": "idiom",
+      "unit": "三字熟語（生活②／No.99）",
+      "tags": [
+        "三字熟語",
+        "表記注意",
+        "漢字語句テスト99"
+      ],
+      "priority": 1,
+      "question": "自分で調べた知識はわすれにくいが、人から聞いた【　　】は身につきにくい。\n（意味：自分でまなんだのではなく、人からきいただけで得た知識）",
+      "answer": "耳学問",
+      "reading": "みみがくもん",
+      "meaning": "書物などでじっくり学んだのではなく、人から聞いただけの知識。",
+      "trap_note": "『耳・学・問』。「耳」から入れただけの「学問」という意味でそのままつなげる。",
+      "check_mode": "write",
+      "flagged": true
+    },
+    {
+      "id": "shakai-geo-suisan-kuroshio",
+      "subject": "shakai",
+      "category": "geography",
+      "unit": "日本の水産業",
+      "tags": [
+        "地理",
+        "水産業",
+        "地理復習テスト7"
+      ],
+      "question": "日本の太平洋岸を北へ流れる、水温の高い暖流（別名：日本海流）を漢字2字で？",
+      "answer": "黒潮",
+      "reading": "くろしお",
+      "meaning": "太平洋岸を南から北へ流れる暖流。日本海流ともいう。",
+      "trap_note": "暖流＝黒潮（日本海流）・対馬海流。寒流＝親潮（千島海流）・リマン海流。",
+      "check_mode": "write",
+      "flagged": true,
+      "priority": 2,
+      "choice_traps": [
+        "親潮",
+        "対馬海流",
+        "リマン海流"
+      ],
+      "choice_traps_readings": [
+        "おやしお",
+        "つしまかいりゅう",
+        "りまんかいりゅう"
+      ],
+      "char_readings": [
+        "くろ",
+        "しお"
+      ],
+      "char_traps": [
+        [
+          "玄",
+          "九",
+          "倉"
+        ],
+        [
+          "塩",
+          "波",
+          "海"
+        ]
+      ]
+    },
+    {
+      "id": "shakai-geo-suisan-oyashio",
+      "subject": "shakai",
+      "category": "geography",
+      "unit": "日本の水産業",
+      "tags": [
+        "地理",
+        "水産業",
+        "地理復習テスト7"
+      ],
+      "question": "北海道から東北地方の太平洋沖を南下する、プランクトンの豊富な寒流（別名：千島海流）を漢字2字で？",
+      "answer": "親潮",
+      "reading": "おやしお",
+      "meaning": "千島列島ぞいから南下する冷たい海流。さけ・さんま・たらなどが豊富。",
+      "trap_note": "寒流＝親潮（千島海流）。黒潮と出会う場所が「潮目」（三陸沖など）。",
+      "check_mode": "write",
+      "flagged": true,
+      "priority": 2,
+      "choice_traps": [
+        "黒潮",
+        "対馬海流",
+        "リマン海流"
+      ],
+      "choice_traps_readings": [
+        "くろしお",
+        "つしまかいりゅう",
+        "りまんかいりゅう"
+      ],
+      "char_readings": [
+        "おや",
+        "しお"
+      ],
+      "char_traps": [
+        [
+          "新",
+          "杉",
+          "和"
+        ],
+        [
+          "塩",
+          "波",
+          "朝"
+        ]
+      ]
+    },
+    {
+      "id": "shakai-geo-suisan-tsushima",
+      "subject": "shakai",
+      "category": "geography",
+      "unit": "日本の水産業",
+      "tags": [
+        "地理",
+        "水産業",
+        "地理復習テスト7"
+      ],
+      "question": "黒潮から分かれて日本海を日本列島ぞいに北へ流れる暖流を漢字4字で？",
+      "answer": "対馬海流",
+      "reading": "つしまかいりゅう",
+      "meaning": "九州の西から日本海へ入り、本州の日本海側を北上する暖流。",
+      "trap_note": "『対』の左側が文、『馬』の点4つに注意。日本海の暖流は対馬海流、寒流はリマン海流。",
+      "check_mode": "write",
+      "flagged": true,
+      "priority": 2,
+      "choice_traps": [
+        "日本海流",
+        "千島海流",
+        "リマン海流"
+      ],
+      "choice_traps_readings": [
+        "にほんかいりゅう",
+        "ちしまかいりゅう",
+        "りまんかいりゅう"
+      ],
+      "char_readings": [
+        "つ",
+        "しま",
+        "かい",
+        "りゅう"
+      ],
+      "char_traps": [
+        [
+          "津",
+          "都",
+          "通"
+        ],
+        [
+          "嶋",
+          "志",
+          "州"
+        ],
+        [
+          "界",
+          "階",
+          "貝"
+        ],
+        [
+          "留",
+          "硫",
+          "立"
+        ]
+      ]
+    },
+    {
+      "id": "shakai-geo-suisan-bosenkoku",
+      "subject": "shakai",
+      "category": "geography",
+      "unit": "日本の水産業",
+      "tags": [
+        "地理",
+        "水産業",
+        "地理復習テスト7"
+      ],
+      "question": "さけ・ますなど生まれた川にもどる魚は、その川の国の許可なくとってはいけないという考え方を漢字5字で？",
+      "answer": "母川国主義",
+      "reading": "ぼせんこくしゅぎ",
+      "meaning": "さけ・ますのように産卵のため母川へ戻る魚について、その川の国が権利をもつとする国際的な考え方。",
+      "trap_note": "『母・川・国・主・義』。北洋漁業のさけ・ます漁がほとんど行われなくなった大きな理由。",
+      "check_mode": "write",
+      "flagged": true,
+      "priority": 2,
+      "choice_traps": [
+        "排他的経済水域",
+        "栽培漁業",
+        "沿岸漁業"
+      ],
+      "choice_traps_readings": [
+        "はいたてきけいざいすいいき",
+        "さいばいぎょぎょう",
+        "えんがんぎょぎょう"
+      ],
+      "char_readings": [
+        "ぼ",
+        "せん",
+        "こく",
+        "しゅ",
+        "ぎ"
+      ],
+      "char_traps": [
+        [
+          "保",
+          "歩",
+          "父"
+        ],
+        [
+          "線",
+          "船",
+          "選"
+        ],
+        [
+          "黒",
+          "刻",
+          "谷"
+        ],
+        [
+          "守",
+          "手",
+          "取"
+        ],
+        [
+          "議",
+          "儀",
+          "犠"
+        ]
+      ]
+    },
+    {
+      "id": "shakai-geo-suisan-kushiro",
+      "subject": "shakai",
+      "category": "geography",
+      "unit": "日本の水産業",
+      "tags": [
+        "地理",
+        "水産業",
+        "地理復習テスト7"
+      ],
+      "question": "北海道の東部にあり、かつて北洋漁業の基地として栄え今も水揚げ上位の漁港は？（漢字2字）",
+      "answer": "釧路",
+      "reading": "くしろ",
+      "meaning": "北海道を代表する漁港のひとつ。霧が多く、いわし・さんま・さけなどの水揚げで知られる。",
+      "trap_note": "『釧』は「かねへん」＋「川」。『路』は足へん＋各。北海道の地図の位置も確認。",
+      "check_mode": "write",
+      "flagged": true,
+      "priority": 2,
+      "choice_traps": [
+        "八戸",
+        "焼津",
+        "銚子"
+      ],
+      "choice_traps_readings": [
+        "はちのへ",
+        "やいづ",
+        "ちょうし"
+      ],
+      "char_readings": [
+        "くし",
+        "ろ"
+      ],
+      "char_traps": [
+        [
+          "串",
+          "櫛",
+          "久"
+        ],
+        [
+          "炉",
+          "露",
+          "呂"
+        ]
+      ]
+    },
+    {
+      "id": "shakai-geo-suisan-hachinohe",
+      "subject": "shakai",
+      "category": "geography",
+      "unit": "日本の水産業",
+      "tags": [
+        "地理",
+        "水産業",
+        "地理復習テスト7"
+      ],
+      "question": "青森県の太平洋岸にあり、北洋漁業の基地としていか・さばなどの水揚げが多い漁港は？（漢字2字）",
+      "answer": "八戸",
+      "reading": "はちのへ",
+      "meaning": "青森県南東部の代表的な漁港。いか・さばの水揚げが全国トップクラス。",
+      "trap_note": "『八戸』と書いて「はちのへ」（「の」は書かない！）。",
+      "check_mode": "write",
+      "flagged": true,
+      "priority": 2,
+      "choice_traps": [
+        "釧路",
+        "石巻",
+        "気仙沼"
+      ],
+      "choice_traps_readings": [
+        "くしろ",
+        "いしのまき",
+        "けせんぬま"
+      ],
+      "char_readings": [
+        "はち",
+        "のへ"
+      ],
+      "char_traps": [
+        [
+          "鉢",
+          "発",
+          "初"
+        ],
+        [
+          "野",
+          "辺",
+          "所"
+        ]
+      ]
+    },
+    {
+      "id": "shakai-geo-suisan-sakai",
+      "subject": "shakai",
+      "category": "geography",
+      "unit": "日本の水産業",
+      "tags": [
+        "地理",
+        "水産業",
+        "地理復習テスト7"
+      ],
+      "question": "鳥取県の日本海側にあり、さば・いわし・かになどの水揚げが多い代表的な漁港は？（漢字2字）",
+      "answer": "境港",
+      "reading": "さかいみなと",
+      "meaning": "鳥取県西部にある日本海側を代表する漁港。かに・さば・いわしなどで有名。",
+      "trap_note": "『境』＋『港』。地図や統計では『境』と1字で表記されることもあるので両方覚えておく。",
+      "check_mode": "write",
+      "flagged": true,
+      "priority": 2,
+      "choice_traps": [
+        "長崎",
+        "銚子",
+        "焼津"
+      ],
+      "choice_traps_readings": [
+        "ながさき",
+        "ちょうし",
+        "やいづ"
+      ],
+      "char_readings": [
+        "さかい",
+        "みなと"
+      ],
+      "char_traps": [
+        [
+          "界",
+          "坂",
+          "酒"
+        ],
+        [
+          "湊",
+          "水",
+          "湾"
+        ]
+      ]
+    },
+    {
+      "id": "shakai-geo-suisan-nagasaki",
+      "subject": "shakai",
+      "category": "geography",
+      "unit": "日本の水産業",
+      "tags": [
+        "地理",
+        "水産業",
+        "地理復習テスト7"
+      ],
+      "question": "東シナ海の漁業基地として栄え、あじ・さばなどの水揚げが多い九州西部の漁港は？（漢字2字）",
+      "answer": "長崎",
+      "reading": "ながさき",
+      "meaning": "東シナ海の漁業基地となる九州の代表的な漁港（松浦・枕崎も近い）。",
+      "trap_note": "『崎』の右上の「大」の下は「可」の仲間（×立に似た『﨑』ではなく常用漢字の『崎』）。",
+      "check_mode": "write",
+      "flagged": true,
+      "priority": 2,
+      "choice_traps": [
+        "境港",
+        "焼津",
+        "銚子"
+      ],
+      "choice_traps_readings": [
+        "さかいみなと",
+        "やいづ",
+        "ちょうし"
+      ],
+      "char_readings": [
+        "なが",
+        "さき"
+      ],
+      "char_traps": [
+        [
+          "名",
+          "中",
+          "良"
+        ],
+        [
+          "先",
+          "坂",
+          "咲"
+        ]
+      ]
+    },
+    {
+      "id": "shakai-geo-suisan-liman",
+      "subject": "shakai",
+      "category": "geography",
+      "unit": "日本の水産業",
+      "tags": [
+        "地理",
+        "水産業",
+        "地理復習テスト7"
+      ],
+      "question": "日本海をユーラシア大陸ぞいに南へ流れる寒流は？",
+      "answer": "リマン海流",
+      "meaning": "日本海の西側（大陸ぞい）を北から南へ流れる冷たい海流。",
+      "trap_note": "日本海＝対馬海流（暖流）＋リマン海流（寒流）。太平洋＝黒潮（暖流）＋親潮（寒流）。",
+      "check_mode": "recall",
+      "flagged": true,
+      "priority": 2,
+      "choice_traps": [
+        "千島海流（親潮）",
+        "日本海流（黒潮）",
+        "対馬海流"
+      ]
+    },
+    {
+      "id": "shakai-geo-suisan-eez",
+      "subject": "shakai",
+      "category": "geography",
+      "unit": "日本の水産業",
+      "tags": [
+        "地理",
+        "水産業",
+        "地理復習テスト7"
+      ],
+      "question": "沿岸から200海里以内で、その国が水産資源や海底の資源を利用する権利をもつ水域を何という？",
+      "answer": "排他的経済水域",
+      "meaning": "海岸線から200海里（約370km）までの水域。他国の漁業が制限され、遠洋漁業が減少する一因になった。",
+      "trap_note": "『領海（12海里）』と『排他的経済水域（200海里）』を数字セットで区別する。",
+      "check_mode": "recall",
+      "flagged": true,
+      "priority": 2,
+      "choice_traps": [
+        "大陸棚",
+        "領海",
+        "潮目（潮境）"
+      ]
+    },
+    {
+      "id": "shakai-geo-suisan-isoyake",
+      "subject": "shakai",
+      "category": "geography",
+      "unit": "日本の水産業",
+      "tags": [
+        "地理",
+        "水産業",
+        "地理復習テスト7"
+      ],
+      "question": "沿岸の海域で、魚のえさや住みかになる海そうが急激に減ってしまう現象を何という？",
+      "answer": "磯焼け",
+      "meaning": "海そうが極端に減少し、海の中の岩場が白っぽくなって魚が減る現象。",
+      "trap_note": "『赤潮』＝プランクトンの異常発生で水が赤褐色になる。『磯焼け』＝海そうが減る。取り違えない。",
+      "check_mode": "recall",
+      "flagged": true,
+      "priority": 2,
+      "choice_traps": [
+        "赤潮",
+        "母川国主義",
+        "砂漠化"
+      ]
+    },
+    {
+      "id": "shakai-geo-suisan-gyogun",
+      "subject": "shakai",
+      "category": "geography",
+      "unit": "日本の水産業",
+      "tags": [
+        "地理",
+        "水産業",
+        "地理復習テスト7"
+      ],
+      "question": "海の中の魚の群れの位置や大きさを見つけるために、漁船に備え付けられる機械は？",
+      "answer": "魚群探知機（ソナー）",
+      "meaning": "音波などを使って魚群の位置を探し、効率よく漁をするための電子機器。",
+      "trap_note": "漁業技術の進歩＝魚群探知機（ソナー）・レーダー・冷凍設備・人工衛星情報。",
+      "check_mode": "recall",
+      "flagged": true,
+      "priority": 2,
+      "choice_traps": [
+        "集魚灯",
+        "人工魚しょう",
+        "定置網"
+      ]
+    },
+    {
+      "id": "shakai-geo-suisan-himemasu",
+      "subject": "shakai",
+      "category": "geography",
+      "unit": "日本の水産業",
+      "tags": [
+        "地理",
+        "水産業",
+        "地理復習テスト7"
+      ],
+      "question": "青森県と秋田県の県境にある十和田湖で、内水面養殖がさかんな魚は？",
+      "answer": "ひめます",
+      "meaning": "冷たいきれいな湖にすむ魚。十和田湖の名産として知られている。",
+      "trap_note": "内水面養殖3点セット：浜名湖＝うなぎ、佐久盆地＝こい、十和田湖＝ひめます。",
+      "check_mode": "recall",
+      "flagged": true,
+      "priority": 2,
+      "choice_traps": [
+        "うなぎ",
+        "こい",
+        "ぶり（はまち）"
+      ]
+    },
+    {
+      "id": "shakai-geo-suisan-koi",
+      "subject": "shakai",
+      "category": "geography",
+      "unit": "日本の水産業",
+      "tags": [
+        "地理",
+        "水産業",
+        "地理復習テスト7"
+      ],
+      "question": "長野県の佐久盆地で、内水面養殖がさかんな魚は？",
+      "answer": "こい",
+      "meaning": "川やため池・水田などを利用して、長野県の佐久盆地でさかんに養殖される魚。",
+      "trap_note": "佐久盆地（長野）＝こい、十和田湖（青森・秋田）＝ひめます、浜名湖（静岡）＝うなぎ。",
+      "check_mode": "recall",
+      "flagged": true,
+      "priority": 2,
+      "choice_traps": [
+        "ひめます",
+        "うなぎ",
+        "ほたて貝"
+      ]
+    },
+    {
+      "id": "shakai-geo-suisan-buri",
+      "subject": "shakai",
+      "category": "geography",
+      "unit": "日本の水産業",
+      "tags": [
+        "地理",
+        "水産業",
+        "地理復習テスト7"
+      ],
+      "question": "鹿児島湾や瀬戸内海などで、海面養殖がさかんな出世魚は？",
+      "answer": "ぶり（はまち）",
+      "meaning": "暖かい海でいけすを使って育てられる代表的な海面養殖魚。",
+      "trap_note": "鹿児島湾＝ぶり（はまち）、広島湾・松島湾＝かき、有明海＝のり、大村湾＝しんじゅ。",
+      "check_mode": "recall",
+      "flagged": true,
+      "priority": 2,
+      "choice_traps": [
+        "ほたて貝",
+        "かき",
+        "うなぎ"
+      ]
+    },
+    {
+      "id": "shakai-geo-suisan-import-items",
+      "subject": "shakai",
+      "category": "geography",
+      "unit": "日本の水産業",
+      "tags": [
+        "地理",
+        "水産業",
+        "地理復習テスト7"
+      ],
+      "question": "現在、日本の水産物の輸入額（世界第3位）で割合が大きい上位3品目の組み合わせは？",
+      "answer": "さけ・ます、まぐろ、えび",
+      "meaning": "輸入額の割合は、さけ・ます15%、まぐろ12%、えび12%（2021年）とこれら3つが上位を占める。",
+      "trap_note": "輸入相手国の上位（中国・チリ・アメリカ）と、輸入品目の上位（さけ・ます、まぐろ、えび）を区別する。",
+      "check_mode": "recall",
+      "flagged": true,
+      "priority": 2,
+      "choice_traps": [
+        "いわし、さば、あじ",
+        "ほたて貝、かき、のり",
+        "たら、さんま、いか"
+      ]
     }
   ],
   "focus": {
     "label": "1/5テスト対策",
     "units": [
-      "日本の水産業"
+      "日本の水産業",
+      "漢字語句テスト No.98（漢4-15）"
     ],
     "boost": 4
   }
