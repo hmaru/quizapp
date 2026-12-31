@@ -1364,6 +1364,24 @@
       color: #fff;
     }
 
+    /* v3.8 Dynamic inline SVG diagrams */
+    .diagram-box {
+      margin: 0 auto 12px;
+      padding: 8px 6px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .diagram-box svg {
+      width: 100%;
+      max-width: 300px;
+      height: auto;
+      display: block;
+    }
+
     @media print {
       @page { size: A4 portrait; margin: 11mm 12mm; }
       body { background: #fff !important; margin: 0 !important; }
@@ -1390,7 +1408,7 @@
 <body>
 <div class="wrap">
   <header class="top">
-    <h1>弱点攻略がんばりドリル <span class="version-pill" id="versionPill">v3.7.1</span></h1>
+    <h1>弱点攻略がんばりドリル <span class="version-pill" id="versionPill">v3.8</span></h1>
     <div class="stats" id="stats">読み込み中…</div>
   </header>
   <div class="bar"><div id="prog" style="width:0%"></div></div>
@@ -1651,7 +1669,7 @@
         <p class="hint">オフラインや失敗時はキューに保持し、次回起動時・復帰時に自動再送＆最新状態を取得します。iPhone でホーム画面に追加する場合は、同期済みの Safari から「ホーム画面に追加する準備」を押してそのまま追加すると、アップデートやデータ整理後も自動で成績が復元されます。コピーしたリンクには合言葉が含まれるため、家族内でのみ共有してください。</p>
         <div class="toast" id="syncToast"></div>
       </div>
-      <div class="version-foot" id="versionFoot">アプリバージョン：v3.7.1</div>
+      <div class="version-foot" id="versionFoot">アプリバージョン：v3.8</div>
     </div>
   </details>
 </div>
@@ -1680,7 +1698,7 @@
 
 <script>
 (() => {
-  const APP_VERSION = "v3.7.1";
+  const APP_VERSION = "v3.8";
   const APP_COMMENT_ID = "__APP__";
   const PROGRESS_KEY = "quiz_progress_v1";
   const PREFS_KEY = "quiz_prefs_v1";
@@ -2768,8 +2786,253 @@
     return "問題文の条件やキーワードに注目して、「これはちがうな」と思う選択肢から消してみよう！";
   }
 
+  // --- v3.8 Dynamic inline SVG diagram generators ---
+  function svgParallelMarks(x, y, color = "#2563eb") {
+    return `<path d="M${x - 4},${y - 4} L${x + 1},${y} L${x - 4},${y + 4} M${x},${y - 4} L${x + 5},${y} L${x},${y + 4}" fill="none" stroke="${color}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+  }
+
+  function svgPyramid(a, b, mode) {
+    const t = Math.max(0.28, Math.min(0.68, a / (a + b)));
+    const Ax = 144, Ay = 22, Bx = 68, By = 156, Cx = 246, Cy = 156;
+    const Dx = Math.round(Ax + (Bx - Ax) * t);
+    const Dy = Math.round(Ay + (By - Ay) * t);
+    const Ex = Math.round(Ax + (Cx - Ax) * t);
+    const Ey = Dy;
+    const mADx = Math.round((Ax + Dx) / 2), mADy = Math.round((Ay + Dy) / 2);
+    const mDBx = Math.round((Dx + Bx) / 2), mDBy = Math.round((Dy + By) / 2);
+    const mDEx = Math.round((Dx + Ex) / 2);
+    const mBCx = Math.round((Bx + Cx) / 2);
+    const extra = mode === "whole"
+      ? `<path d="M52,22 L40,22 L40,156 L52,156" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+         <rect x="2" y="76" width="42" height="26" rx="5" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
+         <text x="23" y="88" text-anchor="middle" font-size="9.5" font-weight="700" fill="#dc2626">全体AB</text>
+         <text x="23" y="99" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626">？</text>`
+      : `<text x="${mDEx}" y="${Dy - 6}" text-anchor="middle" font-size="12" font-weight="800" fill="#dc2626">？</text>
+         <text x="${mBCx}" y="${By + 17}" text-anchor="middle" font-size="12" font-weight="800" fill="#dc2626">？</text>`;
+    return `<svg viewBox="0 0 280 182" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,'Hiragino Sans',sans-serif" aria-label="ピラミッド型の相似図">
+      <polygon points="${Ax},${Ay} ${Dx},${Dy} ${Ex},${Ey}" fill="#dbeafe" fill-opacity="0.72"/>
+      <polygon points="${Ax},${Ay} ${Bx},${By} ${Cx},${Cy}" fill="none" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+      <line x1="${Dx}" y1="${Dy}" x2="${Ex}" y2="${Ey}" stroke="#2563eb" stroke-width="2.6"/>
+      <line x1="${Bx}" y1="${By}" x2="${Cx}" y2="${Cy}" stroke="#2563eb" stroke-width="2.6"/>
+      ${svgParallelMarks(mDEx, Dy, "#2563eb")}
+      ${svgParallelMarks(mBCx, By, "#2563eb")}
+      <text x="${Ax}" y="${Ay - 7}" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">A</text>
+      <text x="${Bx - 6}" y="${By + 15}" text-anchor="end" font-size="12" font-weight="700" fill="#1e293b">B</text>
+      <text x="${Cx + 7}" y="${Cy + 15}" text-anchor="start" font-size="12" font-weight="700" fill="#1e293b">C</text>
+      <text x="${Dx - 9}" y="${Dy + 4}" text-anchor="end" font-size="12" font-weight="700" fill="#1d4ed8">D</text>
+      <text x="${Ex + 9}" y="${Ey + 4}" text-anchor="start" font-size="12" font-weight="700" fill="#1d4ed8">E</text>
+      <text x="${mADx - 10}" y="${mADy + 3}" text-anchor="end" font-size="13" font-weight="800" fill="#1d4ed8">${toCircledNum(a)}</text>
+      <text x="${mDBx - 10}" y="${mDBy + 5}" text-anchor="end" font-size="13" font-weight="800" fill="#475569">${toCircledNum(b)}</text>
+      ${extra}
+    </svg>`;
+  }
+
+  function svgHourglass(top, bot, opts = {}) {
+    const r = Math.max(0.32, Math.min(0.68, top / (top + bot)));
+    const wTop = Math.round(140 * r + 46);
+    const wBot = Math.round(140 * (1 - r) + 46);
+    const cx = 140, yTop = 28, yBot = 154;
+    const Ax = Math.round(cx - wTop / 2), Bx = Math.round(cx + wTop / 2);
+    const Dx = Math.round(cx - wBot / 2), Ex = Math.round(cx + wBot / 2);
+    const s = wTop / (wTop + wBot);
+    const Gx = cx, Gy = Math.round(yTop + (yBot - yTop) * s);
+    const isHighlightOnly = Boolean(opts.highlightSide);
+    const fills = isHighlightOnly
+      ? ""
+      : `<polygon points="${Ax},${yTop} ${Bx},${yTop} ${Gx},${Gy}" fill="#dbeafe" fill-opacity="0.78"/>
+         <polygon points="${Dx},${yBot} ${Ex},${yBot} ${Gx},${Gy}" fill="#ffedd5" fill-opacity="0.85"/>`;
+    const abColor = opts.highlightSide === "AB" ? "#dc2626" : "#2563eb";
+    const abWidth = opts.highlightSide === "AB" ? 3.8 : 2.6;
+    const deColor = opts.highlightSide === "DE" ? "#dc2626" : "#2563eb";
+    const deWidth = opts.highlightSide === "DE" ? 3.8 : 2.6;
+    const bgLine = opts.bdLen
+      ? `<line x1="${Bx}" y1="${yTop}" x2="${Gx}" y2="${Gy}" stroke="#dc2626" stroke-width="3.2"/>
+         <text x="${Math.round((Bx + Gx) / 2) + 12}" y="${Math.round((yTop + Gy) / 2) + 4}" text-anchor="start" font-size="11.5" font-weight="800" fill="#dc2626">? cm</text>
+         <rect x="172" y="162" width="104" height="19" rx="5" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
+         <text x="224" y="175" text-anchor="middle" font-size="10.5" font-weight="800" fill="#dc2626">BD全体=${opts.bdLen}cm</text>`
+      : opts.askOrder
+        ? `<text x="${Math.round((Bx + Gx) / 2) + 10}" y="${Math.round((yTop + Gy) / 2) + 2}" text-anchor="start" font-size="11" font-weight="800" fill="#1d4ed8">?</text>
+           <text x="${Math.round((Dx + Gx) / 2) - 10}" y="${Math.round((yBot + Gy) / 2) + 5}" text-anchor="end" font-size="11" font-weight="800" fill="#c2410c">?</text>`
+        : "";
+    return `<svg viewBox="0 0 280 184" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,'Hiragino Sans',sans-serif" aria-label="砂時計型の相似図">
+      ${fills}
+      <line x1="${Ax}" y1="${yTop}" x2="${Ex}" y2="${yBot}" stroke="#334155" stroke-width="2"/>
+      <line x1="${Bx}" y1="${yTop}" x2="${Dx}" y2="${yBot}" stroke="#334155" stroke-width="2"/>
+      <line x1="${Ax}" y1="${yTop}" x2="${Bx}" y2="${yTop}" stroke="${abColor}" stroke-width="${abWidth}"/>
+      <line x1="${Dx}" y1="${yBot}" x2="${Ex}" y2="${yBot}" stroke="${deColor}" stroke-width="${deWidth}"/>
+      ${svgParallelMarks(cx + 22, yTop, abColor)}
+      ${svgParallelMarks(cx + 22, yBot, deColor)}
+      ${bgLine}
+      <circle cx="${Gx}" cy="${Gy}" r="3.2" fill="#0f172a"/>
+      <text x="${Ax - 7}" y="${yTop + 4}" text-anchor="end" font-size="12" font-weight="700" fill="#1e293b">A</text>
+      <text x="${Bx + 7}" y="${yTop + 4}" text-anchor="start" font-size="12" font-weight="700" fill="#1e293b">B</text>
+      <text x="${Dx - 7}" y="${yBot + 4}" text-anchor="end" font-size="12" font-weight="700" fill="#1e293b">D</text>
+      <text x="${Ex + 7}" y="${yBot + 4}" text-anchor="start" font-size="12" font-weight="700" fill="#1e293b">E</text>
+      <text x="${Gx + 9}" y="${Gy + 4}" text-anchor="start" font-size="12" font-weight="800" fill="#0f172a">G</text>
+      <text x="${cx}" y="${yTop - 8}" text-anchor="middle" font-size="13.5" font-weight="800" fill="${abColor}">${toCircledNum(top)}</text>
+      <text x="${cx}" y="${yBot + 17}" text-anchor="middle" font-size="13.5" font-weight="800" fill="${deColor}">${toCircledNum(bot)}</text>
+    </svg>`;
+  }
+
+  function svgTrapezoidArea(a, b, askType) {
+    const t = Math.max(0.32, Math.min(0.60, a / (a + b)));
+    const wTop = Math.round(140 * t + 50);
+    const wBot = Math.round(140 * (1 - t) + 60);
+    const cx = 140, yTop = 28, yBot = 154;
+    const Ax = Math.round(cx - wTop / 2), Dx = Math.round(cx + wTop / 2);
+    const Bx = Math.round(cx - wBot / 2), Cx = Math.round(cx + wBot / 2);
+    const s = wTop / (wTop + wBot);
+    const Ox = cx, Oy = Math.round(yTop + (yBot - yTop) * s);
+    if (askType === "sim") {
+      return `<svg viewBox="0 0 280 182" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,'Hiragino Sans',sans-serif" aria-label="台形内の相似な2つの三角形の図">
+        <polygon points="${Ax},${yTop} ${Dx},${yTop} ${Ox},${Oy}" fill="#bfdbfe" fill-opacity="0.88"/>
+        <polygon points="${Bx},${yBot} ${Cx},${yBot} ${Ox},${Oy}" fill="#fed7aa" fill-opacity="0.88"/>
+        <polygon points="${Ax},${yTop} ${Dx},${yTop} ${Cx},${yBot} ${Bx},${yBot}" fill="none" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+        <line x1="${Ax}" y1="${yTop}" x2="${Cx}" y2="${yBot}" stroke="#334155" stroke-width="1.8"/>
+        <line x1="${Dx}" y1="${yTop}" x2="${Bx}" y2="${yBot}" stroke="#334155" stroke-width="1.8"/>
+        <line x1="${Ax}" y1="${yTop}" x2="${Dx}" y2="${yTop}" stroke="#2563eb" stroke-width="2.6"/>
+        <line x1="${Bx}" y1="${yBot}" x2="${Cx}" y2="${yBot}" stroke="#ea580c" stroke-width="2.6"/>
+        ${svgParallelMarks(cx + 22, yTop, "#2563eb")}
+        ${svgParallelMarks(cx + 28, yBot, "#ea580c")}
+        <circle cx="${Ox}" cy="${Oy}" r="3" fill="#0f172a"/>
+        <text x="${Ax - 7}" y="${yTop + 4}" text-anchor="end" font-size="12" font-weight="700" fill="#1e293b">A</text>
+        <text x="${Dx + 7}" y="${yTop + 4}" text-anchor="start" font-size="12" font-weight="700" fill="#1e293b">D</text>
+        <text x="${Bx - 7}" y="${yBot + 5}" text-anchor="end" font-size="12" font-weight="700" fill="#1e293b">B</text>
+        <text x="${Cx + 7}" y="${yBot + 5}" text-anchor="start" font-size="12" font-weight="700" fill="#1e293b">C</text>
+        <text x="${Ox + 9}" y="${Oy + 4}" text-anchor="start" font-size="11.5" font-weight="800" fill="#0f172a">O</text>
+        <text x="${cx}" y="${yTop - 8}" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1d4ed8">${toCircledNum(a)}</text>
+        <text x="${cx}" y="${yBot + 17}" text-anchor="middle" font-size="13.5" font-weight="800" fill="#c2410c">${toCircledNum(b)}</text>
+      </svg>`;
+    }
+    const mAOx = Math.round((Ax + Ox) / 2), mAOy = Math.round((yTop + Oy) / 2);
+    const mOCx = Math.round((Ox + Cx) / 2), mOCy = Math.round((Oy + yBot) / 2);
+    return `<svg viewBox="0 0 280 182" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,'Hiragino Sans',sans-serif" aria-label="台形内のとなり合う2つの三角形の図">
+      <polygon points="${Ax},${yTop} ${Dx},${yTop} ${Ox},${Oy}" fill="#bfdbfe" fill-opacity="0.88"/>
+      <polygon points="${Dx},${yTop} ${Ox},${Oy} ${Cx},${yBot}" fill="#bbf7d0" fill-opacity="0.88"/>
+      <polygon points="${Ax},${yTop} ${Dx},${yTop} ${Cx},${yBot} ${Bx},${yBot}" fill="none" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+      <line x1="${Dx}" y1="${yTop}" x2="${Bx}" y2="${yBot}" stroke="#334155" stroke-width="1.8"/>
+      <line x1="${Ax}" y1="${yTop}" x2="${Ox}" y2="${Oy}" stroke="#2563eb" stroke-width="3.2"/>
+      <line x1="${Ox}" y1="${Oy}" x2="${Cx}" y2="${yBot}" stroke="#16a34a" stroke-width="3.2"/>
+      <circle cx="${Ox}" cy="${Oy}" r="3" fill="#0f172a"/>
+      <text x="${Ax - 7}" y="${yTop + 4}" text-anchor="end" font-size="12" font-weight="700" fill="#1e293b">A</text>
+      <text x="${Dx + 7}" y="${yTop + 4}" text-anchor="start" font-size="12" font-weight="700" fill="#1e293b">D</text>
+      <text x="${Bx - 7}" y="${yBot + 5}" text-anchor="end" font-size="12" font-weight="700" fill="#1e293b">B</text>
+      <text x="${Cx + 7}" y="${yBot + 5}" text-anchor="start" font-size="12" font-weight="700" fill="#1e293b">C</text>
+      <text x="${Ox - 10}" y="${Oy + 5}" text-anchor="end" font-size="11.5" font-weight="800" fill="#0f172a">O</text>
+      <text x="${mAOx - 10}" y="${mAOy + 6}" text-anchor="end" font-size="13.5" font-weight="800" fill="#1d4ed8">${toCircledNum(a)}</text>
+      <text x="${mOCx - 10}" y="${mOCy + 6}" text-anchor="end" font-size="13.5" font-weight="800" fill="#15803d">${toCircledNum(b)}</text>
+    </svg>`;
+  }
+
+  function svgAreaVsBase(isSim) {
+    if (isSim) {
+      return `<svg viewBox="0 0 280 132" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,'Hiragino Sans',sans-serif" aria-label="相似な2つの三角形の比較図">
+        <polygon points="58,52 24,108 92,108" fill="#dbeafe" stroke="#2563eb" stroke-width="2" stroke-linejoin="round"/>
+        <text x="58" y="94" text-anchor="middle" font-size="13" font-weight="800" fill="#1d4ed8">?</text>
+        <text x="58" y="124" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">底辺 a</text>
+        <text x="115" y="84" text-anchor="middle" font-size="15" font-weight="800" fill="#64748b">∽</text>
+        <polygon points="196,18 134,108 258,108" fill="#ffedd5" stroke="#ea580c" stroke-width="2" stroke-linejoin="round"/>
+        <text x="196" y="78" text-anchor="middle" font-size="15" font-weight="800" fill="#c2410c">?</text>
+        <text x="196" y="124" text-anchor="middle" font-size="12" font-weight="800" fill="#c2410c">底辺 b</text>
+      </svg>`;
+    }
+    return `<svg viewBox="0 0 280 132" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,'Hiragino Sans',sans-serif" aria-label="高さが同じでとなり合う2つの三角形の図">
+      <polygon points="122,20 42,108 118,108" fill="#dbeafe" stroke="#2563eb" stroke-width="2" stroke-linejoin="round"/>
+      <polygon points="122,20 118,108 238,108" fill="#bbf7d0" stroke="#16a34a" stroke-width="2" stroke-linejoin="round"/>
+      <line x1="122" y1="20" x2="122" y2="108" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4,3"/>
+      <path d="M122,100 L130,100 L130,108" fill="none" stroke="#dc2626" stroke-width="1.4"/>
+      <rect x="128" y="54" width="46" height="15" rx="4" fill="#ffffff" fill-opacity="0.9"/>
+      <text x="151" y="65" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">高さ同じ</text>
+      <text x="80" y="124" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">底辺 a</text>
+      <text x="178" y="124" text-anchor="middle" font-size="12" font-weight="800" fill="#15803d">底辺 b</text>
+    </svg>`;
+  }
+
+  function svgConeNet(r, R) {
+    return `<svg viewBox="0 0 280 162" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,'Hiragino Sans',sans-serif" aria-label="円すいと展開図">
+      <!-- 立体 -->
+      <path d="M24,124 A34,11 0 0,1 92,124" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3,3"/>
+      <path d="M24,124 A34,11 0 0,0 92,124" fill="#dbeafe" fill-opacity="0.65" stroke="#2563eb" stroke-width="2"/>
+      <path d="M58,22 L24,124 M58,22 L92,124" fill="none" stroke="#334155" stroke-width="2"/>
+      <line x1="58" y1="124" x2="92" y2="124" stroke="#2563eb" stroke-width="2.2"/>
+      <circle cx="58" cy="124" r="2.2" fill="#2563eb"/>
+      <text x="79" y="70" text-anchor="start" font-size="10.5" font-weight="800" fill="#334155">母線${R}cm</text>
+      <text x="64" y="149" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1d4ed8">半径${r}cm</text>
+      <!-- 矢印 -->
+      <text x="122" y="88" text-anchor="middle" font-size="18" font-weight="800" fill="#64748b">→</text>
+      <!-- 展開図（固定角100°でネタバレ防止） -->
+      <path d="M202,20 L139,73 A82,82 0 0,0 265,73 Z" fill="#fef3c7" fill-opacity="0.7" stroke="#d97706" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M185,34 A22,22 0 0,0 219,34" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+      <text x="202" y="54" text-anchor="middle" font-size="13" font-weight="800" fill="#dc2626">？°</text>
+      <text x="242" y="45" text-anchor="start" font-size="10.5" font-weight="800" fill="#b45309">${R}cm</text>
+      <circle cx="202" cy="126" r="22" fill="#dbeafe" fill-opacity="0.78" stroke="#2563eb" stroke-width="2"/>
+      <line x1="202" y1="126" x2="224" y2="126" stroke="#2563eb" stroke-width="2"/>
+      <circle cx="202" cy="126" r="2.2" fill="#2563eb"/>
+      <text x="202" y="119" text-anchor="middle" font-size="10" font-weight="800" fill="#1d4ed8">${r}cm</text>
+    </svg>`;
+  }
+
+  function svgRectPerim(perim) {
+    const centerText = perim !== null
+      ? `<text x="140" y="69" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">まわり全体</text>
+         <text x="140" y="88" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">${perim}cm</text>`
+      : `<text x="140" y="76" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">まわりの長さ</text>`;
+    return `<svg viewBox="0 0 280 144" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,'Hiragino Sans',sans-serif" aria-label="長方形のまわりの長さの図">
+      <rect x="64" y="30" width="152" height="84" fill="#f1f5f9" stroke="none"/>
+      <polyline points="216,30 216,114 64,114" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5,4"/>
+      <polyline points="64,114 64,30 216,30" fill="none" stroke="#2563eb" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="140" y="21" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1d4ed8">横</text>
+      <text x="53" y="76" text-anchor="end" font-size="12.5" font-weight="800" fill="#1d4ed8">たて</text>
+      ${centerText}
+    </svg>`;
+  }
+
+  function svgRollCircle(p, r) {
+    const innerLabel = p !== null
+      ? `<text x="140" y="102" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">まわり</text>
+         <text x="140" y="116" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">${p}cm</text>`
+      : `<text x="140" y="109" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">多角形</text>`;
+    const rLabel = r !== null ? `半径${r}cm` : "円";
+    return `<svg viewBox="0 0 280 172" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,'Hiragino Sans',sans-serif" aria-label="三角形の外側を転がる円の軌跡">
+      <!-- 直線軌跡（青破線） -->
+      <line x1="159" y1="39" x2="204" y2="117" stroke="#2563eb" stroke-width="2.4" stroke-dasharray="5,3"/>
+      <line x1="185" y1="150" x2="95" y2="150" stroke="#2563eb" stroke-width="2.4" stroke-dasharray="5,3"/>
+      <line x1="76" y1="117" x2="121" y2="39" stroke="#2563eb" stroke-width="2.4" stroke-dasharray="5,3"/>
+      <!-- 角の円弧軌跡（オレンジ破線） -->
+      <path d="M121,39 A22,22 0 0,1 159,39" fill="none" stroke="#ea580c" stroke-width="2.8" stroke-dasharray="4,2"/>
+      <path d="M204,117 A22,22 0 0,1 185,150" fill="none" stroke="#ea580c" stroke-width="2.8" stroke-dasharray="4,2"/>
+      <path d="M95,150 A22,22 0 0,1 76,117" fill="none" stroke="#ea580c" stroke-width="2.8" stroke-dasharray="4,2"/>
+      <!-- 中央の三角形 -->
+      <polygon points="140,50 185,128 95,128" fill="#e2e8f0" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+      ${innerLabel}
+      <!-- 転がる円 -->
+      <circle cx="182" cy="78" r="22" fill="#dbeafe" fill-opacity="0.72" stroke="#1d4ed8" stroke-width="2"/>
+      <circle cx="182" cy="78" r="2.5" fill="#dc2626"/>
+      <text x="209" y="75" text-anchor="start" font-size="10.5" font-weight="800" fill="#1d4ed8">${rLabel}</text>
+      <text x="209" y="88" text-anchor="start" font-size="9.5" font-weight="700" fill="#dc2626">● 中心</text>
+    </svg>`;
+  }
+
+  function getParentDiagramSvg(q) {
+    const t = q && q.dynamic ? q.dynamic.type : "";
+    if (t === "sim_pyramid_ratio") return svgPyramid(2, 3, "ratio");
+    if (t === "sim_basic_pyramid_whole") return svgPyramid(2, 3, "whole");
+    if (t === "sim_hourglass_ratio") return svgHourglass(2, 3, { askOrder: "BG:GD" });
+    if (t === "sim_basic_hourglass_pair") return svgHourglass(2, 3, { highlightSide: "AB" });
+    if (t === "sim_trapezoid_area") return svgTrapezoidArea(2, 3, "sim");
+    if (t === "sim_basic_area_vs_base") return svgAreaVsBase(true);
+    if (t === "fig_cone_angle" || t === "fig_basic_cone_frac") return svgConeNet(3, 12);
+    if (t === "fig_perim_circle") return svgRollCircle(30, 2);
+    if (t === "fig_basic_perim_half") return svgRectPerim(null);
+    return "";
+  }
+
   function resolveDynamicQuestion(q) {
-    if (!q || !q.dynamic || !q.dynamic.type || isParentMode()) return q;
+    if (!q || !q.dynamic || !q.dynamic.type) return q;
+    if (isParentMode()) {
+      const svg = getParentDiagramSvg(q);
+      return svg ? { ...q, diagram_svg: svg } : q;
+    }
     const t = q.dynamic.type;
 
     if (t === "ratio_speed_time") {
@@ -3403,6 +3666,7 @@
         hint: `DE と BC は「上の小三角形 △ADE」と「全体の大三角形 △ABC」の底辺だよ！全体の辺 AB は ${a}＋${b} だね。`,
         meaning: `△ADE と △ABC の相似比は AD：AB ＝ ${a}：(${a}＋${b}) ＝ ${a}：${whole}！だから平行な底辺の比も DE：BC ＝ ${a}：${whole} になるよ。`,
         trap_note: `「AD：DB＝${a}：${b}」をそのまま DE：BC にしない！かならず「上：全体」になおそう。`,
+        diagram_svg: svgPyramid(a, b, "ratio"),
         _isDynamic: true
       };
     }
@@ -3424,6 +3688,7 @@
         hint: `辺 AB は、AD（${toCircledNum(a)}）と DB（${toCircledNum(b)}）をつなげた全体だよ！`,
         meaning: `AD＋DB＝AB なので、${toCircledNum(a)}＋${toCircledNum(b)}＝${toCircledNum(whole)}！ピラミッド型ではこの「全体」を最初に出そう。`,
         trap_note: `「下の部分 ${toCircledNum(b)}」ではなく、「上＋下＝全体 ${toCircledNum(whole)}」を使うよ！`,
+        diagram_svg: svgPyramid(a, b, "whole"),
         _isDynamic: true
       };
     }
@@ -3453,6 +3718,7 @@
           hint: `BG と GD の比は、平行な辺 AB と ED の比と同じ ${top}：${bot} だよ！全体 ${toCircledNum(top + bot)} が ${bd}cm だね。`,
           meaning: `BG：GD ＝ ${top}：${bot} なので、全体 ${toCircledNum(top + bot)} ＝ ${bd}cm → ①＝${k}cm。よって BG＝${top}×${k}＝${bg}cm！`,
           trap_note: `「どちらの三角形が BG を持っているか」を指さし確認！AB側なら ${top}、ED側なら ${bot} だよ。`,
+          diagram_svg: svgHourglass(top, bot, { bdLen: bd }),
           _isDynamic: true
         };
       }
@@ -3472,6 +3738,7 @@
         hint: `G をはさんで、AB と同じ三角形にあるのは BG、ED と同じ三角形にあるのは GD だよ！`,
         meaning: `△ABG の辺が BG（${top}）、△EDG の辺が GD（${bot}）に対応するので、${askOrder.replace(":", "：")} ＝ ${ans}！`,
         trap_note: `聞かれた順番（${askOrder.replace(":", "：")}）の逆転に注意！枠に書く前に前後を見なおそう。`,
+        diagram_svg: svgHourglass(top, bot, { askOrder }),
         _isDynamic: true
       };
     }
@@ -3494,6 +3761,7 @@
         hint: `三角形の3つの頂点を指でなぞってみよう！${side} に点 G を足すとどの三角形になるかな？`,
         meaning: `${side} と G でできる三角形の辺は ${ans}！同じ三角形の辺どうしが同じ比（${a}：${b}）になるよ。`,
         trap_note: `交点 G をまたぐと別の三角形になるよ！「AB と BG」「DE と GD」のペアを覚えよう。`,
+        diagram_svg: svgHourglass(a, b, { highlightSide: side }),
         _isDynamic: true
       };
     }
@@ -3516,6 +3784,7 @@
           hint: `「相似な三角形」の面積比は、長さの比を「2回かける（2乗）」よ！`,
           meaning: `△AOD ∽ △COB の相似比は ${a}：${b} なので、面積比は (${a}×${a})：(${b}×${b}) ＝ ${ans}！`,
           trap_note: `高さが同じなら「そのまま ${a}：${b}」、相似な図形なら「2乗して ${a * a}：${b * b}」！`,
+          diagram_svg: svgTrapezoidArea(a, b, "sim"),
           _isDynamic: true
         };
       }
@@ -3533,6 +3802,7 @@
         hint: `△AOD と △DOC は頂点 D が共通だから「高さが同じ」！底辺の比だけで決まるよ。`,
         meaning: `高さが同じ2つの三角形なので、面積比＝底辺の比そのまま AO：OC ＝ ${ans}！（2乗しないよ！）`,
         trap_note: `「となり合う＝高さ同じ＝そのまま」「むかい合う＝相似＝2乗」の使い分けが超大事！`,
+        diagram_svg: svgTrapezoidArea(a, b, "adj"),
         _isDynamic: true
       };
     }
@@ -3555,6 +3825,7 @@
         hint: isSim ? "たて（底辺）もよこ（高さ）も両方おなじ比で大きくなるよ！" : "高さはどちらも同じで、かわるのは底辺の長さだけだよ！",
         meaning: isSim ? "相似は底辺×高さの両方が同じ比で変わるから「2回かける（2乗）」！" : "高さが同じなら面積比は底辺の比「そのまま」だよ！",
         trap_note: "この2つの使い分けができれば台形・平行四辺形の面積比が一気に得意になるよ！",
+        diagram_svg: svgAreaVsBase(isSim),
         _isDynamic: true
       };
     }
@@ -4206,6 +4477,7 @@
         hint: `中心角は「360° × (底面の半径 ÷ 母線)」で一発だよ！ ${r}/${R} を 360° にかけよう。`,
         meaning: `中心角 ＝ 360° × (${r}/${R}) ＝ ${ansVal}°！展開図をかく問題ではこれを知っているだけで秒殺できるよ。`,
         trap_note: `「半径÷母線」の順番を逆にしない（かならず 1 より小さくなる）！`,
+        diagram_svg: svgConeNet(r, R),
         _isDynamic: true
       };
     }
@@ -4226,6 +4498,7 @@
         hint: `中心角は 360° より小さくなるはずだから、「小さい方 ÷ 大きい方」の分数になるよ！`,
         meaning: `半径÷母線 ＝ ${r}/${R}！側面積＝母線×半径×3.14 とセットで覚えよう。`,
         trap_note: `「360°より大きくならない」と覚えておけば分母・分子の逆転を防げるよ！`,
+        diagram_svg: svgConeNet(r, R),
         _isDynamic: true
       };
     }
@@ -4249,6 +4522,7 @@
           hint: `長方形のまわりには「たて」が2本、「横」が2本あるから、最後に ÷2 だよ！`,
           meaning: `まわり ${perim}cm ＝ (たて＋横)×2 なので、たて＋横 ＝ ${perim}÷2 ＝ ${half}cm！`,
           trap_note: `比例配分の前に「÷2」を忘れると答えが4倍にズレてしまうよ！まず ÷2！`,
+          diagram_svg: svgRectPerim(perim),
           _isDynamic: true
         };
       }
@@ -4270,14 +4544,15 @@
         hint: `直線部分は三角形のまわり ${p}cm。角をまわるときの「おうぎ形の弧」をぜんぶ合わせると、ちょうど円1周分になるよ！`,
         meaning: `直線 ${p}cm ＋ 弧の合計（直径${r * 2}×3.14＝${arc}cm） ＝ ${ansVal}cm！`,
         trap_note: `直線の ${p}cm だけで止めない！「角の弧を合わせると円1周（直径×3.14）」を忘れずに足そう！`,
+        diagram_svg: svgRollCircle(p, r),
         _isDynamic: true
       };
     }
 
     if (t === "fig_basic_perim_half") {
       const s = pickOne([
-        { q: "長方形の「まわりの長さ」から「たて＋横」を出すとき、最初にする計算は？", ans: "2 でわる（÷2）", wrongs: ["4 でわる（÷4）", "そのまま使う", "2 をかける（×2）"] },
-        { q: "多角形の外側を円が1周するとき、角でできる「おうぎ形の弧」を全部合わせると何になる？", ans: "円 1 周分（直径×3.14）", wrongs: ["半円分（半径×3.14）", "弧は 0cm", "円 2 周分"] }
+        { q: "長方形の「まわりの長さ」から「たて＋横」を出すとき、最初にする計算は？", ans: "2 でわる（÷2）", wrongs: ["4 でわる（÷4）", "そのまま使う", "2 をかける（×2）"], kind: "rect" },
+        { q: "多角形の外側を円が1周するとき、角でできる「おうぎ形の弧」を全部合わせると何になる？", ans: "円 1 周分（直径×3.14）", wrongs: ["半円分（半径×3.14）", "弧は 0cm", "円 2 周分"], kind: "roll" }
       ]);
       return {
         ...q,
@@ -4287,6 +4562,7 @@
         hint: "図をかいて、何本ぶん・合わせて360°か を指でなぞってみよう！",
         meaning: `${s.ans}！よくうっかりしやすい定番ルールだから、見たらすぐ反応できるようにしよう。`,
         trap_note: "図形の「うっかり1手抜け」をなくすだけでテストの点が大きく安定するよ！",
+        diagram_svg: s.kind === "rect" ? svgRectPerim(null) : svgRollCircle(null, null),
         _isDynamic: true
       };
     }
@@ -5760,6 +6036,7 @@
           </div>
         </div>
         <div class="q${!cardDone && inWrongCooldown ? " q-refocus" : ""}" id="cardQuestionText">${esc(view.promptText)}</div>
+        ${cur.diagram_svg ? `<div class="diagram-box">${cur.diagram_svg}</div>` : ""}
         ${bodyHtml}
       </div>
       <div class="card-foot">
@@ -5937,6 +6214,7 @@
         </div>
 
         <div class="q">${esc(view.promptText)}</div>
+        ${cur.diagram_svg ? `<div class="diagram-box">${cur.diagram_svg}</div>` : ""}
 
         <div class="ans">
           <div class="ans-head">
