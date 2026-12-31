@@ -12897,6 +12897,757 @@
       "prereq_ids": [
         "rika-chiso-fuseigo"
       ]
+    },
+    {
+      "id": "sansu-sim-pyramid-ratio",
+      "subject": "sansu",
+      "category": "similarity",
+      "unit": "三角形の相似（基礎ステップ）",
+      "tags": [
+        "算数",
+        "相似",
+        "比",
+        "ピラミッド型"
+      ],
+      "question": "三角形ABCで DE // BC（DはAB上、EはAC上）のとき、AD：DB＝2：3 なら DE：BC はいくつ？",
+      "answer": "2：5",
+      "reading": "",
+      "choice_traps": [
+        "2：3",
+        "3：5",
+        "5：2"
+      ],
+      "meaning": "上の小三角形 △ADE と全体 △ABC の相似比は AD：AB＝2：(2＋3)＝2：5。",
+      "trap_note": "AD：DB をそのまま DE：BC にしない！かならず「上：全体」になおそう。",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 3,
+      "dynamic": {
+        "type": "sim_pyramid_ratio"
+      },
+      "prereq_ids": [
+        "sansu-basic-sim-pyramid-whole"
+      ]
+    },
+    {
+      "id": "sansu-basic-sim-pyramid-whole",
+      "subject": "sansu",
+      "category": "similarity",
+      "unit": "三角形の相似（基礎ステップ）",
+      "tags": [
+        "算数",
+        "相似",
+        "比",
+        "基礎ステップ"
+      ],
+      "question": "辺AB上に点Dがあり、ADが②、DBが③のとき、全体の長さABは比でいくつ？",
+      "answer": "⑤",
+      "reading": "",
+      "choice_traps": [
+        "③",
+        "②",
+        "①"
+      ],
+      "meaning": "AD＋DB＝AB なので ②＋③＝⑤。",
+      "trap_note": "ピラミッド型は最初に「上＋下＝全体」を出すのが鉄則！",
+      "check_mode": "oral",
+      "flagged": false,
+      "priority": 1,
+      "dynamic": {
+        "type": "sim_basic_pyramid_whole"
+      }
+    },
+    {
+      "id": "sansu-sim-hourglass-ratio",
+      "subject": "sansu",
+      "category": "similarity",
+      "unit": "三角形の相似（基礎ステップ）",
+      "tags": [
+        "算数",
+        "相似",
+        "比",
+        "砂時計型"
+      ],
+      "question": "砂時計型 △ABG ∽ △EDG（AB // DE）で AB：ED＝2：3 のとき、BG：GD はいくつ？",
+      "answer": "2：3",
+      "reading": "",
+      "choice_traps": [
+        "3：2",
+        "2：5",
+        "3：5"
+      ],
+      "meaning": "対応する同じ三角形の辺どうしが AB：ED＝BG：GD＝2：3 になる。",
+      "trap_note": "どちらの三角形の辺か、そして聞かれた順番が逆転していないかチェック！",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 3,
+      "dynamic": {
+        "type": "sim_hourglass_ratio"
+      },
+      "prereq_ids": [
+        "sansu-basic-sim-hourglass-pair"
+      ]
+    },
+    {
+      "id": "sansu-basic-sim-hourglass-pair",
+      "subject": "sansu",
+      "category": "similarity",
+      "unit": "三角形の相似（基礎ステップ）",
+      "tags": [
+        "算数",
+        "相似",
+        "比",
+        "基礎ステップ"
+      ],
+      "question": "AB // DE の砂時計型（交点G）で、辺ABと同じ三角形に入っている対角線の部分はどっち？",
+      "answer": "BG（AB側の辺）",
+      "reading": "",
+      "choice_traps": [
+        "GD（DE側の辺）",
+        "BD（全体）",
+        "AD（横の辺）"
+      ],
+      "meaning": "AB と点G でできる △ABG の辺が BG。AB と BG が同じ比になる。",
+      "trap_note": "交点Gをまたぐと別の三角形！ペアを指さしで確認しよう。",
+      "check_mode": "oral",
+      "flagged": false,
+      "priority": 1,
+      "dynamic": {
+        "type": "sim_basic_hourglass_pair"
+      }
+    },
+    {
+      "id": "sansu-sim-trapezoid-area",
+      "subject": "sansu",
+      "category": "similarity",
+      "unit": "三角形の相似（基礎ステップ）",
+      "tags": [
+        "算数",
+        "相似",
+        "面積比",
+        "台形"
+      ],
+      "question": "AD // BC の台形ABCDで対角線の交点をOとし、AD：BC＝2：3 のとき、△AOD と △COB の面積比は？",
+      "answer": "4：9",
+      "reading": "",
+      "choice_traps": [
+        "2：3",
+        "4：6",
+        "9：4"
+      ],
+      "meaning": "相似な三角形の面積比は相似比の2乗（2×2：3×3＝4：9）。",
+      "trap_note": "となり合う＝高さ同じ＝そのまま、むかい合う＝相似＝2乗！",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 3,
+      "dynamic": {
+        "type": "sim_trapezoid_area"
+      },
+      "prereq_ids": [
+        "sansu-basic-sim-area-vs-base"
+      ]
+    },
+    {
+      "id": "sansu-basic-sim-area-vs-base",
+      "subject": "sansu",
+      "category": "similarity",
+      "unit": "三角形の相似（基礎ステップ）",
+      "tags": [
+        "算数",
+        "相似",
+        "面積比",
+        "基礎ステップ"
+      ],
+      "question": "長さの比がわかっているとき、「相似な2つの三角形」の面積の比はどう求める？",
+      "answer": "2回かける（相似比の2乗）",
+      "reading": "",
+      "choice_traps": [
+        "そのまま（底辺の比と同じ）",
+        "3回かける（3乗）",
+        "半分にする（÷2）"
+      ],
+      "meaning": "相似な図形は底辺も高さも同じ比で変わるため面積比は2乗。高さ共通ならそのまま。",
+      "trap_note": "「相似＝2乗」「高さ共通＝そのまま」を瞬時に切り替えよう。",
+      "check_mode": "oral",
+      "flagged": false,
+      "priority": 1,
+      "dynamic": {
+        "type": "sim_basic_area_vs_base"
+      }
+    },
+    {
+      "id": "sansu-trap-comb-div",
+      "subject": "sansu",
+      "category": "exam_trap",
+      "unit": "公開模試・頻出ワナ攻略",
+      "tags": [
+        "算数",
+        "場合の数",
+        "組み合わせ"
+      ],
+      "question": "5種類のくだものから2個えらぶ（順番なし）とき、選び方は何通り？",
+      "answer": "10通り",
+      "reading": "",
+      "choice_traps": [
+        "20通り",
+        "25通り",
+        "9通り"
+      ],
+      "meaning": "順番なしの組み合わせなので 5×4÷2＝10通り。",
+      "trap_note": "「えらぶ・試合数」を見たら ÷2（3個なら ÷6）を忘れない！",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 3,
+      "dynamic": {
+        "type": "trap_comb_div"
+      },
+      "prereq_ids": [
+        "sansu-basic-comb-order"
+      ]
+    },
+    {
+      "id": "sansu-basic-comb-order",
+      "subject": "sansu",
+      "category": "exam_trap",
+      "unit": "公開模試・頻出ワナ攻略",
+      "tags": [
+        "算数",
+        "場合の数",
+        "基礎ステップ"
+      ],
+      "question": "「5人から日直を2人えらぶ」（役目なし）は、順列と組み合わせのどっち？",
+      "answer": "組み合わせ（最後に ÷2 する）",
+      "reading": "",
+      "choice_traps": [
+        "順列（割らない）",
+        "全部たし算する",
+        "2倍する"
+      ],
+      "meaning": "入れかえて同じになるものは重なりを消すため割る（組み合わせ）。",
+      "trap_note": "計算前に「入れかえたら同じかな？」と1秒チェック！",
+      "check_mode": "oral",
+      "flagged": false,
+      "priority": 1,
+      "dynamic": {
+        "type": "trap_basic_comb_order"
+      }
+    },
+    {
+      "id": "sansu-trap-inv-ratio-eq",
+      "subject": "sansu",
+      "category": "exam_trap",
+      "unit": "公開模試・頻出ワナ攻略",
+      "tags": [
+        "算数",
+        "比",
+        "逆比"
+      ],
+      "question": "A×2/3 ＝ B×3/4 のとき、最もかんたんな整数の比 A：B は？",
+      "answer": "9：8",
+      "reading": "",
+      "choice_traps": [
+        "8：9",
+        "2：3",
+        "3：4"
+      ],
+      "meaning": "等しい値を1とおくと A＝3/2、B＝4/3。通分すると 9：8。",
+      "trap_note": "「逆比」で出したあと、元の式に入れて左右同じか検算しよう。",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 3,
+      "dynamic": {
+        "type": "trap_inv_ratio_eq"
+      },
+      "prereq_ids": [
+        "sansu-basic-inv-ratio-two"
+      ]
+    },
+    {
+      "id": "sansu-basic-inv-ratio-two",
+      "subject": "sansu",
+      "category": "exam_trap",
+      "unit": "公開模試・頻出ワナ攻略",
+      "tags": [
+        "算数",
+        "比",
+        "逆比",
+        "基礎ステップ"
+      ],
+      "question": "「A×2 ＝ B×3」のとき、A：B はどっち？",
+      "answer": "3：2",
+      "reading": "",
+      "choice_traps": [
+        "2：3",
+        "4：9",
+        "2：5"
+      ],
+      "meaning": "Aに3、Bに2を入れると両方6で等しい。よって A：B＝3：2。",
+      "trap_note": "かけ算の等式はひっくり返して逆比！",
+      "check_mode": "oral",
+      "flagged": false,
+      "priority": 1,
+      "dynamic": {
+        "type": "trap_basic_inv_ratio_two"
+      }
+    },
+    {
+      "id": "sansu-trap-mult-change-key",
+      "subject": "sansu",
+      "category": "exam_trap",
+      "unit": "公開模試・頻出ワナ攻略",
+      "tags": [
+        "算数",
+        "倍数変化算",
+        "比"
+      ],
+      "question": "姉が妹におはじきを5個あげて比が変わる問題で、「変わらない量（そろえるところ）」はどれ？",
+      "answer": "2人のおはじきの合計（和一定）",
+      "reading": "",
+      "choice_traps": [
+        "姉のおはじきだけ不変",
+        "2人のおはじきの差（差一定）",
+        "妹のおはじきだけ不変"
+      ],
+      "meaning": "片方だけ→不変、やり取り→和、年令・同額増減→差をそろえる。",
+      "trap_note": "式を書く前に「不変／和／差」のどれかをまず○で囲もう！",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 3,
+      "dynamic": {
+        "type": "trap_mult_change_key"
+      },
+      "prereq_ids": [
+        "sansu-basic-mult-change-same"
+      ]
+    },
+    {
+      "id": "sansu-basic-mult-change-same",
+      "subject": "sansu",
+      "category": "exam_trap",
+      "unit": "公開模試・頻出ワナ攻略",
+      "tags": [
+        "算数",
+        "倍数変化算",
+        "基礎ステップ"
+      ],
+      "question": "「5年たった（年令算）」とき、前と後で変わらないものはどれ？",
+      "answer": "2人の差が変わらない",
+      "reading": "",
+      "choice_traps": [
+        "2人の合計（和）が変わらない",
+        "兄だけ変わらない",
+        "年令の比が変わらない"
+      ],
+      "meaning": "2人とも同じ数だけ増減するので差が一定。",
+      "trap_note": "迷ったら「10と6」のような小さい数字で試そう！",
+      "check_mode": "oral",
+      "flagged": false,
+      "priority": 1,
+      "dynamic": {
+        "type": "trap_basic_mult_change_same"
+      }
+    },
+    {
+      "id": "sansu-trap-percent-change",
+      "subject": "sansu",
+      "category": "exam_trap",
+      "unit": "公開模試・頻出ワナ攻略",
+      "tags": [
+        "算数",
+        "割合",
+        "歩合"
+      ],
+      "question": "去年より8%減って230人になりました。去年の人数を □ とした正しい式は？",
+      "answer": "□ × 0.92",
+      "reading": "",
+      "choice_traps": [
+        "□ − 0.08",
+        "□ × 0.08",
+        "□ × 1.08"
+      ],
+      "meaning": "100%−8%＝92%（×0.92）。実数と割合をそのまま引き算しない。",
+      "trap_note": "増減は「かけ算」、何割増しは「−1」をセットで意識しよう。",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 3,
+      "dynamic": {
+        "type": "trap_percent_change"
+      },
+      "prereq_ids": [
+        "sansu-basic-percent-base"
+      ]
+    },
+    {
+      "id": "sansu-basic-percent-base",
+      "subject": "sansu",
+      "category": "exam_trap",
+      "unit": "公開模試・頻出ワナ攻略",
+      "tags": [
+        "算数",
+        "割合",
+        "基礎ステップ"
+      ],
+      "question": "もとを100%としたとき、「20%へった量」はもとの何%？（かけ算の小数も確認）",
+      "answer": "80%（×0.8）",
+      "reading": "",
+      "choice_traps": [
+        "20%（×0.2）",
+        "120%（×1.2）",
+        "80倍"
+      ],
+      "meaning": "100%−20%＝80%（×0.8）。",
+      "trap_note": "減ったら 1−割合、増えたら 1＋割合！",
+      "check_mode": "oral",
+      "flagged": false,
+      "priority": 1,
+      "dynamic": {
+        "type": "trap_basic_percent_base"
+      }
+    },
+    {
+      "id": "sansu-base-clock-angle",
+      "subject": "sansu",
+      "category": "formula_unit",
+      "unit": "忘れやすい基本公式・単位",
+      "tags": [
+        "算数",
+        "時計算",
+        "公式"
+      ],
+      "question": "時計算で、長針と短針のあいだの角度は「1分間」に何度ずつ変わりますか？",
+      "answer": "5.5度",
+      "reading": "",
+      "choice_traps": [
+        "6度",
+        "0.5度",
+        "6.5度"
+      ],
+      "meaning": "長針6°−短針0.5°＝5.5°ずつ差が変わる。",
+      "trap_note": "同じ向きに動くから足さずに引き算「5.5度」！",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 2,
+      "dynamic": {
+        "type": "base_clock_angle"
+      },
+      "prereq_ids": [
+        "sansu-basic-clock-speed"
+      ]
+    },
+    {
+      "id": "sansu-basic-clock-speed",
+      "subject": "sansu",
+      "category": "formula_unit",
+      "unit": "忘れやすい基本公式・単位",
+      "tags": [
+        "算数",
+        "時計算",
+        "基礎ステップ"
+      ],
+      "question": "時計の長針は「1分間」に何度進みますか？",
+      "answer": "6度",
+      "reading": "",
+      "choice_traps": [
+        "0.5度",
+        "30度",
+        "5.5度"
+      ],
+      "meaning": "長針は60分で360°→1分で6°、短針は60分で30°→1分で0.5°。",
+      "trap_note": "長針6°・短針0.5°・差5.5°の3点セット！",
+      "check_mode": "oral",
+      "flagged": false,
+      "priority": 1,
+      "dynamic": {
+        "type": "base_basic_clock_speed"
+      }
+    },
+    {
+      "id": "sansu-base-unit-speed",
+      "subject": "sansu",
+      "category": "formula_unit",
+      "unit": "忘れやすい基本公式・単位",
+      "tags": [
+        "算数",
+        "通過算",
+        "単位換算"
+      ],
+      "question": "時速72kmを「秒速 ○m」になおすと？",
+      "answer": "秒速20m",
+      "reading": "",
+      "choice_traps": [
+        "秒速40m",
+        "秒速24m",
+        "秒速15m"
+      ],
+      "meaning": "72÷3.6＝20。時速36km＝秒速10mの2倍なので秒速20m。",
+      "trap_note": "36→10、54→15、72→20、90→25、108→30を暗記！",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 2,
+      "dynamic": {
+        "type": "base_unit_speed"
+      },
+      "prereq_ids": [
+        "sansu-basic-unit-36"
+      ]
+    },
+    {
+      "id": "sansu-basic-unit-36",
+      "subject": "sansu",
+      "category": "formula_unit",
+      "unit": "忘れやすい基本公式・単位",
+      "tags": [
+        "算数",
+        "通過算",
+        "単位換算",
+        "基礎ステップ"
+      ],
+      "question": "「時速36km＝秒速10m」を基準にすると、時速72kmは1秒間に何m進む？",
+      "answer": "20m（毎秒20m）",
+      "reading": "",
+      "choice_traps": [
+        "40m",
+        "30m",
+        "72m"
+      ],
+      "meaning": "36の2倍なので10×2＝20m。",
+      "trap_note": "黄金基準「時速36km＝秒速10m」だけ覚えれば全部すぐ出る！",
+      "check_mode": "oral",
+      "flagged": false,
+      "priority": 1,
+      "dynamic": {
+        "type": "base_basic_unit_36"
+      }
+    },
+    {
+      "id": "sansu-base-integer-rem",
+      "subject": "sansu",
+      "category": "formula_unit",
+      "unit": "忘れやすい基本公式・単位",
+      "tags": [
+        "算数",
+        "整数の性質",
+        "約数・倍数"
+      ],
+      "question": "20をわると4あまる整数を「すべて」選ぶとどれ？",
+      "answer": "8、16",
+      "reading": "",
+      "choice_traps": [
+        "1、2、4、8、16",
+        "16 のみ",
+        "4、16"
+      ],
+      "meaning": "20−4＝16の約数のうち、あまり4より大きい数だけ（8、16）。",
+      "trap_note": "あまり以下の数を混ぜない！最後に「あまり＜わる数」確認。",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 2,
+      "dynamic": {
+        "type": "base_integer_rem"
+      },
+      "prereq_ids": [
+        "sansu-basic-integer-gt"
+      ]
+    },
+    {
+      "id": "sansu-basic-integer-gt",
+      "subject": "sansu",
+      "category": "formula_unit",
+      "unit": "忘れやすい基本公式・単位",
+      "tags": [
+        "算数",
+        "整数の性質",
+        "基礎ステップ"
+      ],
+      "question": "わり算で「あまりが4」になるとき、わる数はどんな数でないといけない？",
+      "answer": "4 より大きい数（5 以上）",
+      "reading": "",
+      "choice_traps": [
+        "4 以上の数（4 も含む）",
+        "4 より小さい数",
+        "1以上のすべての数"
+      ],
+      "meaning": "あまりは必ずわる数より小さくなる。",
+      "trap_note": "必ず「あまり＜わる数」！",
+      "check_mode": "oral",
+      "flagged": false,
+      "priority": 1,
+      "dynamic": {
+        "type": "base_basic_integer_gt"
+      }
+    },
+    {
+      "id": "sansu-base-kiichi-total",
+      "subject": "sansu",
+      "category": "formula_unit",
+      "unit": "忘れやすい基本公式・単位",
+      "tags": [
+        "算数",
+        "帰一算",
+        "仕事算"
+      ],
+      "question": "16人が毎日7時間ずつ12日で終わる仕事を、21人が毎日8時間ずつすると何日かかる？",
+      "answer": "8日",
+      "reading": "",
+      "choice_traps": [
+        "35日",
+        "10日",
+        "16日"
+      ],
+      "meaning": "のべ仕事量＝16×7×12＝1344。1344÷(21×8)＝8日。",
+      "trap_note": "のべ仕事量はすべて「かけ算」！足し算にしない！",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 2,
+      "dynamic": {
+        "type": "base_kiichi_total"
+      },
+      "prereq_ids": [
+        "sansu-basic-kiichi-op"
+      ]
+    },
+    {
+      "id": "sansu-basic-kiichi-op",
+      "subject": "sansu",
+      "category": "formula_unit",
+      "unit": "忘れやすい基本公式・単位",
+      "tags": [
+        "算数",
+        "帰一算",
+        "基礎ステップ"
+      ],
+      "question": "「16人が毎日7時間ずつ12日間」働くときの「のべ仕事量」を求める式は？",
+      "answer": "16 × 7 × 12",
+      "reading": "",
+      "choice_traps": [
+        "16 ＋ 7 ＋ 12",
+        "16 × 7 ÷ 12",
+        "(16 ＋ 7) × 12"
+      ],
+      "meaning": "人数×1日の時間×日数でのべ仕事量を出す。",
+      "trap_note": "足し算ではなくかけ算！",
+      "check_mode": "oral",
+      "flagged": false,
+      "priority": 1,
+      "dynamic": {
+        "type": "base_basic_kiichi_op"
+      }
+    },
+    {
+      "id": "sansu-fig-cone-angle",
+      "subject": "sansu",
+      "category": "figure_formula",
+      "unit": "図形・計算のうっかり公式",
+      "tags": [
+        "算数",
+        "立体図形",
+        "円すい",
+        "公式"
+      ],
+      "question": "底面の半径が6cm、母線が10cmの円すいの展開図で、側面のおうぎ形の中心角は何度？",
+      "answer": "216度",
+      "reading": "",
+      "choice_traps": [
+        "60度",
+        "108度",
+        "600度"
+      ],
+      "meaning": "中心角＝360°×(半径÷母線)＝360×6/10＝216°。",
+      "trap_note": "かならず「半径÷母線」（1より小さい分数）をかける！",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 1,
+      "dynamic": {
+        "type": "fig_cone_angle"
+      },
+      "prereq_ids": [
+        "sansu-basic-cone-frac"
+      ]
+    },
+    {
+      "id": "sansu-basic-cone-frac",
+      "subject": "sansu",
+      "category": "figure_formula",
+      "unit": "図形・計算のうっかり公式",
+      "tags": [
+        "算数",
+        "立体図形",
+        "円すい",
+        "基礎ステップ"
+      ],
+      "question": "円すいの展開図の中心角を求めるには、360°にどの分数をかける？（半径6cm、母線10cm）",
+      "answer": "6/10（半径 ÷ 母線）",
+      "reading": "",
+      "choice_traps": [
+        "10/6（母線 ÷ 半径）",
+        "6/16",
+        "10/16"
+      ],
+      "meaning": "中心角は360°より小さいので「半径÷母線」。",
+      "trap_note": "小さい方÷大きい方！",
+      "check_mode": "oral",
+      "flagged": false,
+      "priority": 1,
+      "dynamic": {
+        "type": "fig_basic_cone_frac"
+      }
+    },
+    {
+      "id": "sansu-fig-perim-circle",
+      "subject": "sansu",
+      "category": "figure_formula",
+      "unit": "図形・計算のうっかり公式",
+      "tags": [
+        "算数",
+        "図形",
+        "うっかり防止"
+      ],
+      "question": "針金240cmで長方形を作るとき、「たて＋横」の長さはいくつ？",
+      "answer": "120cm",
+      "reading": "",
+      "choice_traps": [
+        "240cm",
+        "60cm",
+        "480cm"
+      ],
+      "meaning": "長方形のまわり＝(たて＋横)×2 なので、÷2して120cm。",
+      "trap_note": "周囲→「÷2」忘れ・円の移動→「＋円1周」忘れに注意！",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 1,
+      "dynamic": {
+        "type": "fig_perim_circle"
+      },
+      "prereq_ids": [
+        "sansu-basic-perim-half"
+      ]
+    },
+    {
+      "id": "sansu-basic-perim-half",
+      "subject": "sansu",
+      "category": "figure_formula",
+      "unit": "図形・計算のうっかり公式",
+      "tags": [
+        "算数",
+        "図形",
+        "基礎ステップ"
+      ],
+      "question": "長方形の「まわりの長さ」から「たて＋横」を出すとき、最初にする計算は？",
+      "answer": "2 でわる（÷2）",
+      "reading": "",
+      "choice_traps": [
+        "4 でわる（÷4）",
+        "そのまま使う",
+        "2 をかける（×2）"
+      ],
+      "meaning": "まわりにはたて2本・横2本があるので ÷2。",
+      "trap_note": "まず ÷2 を忘れない！",
+      "check_mode": "oral",
+      "flagged": false,
+      "priority": 1,
+      "dynamic": {
+        "type": "fig_basic_perim_half"
+      }
     }
   ],
   "focus": {
@@ -12904,7 +13655,8 @@
     "units": [
       "日本の水産業",
       "漢字語句テスト No.98（漢4-15）",
-      "地層のでき方と変化（復テ40対策）"
+      "地層のでき方と変化（復テ40対策）",
+      "三角形の相似（基礎ステップ）"
     ],
     "boost": 4
   }

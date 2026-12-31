@@ -3385,6 +3385,912 @@
       };
     }
 
+    // --- 三角形の相似（基礎ステップ） ---
+    if (t === "sim_pyramid_ratio") {
+      const [a, b] = pickOne([[1, 2], [2, 1], [2, 3], [3, 2], [1, 3], [3, 1], [2, 5], [3, 4], [3, 5], [4, 3]]);
+      const whole = a + b;
+      const ans = `${a}：${whole}`;
+      const traps = makeUniqueTraps(
+        ans,
+        [`${a}：${b}`, `${b}：${whole}`, `${whole}：${a}`],
+        (i) => `${a}：${whole + i}`
+      );
+      return {
+        ...q,
+        question: `三角形ABCで DE // BC（DはAB上、EはAC上）のとき、AD：DB ＝ ${a}：${b} なら、DE：BC はいくつ？（ピラミッド型）`,
+        answer: ans,
+        choice_traps: traps,
+        hint: `DE と BC は「上の小三角形 △ADE」と「全体の大三角形 △ABC」の底辺だよ！全体の辺 AB は ${a}＋${b} だね。`,
+        meaning: `△ADE と △ABC の相似比は AD：AB ＝ ${a}：(${a}＋${b}) ＝ ${a}：${whole}！だから平行な底辺の比も DE：BC ＝ ${a}：${whole} になるよ。`,
+        trap_note: `「AD：DB＝${a}：${b}」をそのまま DE：BC にしない！かならず「上：全体」になおそう。`,
+        _isDynamic: true
+      };
+    }
+
+    if (t === "sim_basic_pyramid_whole") {
+      const [a, b] = pickOne([[1, 2], [2, 3], [3, 2], [1, 3], [3, 4], [2, 5], [4, 1], [3, 5]]);
+      const whole = a + b;
+      const ans = `${toCircledNum(whole)}`;
+      const traps = makeUniqueTraps(
+        ans,
+        [`${toCircledNum(b)}`, `${toCircledNum(a)}`, `${toCircledNum(Math.abs(a - b) || whole + 1)}`],
+        (i) => `${toCircledNum(whole + i)}`
+      );
+      return {
+        ...q,
+        question: `辺 AB 上に点 D があり、AD が ${toCircledNum(a)}、DB が ${toCircledNum(b)} のとき、全体の長さ AB は比でいくつ？`,
+        answer: ans,
+        choice_traps: traps,
+        hint: `辺 AB は、AD（${toCircledNum(a)}）と DB（${toCircledNum(b)}）をつなげた全体だよ！`,
+        meaning: `AD＋DB＝AB なので、${toCircledNum(a)}＋${toCircledNum(b)}＝${toCircledNum(whole)}！ピラミッド型ではこの「全体」を最初に出そう。`,
+        trap_note: `「下の部分 ${toCircledNum(b)}」ではなく、「上＋下＝全体 ${toCircledNum(whole)}」を使うよ！`,
+        _isDynamic: true
+      };
+    }
+
+    if (t === "sim_hourglass_ratio") {
+      const [a, b] = pickOne([[1, 2], [2, 3], [3, 4], [2, 5], [3, 5], [4, 5], [3, 7], [1, 3]]);
+      const flip = pickOne([false, true]);
+      const top = flip ? b : a;
+      const bot = flip ? a : b;
+      const mode = pickOne(["len", "ratio"]);
+      if (mode === "len") {
+        const k = pickOne([2, 3, 4, 5, 6]);
+        const bd = (top + bot) * k;
+        const bg = top * k;
+        const gd = bot * k;
+        const ans = `${bg}cm`;
+        const traps = makeUniqueTraps(
+          ans,
+          [`${gd}cm`, `${Math.round(bd / 2)}cm`, `${bg + k}cm`],
+          (i) => `${Math.max(1, bg + i * k)}cm`
+        );
+        return {
+          ...q,
+          question: `砂時計型 △ABG ∽ △EDG（AB // DE）で、AB：ED ＝ ${top}：${bot}、対角線 BD ＝ ${bd}cm のとき、BG の長さは何cm？（Gは交点）`,
+          answer: ans,
+          choice_traps: traps,
+          hint: `BG と GD の比は、平行な辺 AB と ED の比と同じ ${top}：${bot} だよ！全体 ${toCircledNum(top + bot)} が ${bd}cm だね。`,
+          meaning: `BG：GD ＝ ${top}：${bot} なので、全体 ${toCircledNum(top + bot)} ＝ ${bd}cm → ①＝${k}cm。よって BG＝${top}×${k}＝${bg}cm！`,
+          trap_note: `「どちらの三角形が BG を持っているか」を指さし確認！AB側なら ${top}、ED側なら ${bot} だよ。`,
+          _isDynamic: true
+        };
+      }
+      const askOrder = pickOne(["BG:GD", "GD:BG"]);
+      const ans = askOrder === "BG:GD" ? `${top}：${bot}` : `${bot}：${top}`;
+      const rev = askOrder === "BG:GD" ? `${bot}：${top}` : `${top}：${bot}`;
+      const traps = makeUniqueTraps(
+        ans,
+        [rev, `${top}：${top + bot}`, `${bot}：${top + bot}`],
+        (i) => `${top}：${bot + i}`
+      );
+      return {
+        ...q,
+        question: `砂時計型 △ABG ∽ △EDG（AB // DE、Gは交点）で、AB：ED ＝ ${top}：${bot} のとき、${askOrder.replace(":", "：")} はいくつ？`,
+        answer: ans,
+        choice_traps: traps,
+        hint: `G をはさんで、AB と同じ三角形にあるのは BG、ED と同じ三角形にあるのは GD だよ！`,
+        meaning: `△ABG の辺が BG（${top}）、△EDG の辺が GD（${bot}）に対応するので、${askOrder.replace(":", "：")} ＝ ${ans}！`,
+        trap_note: `聞かれた順番（${askOrder.replace(":", "：")}）の逆転に注意！枠に書く前に前後を見なおそう。`,
+        _isDynamic: true
+      };
+    }
+
+    if (t === "sim_basic_hourglass_pair") {
+      const [a, b] = pickOne([[2, 3], [3, 5], [2, 5], [1, 3], [3, 4], [4, 5]]);
+      const side = pickOne(["AB", "DE"]);
+      const ans = side === "AB" ? "BG（AB側の辺）" : "GD（DE側の辺）";
+      const wrong = side === "AB" ? "GD（DE側の辺）" : "BG（AB側の辺）";
+      const traps = makeUniqueTraps(
+        ans,
+        [wrong, "BD（全体）", "AD（横の辺）"],
+        () => "AG（ちがう対角線）"
+      );
+      return {
+        ...q,
+        question: `AB // DE の砂時計型（AEとBDの交点がG）で、AB：DE ＝ ${a}：${b} です。辺 ${side} と「同じ三角形」に入っている対角線の部分はどっち？`,
+        answer: ans,
+        choice_traps: traps,
+        hint: `三角形の3つの頂点を指でなぞってみよう！${side} に点 G を足すとどの三角形になるかな？`,
+        meaning: `${side} と G でできる三角形の辺は ${ans}！同じ三角形の辺どうしが同じ比（${a}：${b}）になるよ。`,
+        trap_note: `交点 G をまたぐと別の三角形になるよ！「AB と BG」「DE と GD」のペアを覚えよう。`,
+        _isDynamic: true
+      };
+    }
+
+    if (t === "sim_trapezoid_area") {
+      const [a, b] = pickOne([[1, 2], [2, 3], [3, 4], [1, 3], [2, 5], [3, 5]]);
+      const askType = pickOne(["sim", "adj"]);
+      if (askType === "sim") {
+        const ans = `${a * a}：${b * b}`;
+        const traps = makeUniqueTraps(
+          ans,
+          [`${a}：${b}`, `${a * 2}：${b * 2}`, `${b * b}：${a * a}`],
+          (i) => `${a * a}：${b * b + i}`
+        );
+        return {
+          ...q,
+          question: `AD // BC の台形 ABCD で対角線の交点を O とします。AD：BC ＝ ${a}：${b} のとき、相似な2つの三角形 △AOD と △COB の「面積比」は？`,
+          answer: ans,
+          choice_traps: traps,
+          hint: `「相似な三角形」の面積比は、長さの比を「2回かける（2乗）」よ！`,
+          meaning: `△AOD ∽ △COB の相似比は ${a}：${b} なので、面積比は (${a}×${a})：(${b}×${b}) ＝ ${ans}！`,
+          trap_note: `高さが同じなら「そのまま ${a}：${b}」、相似な図形なら「2乗して ${a * a}：${b * b}」！`,
+          _isDynamic: true
+        };
+      }
+      const ans = `${a}：${b}`;
+      const traps = makeUniqueTraps(
+        ans,
+        [`${a * a}：${b * b}`, `${a}：${a + b}`, `${b}：${a}`],
+        (i) => `${a}：${b + i}`
+      );
+      return {
+        ...q,
+        question: `AD // BC の台形 ABCD で対角線の交点を O とします。AO：OC ＝ ${a}：${b} のとき、となり合う △AOD と △DOC の「面積比」は？`,
+        answer: ans,
+        choice_traps: traps,
+        hint: `△AOD と △DOC は頂点 D が共通だから「高さが同じ」！底辺の比だけで決まるよ。`,
+        meaning: `高さが同じ2つの三角形なので、面積比＝底辺の比そのまま AO：OC ＝ ${ans}！（2乗しないよ！）`,
+        trap_note: `「となり合う＝高さ同じ＝そのまま」「むかい合う＝相似＝2乗」の使い分けが超大事！`,
+        _isDynamic: true
+      };
+    }
+
+    if (t === "sim_basic_area_vs_base") {
+      const isSim = pickOne([true, false]);
+      const ans = isSim ? "2回かける（相似比の2乗）" : "そのまま（底辺の比と同じ）";
+      const wrong = isSim ? "そのまま（底辺の比と同じ）" : "2回かける（相似比の2乗）";
+      const traps = makeUniqueTraps(
+        ans,
+        [wrong, "3回かける（3乗）", "半分にする（÷2）"],
+        () => "たし算する"
+      );
+      const cond = isSim ? "「相似な2つの三角形」" : "「高さが同じで、となり合う2つの三角形」";
+      return {
+        ...q,
+        question: `長さの比がわかっているとき、${cond}の「面積の比」はどう求める？`,
+        answer: ans,
+        choice_traps: traps,
+        hint: isSim ? "たて（底辺）もよこ（高さ）も両方おなじ比で大きくなるよ！" : "高さはどちらも同じで、かわるのは底辺の長さだけだよ！",
+        meaning: isSim ? "相似は底辺×高さの両方が同じ比で変わるから「2回かける（2乗）」！" : "高さが同じなら面積比は底辺の比「そのまま」だよ！",
+        trap_note: "この2つの使い分けができれば台形・平行四辺形の面積比が一気に得意になるよ！",
+        _isDynamic: true
+      };
+    }
+
+    // --- 公開模試・頻出ワナ攻略（S優先） ---
+    if (t === "trap_comb_div") {
+      const kind = pickOne(["pick2", "match", "pick3", "perm2"]);
+      if (kind === "pick2") {
+        const n = pickOne([4, 5, 6, 7, 8]);
+        const perm = n * (n - 1);
+        const ansVal = perm / 2;
+        const ans = `${ansVal}通り`;
+        const traps = makeUniqueTraps(
+          ans,
+          [`${perm}通り`, `${n * n}通り`, `${ansVal - 1}通り`],
+          (i) => `${ansVal + i}通り`
+        );
+        return {
+          ...q,
+          question: `${n}種類のくだものから「2個えらぶ」（ならべる順番は考えない）とき、選び方は何通り？`,
+          answer: ans,
+          choice_traps: traps,
+          hint: `まず ${n}×${n - 1}＝${perm}。これは「りんご→みかん」と「みかん→りんご」を別々に数えているから、あとで ÷2 しよう！`,
+          meaning: `組み合わせ（順番なし）なので、${n}×${n - 1}÷(2×1) ＝ ${ansVal}通り！`,
+          trap_note: `「えらぶ・代表・試合数」を見たら、かならず最後に ÷2（3個なら ÷6）！`,
+          _isDynamic: true
+        };
+      }
+      if (kind === "match") {
+        const n = pickOne([5, 6, 7, 8, 9]);
+        const perm = n * (n - 1);
+        const ansVal = perm / 2;
+        const ans = `${ansVal}試合`;
+        const traps = makeUniqueTraps(
+          ans,
+          [`${perm}試合`, `${n + (n - 1)}試合`, `${ansVal + n}試合`],
+          (i) => `${ansVal + i}試合`
+        );
+        return {
+          ...q,
+          question: `${n}チームで、どのチームもちがったチームと1回ずつ対戦すると、全部で何試合になる？`,
+          answer: ans,
+          choice_traps: traps,
+          hint: `「A対B」と「B対A」は同じ1試合だよね！ ${n}×${n - 1} を 2 でわろう。`,
+          meaning: `リーグ戦の総試合数は ${n}×${n - 1}÷2 ＝ ${ansVal}試合！（2チームを選ぶ組み合わせと同じ！）`,
+          trap_note: `試合数で ${perm} 試合と答えるのは定番の ÷2 忘れミス！毎回指さし確認しよう。`,
+          _isDynamic: true
+        };
+      }
+      if (kind === "pick3") {
+        const n = pickOne([4, 5, 6, 7]);
+        const perm = n * (n - 1) * (n - 2);
+        const ansVal = perm / 6;
+        const ans = `${ansVal}通り`;
+        const traps = makeUniqueTraps(
+          ans,
+          [`${perm}通り`, `${Math.round(perm / 2)}通り`, `${Math.round(perm / 3)}通り`],
+          (i) => `${ansVal + i}通り`
+        );
+        return {
+          ...q,
+          question: `${n}人から「3人の委員をえらぶ」（役目の区別なし）とき、選び方は何通り？`,
+          answer: ans,
+          choice_traps: traps,
+          hint: `3人のならび方は 3×2×1＝6通り あるよ！だから最後に「÷6」して重なりを消そう。`,
+          meaning: `${n}×${n - 1}×${n - 2}÷(3×2×1) ＝ ${perm}÷6 ＝ ${ansVal}通り！`,
+          trap_note: `3個えらぶときは「÷3」じゃなくて「÷(3×2×1)＝÷6」だよ！`,
+          _isDynamic: true
+        };
+      }
+      const n = pickOne([4, 5, 6, 7]);
+      const perm = n * (n - 1);
+      const ans = `${perm}通り`;
+      const traps = makeUniqueTraps(
+        ans,
+        [`${perm / 2}通り`, `${n * n}通り`, `${n + (n - 1)}通り`],
+        (i) => `${perm + i * 2}通り`
+      );
+      return {
+        ...q,
+        question: `${n}人から「委員長1人と副委員長1人」をえらぶ（役目を区別する）とき、選び方は何通り？`,
+        answer: ans,
+        choice_traps: traps,
+        hint: `委員長A・副B と、委員長B・副A は「ちがう組み合わせ」だから、割ってはいけないよ！`,
+        meaning: `役目（順番）の区別がある「順列」なので、${n}×${n - 1}＝${perm}通り！（÷2しない！）`,
+        trap_note: `「役目あり・1列にならぶ・整数をつくる」は順列（割らない）、「ただえらぶ・試合数」は組合せ（割る）！`,
+        _isDynamic: true
+      };
+    }
+
+    if (t === "trap_basic_comb_order") {
+      const s = pickOne([
+        { text: "5人から「日直を2人えらぶ」（役目なし）", ans: "組み合わせ（最後に ÷2 する）", wrong: "順列（割らない）" },
+        { text: "6チームで「1回ずつ試合をする」総試合数", ans: "組み合わせ（最後に ÷2 する）", wrong: "順列（割らない）" },
+        { text: "5人から「代表を3人えらぶ」（役目なし）", ans: "組み合わせ（最後に ÷6 する）", wrong: "順列（割らない）" },
+        { text: "5人から「リレーの1走・2走を決める」", ans: "順列（割らない）", wrong: "組み合わせ（最後に ÷2 する）" },
+        { text: "4枚のカードから「2けたの整数をつくる」", ans: "順列（割らない）", wrong: "組み合わせ（最後に ÷2 する）" }
+      ]);
+      const traps = makeUniqueTraps(
+        s.ans,
+        [s.wrong, "全部たし算する", "2倍する"],
+        () => "組み合わせ（最後に ÷3 する）"
+      );
+      return {
+        ...q,
+        question: `「${s.text}」は、順列（割らない）と組み合わせ（割る）のどっち？`,
+        answer: s.ans,
+        choice_traps: traps,
+        hint: "AとBを入れかえて「同じことになる」なら、重なりを消すために割るよ！",
+        meaning: `入れかえて同じなら「組み合わせ（割る）」、ちがうなら「順列（割らない）」！この判定がすべての土台だよ。`,
+        trap_note: "計算を始める前に「これ、入れかえたら同じかな？」と1秒チェックしよう！",
+        _isDynamic: true
+      };
+    }
+
+    if (t === "trap_inv_ratio_eq") {
+      const mode = pickOne(["frac", "dec"]);
+      const gcd = (x, y) => (y === 0 ? x : gcd(y, x % y));
+      if (mode === "frac") {
+        const [p, qd, r, s] = pickOne([
+          [2, 3, 3, 4],
+          [1, 2, 1, 3],
+          [2, 5, 1, 3],
+          [3, 4, 2, 3],
+          [2, 3, 4, 5],
+          [3, 5, 2, 3]
+        ]);
+        const rawA = qd * r;
+        const rawB = p * s;
+        const g = gcd(rawA, rawB);
+        const a = rawA / g;
+        const b = rawB / g;
+        const ans = `${a}：${b}`;
+        const traps = makeUniqueTraps(
+          ans,
+          [`${b}：${a}`, `${p}：${r}`, `${qd}：${s}`],
+          (i) => `${a}：${b + i}`
+        );
+        return {
+          ...q,
+          question: `A×${p}/${qd} ＝ B×${r}/${s} が成り立つとき、最もかんたんな整数の比 A：B は？`,
+          answer: ans,
+          choice_traps: traps,
+          hint: `「どちらも同じ 1 になる」と考えて、A＝${qd}/${p}、B＝${s}/${r} のように逆数をならべよう！`,
+          meaning: `等しい値を 1 とおくと A＝${qd}/${p}、B＝${s}/${r}。通分して整数の比になおすと A：B ＝ ${rawA}：${rawB} ＝ ${ans}！`,
+          trap_note: `「かけた分数が小さいほど、元の数は大きい（逆比）」！最後に ${a}×${p}/${qd}＝${b}×${r}/${s} か検算しよう。`,
+          _isDynamic: true
+        };
+      }
+      const [pa, pb] = pickOne([[20, 45], [20, 50], [30, 45], [40, 60], [25, 40], [15, 25], [30, 50]]);
+      const g = gcd(pb, pa);
+      const a = pb / g;
+      const b = pa / g;
+      const ans = `${a}：${b}`;
+      const traps = makeUniqueTraps(
+        ans,
+        [`${b}：${a}`, `${a + 1}：${b}`, `${a}：${b + 1}`],
+        (i) => `${a + i}：${b}`
+      );
+      return {
+        ...q,
+        question: `「Aの ${pa}%」と「Bの ${pb}%」が等しいとき、最もかんたんな整数の比 A：B は？`,
+        answer: ans,
+        choice_traps: traps,
+        hint: `パーセントはそのまま「逆比」にすればOK！${pa}：${pb} をひっくり返して約分しよう。`,
+        meaning: `A×${pa} ＝ B×${pb} なので、A：B ＝ ${pb}：${pa} ＝ ${ans}！`,
+        trap_note: `「そのまま ${b}：${a}」にしてしまう逆転ミスに注意！小さい%の方の数が大きくなるよ。`,
+        _isDynamic: true
+      };
+    }
+
+    if (t === "trap_basic_inv_ratio_two") {
+      const [m, n] = pickOne([[2, 3], [2, 5], [3, 4], [3, 5], [4, 5], [3, 7]]);
+      const ans = `${n}：${m}`;
+      const traps = makeUniqueTraps(
+        ans,
+        [`${m}：${n}`, `${m * m}：${n * n}`, `${m}：${m + n}`],
+        (i) => `${n}：${m + i}`
+      );
+      return {
+        ...q,
+        question: `「A × ${m} ＝ B × ${n}」のとき、A：B はどっち？`,
+        answer: ans,
+        choice_traps: traps,
+        hint: `Aに ${n}、Bに ${m} を入れてみよう！どちらも ${m * n} で等しくなるかな？`,
+        meaning: `Aに ${n}、Bに ${m} を入れると ${n}×${m}＝${m}×${n} でピッタリ等しい！つまり A：B ＝ ${ans}！`,
+        trap_note: `「かけ算の等式 → ひっくり返して逆比」を体で覚えよう！`,
+        _isDynamic: true
+      };
+    }
+
+    if (t === "trap_mult_change_key") {
+      const s = pickOne([
+        {
+          q: "兄と弟の所持金の比は 3：4 でしたが、兄だけ母から 300円 もらったので比が 4：5 になりました。この問題で「変わらない量（そろえるところ）」はどれ？",
+          ans: "弟の所持金（片方が変わらない）",
+          wrongs: ["2人の所持金の合計（和一定）", "2人の所持金の差（差一定）", "2人とも同じ比率で増えた"]
+        },
+        {
+          q: "姉と妹が持っていたおはじきの比は 4：1 でしたが、姉が妹に 5個 あげたので比が 3：1 になりました。この問題で「変わらない量（そろえるところ）」はどれ？",
+          ans: "2人のおはじきの合計（和一定）",
+          wrongs: ["姉のおはじきだけ不変", "2人のおはじきの差（差一定）", "妹のおはじきだけ不変"]
+        },
+        {
+          q: "現在、父と母の年令の比は 8：7 です。10年前の父と母の年令の比は 19：16 でした。この問題で「変わらない量（そろえるところ）」はどれ？",
+          ans: "2人の年令の差（差一定）",
+          wrongs: ["2人の年令の合計（和一定）", "父の年令だけ不変", "母の年令だけ不変"]
+        },
+        {
+          q: "はじめに持っていたお金の比が A：B＝5：3 でしたが、2人とも同じ金額（400円）を使って本を買ったら比が 3：1 になりました。「そろえるところ」はどれ？",
+          ans: "2人の金額の差（同じだけ減る→差一定）",
+          wrongs: ["2人の金額の合計（和一定）", "Aの金額だけ不変", "Bの金額だけ不変"]
+        },
+        {
+          q: "兄が弟に 200円 わたした前後で比が変わる倍数変化算。「そろえるところ」はどれ？",
+          ans: "2人の合計（やり取り→和一定）",
+          wrongs: ["2人の差（差一定）", "兄の金額だけ不変", "弟の金額だけ不変"]
+        }
+      ]);
+      return {
+        ...q,
+        question: s.q,
+        answer: s.ans,
+        choice_traps: s.wrongs,
+        hint: "「変わっていないのは誰？」「中でやり取りした？」「2人とも同じ数だけ増減した？」に注目しよう！",
+        meaning: `倍数変化算は3パターン：①片方だけ動く→動かない方をそろえる、②やり取り→和をそろえる、③年令や同額増減→差をそろえる！`,
+        trap_note: "式を書く前にまず『不変／和／差』のどれかを○で囲むだけで正答率が一気に上がるよ！",
+        _isDynamic: true
+      };
+    }
+
+    if (t === "trap_basic_mult_change_same") {
+      const s = pickOne([
+        { text: "「兄から弟に 3個 わたした」", ans: "2人の合計（和）が変わらない", wrongs: ["2人の差が変わらない", "兄だけ変わらない", "弟だけ変わらない"] },
+        { text: "「5年たった（年令算）」", ans: "2人の差が変わらない", wrongs: ["2人の合計（和）が変わらない", "兄だけ変わらない", "年令の比が変わらない"] },
+        { text: "「2人とも同じ 500円 をもらった」", ans: "2人の差が変わらない", wrongs: ["2人の合計（和）が変わらない", "大きい方だけ変わらない", "比が変わらない"] },
+        { text: "「兄だけ 300円 を使った」", ans: "弟の金額が変わらない", wrongs: ["2人の合計（和）が変わらない", "2人の差が変わらない", "兄の金額が変わらない"] }
+      ]);
+      return {
+        ...q,
+        question: `${s.text} とき、前と後で「変わらないもの」はどれ？`,
+        answer: s.ans,
+        choice_traps: s.wrongs,
+        hint: "たとえば「10個と6個」のように簡単な数字を入れて前後をくらべてみよう！",
+        meaning: `簡単な具体例を入れると一発！${s.text} なら ${s.ans} よ。`,
+        trap_note: "迷ったら「10と6」などの小さな数字で試して、和・差・片方のどれが同じか確認しよう！",
+        _isDynamic: true
+      };
+    }
+
+    if (t === "trap_percent_change") {
+      const mode = pickOne(["dec", "inc_wari", "inc_pct"]);
+      if (mode === "dec") {
+        const p = pickOne([8, 12, 15, 20, 25, 30, 35]);
+        const mult = (100 - p) / 100;
+        const ans = `□ × ${mult}`;
+        const traps = makeUniqueTraps(
+          ans,
+          [`□ − ${p / 100}`, `□ × ${p / 100}`, `□ × ${1 + p / 100}`],
+          (i) => `□ − ${p + i}`
+        );
+        return {
+          ...q,
+          question: `去年より ${p}% 減って 230人 になりました。去年の人数を □ とすると、正しい式はどれ？`,
+          answer: ans,
+          choice_traps: traps,
+          hint: `もと（100%）から ${p}% を引くと何%残るかな？割合は引き算ではなく「かけ算」するよ！`,
+          meaning: `100%−${p}%＝${100 - p}%（${mult}倍）だから、正しい式は「□ × ${mult} ＝ 230」だよ！`,
+          trap_note: `「□ − ${p / 100}」のように人数と割合をそのまま引き算してはいけないよ！`,
+          _isDynamic: true
+        };
+      }
+      if (mode === "inc_wari") {
+        const k = pickOne([2, 3, 4, 5, 6]);
+        const mult = (10 + k) / 10;
+        const ans = `${k}割増し`;
+        const traps = makeUniqueTraps(
+          ans,
+          [`${10 + k}割増し`, `${k}%増し`, `${k}割引`],
+          (i) => `${k + i}割増し`
+        );
+        return {
+          ...q,
+          question: `ある品物の値段が、もとの値段の ${mult}倍 になりました。これは「何割増し」？`,
+          answer: ans,
+          choice_traps: traps,
+          hint: `増えた分だけを見るよ！ ${mult} から「もと（1）」を引くと 0.${k} だね。`,
+          meaning: `${mult} − 1 ＝ 0.${k} なので、増えたのは「${ans}」！（${10 + k}割増し ではないよ！）`,
+          trap_note: `「○倍 → ○割増し」のとき、かならず「−1（もとの10割を引く）」を忘れずに！`,
+          _isDynamic: true
+        };
+      }
+      const p = pickOne([15, 20, 25, 30, 40]);
+      const mult = (100 + p) / 100;
+      const ans = `${p}%増し`;
+      const traps = makeUniqueTraps(
+        ans,
+        [`${100 + p}%増し`, `${p}割増し`, `${p}%引き`],
+        (i) => `${p + i}%増し`
+      );
+      return {
+        ...q,
+        question: `もとの量の ${mult}倍 は、「何%増し」と同じ？`,
+        answer: ans,
+        choice_traps: traps,
+        hint: `もと（100%）を引いて、ふえた分だけを答えよう！`,
+        meaning: `${100 + p}% − 100% ＝ ${p}% 増えたので「${ans}」！`,
+        trap_note: `「${100 + p}%」は増えた後の全体。聞かれたのが「何%増し」ならかならず 100% を引こう！`,
+        _isDynamic: true
+      };
+    }
+
+    if (t === "trap_basic_percent_base") {
+      const p = pickOne([10, 20, 25, 30, 40]);
+      const mult = (100 - p) / 100;
+      const ans = `${100 - p}%（×${mult}）`;
+      const traps = makeUniqueTraps(
+        ans,
+        [`${p}%（×${p / 100}）`, `${100 + p}%（×${(100 + p) / 100}）`, `${100 - p}倍`],
+        (i) => `${100 - p - i}%`
+      );
+      return {
+        ...q,
+        question: `「もと」を 100% としたとき、「${p}% へった量」はもとの何%？（かけ算の小数も確認）`,
+        answer: ans,
+        choice_traps: traps,
+        hint: `100% から ${p}% を引くだけだよ！`,
+        meaning: `100% − ${p}% ＝ ${100 - p}%！小数になおすと「×${mult}」になるよ。`,
+        trap_note: `「減った量 → 1−割合」「増えた量 → 1＋割合」をワンセットで覚えよう！`,
+        _isDynamic: true
+      };
+    }
+
+    // --- 忘れやすい基本公式・単位（A優先） ---
+    if (t === "base_clock_angle") {
+      const mode = pickOne(["diff", "short_pos", "time_diff"]);
+      if (mode === "diff") {
+        const ans = "5.5度";
+        const traps = makeUniqueTraps(
+          ans,
+          ["6度", "0.5度", "6.5度"],
+          (i) => `${5 + i}度`
+        );
+        return {
+          ...q,
+          question: `時計算で、長針と短針のあいだの角度は「1分間」に何度ずつ変わりますか？（長針が短針に追いつく速さ）`,
+          answer: ans,
+          choice_traps: traps,
+          hint: `長針は 1分で 6度、短針は 1分で 0.5度 進むよ。同じ向きに進むから引き算！`,
+          meaning: `長針 6° − 短針 0.5° ＝ 1分あたり 5.5° ずつ差がかわる！（重なる・直角問題はぜんぶ ÷5.5 で出すよ）`,
+          trap_note: `「6＋0.5＝6.5度」と足さない！同じ向きに回るから引き算「5.5度」だよ。`,
+          _isDynamic: true
+        };
+      }
+      if (mode === "short_pos") {
+        const h = pickOne([1, 2, 3, 4, 5, 7, 8]);
+        const m = pickOne([10, 20, 30, 40]);
+        const ansVal = h * 30 + m * 0.5;
+        const ans = `${ansVal}度`;
+        const traps = makeUniqueTraps(
+          ans,
+          [`${h * 30}度`, `${m * 6}度`, `${h * 30 + m}度`],
+          (i) => `${ansVal + i * 5}度`
+        );
+        return {
+          ...q,
+          question: `${h}時${m}分のとき、短針は「12の位置」から時計回りに何度進んでいますか？`,
+          answer: ans,
+          choice_traps: traps,
+          hint: `まず ${h}時ちょうどで 30°×${h}＝${h * 30}°。そこから ${m}分間で短針も 0.5°×${m} だけ進むよ！`,
+          meaning: `30×${h} ＋ 0.5×${m} ＝ ${h * 30}＋${m * 0.5} ＝ ${ansVal}°！短針の「ちょこっと移動」を忘れずに！`,
+          trap_note: `短針を「${h}の真上（${h * 30}°）のまま」にしない！1分で 0.5° 動くよ。`,
+          _isDynamic: true
+        };
+      }
+      const h = pickOne([2, 3, 4, 5, 7, 8, 9]);
+      const ans = `${h * 30}度`;
+      const traps = makeUniqueTraps(
+        ans,
+        [`${h * 6}度`, `${h * 15}度`, `${h * 60}度`],
+        (i) => `${h * 30 + i * 15}度`
+      );
+      return {
+        ...q,
+        question: `時計の文字盤で、12のめもりから「${h}のめもり」までは時計回りに何度？`,
+        answer: ans,
+        choice_traps: traps,
+        hint: `1周 360° が 12等分されているよ！1目盛り（1時間分）は 30° だね。`,
+        meaning: `360°÷12 ＝ 30° が1時間分！だから ${h} の位置は 30×${h} ＝ ${h * 30}°！`,
+        trap_note: `1時間分＝30°、1分目盛り＝6°！混ざらないようにしよう。`,
+        _isDynamic: true
+      };
+    }
+
+    if (t === "base_basic_clock_speed") {
+      const hand = pickOne(["long", "short"]);
+      const ans = hand === "long" ? "6度" : "0.5度";
+      const wrong = hand === "long" ? "0.5度" : "6度";
+      const traps = makeUniqueTraps(
+        ans,
+        [wrong, "30度", "5.5度"],
+        () => "1度"
+      );
+      const label = hand === "long" ? "長針（長い針）" : "短針（短い針）";
+      return {
+        ...q,
+        question: `時計の ${label} は、「1分間」に何度進みますか？`,
+        answer: ans,
+        choice_traps: traps,
+        hint: hand === "long" ? "60分で1周（360°）するよ！ 360 ÷ 60 ＝ ？" : "60分で1時間分（30°）進むよ！ 30 ÷ 60 ＝ ？",
+        meaning: hand === "long" ? "長針は 360°÷60分 ＝ 1分で 6° 進む！" : "短針は 30°÷60分 ＝ 1分で 0.5° 進む！",
+        trap_note: "長針＝6°、短針＝0.5°、その差＝5.5°！この3つの数字だけで時計算は戦えるよ。",
+        _isDynamic: true
+      };
+    }
+
+    if (t === "base_unit_speed") {
+      const pair = pickOne([
+        { kmh: 36, ms: 10 },
+        { kmh: 54, ms: 15 },
+        { kmh: 72, ms: 20 },
+        { kmh: 90, ms: 25 },
+        { kmh: 108, ms: 30 },
+        { kmh: 18, ms: 5 }
+      ]);
+      const mode = pickOne(["to_ms", "to_kmh", "tunnel"]);
+      if (mode === "to_ms") {
+        const ans = `秒速${pair.ms}m`;
+        const traps = makeUniqueTraps(
+          ans,
+          [`秒速${pair.ms * 2}m`, `秒速${pair.kmh / 3}m`, `秒速${Math.max(1, pair.ms - 5)}m`],
+          (i) => `秒速${pair.ms + i * 5}m`
+        );
+        return {
+          ...q,
+          question: `時速 ${pair.kmh}km を「秒速 ○m」になおすと？`,
+          answer: ans,
+          choice_traps: traps,
+          hint: `1時間＝3600秒、1km＝1000m だから、「÷3.6」すれば一発で出るよ！（時速36km＝秒速10m が基準）`,
+          meaning: `${pair.kmh} × 1000 ÷ 3600 ＝ ${pair.kmh} ÷ 3.6 ＝ 秒速${pair.ms}m！`,
+          trap_note: `「時速36→秒速10」「54→15」「72→20」「90→25」「108→30」をセットで暗記すると通過算が爆速になるよ！`,
+          _isDynamic: true
+        };
+      }
+      if (mode === "to_kmh") {
+        const ans = `時速${pair.kmh}km`;
+        const traps = makeUniqueTraps(
+          ans,
+          [`時速${pair.ms * 3}km`, `時速${pair.ms * 6}km`, `時速${pair.kmh + 18}km`],
+          (i) => `時速${pair.kmh + i * 10}km`
+        );
+        return {
+          ...q,
+          question: `秒速 ${pair.ms}m を「時速 ○km」になおすと？`,
+          answer: ans,
+          choice_traps: traps,
+          hint: `秒速 → 時速 は「×3.6」だよ！（秒速10m＝時速36km が基準）`,
+          meaning: `${pair.ms} × 3600 ÷ 1000 ＝ ${pair.ms} × 3.6 ＝ 時速${pair.kmh}km！`,
+          trap_note: `秒速10m → 時速36km！これを覚えておけば ×1.5・×2・×3 で全部すぐ出るよ。`,
+          _isDynamic: true
+        };
+      }
+      const train = pickOne([120, 150, 180, 200]);
+      const tunnel = pickOne([400, 500, 600, 720]);
+      const ans = `${train + tunnel}m`;
+      const traps = makeUniqueTraps(
+        ans,
+        [`${tunnel}m`, `${tunnel - train}m`, `${tunnel + train * 2}m`],
+        (i) => `${tunnel + train + i * 50}m`
+      );
+      return {
+        ...q,
+        question: `長さ ${train}m の列車が、長さ ${tunnel}m のトンネルを「入り始めてから完全に出終わるまで」に進む道のりは？`,
+        answer: ans,
+        choice_traps: traps,
+        hint: `先頭が入ってから「最後尾」が出るまでだよ！先頭がどれだけ進むか考えよう。`,
+        meaning: `トンネルの長さ ＋ 列車の長さ ＝ ${tunnel} ＋ ${train} ＝ ${train + tunnel}m！`,
+        trap_note: `「列車の長さを足し忘れる」「逆に2回足す」に注意！通過算＝トンネル＋列車！`,
+        _isDynamic: true
+      };
+    }
+
+    if (t === "base_basic_unit_36") {
+      const k = pickOne([10, 15, 20, 25, 30]);
+      const kmh = k * 3.6;
+      const ans = `${k}m（毎秒${k}m）`;
+      const traps = makeUniqueTraps(
+        ans,
+        [`${k * 2}m`, `${k + 10}m`, `${kmh}m`],
+        (i) => `${Math.max(1, k - i * 5)}m`
+      );
+      return {
+        ...q,
+        question: `「時速 36km ＝ 秒速 10m」を基準にすると、時速 ${kmh}km は1秒間に何m進む？（ヒント：${kmh}÷36）`,
+        answer: ans,
+        choice_traps: traps,
+        hint: `時速36kmの何倍か（${kmh} ÷ 36 ＝ ${k / 10}倍）を考えて、秒速10mにも同じ数をかけよう！`,
+        meaning: `時速36kmが秒速10mなので、${k / 10}倍すれば 秒速${k}m！小数（÷3.6）が苦手なときはこの考え方で一発！`,
+        trap_note: `「36km/時 ＝ 10m/秒」が通過算の黄金基準だよ！`,
+        _isDynamic: true
+      };
+    }
+
+    if (t === "base_integer_rem") {
+      const mode = pickOne(["rem", "gcdlcm"]);
+      if (mode === "rem") {
+        const [n, r, ansVal, wrongSmall] = pickOne([
+          [20, 4, "8、16", "1、2、4、8、16"],
+          [26, 2, "3、4、6、8、12、24", "1、2、3、4、6、8、12、24"],
+          [38, 2, "3、4、6、9、12、18、36", "1、2、3、4、6、9、12、18、36"],
+          [29, 5, "6、8、12、24", "1、2、3、4、6、8、12、24"],
+          [27, 3, "4、6、8、12、24", "1、2、3、4、6、8、12、24"]
+        ]);
+        const diff = n - r;
+        const traps = makeUniqueTraps(
+          ansVal,
+          [wrongSmall, `${diff} のみ`, `${r}、${diff}`],
+          () => `${r - 1}、${diff}`
+        );
+        return {
+          ...q,
+          question: `${n} をわると ${r} あまる整数を「すべて」選ぶとどれ？`,
+          answer: ansVal,
+          choice_traps: traps,
+          hint: `まず ${n}−${r}＝${diff} の約数を出し、その中から「あまり ${r} より大きい数」だけを残そう！`,
+          meaning: `${n}−${r}＝${diff} の約数のうち、${r} より大きいものだけ！だから答えは「${ansVal}」だよ。`,
+          trap_note: `「あまりより小さい数（${r}以下）」を入れてしまうのは超定番ミス！最後にチェックしよう。`,
+          _isDynamic: true
+        };
+      }
+      const pair = pickOne([
+        { a: 6, g: 3, l: 54, b: 27 },
+        { a: 12, g: 4, l: 60, b: 20 },
+        { a: 12, g: 6, l: 36, b: 18 },
+        { a: 15, g: 5, l: 60, b: 20 },
+        { a: 14, g: 7, l: 42, b: 21 }
+      ]);
+      const ans = `${pair.b}`;
+      const traps = makeUniqueTraps(
+        ans,
+        [`${pair.l / pair.a}`, `${pair.a + pair.g}`, `${pair.b - pair.g}`],
+        (i) => `${pair.b + i * pair.g}`
+      );
+      return {
+        ...q,
+        question: `${pair.a} と □ の最大公約数が ${pair.g}、最小公倍数が ${pair.l} のとき、□ はいくつ？`,
+        answer: ans,
+        choice_traps: traps,
+        hint: `公式「A × B ＝ 最大公約数 × 最小公倍数」を使おう！ ${pair.g} × ${pair.l} ÷ ${pair.a} だね。`,
+        meaning: `${pair.a} × □ ＝ ${pair.g} × ${pair.l} ＝ ${pair.g * pair.l}。よって □ ＝ ${pair.g * pair.l} ÷ ${pair.a} ＝ ${pair.b}！`,
+        trap_note: `「${pair.l}÷${pair.a}」だけして最大公約数 ${pair.g} をかけ忘れるミスに注意！`,
+        _isDynamic: true
+      };
+    }
+
+    if (t === "base_basic_integer_gt") {
+      const r = pickOne([2, 3, 4, 5, 6]);
+      const ans = `${r} より大きい数（${r + 1} 以上）`;
+      const traps = makeUniqueTraps(
+        ans,
+        [`${r} 以上の数（${r} も含む）`, `${r} より小さい数`, "1以上のすべての数"],
+        () => `${r} の倍数`
+      );
+      return {
+        ...q,
+        question: `わり算で「あまりが ${r}」になるとき、わる数はどんな数でないといけない？`,
+        answer: ans,
+        choice_traps: traps,
+        hint: `もし「${r}」でわったら、まだあと1回われるよね！`,
+        meaning: `あまりは必ずわる数より小さくなるから、わる数は「${r} より大きい数（${r + 1}以上）」！`,
+        trap_note: `「${r} も含む」と勘違いしやすいよ！必ず『あまり ＜ わる数』を確認しよう。`,
+        _isDynamic: true
+      };
+    }
+
+    if (t === "base_kiichi_total") {
+      const [p1, h1, d1, p2, h2] = pickOne([
+        [16, 7, 12, 21, 8],
+        [12, 6, 10, 15, 8],
+        [8, 5, 9, 10, 6],
+        [10, 6, 12, 12, 5],
+        [9, 8, 10, 12, 6]
+      ]);
+      const total = p1 * h1 * d1;
+      const ansVal = total / (p2 * h2);
+      const ans = `${ansVal}日`;
+      const traps = makeUniqueTraps(
+        ans,
+        [`${p1 + h1 + d1}日`, `${ansVal + 2}日`, `${ansVal * 2}日`],
+        (i) => `${Math.max(1, ansVal + i)}日`
+      );
+      return {
+        ...q,
+        question: `${p1}人が毎日 ${h1}時間ずつ働いて ${d1}日で終わる仕事があります。これを ${p2}人が毎日 ${h2}時間ずつ働くと何日かかる？`,
+        answer: ans,
+        choice_traps: traps,
+        hint: `まず「のべ仕事量」＝人数×時間×日数（かけ算！）を出そう。そのあと ${p2}×${h2} でわるよ。`,
+        meaning: `のべ仕事量＝${p1}×${h1}×${d1}＝${total}。1日あたり ${p2}×${h2}＝${p2 * h2} 進むので、${total}÷${p2 * h2}＝${ansVal}日！`,
+        trap_note: `帰一算はすべて「かけ算」でのべ量を作る！足し算にしないよう注意。`,
+        _isDynamic: true
+      };
+    }
+
+    if (t === "base_basic_kiichi_op") {
+      const [p, h, d] = pickOne([[16, 7, 12], [12, 6, 10], [8, 5, 9], [10, 4, 15]]);
+      const ans = `${p} × ${h} × ${d}`;
+      const traps = makeUniqueTraps(
+        ans,
+        [`${p} ＋ ${h} ＋ ${d}`, `${p} × ${h} ÷ ${d}`, `(${p} ＋ ${h}) × ${d}`],
+        (i) => `${p} × (${h} ＋ ${d + i})`
+      );
+      return {
+        ...q,
+        question: `「${p}人が毎日 ${h}時間ずつ ${d}日間」働くときの「のべ仕事量」を求める式は？`,
+        answer: ans,
+        choice_traps: traps,
+        hint: `1人が1時間にする仕事を「1」とすると、全部でかけ算になるよ！`,
+        meaning: `人数 × 1日の時間 × 日数 ＝ ${p} × ${h} × ${d}！これが帰一算の第一歩。`,
+        trap_note: `足し算（${p}＋${h}＋${d}）にしてしまううっかりミスを完全防止しよう！`,
+        _isDynamic: true
+      };
+    }
+
+    // --- 図形・計算のうっかり公式（補足） ---
+    if (t === "fig_cone_angle") {
+      const [r, R] = pickOne([
+        [3, 12],
+        [4, 12],
+        [5, 10],
+        [6, 10],
+        [3, 10],
+        [2, 8],
+        [4, 16],
+        [3, 9],
+        [5, 15]
+      ]);
+      const ansVal = Math.round((360 * r) / R);
+      const ans = `${ansVal}度`;
+      const traps = makeUniqueTraps(
+        ans,
+        [`${Math.round(360 / r)}度`, `${Math.round((180 * r) / R)}度`, `${r * R}度`],
+        (i) => `${Math.min(350, ansVal + i * 18)}度`
+      );
+      return {
+        ...q,
+        question: `底面の半径が ${r}cm、母線（ななめの長さ）が ${R}cm の円すいの展開図で、側面のおうぎ形の中心角は何度？`,
+        answer: ans,
+        choice_traps: traps,
+        hint: `中心角は「360° × (底面の半径 ÷ 母線)」で一発だよ！ ${r}/${R} を 360° にかけよう。`,
+        meaning: `中心角 ＝ 360° × (${r}/${R}) ＝ ${ansVal}°！展開図をかく問題ではこれを知っているだけで秒殺できるよ。`,
+        trap_note: `「半径÷母線」の順番を逆にしない（かならず 1 より小さくなる）！`,
+        _isDynamic: true
+      };
+    }
+
+    if (t === "fig_basic_cone_frac") {
+      const [r, R] = pickOne([[3, 10], [6, 10], [4, 12], [5, 15], [2, 8]]);
+      const ans = `${r}/${R}（半径 ÷ 母線）`;
+      const traps = makeUniqueTraps(
+        ans,
+        [`${R}/${r}（母線 ÷ 半径）`, `${r}/${r + R}`, `${R}/${r + R}`],
+        () => `1/${r}`
+      );
+      return {
+        ...q,
+        question: `円すいの展開図で、側面のおうぎ形の中心角を求めるには、360° にどの分数をかける？（底面の半径 ${r}cm、母線 ${R}cm）`,
+        answer: ans,
+        choice_traps: traps,
+        hint: `中心角は 360° より小さくなるはずだから、「小さい方 ÷ 大きい方」の分数になるよ！`,
+        meaning: `半径÷母線 ＝ ${r}/${R}！側面積＝母線×半径×3.14 とセットで覚えよう。`,
+        trap_note: `「360°より大きくならない」と覚えておけば分母・分子の逆転を防げるよ！`,
+        _isDynamic: true
+      };
+    }
+
+    if (t === "fig_perim_circle") {
+      const mode = pickOne(["rect", "roll"]);
+      if (mode === "rect") {
+        const half = pickOne([20, 30, 40, 60, 100, 120]);
+        const perim = half * 2;
+        const ans = `${half}cm`;
+        const traps = makeUniqueTraps(
+          ans,
+          [`${perim}cm`, `${half / 2}cm`, `${perim * 2}cm`],
+          (i) => `${half + i * 10}cm`
+        );
+        return {
+          ...q,
+          question: `針金の長さ ${perim}cm をぜんぶ使って長方形を作るとき、「たて ＋ 横」の長さはいくつ？`,
+          answer: ans,
+          choice_traps: traps,
+          hint: `長方形のまわりには「たて」が2本、「横」が2本あるから、最後に ÷2 だよ！`,
+          meaning: `まわり ${perim}cm ＝ (たて＋横)×2 なので、たて＋横 ＝ ${perim}÷2 ＝ ${half}cm！`,
+          trap_note: `比例配分の前に「÷2」を忘れると答えが4倍にズレてしまうよ！まず ÷2！`,
+          _isDynamic: true
+        };
+      }
+      const p = pickOne([24, 30, 36, 40]);
+      const r = pickOne([1, 2]);
+      const arc = Number((r * 2 * 3.14).toFixed(2));
+      const ansVal = Number((p + arc).toFixed(2));
+      const ans = `${ansVal}cm`;
+      const traps = makeUniqueTraps(
+        ans,
+        [`${p}cm`, `${Number((p + r * 3.14).toFixed(2))}cm`, `${Number((p + r * 4 * 3.14).toFixed(2))}cm`],
+        (i) => `${Number((ansVal + i).toFixed(2))}cm`
+      );
+      return {
+        ...q,
+        question: `まわりの長さが ${p}cm の三角形の外側を、半径 ${r}cm の円がすべらずに1周するとき、円の中心が動いた長さは？`,
+        answer: ans,
+        choice_traps: traps,
+        hint: `直線部分は三角形のまわり ${p}cm。角をまわるときの「おうぎ形の弧」をぜんぶ合わせると、ちょうど円1周分になるよ！`,
+        meaning: `直線 ${p}cm ＋ 弧の合計（直径${r * 2}×3.14＝${arc}cm） ＝ ${ansVal}cm！`,
+        trap_note: `直線の ${p}cm だけで止めない！「角の弧を合わせると円1周（直径×3.14）」を忘れずに足そう！`,
+        _isDynamic: true
+      };
+    }
+
+    if (t === "fig_basic_perim_half") {
+      const s = pickOne([
+        { q: "長方形の「まわりの長さ」から「たて＋横」を出すとき、最初にする計算は？", ans: "2 でわる（÷2）", wrongs: ["4 でわる（÷4）", "そのまま使う", "2 をかける（×2）"] },
+        { q: "多角形の外側を円が1周するとき、角でできる「おうぎ形の弧」を全部合わせると何になる？", ans: "円 1 周分（直径×3.14）", wrongs: ["半円分（半径×3.14）", "弧は 0cm", "円 2 周分"] }
+      ]);
+      return {
+        ...q,
+        question: s.q,
+        answer: s.ans,
+        choice_traps: s.wrongs,
+        hint: "図をかいて、何本ぶん・合わせて360°か を指でなぞってみよう！",
+        meaning: `${s.ans}！よくうっかりしやすい定番ルールだから、見たらすぐ反応できるようにしよう。`,
+        trap_note: "図形の「うっかり1手抜け」をなくすだけでテストの点が大きく安定するよ！",
+        _isDynamic: true
+      };
+    }
+
     return q;
   }
 
