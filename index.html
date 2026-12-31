@@ -1390,7 +1390,7 @@
 <body>
 <div class="wrap">
   <header class="top">
-    <h1>弱点攻略がんばりドリル <span class="version-pill" id="versionPill">v3.7</span></h1>
+    <h1>弱点攻略がんばりドリル <span class="version-pill" id="versionPill">v3.7.1</span></h1>
     <div class="stats" id="stats">読み込み中…</div>
   </header>
   <div class="bar"><div id="prog" style="width:0%"></div></div>
@@ -1651,7 +1651,7 @@
         <p class="hint">オフラインや失敗時はキューに保持し、次回起動時・復帰時に自動再送＆最新状態を取得します。iPhone でホーム画面に追加する場合は、同期済みの Safari から「ホーム画面に追加する準備」を押してそのまま追加すると、アップデートやデータ整理後も自動で成績が復元されます。コピーしたリンクには合言葉が含まれるため、家族内でのみ共有してください。</p>
         <div class="toast" id="syncToast"></div>
       </div>
-      <div class="version-foot" id="versionFoot">アプリバージョン：v3.7</div>
+      <div class="version-foot" id="versionFoot">アプリバージョン：v3.7.1</div>
     </div>
   </details>
 </div>
@@ -1680,7 +1680,7 @@
 
 <script>
 (() => {
-  const APP_VERSION = "v3.7";
+  const APP_VERSION = "v3.7.1";
   const APP_COMMENT_ID = "__APP__";
   const PROGRESS_KEY = "quiz_progress_v1";
   const PREFS_KEY = "quiz_prefs_v1";
@@ -5153,15 +5153,19 @@
     }
 
     const style = getLearningPreset();
+    const alreadyUpcoming = sessionIds.slice(sessionIdx + 1).includes(cur.id);
+    const insertAt = Math.min(sessionIds.length, sessionIdx + 3);
     if (
       status !== "ok" &&
       !curMeta.isDelayedRetry &&
       !curMeta.isPrereq &&
       delayedRetryCount < style.delayedRetryMax &&
       !delayedRetryQueued.has(cur.id) &&
-      sessionIdx + 1 < sessionIds.length
+      !alreadyUpcoming &&
+      sessionIdx + 1 < sessionIds.length &&
+      insertAt > sessionIdx + 1 &&
+      sessionIds[insertAt - 1] !== cur.id
     ) {
-      const insertAt = Math.min(sessionIds.length, sessionIdx + 3);
       sessionIds.splice(insertAt, 0, cur.id);
       sessionMeta.splice(insertAt, 0, { isDelayedRetry: true, isPrereq: false });
       delayedRetryQueued.add(cur.id);
@@ -5399,7 +5403,19 @@
       const okN = sessionResults.filter((x) => x.status === "ok").length;
       const midN = sessionResults.filter((x) => x.status === "mid").length;
       const ngN = sessionResults.filter((x) => x.status === "ng").length;
-      const retryIds = sessionResults.filter((x) => x.status !== "ok").map((x) => x.id);
+      const latestStatusById = new Map();
+      for (const item of sessionResults) {
+        latestStatusById.set(item.id, item.status);
+      }
+      const retryIds = [];
+      const retrySeen = new Set();
+      for (const item of sessionResults) {
+        if (retrySeen.has(item.id)) continue;
+        if (latestStatusById.get(item.id) !== "ok") {
+          retrySeen.add(item.id);
+          retryIds.push(item.id);
+        }
+      }
       const bossClearN = sessionResults.filter((x) => x.wasBoss && x.status === "ok").length;
       const revengeN = sessionResults.filter((x) => x.wasRevenge && x.status === "ok").length;
 
@@ -5425,7 +5441,7 @@
           lines.push(`<div>💪 前につまずいた問題を ${revengeN}問 リベンジできたね！確実に力がついてるよ！</div>`);
         }
         if (bossClearN > 0) {
-          lines.push(`<div>💥 強敵を ${bossClearN}問 撃破！かっこいい！</div>`);
+          lines.push(`<div>⭕ 強敵を ${bossClearN}問 正解（撃破）！かっこいい！</div>`);
         }
         if (todayOk > 0) {
           lines.push(`<div>📈 今日は合計 ${todayOk}問 クリア！コツコツ積み上げてるね！</div>`);
@@ -5624,7 +5640,7 @@
       if (cardOutcome.status === "ok") {
         if (prefs.showMotivation && cardOutcome.wasBoss) {
           bannerCls = "boss-clear";
-          bannerText = `💥 強敵撃破！！（1発・${sec}秒）`;
+          bannerText = `⭕ 正解！💥 強敵撃破！！（1発・${sec}秒）`;
         } else {
           bannerText = `⭕ バッチリ！（1発・${sec}秒）`;
         }

@@ -13648,6 +13648,42 @@
       "dynamic": {
         "type": "fig_basic_perim_half"
       }
+    },
+    {
+      "id": "kokugo-kanji-shibutoi-tounyuu",
+      "subject": "kokugo",
+      "category": "kanji",
+      "unit": "しぶとい苦手漢字（字形・送りがな）",
+      "tags": [
+        "漢字書き取り",
+        "表記注意",
+        "要復習"
+      ],
+      "error_type": "writing",
+      "priority": 3,
+      "flagged": true,
+      "question": "リサイクルボックスに空きびんを【トウニュウ】する。\n（意味：物を中へなげいれること。資金や人を注ぎこむこと）",
+      "answer": "投入",
+      "reading": "とうにゅう",
+      "meaning": "物を中へなげいれること。また、資金・時間・人手などをある目的のために注ぎこむこと。",
+      "trap_note": "『投』はてへん＋『殳（るまた）』。なげいれるイメージで『投＋入』（『当』『頭』などの同音字や『人』との字形混同に注意）。",
+      "check_mode": "write",
+      "char_readings": [
+        "とう",
+        "にゅう"
+      ],
+      "char_traps": [
+        [
+          "当",
+          "頭",
+          "到"
+        ],
+        [
+          "乳",
+          "人",
+          "八"
+        ]
+      ]
     }
   ],
   "focus": {
