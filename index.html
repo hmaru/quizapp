@@ -1182,10 +1182,192 @@
     .print-ans-yomi { font-size: 8.5pt; color: #4b5563; }
     .print-ans-trap { margin-top: 2px; font-size: 8.2pt; color: #374151; }
 
+    /* v3.7 Startup mode selector modal & Focus study recommendation card */
+    .start-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .start-modal-card {
+      max-width: 420px;
+      width: 100%;
+      background: #fff;
+      border-radius: 18px;
+      padding: 22px 18px 18px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.28);
+      text-align: center;
+    }
+    .start-modal-title {
+      margin: 0 0 6px;
+      font-size: 1.16rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .start-modal-desc {
+      margin: 0 0 16px;
+      font-size: 0.84rem;
+      color: #475569;
+      line-height: 1.45;
+    }
+    .start-choice-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .start-choice-btn {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      text-align: center;
+      line-height: 1.35;
+    }
+    .start-choice-student {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: #fff;
+      border: none;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.28);
+    }
+    .start-choice-student:hover { background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%); }
+    .start-choice-demo {
+      background: #eef2ff;
+      color: #312e81;
+      border: 2px solid #6366f1;
+    }
+    .start-choice-demo:hover { background: #e0e7ff; }
+    .start-choice-main { font-size: 1rem; font-weight: 800; }
+    .start-choice-sub { font-size: 0.78rem; font-weight: 600; opacity: 0.92; }
+    .start-modal-foot {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed #e2e8f0;
+    }
+    .start-choice-parent {
+      width: 100%;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #78350f;
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-radius: 10px;
+    }
+    .start-choice-parent:hover { background: #fef3c7; }
+
+    .focus-panel {
+      border: 1.5px solid #f9a8d4;
+      background: linear-gradient(135deg, #fffafd 0%, #fdf2f8 100%);
+    }
+    .focus-head {
+      color: #9d174d;
+      font-weight: 800;
+      font-size: 0.86rem;
+      margin-bottom: 6px;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .focus-summary-pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #fce7f3;
+      color: #9d174d;
+      border: 1px solid #f9a8d4;
+    }
+    .focus-toggle-btn {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid #f9a8d4;
+      background: #fff;
+      color: #9d174d;
+    }
+    .focus-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 6px;
+    }
+    .focus-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 11px;
+      border: 1px solid #fbcfe8;
+      background: rgba(255, 255, 255, 0.86);
+    }
+    .focus-item.active {
+      border-color: #db2777;
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(219, 39, 119, 0.14);
+    }
+    .focus-item-main {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .focus-item-title {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #1f2937;
+      flex-wrap: wrap;
+    }
+    .focus-item-meta {
+      font-size: 0.74rem;
+      color: #4b5563;
+      font-weight: 600;
+    }
+    .focus-bar {
+      height: 6px;
+      width: 100%;
+      background: #fce7f3;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .focus-bar > div {
+      height: 100%;
+      background: linear-gradient(90deg, #ec4899, #16a34a);
+      transition: width 0.25s ease;
+    }
+    .focus-go-btn {
+      flex-shrink: 0;
+      padding: 6px 11px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      border-radius: 9px;
+      border: 1.5px solid #db2777;
+      background: #fff;
+      color: #be185d;
+      white-space: nowrap;
+    }
+    .focus-go-btn:hover { background: #fdf2f8; }
+    .focus-item.active .focus-go-btn {
+      background: #db2777;
+      color: #fff;
+    }
+
     @media print {
       @page { size: A4 portrait; margin: 11mm 12mm; }
       body { background: #fff !important; margin: 0 !important; }
-      .wrap, .no-print { display: none !important; }
+      .wrap, .no-print, #startModeModal { display: none !important; }
       #printSheet, #printSheet.preview-open {
         display: block !important;
         max-width: none !important;
@@ -1208,7 +1390,7 @@
 <body>
 <div class="wrap">
   <header class="top">
-    <h1>弱点攻略がんばりドリル <span class="version-pill" id="versionPill">v3.6</span></h1>
+    <h1>弱点攻略がんばりドリル <span class="version-pill" id="versionPill">v3.7</span></h1>
     <div class="stats" id="stats">読み込み中…</div>
   </header>
   <div class="bar"><div id="prog" style="width:0%"></div></div>
@@ -1316,6 +1498,17 @@
     </div>
     <p class="hint">1ページ目：子ども用（短縮コード・問題＋解答枠＋採点・原因チェック欄）／ 2ページ目：保護者用（短縮コード＋完全ID・解答・チェックポイント）。印刷画面で「PDFに保存」を選ぶとファイル保存できます。</p>
     <div class="toast" id="printToast"></div>
+  </section>
+
+  <section class="panel focus-panel hidden" id="focusPanel" aria-label="おすすめ勉強範囲">
+    <div class="panel-title focus-head">
+      <span id="focusPanelTitle">🎯 おすすめ範囲</span>
+      <div class="row" style="gap:6px;">
+        <span id="focusPanelSummary" class="focus-summary-pill"></span>
+        <button type="button" id="toggleFocusPanelBtn" class="focus-toggle-btn">たたむ</button>
+      </div>
+    </div>
+    <div id="focusUnitList" class="focus-list"></div>
   </section>
 
   <button type="button" class="today-review-btn hidden" id="todayReviewBtn" aria-pressed="false">
@@ -1458,16 +1651,36 @@
         <p class="hint">オフラインや失敗時はキューに保持し、次回起動時・復帰時に自動再送＆最新状態を取得します。iPhone でホーム画面に追加する場合は、同期済みの Safari から「ホーム画面に追加する準備」を押してそのまま追加すると、アップデートやデータ整理後も自動で成績が復元されます。コピーしたリンクには合言葉が含まれるため、家族内でのみ共有してください。</p>
         <div class="toast" id="syncToast"></div>
       </div>
-      <div class="version-foot" id="versionFoot">アプリバージョン：v3.6</div>
+      <div class="version-foot" id="versionFoot">アプリバージョン：v3.7</div>
     </div>
   </details>
+</div>
+
+<div id="startModeModal" class="start-modal hidden" role="dialog" aria-modal="true" aria-labelledby="startModeTitle">
+  <div class="start-modal-card">
+    <h2 id="startModeTitle" class="start-modal-title">モードを選んで開始</h2>
+    <p class="start-modal-desc">共用端末での誤記録を防ぐため、毎回選択してください。</p>
+    <div class="start-choice-list">
+      <button type="button" id="gateStudentBtn" class="start-choice-btn start-choice-student">
+        <span class="start-choice-main">生徒モードで開始</span>
+        <span class="start-choice-sub">回答・成績を記録する（通常学習）</span>
+      </button>
+      <button type="button" id="gateDemoBtn" class="start-choice-btn start-choice-demo">
+        <span class="start-choice-main">お試しモードで開始</span>
+        <span class="start-choice-sub">記録OFF（問題確認・保護者テスト用）</span>
+      </button>
+    </div>
+    <div class="start-modal-foot">
+      <button type="button" id="gateParentBtn" class="start-choice-parent">👩‍🏫 保護者モードで開く（紙チェック・苦手一覧）</button>
+    </div>
+  </div>
 </div>
 
 <section id="printSheet" aria-label="印刷用プリント"></section>
 
 <script>
 (() => {
-  const APP_VERSION = "v3.6";
+  const APP_VERSION = "v3.7";
   const APP_COMMENT_ID = "__APP__";
   const PROGRESS_KEY = "quiz_progress_v1";
   const PREFS_KEY = "quiz_prefs_v1";
@@ -1634,9 +1847,12 @@
   };
 
   const urlParams = new URLSearchParams(window.location.search);
-  const isDemoMode = urlParams.get("demo") === "1" || urlParams.get("demo") === "true";
+  let isDemoMode = urlParams.get("demo") === "1" || urlParams.get("demo") === "true";
   const isPinMode = urlParams.get("pin") === "1";
   let appMode = urlParams.get("mode") === "parent" ? "parent" : "student";
+  let startGateOpen = !isDemoMode && urlParams.get("mode") !== "parent" && !isPinMode;
+  let focusPanelCollapsed = false;
+  let pendingImportedFromHash = false;
   let pinPrepareActive = isPinMode && (window.location.hash || "").startsWith("#sync=");
 
   function isStandaloneMode() {
@@ -1750,6 +1966,15 @@
   const previewPrintBtnEl = document.getElementById("previewPrintBtn");
   const printToastEl = document.getElementById("printToast");
   const printSheetEl = document.getElementById("printSheet");
+  const startModeModalEl = document.getElementById("startModeModal");
+  const gateStudentBtnEl = document.getElementById("gateStudentBtn");
+  const gateDemoBtnEl = document.getElementById("gateDemoBtn");
+  const gateParentBtnEl = document.getElementById("gateParentBtn");
+  const focusPanelEl = document.getElementById("focusPanel");
+  const focusPanelTitleEl = document.getElementById("focusPanelTitle");
+  const focusPanelSummaryEl = document.getElementById("focusPanelSummary");
+  const toggleFocusPanelBtnEl = document.getElementById("toggleFocusPanelBtn");
+  const focusUnitListEl = document.getElementById("focusUnitList");
   const todayReviewBtnEl = document.getElementById("todayReviewBtn");
   const todayReviewSubEl = document.getElementById("todayReviewSub");
   const todayReviewPillEl = document.getElementById("todayReviewPill");
@@ -4039,6 +4264,7 @@
     }
 
     renderStats();
+    renderFocusPanel();
     renderTodayReviewBar();
     renderWeakUnits();
   }
@@ -4640,7 +4866,7 @@
       };
     }
 
-    if (!cardDone && preReadPending && preReadTimer === null) {
+    if (!cardDone && !startGateOpen && preReadPending && preReadTimer === null) {
       preReadTimer = setTimeout(() => {
         preReadTimer = null;
         preReadPending = false;
@@ -4651,7 +4877,7 @@
       }, Math.max(0, curStyle.preReadMs));
     }
 
-    if (!cardDone && nudgeEnabled && !hintVisible && slowNudgeTimer === null) {
+    if (!cardDone && !startGateOpen && nudgeEnabled && !hintVisible && slowNudgeTimer === null) {
       const waitMs = Math.max(0, curStyle.slowNudgeMs - (performance.now() - cardShownAt));
       slowNudgeTimer = setTimeout(() => {
         slowNudgeTimer = null;
@@ -5092,6 +5318,7 @@
         startNewSession();
       } else if (merged) {
         renderStats();
+        renderFocusPanel();
         renderTodayReviewBar();
         renderWeakUnits();
       }
@@ -5576,8 +5803,145 @@
     });
   }
 
+  function renderFocusPanel() {
+    if (!focusPanelEl) return;
+    if (!hasFocusConfig()) {
+      focusPanelEl.classList.add("hidden");
+      return;
+    }
+    const pool = getBasePool().filter((q) => isFocusQuestion(q));
+    if (pool.length === 0) {
+      focusPanelEl.classList.add("hidden");
+      return;
+    }
+
+    const parent = isParentMode();
+    const map = new Map();
+    let sumTotal = 0;
+    let sumOk = 0;
+    let sumParentOk = 0;
+
+    for (const q of pool) {
+      const key = `${q.subject}::${q.unit}`;
+      if (!map.has(key)) {
+        map.set(key, {
+          subject: q.subject,
+          unit: q.unit,
+          total: 0,
+          studentOk: 0,
+          studentRemain: 0,
+          parentOk: 0
+        });
+      }
+      const entry = map.get(key);
+      entry.total++;
+      sumTotal++;
+      const r = getRecord(q.id);
+      if (r && r.last_status === "ok") {
+        entry.studentOk++;
+        sumOk++;
+      }
+      if (needsStudentReview(q)) entry.studentRemain++;
+      const p = getParentRecord(q.id);
+      if (p && p.last_status === "ok") {
+        entry.parentOk++;
+        sumParentOk++;
+      }
+    }
+
+    const subjOrder = { kokugo: 0, shakai: 1, rika: 2, sansu: 3 };
+    const unitOrderList = Array.isArray(focusConfig.units) ? focusConfig.units : [];
+    const items = Array.from(map.values()).sort((a, b) => {
+      const sa = subjOrder[a.subject] !== undefined ? subjOrder[a.subject] : 9;
+      const sb = subjOrder[b.subject] !== undefined ? subjOrder[b.subject] : 9;
+      if (sa !== sb) return sa - sb;
+      const ua = unitOrderList.indexOf(a.unit);
+      const ub = unitOrderList.indexOf(b.unit);
+      if (ua !== -1 && ub !== -1 && ua !== ub) return ua - ub;
+      return String(a.unit).localeCompare(String(b.unit), "ja");
+    });
+
+    focusPanelTitleEl.textContent = `🎯 おすすめ範囲：${focusConfig.label || "重点対策"}`;
+    focusPanelSummaryEl.textContent = parent
+      ? `紙合格 ${sumParentOk} / ${sumTotal}問`
+      : `クリア ${sumOk} / ${sumTotal}問`;
+    toggleFocusPanelBtnEl.textContent = focusPanelCollapsed ? "ひらく" : "たたむ";
+    focusUnitListEl.classList.toggle("hidden", focusPanelCollapsed);
+
+    focusUnitListEl.innerHTML = "";
+    items.forEach((item) => {
+      const isActive = subjectFilter === item.subject && unitFilter === item.unit;
+      const doneCount = parent ? item.parentOk : item.studentOk;
+      const pct = item.total > 0 ? Math.round((doneCount / item.total) * 100) : 0;
+      const metaText = parent
+        ? `紙合格 ${item.parentOk} / ${item.total}問（生徒済 ${item.studentOk}）`
+        : `クリア ${item.studentOk} / ${item.total}問（残り ${item.studentRemain}）`;
+      const btnText = parent
+        ? "確認 ▶"
+        : (item.studentRemain > 0 ? "開始 ▶" : "復習 ▶");
+
+      const row = document.createElement("div");
+      row.className = `focus-item${isActive ? " active" : ""}`;
+      row.innerHTML = `
+        <div class="focus-item-main">
+          <div class="focus-item-title">
+            <span class="badge badge-${esc(item.subject)}">${esc(SUBJECT_LABELS[item.subject] || item.subject)}</span>
+            <span>${esc(item.unit)}</span>
+          </div>
+          <div class="focus-bar"><div style="width:${pct}%"></div></div>
+          <div class="focus-item-meta">${esc(metaText)}</div>
+        </div>
+        <button type="button" class="focus-go-btn">${esc(btnText)}</button>
+      `;
+      row.querySelector(".focus-go-btn").onclick = () => {
+        subjectFilter = item.subject;
+        unitFilter = item.unit;
+        sessionTactic = "standard";
+        statusFilter = parent
+          ? (item.parentOk < item.total ? "review" : "all")
+          : (item.studentRemain > 0 ? "review" : "all");
+        startNewSession();
+        cardEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      };
+      focusUnitListEl.appendChild(row);
+    });
+
+    focusPanelEl.classList.remove("hidden");
+  }
+
+  function selectStartMode(mode) {
+    startGateOpen = false;
+    startModeModalEl.classList.add("hidden");
+    if (mode === "demo") {
+      isDemoMode = true;
+      appMode = "student";
+      document.title = "[お試し] 弱点攻略がんばりドリル";
+      startNewSession();
+      return;
+    }
+    if (mode === "parent") {
+      isDemoMode = false;
+      appMode = "parent";
+      statusFilter = "review";
+      document.title = "弱点攻略がんばりドリル";
+      startNewSession();
+      if (syncConfig.url) {
+        syncWithCloud({ silent: !pendingImportedFromHash, refreshSessionIfIdle: true });
+      }
+      return;
+    }
+    isDemoMode = false;
+    appMode = "student";
+    document.title = "弱点攻略がんばりドリル";
+    startNewSession();
+    if (syncConfig.url) {
+      syncWithCloud({ silent: !pendingImportedFromHash, refreshSessionIfIdle: true });
+    }
+  }
+
   function renderAll() {
     renderStats();
+    renderFocusPanel();
     renderTodayReviewBar();
     renderWeakUnits();
     renderFilters();
@@ -5596,6 +5960,13 @@
   function bindStaticEvents() {
     enterDemoTopBtnEl.onclick = () => navigateWithDemo(true);
     exitDemoBtnEl.onclick = () => navigateWithDemo(false);
+    gateStudentBtnEl.onclick = () => selectStartMode("student");
+    gateDemoBtnEl.onclick = () => selectStartMode("demo");
+    gateParentBtnEl.onclick = () => selectStartMode("parent");
+    toggleFocusPanelBtnEl.onclick = () => {
+      focusPanelCollapsed = !focusPanelCollapsed;
+      renderFocusPanel();
+    };
     exitPinBtnEl.onclick = () => {
       pinPrepareActive = false;
       const nextParams = new URLSearchParams(window.location.search);
@@ -5904,15 +6275,16 @@
       }
     };
     window.addEventListener("online", () => {
-      if (!isDemoMode) syncWithCloud({ silent: true, refreshSessionIfIdle: true });
+      if (!startGateOpen && !isDemoMode) syncWithCloud({ silent: true, refreshSessionIfIdle: true });
     });
     document.addEventListener("visibilitychange", () => {
-      if (!isDemoMode && document.visibilityState === "visible" && syncConfig.url && Date.now() - lastAutoSyncMs > 15000) {
+      if (!startGateOpen && !isDemoMode && document.visibilityState === "visible" && syncConfig.url && Date.now() - lastAutoSyncMs > 15000) {
         syncWithCloud({ silent: true, refreshSessionIfIdle: true });
       }
     });
 
     document.addEventListener("keydown", (e) => {
+      if (startGateOpen) return;
       const tag = (e.target && e.target.tagName) || "";
       if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
       if (sessionIdx >= sessionIds.length || sessionIds.length === 0) return;
@@ -5959,10 +6331,13 @@
           }
         })
         .catch(() => {});
+      pendingImportedFromHash = importedFromHash;
       subjectFilter = isSimpleMode() ? "kokugo" : "all";
       ensureDefaultSubject();
       startNewSession();
-      if (!isDemoMode && syncConfig.url) {
+      if (startGateOpen) {
+        startModeModalEl.classList.remove("hidden");
+      } else if (!isDemoMode && syncConfig.url) {
         syncWithCloud({ silent: !importedFromHash, refreshSessionIfIdle: true });
       }
     } catch (err) {
