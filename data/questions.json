@@ -13650,6 +13650,65 @@
       }
     },
     {
+      "id": "sansu-fig-roll-area",
+      "subject": "sansu",
+      "category": "figure_formula",
+      "unit": "図形・計算のうっかり公式",
+      "tags": [
+        "算数",
+        "図形",
+        "円の移動",
+        "通過面積"
+      ],
+      "question": "半径 1cm の円が多角形の外側を 1周転がるとき、円が通った部分の面積で「角のおうぎ形」をぜんぶ合わせた円 1個分の面積は？",
+      "answer": "12.56cm²",
+      "reading": "",
+      "choice_traps": [
+        "3.14cm²",
+        "6.28cm²",
+        "25.12cm²"
+      ],
+      "meaning": "角のおうぎ形の半径は円の直径 2cm！ 2×2×3.14＝12.56cm²。（検算ワザ：通過面積＝中心の動いた長さ×直径）",
+      "trap_note": "「長さの角」は半径 r、「面積の角」は直径 2r！直前の長さに引っ張られて半径のまま計算しない！",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 2,
+      "dynamic": {
+        "type": "fig_roll_area"
+      },
+      "prereq_ids": [
+        "sansu-basic-roll-corner"
+      ]
+    },
+    {
+      "id": "sansu-basic-roll-corner",
+      "subject": "sansu",
+      "category": "figure_formula",
+      "unit": "図形・計算のうっかり公式",
+      "tags": [
+        "算数",
+        "図形",
+        "円の移動",
+        "基礎ステップ"
+      ],
+      "question": "半径 1cm の円が多角形の角をくるっと回るとき、回転の中心（頂点）から円のいちばん外側のフチまでの距離は何 cm？",
+      "answer": "2cm",
+      "reading": "",
+      "choice_traps": [
+        "1cm",
+        "3cm",
+        "4cm"
+      ],
+      "meaning": "頂点から中心まで1cm＋中心から外側フチまで1cm＝直径の2cm！これが角のおうぎ形の半径になるよ。",
+      "trap_note": "角を拡大すると、頂点から外側フチまで円がまるごと1個分（直径）入るよ！",
+      "check_mode": "oral",
+      "flagged": false,
+      "priority": 1,
+      "dynamic": {
+        "type": "fig_basic_roll_corner"
+      }
+    },
+    {
       "id": "kokugo-kanji-shibutoi-tounyuu",
       "subject": "kokugo",
       "category": "kanji",

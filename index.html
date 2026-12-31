@@ -999,6 +999,22 @@
       background: #fff;
       font-weight: 700;
     }
+    .offline-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      font-size: 0.83rem;
+      font-weight: 700;
+      line-height: 1.4;
+    }
     .step-pill {
       display: inline-block;
       margin: 2px 0 10px;
@@ -1408,7 +1424,7 @@
 <body>
 <div class="wrap">
   <header class="top">
-    <h1>弱点攻略がんばりドリル <span class="version-pill" id="versionPill">v3.8</span></h1>
+    <h1>弱点攻略がんばりドリル <span class="version-pill" id="versionPill">v3.9</span></h1>
     <div class="stats" id="stats">読み込み中…</div>
   </header>
   <div class="bar"><div id="prog" style="width:0%"></div></div>
@@ -1431,6 +1447,10 @@
   <div class="standalone-warn-banner hidden" id="standaloneWarnBanner">
     <span>⚠️ ホーム画面アイコンのクラウド同期が未設定です（Keep の成績と同期されません）</span>
     <button type="button" id="openSyncFromWarnBtn">設定を開く</button>
+  </div>
+
+  <div class="offline-banner hidden" id="offlineBanner">
+    <span>📴 オフライン動作中（学習記録はこの端末に保存され、オンライン復帰時に自動同期されます）</span>
   </div>
 
   <div class="parent-banner hidden" id="parentBanner">
@@ -1666,10 +1686,13 @@
         <div class="row" style="margin-top:6px;">
           <span id="queueInfo" style="color:var(--muted);font-size:0.8rem;">未送信：0件 ／ 最終同期：未実施</span>
         </div>
-        <p class="hint">オフラインや失敗時はキューに保持し、次回起動時・復帰時に自動再送＆最新状態を取得します。iPhone でホーム画面に追加する場合は、同期済みの Safari から「ホーム画面に追加する準備」を押してそのまま追加すると、アップデートやデータ整理後も自動で成績が復元されます。コピーしたリンクには合言葉が含まれるため、家族内でのみ共有してください。</p>
+        <div class="row" style="margin-top:4px;">
+          <span id="offlineCacheStatus" style="color:var(--muted);font-size:0.78rem;">オフライン起動：確認中…</span>
+        </div>
+        <p class="hint">一度オンラインで開くとアプリ本体と問題データが端末にキャッシュされ、次回から完全オフラインでも起動して解けます。オフラインや失敗時はキューに保持し、次回起動時・復帰時に自動再送＆最新状態を取得します。iPhone でホーム画面に追加する場合は、同期済みの Safari から「ホーム画面に追加する準備」を押してそのまま追加すると、アップデートやデータ整理後も自動で成績が復元されます。コピーしたリンクには合言葉が含まれるため、家族内でのみ共有してください。</p>
         <div class="toast" id="syncToast"></div>
       </div>
-      <div class="version-foot" id="versionFoot">アプリバージョン：v3.8</div>
+      <div class="version-foot" id="versionFoot">アプリバージョン：v3.9</div>
     </div>
   </details>
 </div>
@@ -1698,7 +1721,7 @@
 
 <script>
 (() => {
-  const APP_VERSION = "v3.8";
+  const APP_VERSION = "v3.9";
   const APP_COMMENT_ID = "__APP__";
   const PROGRESS_KEY = "quiz_progress_v1";
   const PREFS_KEY = "quiz_prefs_v1";
@@ -1864,19 +1887,19 @@
     unseen: "未判定"
   };
 
-  const urlParams = new URLSearchParams(window.location.search);
-  let isDemoMode = urlParams.get("demo") === "1" || urlParams.get("demo") === "true";
-  const isPinMode = urlParams.get("pin") === "1";
-  let appMode = urlParams.get("mode") === "parent" ? "parent" : "student";
-  let startGateOpen = !isDemoMode && urlParams.get("mode") !== "parent" && !isPinMode;
-  let focusPanelCollapsed = false;
-  let pendingImportedFromHash = false;
-  let pinPrepareActive = isPinMode && (window.location.hash || "").startsWith("#sync=");
-
   function isStandaloneMode() {
     return window.navigator.standalone === true ||
       (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
   }
+
+  const urlParams = new URLSearchParams(window.location.search);
+  let isDemoMode = urlParams.get("demo") === "1" || urlParams.get("demo") === "true";
+  const isPinMode = urlParams.get("pin") === "1";
+  let appMode = urlParams.get("mode") === "parent" ? "parent" : "student";
+  let pinPrepareActive = isPinMode && !isStandaloneMode() && (window.location.hash || "").startsWith("#sync=");
+  let startGateOpen = !isDemoMode && urlParams.get("mode") !== "parent" && !pinPrepareActive;
+  let focusPanelCollapsed = false;
+  let pendingImportedFromHash = false;
 
   let allQuestions = [];
   let focusConfig = null;
@@ -1956,6 +1979,7 @@
   const exitPinBtnEl = document.getElementById("exitPinBtn");
   const standaloneWarnBannerEl = document.getElementById("standaloneWarnBanner");
   const openSyncFromWarnBtnEl = document.getElementById("openSyncFromWarnBtn");
+  const offlineBannerEl = document.getElementById("offlineBanner");
   const parentBannerEl = document.getElementById("parentBanner");
   const togglePriorityBtnEl = document.getElementById("togglePriorityBtn");
   const exitParentBtnEl = document.getElementById("exitParentBtn");
@@ -2030,6 +2054,7 @@
   const dataToastEl = document.getElementById("dataToast");
   const syncToastEl = document.getElementById("syncToast");
   const queueInfoEl = document.getElementById("queueInfo");
+  const offlineCacheStatusEl = document.getElementById("offlineCacheStatus");
   const gasUrlEl = document.getElementById("gasUrl");
   const gasTokenEl = document.getElementById("gasToken");
   const deviceLabelEl = document.getElementById("deviceLabel");
@@ -2233,7 +2258,56 @@
         timeLabel = `${pad(d.getHours())}:${pad(d.getMinutes())}`;
       }
     }
-    queueInfoEl.textContent = `未送信：${syncQueue.length}件 ／ 最終同期：${timeLabel}`;
+    const offlinePrefix = (typeof navigator !== "undefined" && navigator.onLine === false) ? "📴 オフライン ｜ " : "";
+    queueInfoEl.textContent = `${offlinePrefix}未送信：${syncQueue.length}件 ／ 最終同期：${timeLabel}`;
+  }
+
+  function updateOfflineStatus() {
+    const offline = typeof navigator !== "undefined" && navigator.onLine === false;
+    if (offlineBannerEl) offlineBannerEl.classList.toggle("hidden", !offline);
+    updateQueueInfo();
+  }
+
+  function setOfflineCacheText(text) {
+    if (offlineCacheStatusEl) offlineCacheStatusEl.textContent = text;
+  }
+
+  function registerOfflineSupport() {
+    const canSw =
+      typeof navigator !== "undefined" &&
+      "serviceWorker" in navigator &&
+      (location.protocol === "https:" ||
+        location.hostname === "localhost" ||
+        location.hostname === "127.0.0.1");
+    if (!canSw) {
+      setOfflineCacheText("オフライン起動：この環境では利用不可");
+      return;
+    }
+    if (navigator.serviceWorker.controller) {
+      setOfflineCacheText("オフライン起動：準備OK（電波なしでも起動できます）");
+    } else {
+      setOfflineCacheText("オフライン起動：初回キャッシュ準備中…");
+    }
+    navigator.serviceWorker.register("./sw.js", { scope: "./" })
+      .then((reg) => {
+        if (reg.active || navigator.serviceWorker.controller) {
+          setOfflineCacheText("オフライン起動：準備OK（電波なしでも起動できます）");
+        }
+        const trackWorker = (worker) => {
+          if (!worker) return;
+          worker.addEventListener("statechange", () => {
+            if (worker.state === "activated") {
+              setOfflineCacheText("オフライン起動：準備OK（電波なしでも起動できます）");
+            }
+          });
+        };
+        if (reg.installing) trackWorker(reg.installing);
+        if (reg.waiting) trackWorker(reg.waiting);
+        reg.addEventListener("updatefound", () => trackWorker(reg.installing));
+      })
+      .catch(() => {
+        setOfflineCacheText("オフライン起動：キャッシュ登録に失敗しました（オンライン時に再読み込みしてください）");
+      });
   }
 
   function toEpochMs(s) {
@@ -3013,6 +3087,50 @@
     </svg>`;
   }
 
+  function svgRollCorner(r) {
+    const rTxt = r !== null ? `半径${r}cm` : "半径";
+    return `<svg viewBox="0 0 280 176" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,'Hiragino Sans',sans-serif" aria-label="転がる円の角の拡大図">
+      <defs>
+        <marker id="rcArrRed" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+          <path d="M0,0.5 L5,3 L0,5.5" fill="none" stroke="#dc2626" stroke-width="1.4"/>
+        </marker>
+        <marker id="rcArrRedS" markerWidth="6" markerHeight="6" refX="1" refY="3" orient="auto">
+          <path d="M5,0.5 L0,3 L5,5.5" fill="none" stroke="#dc2626" stroke-width="1.4"/>
+        </marker>
+      </defs>
+      <!-- 角を通過した面積のおうぎ形（半径2R=68） -->
+      <path d="M116,128 L116,60 A68,68 0 0,1 184,128 Z" fill="#ffedd5" stroke="#ea580c" stroke-width="2.2"/>
+      <!-- 多角形の角（左下グレー） -->
+      <rect x="24" y="128" width="92" height="40" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+      <text x="70" y="152" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">多角形の角</text>
+      <!-- 開始位置の薄い破線円（中心 116,94, r=34） -->
+      <circle cx="116" cy="94" r="34" fill="#eff6ff" fill-opacity="0.35" stroke="#60a5fa" stroke-width="1.4" stroke-dasharray="4,3"/>
+      <!-- 中心の軌跡（青破線弧 r=34） -->
+      <path d="M116,94 A34,34 0 0,1 150,128" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-dasharray="4,3"/>
+      <!-- 途中45°位置の転がる円（中心 140.0,104.0, r=34 → 頂点と外周の両方に接する） -->
+      <circle cx="140.0" cy="104.0" r="34" fill="#dbeafe" fill-opacity="0.62" stroke="#1d4ed8" stroke-width="2"/>
+      <!-- 頂点〜開始円中心の線（半径r） -->
+      <line x1="116" y1="128" x2="116" y2="94" stroke="#2563eb" stroke-width="2"/>
+      <circle cx="116" cy="94" r="2.8" fill="#2563eb"/>
+      <circle cx="140.0" cy="104.0" r="2.8" fill="#2563eb"/>
+      <rect x="64" y="101" width="46" height="16" rx="3" fill="#ffffff" fill-opacity="0.88"/><text x="107" y="113" text-anchor="end" font-size="10.5" font-weight="800" fill="#1d4ed8">${rTxt}</text>
+      <!-- 頂点（針）〜45°外側フチの赤い両矢印（＝直径・角の半径＝？） -->
+      <line x1="118.5" y1="125.5" x2="161.6" y2="82.4" stroke="#dc2626" stroke-width="2.2" marker-start="url(#rcArrRedS)" marker-end="url(#rcArrRed)"/>
+      <circle cx="116" cy="128" r="4" fill="#dc2626"/>
+      <text x="116" y="144" text-anchor="start" font-size="10" font-weight="800" fill="#dc2626">● 頂点（針）</text>
+      <!-- ネタバレ防止ラベル -->
+      <rect x="176" y="64" width="96" height="22" rx="5" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+      <text x="224" y="79" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626">角の半径＝？</text>
+      <text x="224" y="99" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">頂点から外側フチまで</text>
+      <!-- 凡例（左上） -->
+      <rect x="8" y="8" width="118" height="36" rx="5" fill="#ffffff" fill-opacity="0.92" stroke="#cbd5e1" stroke-width="1"/>
+      <line x1="14" y1="20" x2="32" y2="20" stroke="#2563eb" stroke-width="2.2" stroke-dasharray="4,2"/>
+      <text x="36" y="24" font-size="9.5" font-weight="700" fill="#1d4ed8">中心が動く線</text>
+      <rect x="14" y="30" width="18" height="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2"/>
+      <text x="36" y="38" font-size="9.5" font-weight="700" fill="#c2410c">通った面積</text>
+    </svg>`;
+  }
+
   function getParentDiagramSvg(q) {
     const t = q && q.dynamic ? q.dynamic.type : "";
     if (t === "sim_pyramid_ratio") return svgPyramid(2, 3, "ratio");
@@ -3023,6 +3141,7 @@
     if (t === "sim_basic_area_vs_base") return svgAreaVsBase(true);
     if (t === "fig_cone_angle" || t === "fig_basic_cone_frac") return svgConeNet(3, 12);
     if (t === "fig_perim_circle") return svgRollCircle(30, 2);
+    if (t === "fig_roll_area" || t === "fig_basic_roll_corner") return svgRollCorner(1);
     if (t === "fig_basic_perim_half") return svgRectPerim(null);
     return "";
   }
@@ -4563,6 +4682,80 @@
         meaning: `${s.ans}！よくうっかりしやすい定番ルールだから、見たらすぐ反応できるようにしよう。`,
         trap_note: "図形の「うっかり1手抜け」をなくすだけでテストの点が大きく安定するよ！",
         diagram_svg: s.kind === "rect" ? svgRectPerim(null) : svgRollCircle(null, null),
+        _isDynamic: true
+      };
+    }
+
+    if (t === "fig_roll_area") {
+      if (Math.random() < 0.5) {
+        const r = pickOne([1, 2, 3]);
+        const d = r * 2;
+        const ansVal = Number((d * d * 3.14).toFixed(2));
+        const ans = `${ansVal}cm²`;
+        const traps = makeUniqueTraps(
+          ans,
+          [
+            `${Number((r * r * 3.14).toFixed(2))}cm²`,
+            `${Number((d * 3.14).toFixed(2))}cm²`,
+            `${Number((2 * r * r * 3.14).toFixed(2))}cm²`
+          ],
+          (i) => `${Number(((d + i) * (d + i) * 3.14).toFixed(2))}cm²`
+        );
+        return {
+          ...q,
+          question: `半径 ${r}cm の円が多角形の外側を 1周転がるとき、円が通った部分の面積で「角のおうぎ形」をぜんぶ合わせた円 1個分の面積は？`,
+          answer: ans,
+          choice_traps: traps,
+          hint: `角をまわるとき、コンパスの針は頂点。円の外側のフチまでの距離＝半径 ${r}cm じゃなくて「直径 ${d}cm」だよ！`,
+          meaning: `角のおうぎ形の半径＝直径 ${d}cm！ ${d}×${d}×3.14＝${ansVal}cm²。（検算ワザ：通過面積＝中心が動いた長さ×直径）`,
+          trap_note: `「長さの角」は半径 ${r}cm、「面積の角」は直径 ${d}cm！直前の長さに引っ張られて半径のまま計算しない！`,
+          diagram_svg: svgRollCorner(r),
+          _isDynamic: true
+        };
+      }
+      const r = pickOne([1, 2, 3, 4]);
+      const d = r * 2;
+      const ans = `長さは ${r}cm、面積は ${d}cm`;
+      const traps = makeUniqueTraps(
+        ans,
+        [
+          `どちらも ${r}cm`,
+          `どちらも ${d}cm`,
+          `長さは ${d}cm、面積は ${r}cm`
+        ],
+        (i) => `長さは ${r}cm、面積は ${d + i}cm`
+      );
+      return {
+        ...q,
+        question: `半径 ${r}cm の円が多角形の外側を 1周転がるとき、「中心が動いた長さ」の角の弧と「通った面積」の角のおうぎ形の半径は、それぞれ何 cm？`,
+        answer: ans,
+        choice_traps: traps,
+        hint: `頂点（針）から「円の中心」までは半径 ${r}cm、「円の一番外側のフチ」までは直径 ${d}cm だよ！`,
+        meaning: `長さ（中心の道）の半径は ${r}cm、面積（外側フチまで）の半径は直径の ${d}cm！（検算ワザ：通過面積＝中心の長さ×直径）`,
+        trap_note: `「長さは半径・面積は直径」の切り替えを角の拡大図でイメージしよう！`,
+        diagram_svg: svgRollCorner(r),
+        _isDynamic: true
+      };
+    }
+
+    if (t === "fig_basic_roll_corner") {
+      const r = pickOne([1, 2, 3, 4, 5]);
+      const d = r * 2;
+      const ans = `${d}cm`;
+      const traps = makeUniqueTraps(
+        ans,
+        [`${r}cm`, `${r * 3}cm`, `${r * 4}cm`],
+        (i) => `${d + i}cm`
+      );
+      return {
+        ...q,
+        question: `半径 ${r}cm の円が多角形の角をくるっと回るとき、回転の中心（頂点）から円のいちばん外側のフチまでの距離は何 cm？`,
+        answer: ans,
+        choice_traps: traps,
+        hint: `頂点から「中心」まで ${r}cm、そこから「外側フチ」までもう ${r}cm。合わせると直径だね！`,
+        meaning: `頂点〜中心 ${r}cm ＋ 中心〜外側フチ ${r}cm ＝ 直径の ${d}cm！これが角のおうぎ形の半径になるよ。`,
+        trap_note: `角を拡大すると、頂点と外側フチの間に円がまるごと1個分（直径）入るよ！`,
+        diagram_svg: svgRollCorner(r),
         _isDynamic: true
       };
     }
@@ -7475,7 +7668,11 @@
       }
     };
     window.addEventListener("online", () => {
+      updateOfflineStatus();
       if (!startGateOpen && !isDemoMode) syncWithCloud({ silent: true, refreshSessionIfIdle: true });
+    });
+    window.addEventListener("offline", () => {
+      updateOfflineStatus();
     });
     document.addEventListener("visibilitychange", () => {
       if (!startGateOpen && !isDemoMode && document.visibilityState === "visible" && syncConfig.url && Date.now() - lastAutoSyncMs > 15000) {
@@ -7512,6 +7709,8 @@
     }
     const importedFromHash = isDemoMode ? false : applySyncFromHash();
     bindStaticEvents();
+    updateOfflineStatus();
+    registerOfflineSupport();
     if (importedFromHash) {
       syncToastEl.textContent = "リンクから同期設定を取り込みました。同期中…";
     }
@@ -7547,6 +7746,7 @@
           <div class="q">問題データ（data/questions.json）を読み込めませんでした。</div>
           <p style="font-size:0.9rem;color:var(--muted);">
             ローカルの HTML をダブルクリック（file://）で開くとブラウザの制限で読み込めない場合があります。<br>
+            オフラインの場合は、一度オンラインで開くと次回からオフラインでも起動できるようになります。<br>
             GitHub Pages 上で開くか、フォルダ内で <code>python -m http.server</code> を起動して
             <code>http://localhost:8000</code> から開いてください。
           </p>
