@@ -1752,7 +1752,7 @@
 
 <script>
 (() => {
-  const APP_VERSION = "v4.3";
+  const APP_VERSION = "v4.3.1";
   const APP_COMMENT_ID = "__APP__";
   const PROGRESS_KEY = "quiz_progress_v1";
   const PREFS_KEY = "quiz_prefs_v1";
@@ -4361,12 +4361,12 @@
         );
         return {
           ...q,
-          question: `砂時計型 △ABG ∽ △EDG（AB // DE）で、AB：ED ＝ ${top}：${bot}、対角線 BD ＝ ${bd}cm のとき、BG の長さは何cm？（Gは交点）`,
+          question: `AB // DE の砂時計型（AEとBDの交点がG）で、AB：DE ＝ ${top}：${bot}、対角線 BD ＝ ${bd}cm のとき、BG の長さは何cm？`,
           answer: ans,
           choice_traps: traps,
-          hint: `BG と GD の比は、平行な辺 AB と ED の比と同じ ${top}：${bot} だよ！全体 ${toCircledNum(top + bot)} が ${bd}cm だね。`,
-          meaning: `BG：GD ＝ ${top}：${bot} なので、全体 ${toCircledNum(top + bot)} ＝ ${bd}cm → ①＝${k}cm。よって BG＝${top}×${k}＝${bg}cm！`,
-          trap_note: `「どちらの三角形が BG を持っているか」を指さし確認！AB側なら ${top}、ED側なら ${bot} だよ。`,
+          hint: `BG と GD の比は、平行な辺 AB と DE の比と同じ ${top}：${bot} だよ！全体 ${toCircledNum(top + bot)} が ${bd}cm だね。`,
+          meaning: `AB // DE なので △ABG ∽ △EDG。BG：GD ＝ ${top}：${bot} より、全体 ${toCircledNum(top + bot)} ＝ ${bd}cm → ①＝${k}cm。よって BG＝${top}×${k}＝${bg}cm！`,
+          trap_note: `「どちらの三角形が BG を持っているか」を指さし確認！AB側なら ${top}、DE側なら ${bot} だよ。`,
           diagram_svg: svgHourglass(top, bot, { bdLen: bd }),
           _isDynamic: true
         };
@@ -4381,11 +4381,11 @@
       );
       return {
         ...q,
-        question: `砂時計型 △ABG ∽ △EDG（AB // DE、Gは交点）で、AB：ED ＝ ${top}：${bot} のとき、${askOrder.replace(":", "：")} はいくつ？`,
+        question: `AB // DE の砂時計型（AEとBDの交点がG）で、AB：DE ＝ ${top}：${bot} のとき、${askOrder.replace(":", "：")} はいくつ？`,
         answer: ans,
         choice_traps: traps,
-        hint: `G をはさんで、AB と同じ三角形にあるのは BG、ED と同じ三角形にあるのは GD だよ！`,
-        meaning: `△ABG の辺が BG（${top}）、△EDG の辺が GD（${bot}）に対応するので、${askOrder.replace(":", "：")} ＝ ${ans}！`,
+        hint: `G をはさんで、AB と同じ三角形にあるのは BG、DE と同じ三角形にあるのは GD だよ！`,
+        meaning: `AB // DE なので △ABG ∽ △EDG。△ABG の辺が BG（${top}）、△EDG の辺が GD（${bot}）に対応するので、${askOrder.replace(":", "：")} ＝ ${ans}！`,
         trap_note: `聞かれた順番（${askOrder.replace(":", "：")}）の逆転に注意！枠に書く前に前後を見なおそう。`,
         diagram_svg: svgHourglass(top, bot, { askOrder }),
         _isDynamic: true
@@ -4394,22 +4394,31 @@
 
     if (t === "sim_basic_hourglass_pair") {
       const [a, b] = pickOne([[2, 3], [3, 5], [2, 5], [1, 3], [3, 4], [4, 5]]);
+      const diag = pickOne(["BD", "AE"]);
       const side = pickOne(["AB", "DE"]);
-      const ans = side === "AB" ? "BG（AB側の辺）" : "GD（DE側の辺）";
-      const wrong = side === "AB" ? "GD（DE側の辺）" : "BG（AB側の辺）";
-      const traps = makeUniqueTraps(
-        ans,
-        [wrong, "BD（全体）", "AD（横の辺）"],
-        () => "AG（ちがう対角線）"
-      );
+      let ans, rawTraps;
+      if (diag === "BD" && side === "AB") {
+        ans = "BG";
+        rawTraps = ["GD", "AG", "BD"];
+      } else if (diag === "BD" && side === "DE") {
+        ans = "GD";
+        rawTraps = ["BG", "GE", "BD"];
+      } else if (diag === "AE" && side === "AB") {
+        ans = "AG";
+        rawTraps = ["GE", "BG", "AE"];
+      } else {
+        ans = "GE";
+        rawTraps = ["AG", "GD", "AE"];
+      }
+      const traps = makeUniqueTraps(ans, rawTraps, () => "AB");
       return {
         ...q,
-        question: `AB // DE の砂時計型（AEとBDの交点がG）で、AB：DE ＝ ${a}：${b} です。辺 ${side} と「同じ三角形」に入っている対角線の部分はどっち？`,
+        question: `AB // DE の砂時計型（AEとBDの交点がG）で、AB：DE ＝ ${a}：${b} です。対角線 ${diag} のうち、辺 ${side} と同じ三角形の辺になっている部分はどれ？`,
         answer: ans,
         choice_traps: traps,
-        hint: `三角形の3つの頂点を指でなぞってみよう！${side} に点 G を足すとどの三角形になるかな？`,
-        meaning: `${side} と G でできる三角形の辺は ${ans}！同じ三角形の辺どうしが同じ比（${a}：${b}）になるよ。`,
-        trap_note: `交点 G をまたぐと別の三角形になるよ！「AB と BG」「DE と GD」のペアを覚えよう。`,
+        hint: `三角形の3つの頂点を指でなぞってみよう！辺 ${side} と点 G でできる三角形の中に、対角線 ${diag} のどちら側が入っているかな？`,
+        meaning: `辺 ${side} と交点 G でできる三角形（${side === "AB" ? "△ABG" : "△EDG"}）の辺のうち、対角線 ${diag} 上にあるのは ${ans}！同じ三角形の辺どうしが同じ比（${a}：${b}）になるよ。`,
+        trap_note: `交点 G をまたぐと別の三角形にうつるよ！『対角線 ${diag} 上』かつ『${side} と同じ三角形』を図で指さし確認しよう。`,
         diagram_svg: svgHourglass(a, b, { highlightSide: side }),
         _isDynamic: true
       };
