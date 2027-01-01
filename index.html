@@ -1375,6 +1375,21 @@
       color: #1f2937;
       flex-wrap: wrap;
     }
+    .focus-deadline-pill {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: #fce7f3;
+      color: #9d174d;
+      border: 1px solid #f9a8d4;
+      white-space: nowrap;
+    }
+    .focus-deadline-pill.urgent {
+      background: #fee2e2;
+      color: #b91c1c;
+      border-color: #fca5a5;
+    }
     .focus-item-meta {
       font-size: 0.74rem;
       color: #4b5563;
@@ -1453,7 +1468,7 @@
 <body>
 <div class="wrap">
   <header class="top">
-    <h1>弱点攻略がんばりドリル <span class="version-pill" id="versionPill">v4.3.3</span></h1>
+    <h1>弱点攻略がんばりドリル <span class="version-pill" id="versionPill">v4.4</span></h1>
     <div class="stats" id="stats">読み込み中…</div>
   </header>
   <div class="bar"><div id="prog" style="width:0%"></div></div>
@@ -1726,7 +1741,7 @@
         <p class="hint">一度オンラインで開くとアプリ本体と問題データが端末にキャッシュされ、次回から完全オフラインでも起動して解けます。オフラインや失敗時はキューに保持し、次回起動時・復帰時に自動再送＆最新状態を取得します。iPhone でホーム画面に追加する場合は、同期済みの Safari から「ホーム画面に追加する準備」を押してそのまま追加すると、アップデートやデータ整理後も自動で成績が復元されます。コピーしたリンクには合言葉が含まれるため、家族内でのみ共有してください。</p>
         <div class="toast" id="syncToast"></div>
       </div>
-      <div class="version-foot" id="versionFoot">アプリバージョン：v4.3.3</div>
+      <div class="version-foot" id="versionFoot">アプリバージョン：v4.4</div>
     </div>
   </details>
 </div>
@@ -1755,7 +1770,7 @@
 
 <script>
 (() => {
-  const APP_VERSION = "v4.3.3";
+  const APP_VERSION = "v4.4";
   const APP_COMMENT_ID = "__APP__";
   const PROGRESS_KEY = "quiz_progress_v1";
   const PREFS_KEY = "quiz_prefs_v1";
@@ -1936,8 +1951,11 @@
   let pendingImportedFromHash = false;
 
   let allQuestions = [];
+  let focusMode = "global";
   let focusConfig = null;
+  let focusBySubject = {};
   let focusUpcoming = [];
+  let focusUpcomingBySubject = {};
   let focusTodayYmd = "";
   let focusSubFilter = "all";
   let shortCodeMap = new Map();
@@ -2228,10 +2246,56 @@
     return `${Number(parts[1])}/${Number(parts[2])}`;
   }
 
+  function isValidFocusEntry(cfg) {
+    if (!cfg || typeof cfg !== "object") return false;
+    const u = Array.isArray(cfg.units) && cfg.units.length > 0;
+    const t = Array.isArray(cfg.tags) && cfg.tags.length > 0;
+    const s = Array.isArray(cfg.subjects) && cfg.subjects.length > 0;
+    return u || t || s;
+  }
+
+  function matchesFocusEntry(cfg, q) {
+    if (!isValidFocusEntry(cfg) || !q) return false;
+    if (cfg.subject && q.subject !== cfg.subject) return false;
+    if (Array.isArray(cfg.units) && cfg.units.includes(q.unit)) return true;
+    if (Array.isArray(cfg.subjects) && cfg.subjects.includes(q.subject)) return true;
+    if (Array.isArray(cfg.tags) && Array.isArray(q.tags) && q.tags.some((t) => cfg.tags.includes(t))) return true;
+    return false;
+  }
+
+  function formatFocusCountdown(endYmd, todayYmd) {
+    if (!endYmd || !todayYmd) return { text: "", urgent: false, days: null };
+    const days = daysBetweenYmd(todayYmd, endYmd);
+    if (days === 0) return { text: "本日！", urgent: true, days: 0 };
+    if (days !== null && days > 0) return { text: `あと${days}日`, urgent: days <= 1, days };
+    return { text: "", urgent: false, days: null };
+  }
+
   function resolveFocusSchedule(data, overrideToday) {
     const today = (overrideToday && /^\d{4}-\d{2}-\d{2}$/.test(overrideToday)) ? overrideToday : getTodayYmd();
-    const sched = data && Array.isArray(data.focus_schedule) ? data.focus_schedule : [];
-    if (sched.length > 0) {
+    const sched = data && data.focus_schedule;
+    if (sched && typeof sched === "object" && !Array.isArray(sched)) {
+      const bySubject = {};
+      const upcomingBySubject = {};
+      Object.keys(sched).forEach((subj) => {
+        const list = Array.isArray(sched[subj]) ? sched[subj] : [];
+        const active = list.find((w) => {
+          if (!isValidFocusEntry(w)) return false;
+          const okStart = !w.start || today >= w.start;
+          const okEnd = !w.end || today <= w.end;
+          return okStart && okEnd;
+        });
+        if (active) {
+          bySubject[subj] = Object.assign({}, active, { subject: subj });
+        }
+        upcomingBySubject[subj] = list
+          .filter((w) => isValidFocusEntry(w) && w.start && w.start > today)
+          .sort((a, b) => String(a.start).localeCompare(String(b.start)))
+          .map((w) => Object.assign({}, w, { subject: subj }));
+      });
+      return { today, mode: "by_subject", active: null, upcoming: [], bySubject, upcomingBySubject };
+    }
+    if (Array.isArray(sched) && sched.length > 0) {
       const active = sched.find((w) => {
         if (!w || typeof w !== "object") return false;
         const okStart = !w.start || today >= w.start;
@@ -2241,26 +2305,40 @@
       const upcoming = sched
         .filter((w) => w && typeof w === "object" && w.start && w.start > today)
         .sort((a, b) => String(a.start).localeCompare(String(b.start)));
-      return { today, active, upcoming };
+      return { today, mode: "global", active, upcoming, bySubject: {}, upcomingBySubject: {} };
     }
     const fallback = data && data.focus && typeof data.focus === "object" ? data.focus : null;
-    return { today, active: fallback, upcoming: [] };
+    return { today, mode: "global", active: fallback, upcoming: [], bySubject: {}, upcomingBySubject: {} };
   }
 
-  function hasFocusConfig() {
-    if (!focusConfig || typeof focusConfig !== "object") return false;
-    const u = Array.isArray(focusConfig.units) && focusConfig.units.length > 0;
-    const t = Array.isArray(focusConfig.tags) && focusConfig.tags.length > 0;
-    const s = Array.isArray(focusConfig.subjects) && focusConfig.subjects.length > 0;
-    return u || t || s;
+  function getFocusConfigForSubject(subj) {
+    if (focusMode === "by_subject") {
+      if (!subj || subj === "all") return null;
+      const cfg = focusBySubject[subj];
+      return isValidFocusEntry(cfg) ? cfg : null;
+    }
+    return isValidFocusEntry(focusConfig) ? focusConfig : null;
+  }
+
+  function getFocusConfigForQuestion(q) {
+    if (!q) return null;
+    if (focusMode === "by_subject") {
+      const cfg = focusBySubject[q.subject];
+      return matchesFocusEntry(cfg, q) ? cfg : null;
+    }
+    return matchesFocusEntry(focusConfig, q) ? focusConfig : null;
+  }
+
+  function hasFocusConfig(subj) {
+    if (focusMode === "by_subject") {
+      if (subj && subj !== "all") return Boolean(getFocusConfigForSubject(subj));
+      return Object.values(focusBySubject).some((c) => isValidFocusEntry(c));
+    }
+    return isValidFocusEntry(focusConfig);
   }
 
   function isFocusQuestion(q) {
-    if (!hasFocusConfig() || !q) return false;
-    if (Array.isArray(focusConfig.units) && focusConfig.units.includes(q.unit)) return true;
-    if (Array.isArray(focusConfig.subjects) && focusConfig.subjects.includes(q.subject)) return true;
-    if (Array.isArray(focusConfig.tags) && Array.isArray(q.tags) && q.tags.some((t) => focusConfig.tags.includes(t))) return true;
-    return false;
+    return Boolean(getFocusConfigForQuestion(q));
   }
 
   function isGraduated(q) {
@@ -6267,11 +6345,12 @@
     const bParentNg = p && p.last_status === "ng" ? 5 : 0;
     const bParentGrad = p && p.last_status === "ok" && r && (r.streak_ok || 0) >= 2 ? -3 : 0;
     const bPrereq = isNeededPrereq(q.id) ? 2.5 : 0;
-    const bFocus = isFocusQuestion(q) && !isCleared ? (Number(focusConfig && focusConfig.boost) || 4) : 0;
+    const qFocus = getFocusConfigForQuestion(q);
+    const bFocus = qFocus && !isCleared ? (Number(qFocus.boost) || 4) : 0;
 
     const reasons = [];
     if (basePri > 0) reasons.push({ text: `テスト×(p${basePri})`, warn: basePri >= 3 });
-    if (bFocus > 0) reasons.push({ text: `🎯 ${focusConfig.label || "重点対策"}`, warn: true });
+    if (bFocus > 0) reasons.push({ text: `🎯 ${qFocus.label || "重点対策"}`, warn: true });
     if (p && p.last_status === "ng") {
       const pr = Array.isArray(p.last_reasons) && p.last_reasons.length > 0 ? `:${p.last_reasons.join("・")}` : "";
       reasons.push({ text: `紙×${pr}`, warn: true });
@@ -6791,14 +6870,15 @@
     if (parent || subjectFilter !== "kokugo") {
       if (statusFilter === "all_random") statusFilter = "review";
     }
-    if (!hasFocusConfig() && statusFilter === "focus") {
+    const hasCurFocus = hasFocusConfig(subjectFilter);
+    if (!hasCurFocus && statusFilter === "focus") {
       statusFilter = "review";
     }
     if (simple) {
       sortMode = "weak";
       const allowedSimple = new Set(["review", "all"]);
       if (!parent && subjectFilter === "kokugo") allowedSimple.add("all_random");
-      if (hasFocusConfig()) allowedSimple.add("focus");
+      if (hasCurFocus) allowedSimple.add("focus");
       if (!allowedSimple.has(statusFilter)) {
         statusFilter = "review";
       }
@@ -6859,8 +6939,9 @@
     if (simple && !parent && subjectFilter === "kokugo") {
       activeStatusFilters.push(["all_random", "🎲 全範囲ランダム"]);
     }
-    if (hasFocusConfig()) {
-      activeStatusFilters.push(["focus", `🎯 ${focusConfig.label || "重点対策"}`]);
+    if (hasCurFocus) {
+      const curSubFocus = getFocusConfigForSubject(subjectFilter);
+      activeStatusFilters.push(["focus", `🎯 ${(curSubFocus && curSubFocus.label) || "おすすめ範囲"}`]);
     }
     for (const [k, label] of activeStatusFilters) {
       const b = document.createElement("button");
@@ -7701,6 +7782,7 @@
       ? `1発正解 ${rNow.first_try_ok_count || 0}回 ／ 平均 ${((rNow.avg_ms || 0) / 1000).toFixed(1)}秒`
       : "まだ記録なし";
     const showBossBadge = cardDone ? Boolean(prefs.showMotivation && cardOutcome.wasBoss) : isBossQuestion(cur);
+    const curFocus = getFocusConfigForQuestion(cur);
 
     cardEl.innerHTML = `
       <div>
@@ -7709,7 +7791,7 @@
             <span class="badge ${subjectBadgeClass}">${esc(SUBJECT_LABELS[cur.subject] || cur.subject)}</span>
             <span class="badge">${esc(cur.unit)}</span>
             ${cur.group ? `<span class="badge badge-group"># ${esc(cur.group)}</span>` : ""}
-            ${isFocusQuestion(cur) ? `<span class="badge badge-focus">🎯 ${esc(focusConfig.label || "重点対策")}</span>` : ""}
+            ${curFocus ? `<span class="badge badge-focus">🎯 ${esc(curFocus.label || "重点対策")}</span>` : ""}
             ${showBossBadge ? `<span class="badge badge-boss">🔥 強敵！</span>` : ""}
             ${curMeta.isDelayedRetry ? `<span class="badge badge-revenge-retry">🔄 さっきのリベンジ！</span>` : ""}
             ${cur._isDynamic ? `<span class="badge badge-dynamic">🎲 数字ランダム</span>` : ""}
@@ -7885,6 +7967,7 @@
       return `<button type="button" class="reason-chip ${sel ? "selected" : ""}" data-reason="${esc(reason)}">${esc(reason)}</button>`;
     }).join("");
 
+    const curParentFocus = getFocusConfigForQuestion(cur);
     cardEl.innerHTML = `
       <div>
         <div class="meta">
@@ -7892,7 +7975,7 @@
             <span class="badge ${subjectBadgeClass}">${esc(SUBJECT_LABELS[cur.subject] || cur.subject)}</span>
             <span class="badge">${esc(cur.unit)}</span>
             ${cur.group ? `<span class="badge badge-group"># ${esc(cur.group)}</span>` : ""}
-            ${isFocusQuestion(cur) ? `<span class="badge badge-focus">🎯 ${esc(focusConfig.label || "重点対策")}</span>` : ""}
+            ${curParentFocus ? `<span class="badge badge-focus">🎯 ${esc(curParentFocus.label || "重点対策")}</span>` : ""}
           </div>
           <div class="badges">
             <span>${sessionIdx + 1} / ${sessionIds.length}</span>
@@ -8713,9 +8796,12 @@
     for (const q of pool) {
       const key = `${q.subject}::${q.unit}`;
       if (!map.has(key)) {
+        const qFocus = getFocusConfigForQuestion(q);
         map.set(key, {
           subject: q.subject,
           unit: q.unit,
+          focusLabel: (qFocus && qFocus.label) || "重点対策",
+          focusEnd: (qFocus && qFocus.end) || "",
           total: 0,
           studentOk: 0,
           studentRemain: 0,
@@ -8739,25 +8825,34 @@
     }
 
     const subjOrder = { kokugo: 0, shakai: 1, rika: 2, sansu: 3 };
-    const unitOrderList = Array.isArray(focusConfig.units) ? focusConfig.units : [];
+    const globalUnitOrder = (focusMode === "global" && focusConfig && Array.isArray(focusConfig.units))
+      ? focusConfig.units
+      : [];
     const items = Array.from(map.values()).sort((a, b) => {
       const sa = subjOrder[a.subject] !== undefined ? subjOrder[a.subject] : 9;
       const sb = subjOrder[b.subject] !== undefined ? subjOrder[b.subject] : 9;
       if (sa !== sb) return sa - sb;
+      const unitOrderList = focusMode === "by_subject"
+        ? ((focusBySubject[a.subject] && Array.isArray(focusBySubject[a.subject].units)) ? focusBySubject[a.subject].units : [])
+        : globalUnitOrder;
       const ua = unitOrderList.indexOf(a.unit);
       const ub = unitOrderList.indexOf(b.unit);
       if (ua !== -1 && ub !== -1 && ua !== ub) return ua - ub;
       return String(a.unit).localeCompare(String(b.unit), "ja");
     });
 
-    const countdown = (() => {
-      if (!focusConfig.end || !focusTodayYmd) return "";
-      const days = daysBetweenYmd(focusTodayYmd, focusConfig.end);
-      if (days === 0) return "（本日！）";
-      if (days !== null && days > 0) return `（あと${days}日）`;
-      return "";
-    })();
-    focusPanelTitleEl.textContent = `🎯 おすすめ範囲：${focusConfig.label || "重点対策"}${countdown}`;
+    const firstItem = items[0] || null;
+    const allSameFocus = items.length > 0 && items.every((x) =>
+      x.focusLabel === firstItem.focusLabel && x.focusEnd === firstItem.focusEnd
+    );
+    const showPerItemDeadline = !allSameFocus;
+    if (allSameFocus) {
+      const cd = formatFocusCountdown(firstItem.focusEnd, focusTodayYmd);
+      const countdown = cd.text ? `（${cd.text}）` : "";
+      focusPanelTitleEl.textContent = `🎯 おすすめ範囲：${firstItem.focusLabel || "重点対策"}${countdown}`;
+    } else {
+      focusPanelTitleEl.textContent = "🎯 おすすめ範囲（科目別期日）";
+    }
     focusPanelSummaryEl.textContent = parent
       ? `紙合格 ${sumParentOk} / ${sumTotal}問`
       : `クリア ${sumOk} / ${sumTotal}問`;
@@ -8812,6 +8907,12 @@
       const btnText = parent
         ? "確認 ▶"
         : (item.studentRemain > 0 ? "開始 ▶" : "復習 ▶");
+      let deadlinePillHtml = "";
+      if (showPerItemDeadline) {
+        const cd = formatFocusCountdown(item.focusEnd, focusTodayYmd);
+        const pillText = cd.text ? `${item.focusLabel}・${cd.text}` : item.focusLabel;
+        deadlinePillHtml = `<span class="focus-deadline-pill${cd.urgent ? " urgent" : ""}">${esc(pillText)}</span>`;
+      }
 
       const row = document.createElement("div");
       row.className = `focus-item${isActive ? " active" : ""}`;
@@ -8819,6 +8920,7 @@
         <div class="focus-item-main">
           <div class="focus-item-title">
             <span class="badge badge-${esc(item.subject)}">${esc(SUBJECT_LABELS[item.subject] || item.subject)}</span>
+            ${deadlinePillHtml}
             <span>${esc(item.unit)}</span>
           </div>
           <div class="focus-bar"><div style="width:${pct}%"></div></div>
@@ -8840,11 +8942,39 @@
     });
 
     if (focusUpcomingEl) {
-      const showUp = focusUpcoming.length > 0 && !focusPanelCollapsed;
-      focusUpcomingEl.classList.toggle("hidden", !showUp);
-      if (showUp) {
-        const parts = focusUpcoming.map((w) => `${formatShortMd(w.start)}〜「${w.label || "重点対策"}」`);
-        focusUpcomingEl.textContent = `📅 時期が近づくと自動切替：${parts.join(" → ")}`;
+      if (focusMode === "by_subject") {
+        const activeFilterSubj = (items.length >= 6 && focusSubFilter !== "all") ? focusSubFilter : "all";
+        let text = "";
+        if (activeFilterSubj !== "all") {
+          const list = focusUpcomingBySubject[activeFilterSubj] || [];
+          if (list.length > 0) {
+            const parts = list.map((w) => `${formatShortMd(w.start)}〜「${w.label || "重点対策"}」`);
+            text = `📅 ${SUBJECT_LABELS[activeFilterSubj] || activeFilterSubj}の次回切替：${parts.join(" → ")}`;
+          }
+        } else {
+          const subjIcons = { kokugo: "📖", shakai: "🌏", rika: "🔬", sansu: "📐" };
+          const parts = [];
+          ["kokugo", "shakai", "rika", "sansu"].forEach((s) => {
+            const list = focusUpcomingBySubject[s] || [];
+            if (list.length > 0) {
+              const nextWin = list[0];
+              parts.push(`${subjIcons[s] || ""}${SUBJECT_LABELS[s] || s} ${formatShortMd(nextWin.start)}〜「${nextWin.label || "重点対策"}」`);
+            }
+          });
+          if (parts.length > 0) {
+            text = `📅 科目別の次回自動切替：${parts.join(" ／ ")}`;
+          }
+        }
+        const showUp = Boolean(text) && !focusPanelCollapsed;
+        focusUpcomingEl.classList.toggle("hidden", !showUp);
+        if (showUp) focusUpcomingEl.textContent = text;
+      } else {
+        const showUp = focusUpcoming.length > 0 && !focusPanelCollapsed;
+        focusUpcomingEl.classList.toggle("hidden", !showUp);
+        if (showUp) {
+          const parts = focusUpcoming.map((w) => `${formatShortMd(w.start)}〜「${w.label || "重点対策"}」`);
+          focusUpcomingEl.textContent = `📅 時期が近づくと自動切替：${parts.join(" → ")}`;
+        }
       }
     }
 
@@ -9298,8 +9428,11 @@
       const data = await res.json();
       allQuestions = Array.isArray(data.questions) ? data.questions : [];
       const resolvedFocus = resolveFocusSchedule(data);
+      focusMode = resolvedFocus.mode || "global";
       focusConfig = resolvedFocus.active;
-      focusUpcoming = resolvedFocus.upcoming;
+      focusBySubject = resolvedFocus.bySubject || {};
+      focusUpcoming = resolvedFocus.upcoming || [];
+      focusUpcomingBySubject = resolvedFocus.upcomingBySubject || {};
       focusTodayYmd = resolvedFocus.today;
       shortCodeMap = buildShortCodeMap(allQuestions);
       fetch("./data/soccer_bonus.json", { cache: "no-store" })
