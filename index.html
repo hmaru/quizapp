@@ -1094,19 +1094,58 @@
       color: #c2410c;
       box-shadow: 0 1px 6px rgba(234, 88, 12, 0.18);
     }
+    .choice-grid-wrap { position: relative; }
+    .choice-grid { transition: opacity 0.22s ease, filter 0.22s ease; }
     .choice-grid.pre-reading {
-      opacity: 0.18;
+      filter: blur(7px);
+      opacity: 0.34;
       pointer-events: none;
-      transition: opacity 0.25s ease;
+      user-select: none;
     }
-    .choice-grid { transition: opacity 0.25s ease; }
-    .preread-hint {
-      font-size: 0.78rem;
-      font-weight: 700;
+    .preread-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.28);
+    }
+    .btn-reveal-choices {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 20px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.32);
+      cursor: pointer;
+    }
+    .btn-reveal-choices:active { transform: scale(0.98); }
+    .preread-overlay-pill {
+      background: rgba(255, 255, 255, 0.94);
       color: #1d4ed8;
+      border: 1.5px solid #93c5fd;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      box-shadow: 0 3px 10px rgba(30, 64, 175, 0.14);
       text-align: center;
-      margin: -6px 0 6px;
-      min-height: 1.2em;
+    }
+    .preread-sub-note {
+      font-size: 0.75rem;
+      color: #334155;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.88);
+      padding: 2px 10px;
+      border-radius: 999px;
     }
     .q.q-refocus {
       background: #fef9c3;
@@ -1470,7 +1509,7 @@
 <body>
 <div class="wrap">
   <header class="top">
-    <h1>弱点攻略がんばりドリル <span class="version-pill" id="versionPill">v4.6</span></h1>
+    <h1>弱点攻略がんばりドリル <span class="version-pill" id="versionPill">v4.7</span></h1>
     <div class="stats" id="stats">読み込み中…</div>
   </header>
   <div class="bar"><div id="prog" style="width:0%"></div></div>
@@ -1666,7 +1705,7 @@
             <button type="button" id="styleBalancedBtn">⚖️ バランス<br>標準型</button>
             <button type="button" id="styleCoolBtn">⚡ 実戦<br>クール型</button>
           </div>
-          <p class="hint" id="learningStyleDesc" style="margin-top:6px;">ウォームアップ1＋苦手3＋締め1／文脈プリリード0.55秒／誤タップクールダウン1.3秒／遅延リベンジON</p>
+          <p class="hint" id="learningStyleDesc" style="margin-top:6px;">ウォームアップ1＋苦手3＋締め1／科目別プリリード（国1〜1.6秒・社理1.5〜2.5秒・算メイン手動オープン）／誤タップクールダウン1.3秒／遅延リベンジON</p>
         </div>
         <p class="hint">生徒モードは選択式で自動採点・記録します。保護者モードは紙に書かせた結果（○／×・原因チップ・メモ）や相談メモを記録できます。他科目のデータも削除せず保持しています。</p>
       </div>
@@ -1680,6 +1719,7 @@
             <li><strong>🧪 お試しモード（記録OFF）</strong>：保護者や確認者が試す用です。ローカルにもクラウドにも記録されません。</li>
             <li><strong>👩‍🏫 保護者モード</strong>：紙に書かせた結果（○／×・原因・メモ）を登録し、A4・2ページの紙テストプリント（短縮コード入りでネタバレ防止）を作成できます。</li>
             <li><strong>📊 苦手度一覧＆相談メモ</strong>：苦手な順の理由タグ・最近のハイライト表示と、問題別／アプリ全体のメモをクラウド同期して後で振り返れます。</li>
+            <li><strong>科目別プリリード（ぼかし）</strong>：国語・社会・理科・算数の超基礎ステップは文字数に合わせて少しぼかします（タップですぐ表示可）。算数メインは「👀 答えがうかんだ！選択肢を見る」ボタンで自分のタイミングで開けます（実戦クール型は待ちなし）。</li>
             <li><strong>⚽ サッカー×地理ボーナス</strong>：3問以上のセット完走時に任意で1問遊べるごほうびです。Jリーグ全60クラブや世界貿易・気候・時差・歴史とからめたコラボ問題が中心に出題され、成績には混ざりません。</li>
             <li><strong>同期リンクをコピー</strong>：他端末で開くだけでクラウド同期設定を自動取り込みします（合言葉を含むため家族内のみ）。</li>
             <li><strong>初回移行ボタン</strong>：クラウド同期を最初に設定した端末で1回だけ、過去のローカル履歴をスプレッドシートへ統合するときに使います。</li>
@@ -1743,7 +1783,7 @@
         <p class="hint">一度オンラインで開くとアプリ本体と問題データが端末にキャッシュされ、次回から完全オフラインでも起動して解けます。オフラインや失敗時はキューに保持し、次回起動時・復帰時に自動再送＆最新状態を取得します。iPhone でホーム画面に追加する場合は、同期済みの Safari から「ホーム画面に追加する準備」を押してそのまま追加すると、アップデートやデータ整理後も自動で成績が復元されます。コピーしたリンクには合言葉が含まれるため、家族内でのみ共有してください。</p>
         <div class="toast" id="syncToast"></div>
       </div>
-      <div class="version-foot" id="versionFoot">アプリバージョン：v4.6</div>
+      <div class="version-foot" id="versionFoot">アプリバージョン：v4.7</div>
     </div>
   </details>
 </div>
@@ -1772,7 +1812,7 @@
 
 <script>
 (() => {
-  const APP_VERSION = "v4.6";
+  const APP_VERSION = "v4.7";
   const APP_COMMENT_ID = "__APP__";
   const PROGRESS_KEY = "quiz_progress_v1";
   const PREFS_KEY = "quiz_prefs_v1";
@@ -1789,7 +1829,7 @@
     gentle: {
       id: "gentle",
       label: "🌱 安心ステップ型",
-      desc: "ウォームアップ＆締め厚め／文脈プリリード0.65秒／誤タップクールダウン1.4秒／15秒ヒント声かけON",
+      desc: "ウォームアップ＆締め厚め／科目別プリリード（国1.2〜1.8秒・社理1.7〜2.7秒・算メイン手動オープン）／誤タップクールダウン1.4秒／15秒ヒント声かけON",
       cooldownMs: 1400,
       preReadMs: 650,
       delayedRetryMax: 1,
@@ -1799,7 +1839,7 @@
     balanced: {
       id: "balanced",
       label: "⚖️ バランス標準型",
-      desc: "ウォームアップ1＋苦手3＋締め1／文脈プリリード0.55秒／誤タップクールダウン1.3秒／遅延リベンジON",
+      desc: "ウォームアップ1＋苦手3＋締め1／科目別プリリード（国1〜1.6秒・社理1.5〜2.5秒・算メイン手動オープン）／誤タップクールダウン1.3秒／遅延リベンジON",
       cooldownMs: 1300,
       preReadMs: 550,
       delayedRetryMax: 2,
@@ -1826,6 +1866,9 @@
     if (isKanjiPartsMode(q)) {
       return 6000 + 2500 * String(q.answer || "").length;
     }
+    if (q.subject === "sansu" && q.flagged !== false) {
+      return 25000;
+    }
     if (
       q.subject === "shakai" ||
       q.subject === "rika" ||
@@ -1836,6 +1879,28 @@
       return 15000;
     }
     return SLOW_MS_DEFAULT;
+  }
+
+  function getPreReadConfig(q, view, curMeta, curStyle) {
+    if (isParentMode() || !curStyle || curStyle.preReadMs <= 0 || !q) {
+      return { mode: "none", ms: 0 };
+    }
+    const len = String((view && view.promptText) || q.question || "").length;
+    const isGentle = curStyle.id === "gentle";
+    if (q.subject === "sansu") {
+      const isPrereq = Boolean((curMeta && curMeta.isPrereq) || insertedPrereqIds.has(q.id) || q.flagged === false);
+      if (!isPrereq) {
+        return { mode: "manual", ms: 0 };
+      }
+      const ms = Math.min(2500, Math.max(2000, 1900 + len * 15)) + (isGentle ? 200 : 0);
+      return { mode: "timer", ms };
+    }
+    if (q.subject === "shakai" || q.subject === "rika") {
+      const ms = Math.min(2500, Math.max(1500, 1000 + len * 30)) + (isGentle ? 200 : 0);
+      return { mode: "timer", ms };
+    }
+    const ms = Math.min(1600, Math.max(1000, 700 + len * 25)) + (isGentle ? 150 : 0);
+    return { mode: "timer", ms };
   }
 
   // 共通の同音漢字辞書（将来の問題追加時に char_readings だけでも4択を自動生成できる）
@@ -2011,6 +2076,8 @@
   let wrongCooldownTimer = null;
   let preReadTimer = null;
   let preReadPending = false;
+  let preReadMode = "none";
+  let preReadMsCurrent = 0;
   let inWrongCooldown = false;
   let cardDone = false;
   let cardRecorded = false;
@@ -6823,6 +6890,8 @@
     hintUsed = false;
     hintVisible = false;
     preReadPending = false;
+    preReadMode = "none";
+    preReadMsCurrent = 0;
     inWrongCooldown = false;
     cardDone = false;
     cardRecorded = false;
@@ -6843,8 +6912,12 @@
     const activeQ = resolvedQuestion || cur;
     const view = buildCardView(activeQ);
     cardShownAt = performance.now();
-    if (!isParentMode() && getLearningPreset().preReadMs > 0) {
+    const curMeta = sessionMeta[sessionIdx] || { isDelayedRetry: false, isPrereq: false };
+    const preReadCfg = getPreReadConfig(activeQ, view, curMeta, getLearningPreset());
+    if (preReadCfg.mode !== "none") {
       preReadPending = true;
+      preReadMode = preReadCfg.mode;
+      preReadMsCurrent = preReadCfg.ms;
     }
     if (view.isTwoStep) {
       twoStepPhase = 1;
@@ -7966,8 +8039,15 @@
           <button type="button" class="btn-giveup-kind" id="giveUpBtn">🌱 考え方を見る（わからなくてもOK！）</button>
         </div>
       `;
-      const preReadHintHtml = preReadPending
-        ? `<div class="preread-hint" id="preReadHint">📖 まず問題文を読もう…</div>`
+      const preReadOverlayHtml = preReadPending
+        ? (preReadMode === "manual"
+          ? `<div class="preread-overlay" id="preReadOverlay">
+              <button type="button" class="btn-reveal-choices" id="revealChoicesBtn">👀 答えがうかんだ！選択肢を見る</button>
+              <span class="preread-sub-note">まず自分で考えてみよう（ヒント・図も先に使えます）</span>
+            </div>`
+          : `<div class="preread-overlay" id="preReadOverlay">
+              <div class="preread-overlay-pill">📖 まず問題文を読もう…（タップですぐ表示）</div>
+            </div>`)
         : "";
       const gridStateCls = `${preReadPending ? " pre-reading" : ""}${inWrongCooldown ? " in-cooldown" : ""}`;
       const cooldownBarHtml = inWrongCooldown
@@ -7984,8 +8064,7 @@
 
         bodyHtml = `
           <div class="step-pill">ステップ 1/2：まずは読み（ひらがな）で用語を選ぼう</div>
-          ${preReadHintHtml}
-          <div class="choice-grid ${isWide ? "text-wide" : ""}${gridStateCls}">${optsHtml}</div>
+          <div class="choice-grid-wrap">${preReadOverlayHtml}<div class="choice-grid ${isWide ? "text-wide" : ""}${gridStateCls}">${optsHtml}</div></div>
           <div class="feedback-line" id="feedbackLine">${esc(cardFeedback)}</div>
           ${cooldownBarHtml}
           ${helpHtml}
@@ -8016,8 +8095,7 @@
           ${stepBanner}
           <div class="char-slots">${slotsHtml}</div>
           <div class="char-prompt-label">${charPos + 1}文字目を選ぼう（読み：${esc(cur.char_readings[charPos] || "")}）</div>
-          ${preReadHintHtml}
-          <div class="choice-grid kanji-grid${gridStateCls}">${optsHtml}</div>
+          <div class="choice-grid-wrap">${preReadOverlayHtml}<div class="choice-grid kanji-grid${gridStateCls}">${optsHtml}</div></div>
           <div class="feedback-line" id="feedbackLine">${esc(cardFeedback)}</div>
           ${cooldownBarHtml}
           ${helpHtml}
@@ -8031,8 +8109,7 @@
         }).join("");
 
         bodyHtml = `
-          ${preReadHintHtml}
-          <div class="choice-grid ${isWide ? "text-wide" : ""}${gridStateCls}">${optsHtml}</div>
+          <div class="choice-grid-wrap">${preReadOverlayHtml}<div class="choice-grid ${isWide ? "text-wide" : ""}${gridStateCls}">${optsHtml}</div></div>
           <div class="feedback-line" id="feedbackLine">${esc(cardFeedback)}</div>
           ${cooldownBarHtml}
           ${helpHtml}
@@ -8176,12 +8253,35 @@
       </div>
     `;
 
+    const revealChoicesNow = () => {
+      clearPreReadTimer();
+      preReadPending = false;
+      const grid = cardEl.querySelector(".choice-grid");
+      if (grid) grid.classList.remove("pre-reading");
+      const ov = document.getElementById("preReadOverlay");
+      if (ov) ov.remove();
+    };
+
+    const preReadOverlayEl = document.getElementById("preReadOverlay");
+    if (preReadOverlayEl) {
+      preReadOverlayEl.onclick = () => revealChoicesNow();
+    }
+    const revealChoicesBtn = document.getElementById("revealChoicesBtn");
+    if (revealChoicesBtn) {
+      revealChoicesBtn.onclick = (e) => {
+        e.stopPropagation();
+        revealChoicesNow();
+      };
+    }
+
     const hintBtn = document.getElementById("hintBtn");
     if (hintBtn) {
       hintBtn.onclick = () => {
         hintUsed = true;
         hintVisible = true;
-        preReadPending = false;
+        if (preReadMode !== "manual") {
+          preReadPending = false;
+        }
         clearCardTimers();
         renderCard();
       };
@@ -8196,15 +8296,11 @@
       };
     }
 
-    if (!cardDone && !startGateOpen && preReadPending && preReadTimer === null) {
+    if (!cardDone && !startGateOpen && preReadPending && preReadMode === "timer" && preReadTimer === null) {
       preReadTimer = setTimeout(() => {
         preReadTimer = null;
-        preReadPending = false;
-        const grid = cardEl.querySelector(".choice-grid");
-        if (grid) grid.classList.remove("pre-reading");
-        const ph = document.getElementById("preReadHint");
-        if (ph) ph.classList.add("hidden");
-      }, Math.max(0, curStyle.preReadMs));
+        revealChoicesNow();
+      }, Math.max(0, preReadMsCurrent));
     }
 
     if (!cardDone && !startGateOpen && nudgeEnabled && !hintVisible && slowNudgeTimer === null) {
