@@ -1424,7 +1424,7 @@
 <body>
 <div class="wrap">
   <header class="top">
-    <h1>弱点攻略がんばりドリル <span class="version-pill" id="versionPill">v3.9</span></h1>
+    <h1>弱点攻略がんばりドリル <span class="version-pill" id="versionPill">v3.10</span></h1>
     <div class="stats" id="stats">読み込み中…</div>
   </header>
   <div class="bar"><div id="prog" style="width:0%"></div></div>
@@ -1692,7 +1692,7 @@
         <p class="hint">一度オンラインで開くとアプリ本体と問題データが端末にキャッシュされ、次回から完全オフラインでも起動して解けます。オフラインや失敗時はキューに保持し、次回起動時・復帰時に自動再送＆最新状態を取得します。iPhone でホーム画面に追加する場合は、同期済みの Safari から「ホーム画面に追加する準備」を押してそのまま追加すると、アップデートやデータ整理後も自動で成績が復元されます。コピーしたリンクには合言葉が含まれるため、家族内でのみ共有してください。</p>
         <div class="toast" id="syncToast"></div>
       </div>
-      <div class="version-foot" id="versionFoot">アプリバージョン：v3.9</div>
+      <div class="version-foot" id="versionFoot">アプリバージョン：v3.10</div>
     </div>
   </details>
 </div>
@@ -1721,7 +1721,7 @@
 
 <script>
 (() => {
-  const APP_VERSION = "v3.9";
+  const APP_VERSION = "v3.10";
   const APP_COMMENT_ID = "__APP__";
   const PROGRESS_KEY = "quiz_progress_v1";
   const PREFS_KEY = "quiz_prefs_v1";
@@ -3022,27 +3022,68 @@
     </svg>`;
   }
 
-  function svgConeNet(r, R) {
-    return `<svg viewBox="0 0 280 162" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,'Hiragino Sans',sans-serif" aria-label="円すいと展開図">
+  function svgConeNet(r, R, opts = {}) {
+    const ask = (opts && opts.ask) || "angle";
+    const angleDeg = opts && opts.angleDeg !== undefined ? opts.angleDeg : null;
+    const isSlantUnknown = ask === "slant";
+    const isRadiusUnknown = ask === "radius";
+    const isAngleAsk = ask === "angle";
+    const isSideArea = ask === "side_area";
+    const isTotalArea = ask === "total_area";
+
+    const slantLabel3D = isSlantUnknown ? "母線？cm" : `母線${R}cm`;
+    const slantFill3D = isSlantUnknown ? "#dc2626" : "#334155";
+    const radiusLabel3D = isRadiusUnknown ? "半径？cm" : `半径${r}cm`;
+    const radiusFill3D = isRadiusUnknown ? "#dc2626" : "#1d4ed8";
+
+    const slantLabelNet = isSlantUnknown ? "？cm" : `${R}cm`;
+    const slantFillNet = isSlantUnknown ? "#dc2626" : "#b45309";
+    const radiusLabelNet = isRadiusUnknown ? "？cm" : `${r}cm`;
+    const radiusFillNet = isRadiusUnknown ? "#dc2626" : "#1d4ed8";
+
+    let sectorOverlay = "";
+    if (isAngleAsk) {
+      sectorOverlay = `<path d="M185,34 A22,22 0 0,0 219,34" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+      <text x="202" y="56" text-anchor="middle" font-size="13" font-weight="800" fill="#dc2626">？°</text>`;
+    } else if ((isRadiusUnknown || isSlantUnknown) && angleDeg !== null) {
+      sectorOverlay = `<path d="M185,34 A22,22 0 0,0 219,34" fill="none" stroke="#b45309" stroke-width="2"/>
+      <text x="202" y="54" text-anchor="middle" font-size="12" font-weight="800" fill="#b45309">${angleDeg}°</text>`;
+    } else if (isSideArea) {
+      sectorOverlay = `<rect x="166" y="48" width="72" height="21" rx="5" fill="#ffffff" fill-opacity="0.93" stroke="#dc2626" stroke-width="1.2"/>
+      <text x="202" y="62.5" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626">側面積＝？</text>`;
+    } else if (isTotalArea) {
+      sectorOverlay = `<rect x="160" y="48" width="84" height="22" rx="5" fill="#ffffff" fill-opacity="0.95" stroke="#dc2626" stroke-width="1.3"/>
+      <text x="202" y="63" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626">表面積＝？</text>
+      <text x="202" y="83" text-anchor="middle" font-size="9" font-weight="700" fill="#b45309">側面</text>`;
+    }
+
+    const baseFill = isTotalArea ? "#fecaca" : "#dbeafe";
+    const baseStroke = isTotalArea ? "#dc2626" : "#2563eb";
+    const totalCaption = isTotalArea
+      ? `<text x="202" y="159" text-anchor="middle" font-size="9.5" font-weight="800" fill="#dc2626">側面＋底面ぜんぶ</text>`
+      : "";
+    const vbH = isTotalArea ? 168 : 162;
+
+    return `<svg viewBox="0 0 280 ${vbH}" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,'Hiragino Sans',sans-serif" aria-label="円すいと展開図">
       <!-- 立体 -->
       <path d="M24,124 A34,11 0 0,1 92,124" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3,3"/>
-      <path d="M24,124 A34,11 0 0,0 92,124" fill="#dbeafe" fill-opacity="0.65" stroke="#2563eb" stroke-width="2"/>
-      <path d="M58,22 L24,124 M58,22 L92,124" fill="none" stroke="#334155" stroke-width="2"/>
-      <line x1="58" y1="124" x2="92" y2="124" stroke="#2563eb" stroke-width="2.2"/>
-      <circle cx="58" cy="124" r="2.2" fill="#2563eb"/>
-      <text x="79" y="70" text-anchor="start" font-size="10.5" font-weight="800" fill="#334155">母線${R}cm</text>
-      <text x="64" y="149" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1d4ed8">半径${r}cm</text>
+      <path d="M24,124 A34,11 0 0,0 92,124" fill="${baseFill}" fill-opacity="0.58" stroke="${baseStroke}" stroke-width="2"/>
+      <path d="M58,22 L24,124 M58,22 L92,124" fill="${isTotalArea ? "#fef3c7" : "none"}" fill-opacity="0.45" stroke="${isSlantUnknown ? "#dc2626" : "#334155"}" stroke-width="${isSlantUnknown ? "2.4" : "2"}"/>
+      <line x1="58" y1="124" x2="92" y2="124" stroke="${radiusFill3D}" stroke-width="${isRadiusUnknown ? "2.6" : "2.2"}"/>
+      <circle cx="58" cy="124" r="2.2" fill="${radiusFill3D}"/>
+      <text x="79" y="70" text-anchor="start" font-size="10.5" font-weight="800" fill="${slantFill3D}">${slantLabel3D}</text>
+      <text x="64" y="149" text-anchor="middle" font-size="10.5" font-weight="800" fill="${radiusFill3D}">${radiusLabel3D}</text>
       <!-- 矢印 -->
       <text x="122" y="88" text-anchor="middle" font-size="18" font-weight="800" fill="#64748b">→</text>
       <!-- 展開図（固定角100°でネタバレ防止） -->
-      <path d="M202,20 L139,73 A82,82 0 0,0 265,73 Z" fill="#fef3c7" fill-opacity="0.7" stroke="#d97706" stroke-width="2" stroke-linejoin="round"/>
-      <path d="M185,34 A22,22 0 0,0 219,34" fill="none" stroke="#dc2626" stroke-width="2.2"/>
-      <text x="202" y="54" text-anchor="middle" font-size="13" font-weight="800" fill="#dc2626">？°</text>
-      <text x="242" y="45" text-anchor="start" font-size="10.5" font-weight="800" fill="#b45309">${R}cm</text>
-      <circle cx="202" cy="126" r="22" fill="#dbeafe" fill-opacity="0.78" stroke="#2563eb" stroke-width="2"/>
-      <line x1="202" y1="126" x2="224" y2="126" stroke="#2563eb" stroke-width="2"/>
-      <circle cx="202" cy="126" r="2.2" fill="#2563eb"/>
-      <text x="202" y="119" text-anchor="middle" font-size="10" font-weight="800" fill="#1d4ed8">${r}cm</text>
+      <path d="M202,20 L139,73 A82,82 0 0,0 265,73 Z" fill="#fef3c7" fill-opacity="0.72" stroke="#d97706" stroke-width="2" stroke-linejoin="round"/>
+      ${sectorOverlay}
+      <text x="242" y="45" text-anchor="start" font-size="10.5" font-weight="800" fill="${slantFillNet}">${slantLabelNet}</text>
+      <circle cx="202" cy="126" r="22" fill="${baseFill}" fill-opacity="0.72" stroke="${baseStroke}" stroke-width="2"/>
+      <line x1="202" y1="126" x2="224" y2="126" stroke="${radiusFillNet}" stroke-width="${isRadiusUnknown ? "2.4" : "2"}"/>
+      <circle cx="202" cy="126" r="2.2" fill="${radiusFillNet}"/>
+      <text x="202" y="119" text-anchor="middle" font-size="10" font-weight="800" fill="${radiusFillNet}">${radiusLabelNet}</text>
+      ${totalCaption}
     </svg>`;
   }
 
@@ -3131,6 +3172,55 @@
     </svg>`;
   }
 
+  function svgSpeedCatchup(a, b, dist) {
+    const xB = 24;
+    const xEnd = 256;
+    const totalW = xEnd - xB;
+    const diffW = Math.max(66, Math.min(138, Math.round(totalW * (b - a) / b)));
+    const xA = xB + diffW;
+    const midDiff = Math.round((xB + xA) / 2);
+    const midA = Math.round((xA + xEnd) / 2);
+    const diffText = dist !== null ? `はじめの差 ${dist}m ＝ ？` : "はじめの差 ＝ ？";
+    return `<svg viewBox="0 0 280 152" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,'Hiragino Sans',sans-serif" aria-label="BがAに追いつく線分図">
+      <defs>
+        <marker id="scArrBlue" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+          <path d="M0,0.5 L5,3 L0,5.5" fill="none" stroke="#2563eb" stroke-width="1.6"/>
+        </marker>
+        <marker id="scArrOrg" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+          <path d="M0,0.5 L5,3 L0,5.5" fill="none" stroke="#ea580c" stroke-width="1.6"/>
+        </marker>
+        <marker id="scArrRedR" markerWidth="5" markerHeight="5" refX="4.5" refY="2.5" orient="auto">
+          <path d="M0,0.5 L4.5,2.5 L0,4.5" fill="none" stroke="#dc2626" stroke-width="1.3"/>
+        </marker>
+        <marker id="scArrRedL" markerWidth="5" markerHeight="5" refX="0.5" refY="2.5" orient="auto">
+          <path d="M4.5,0.5 L0.5,2.5 L4.5,4.5" fill="none" stroke="#dc2626" stroke-width="1.3"/>
+        </marker>
+      </defs>
+      <!-- 追いつき地点の縦ガイド -->
+      <line x1="${xEnd}" y1="28" x2="${xEnd}" y2="112" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4,3"/>
+      <text x="${xEnd - 2}" y="20" text-anchor="end" font-size="10.5" font-weight="800" fill="#dc2626">追いついた！</text>
+      <!-- 上段: Bが進んだ距離 -->
+      <text x="${Math.round((xB + xEnd) / 2)}" y="40" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">Bが進んだ距離：${toCircledNum(b)}</text>
+      <line x1="${xB}" y1="52" x2="${xEnd - 3}" y2="52" stroke="#2563eb" stroke-width="3" marker-end="url(#scArrBlue)"/>
+      <circle cx="${xB}" cy="52" r="4" fill="#2563eb"/>
+      <text x="${xB + 5}" y="68" text-anchor="start" font-size="9.5" font-weight="700" fill="#1e40af">Bスタート</text>
+      <!-- 補助線（BとAのスタート位置） -->
+      <line x1="${xB}" y1="56" x2="${xB}" y2="108" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2"/>
+      <line x1="${xA}" y1="76" x2="${xA}" y2="108" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2"/>
+      <!-- 下段左: はじめの差（赤い？） -->
+      <line x1="${xB + 2}" y1="92" x2="${xA - 2}" y2="92" stroke="#dc2626" stroke-width="2.4" marker-start="url(#scArrRedL)" marker-end="url(#scArrRedR)"/>
+      <rect x="${Math.max(4, midDiff - 52)}" y="113" width="104" height="22" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+      <text x="${Math.max(56, midDiff)}" y="128" text-anchor="middle" font-size="10.5" font-weight="800" fill="#dc2626">${diffText}</text>
+      <!-- 下段右: Aが進んだ距離 -->
+      <text x="${midA}" y="82" text-anchor="middle" font-size="11.5" font-weight="800" fill="#c2410c">Aが進んだ：${toCircledNum(a)}</text>
+      <line x1="${xA}" y1="92" x2="${xEnd - 3}" y2="92" stroke="#ea580c" stroke-width="3" marker-end="url(#scArrOrg)"/>
+      <circle cx="${xA}" cy="92" r="4" fill="#ea580c"/>
+      <text x="${xA + 2}" y="109" text-anchor="start" font-size="9.5" font-weight="700" fill="#9a3412">Aスタート</text>
+      <!-- 共通メモ -->
+      <text x="${xEnd}" y="146" text-anchor="end" font-size="9" font-weight="700" fill="#64748b">同時に出発 → 同じ時間に進んだ距離</text>
+    </svg>`;
+  }
+
   function getParentDiagramSvg(q) {
     const t = q && q.dynamic ? q.dynamic.type : "";
     if (t === "sim_pyramid_ratio") return svgPyramid(2, 3, "ratio");
@@ -3139,10 +3229,13 @@
     if (t === "sim_basic_hourglass_pair") return svgHourglass(2, 3, { highlightSide: "AB" });
     if (t === "sim_trapezoid_area") return svgTrapezoidArea(2, 3, "sim");
     if (t === "sim_basic_area_vs_base") return svgAreaVsBase(true);
-    if (t === "fig_cone_angle" || t === "fig_basic_cone_frac") return svgConeNet(3, 12);
+    if (t === "fig_cone_angle" || t === "fig_basic_cone_frac") return svgConeNet(3, 12, { ask: "angle" });
+    if (t === "fig_cone_bohanpai" || t === "fig_basic_cone_bohanpai") return svgConeNet(3, 10, { ask: "side_area" });
     if (t === "fig_perim_circle") return svgRollCircle(30, 2);
     if (t === "fig_roll_area" || t === "fig_basic_roll_corner") return svgRollCorner(1);
     if (t === "fig_basic_perim_half") return svgRectPerim(null);
+    if (t === "speed_catchup_ratio") return svgSpeedCatchup(2, 3, 500);
+    if (t === "speed_basic_catchup_op") return svgSpeedCatchup(3, 4, null);
     return "";
   }
 
@@ -3459,12 +3552,13 @@
       );
       return {
         ...q,
-        question: `AとBの速さの比が ${a}：${b}（A${toCircledNum(a)}：B${toCircledNum(b)}）のとき、BがAの ${dist}m うしろから同時に追いかけて追いつきました。はじめの差 ${dist}m は比のいくつ分にあたる？`,
+        question: `AとBが同時に同じ向きへ出発し、BがうしろからAに追いつきました。速さの比が A：B ＝ ${a}：${b} のとき、図の「はじめの差 ${dist}m」は比のいくつ分？`,
         answer: ans,
         choice_traps: traps,
-        hint: `同じ時間に進む距離の比も、速さの比そのまま ${toCircledNum(a)}：${toCircledNum(b)} だよ！ 追いつくには、BがAより「差のぶん」だけ多く進めばOK！`,
-        meaning: `同じ時間でAは ${toCircledNum(a)}、Bは ${toCircledNum(b)} 進むので、縮まる差は ${toCircledNum(b)}−${toCircledNum(a)}＝${toCircledNum(diff)}！ 前の話は忘れて、差の ${toCircledNum(diff)} だけ見ればOKだよ。`,
-        trap_note: `追いつきは「引き算（差）」、出会いは「たし算（和）」！ 速さの比が出たら差の ${toCircledNum(diff)} をパッと見つけよう。`,
+        hint: `図の青い線（Bの ${toCircledNum(b)}）からオレンジの線（Aの ${toCircledNum(a)}）を引いた残りが、赤い「はじめの差」だよ！`,
+        meaning: `同じ時間でAは ${toCircledNum(a)}、Bは ${toCircledNum(b)} 進むので、縮まる差は ${toCircledNum(b)}−${toCircledNum(a)}＝${toCircledNum(diff)}！ 前の話は忘れて、図の赤い差 ${toCircledNum(diff)} だけ見ればOKだよ。`,
+        trap_note: `追いつきは「引き算（差）」、出会いは「たし算（和）」！ 線分図の長い方−短い方を見よう。`,
+        diagram_svg: svgSpeedCatchup(a, b, dist),
         _isDynamic: true
       };
     }
@@ -3720,12 +3814,13 @@
       );
       return {
         ...q,
-        question: `同じ時間にAが ${toCircledNum(a)}、Bが ${toCircledNum(b)} 進むとき、BがうしろからAに追いつく問題では、縮まる距離（はじめの差）は比をどう計算する？`,
+        question: `BがうしろからAを追いかけて追いつくとき、図の「はじめの差（赤い？）」を求めるには、Bの進んだ ${toCircledNum(b)} と Aの進んだ ${toCircledNum(a)} をどう計算する？`,
         answer: ans,
         choice_traps: traps,
-        hint: "同じ向きに追いかけるときは、2人の進んだ距離の「差」がはじめのはなれていた距離になるよ！",
-        meaning: `追いつき問題は「差」を使うので、${toCircledNum(b)}−${toCircledNum(a)}＝${toCircledNum(diff)}！反対向きに出会う問題が「たし算（和）」だよ。`,
+        hint: `図の上の青い矢印（${toCircledNum(b)}）と、下のオレンジの矢印（${toCircledNum(a)}）の長さをくらべると、赤い部分は何算になるかな？`,
+        meaning: `追いつき問題は線分図の「差」を使うので、${toCircledNum(b)}−${toCircledNum(a)}＝${toCircledNum(diff)}！反対向きに出会う問題が「たし算（和）」だよ。`,
         trap_note: "追いつき＝ひき算（差）、出会い＝たし算（和）！向きで計算方法をすぐ切り替えよう。",
+        diagram_svg: svgSpeedCatchup(a, b, null),
         _isDynamic: true
       };
     }
@@ -4579,14 +4674,66 @@
         [2, 8],
         [4, 16],
         [3, 9],
-        [5, 15]
+        [5, 15],
+        [3, 6],
+        [4, 8],
+        [6, 9]
       ]);
-      const ansVal = Math.round((360 * r) / R);
-      const ans = `${ansVal}度`;
+      const angle = Math.round((360 * r) / R);
+      const ask = pickOne(["angle", "radius", "slant"]);
+      if (ask === "radius") {
+        const ans = `${r}cm`;
+        const traps = makeUniqueTraps(
+          ans,
+          [
+            `${r * 2}cm`,
+            `${Math.max(1, r - 1)}cm`,
+            `${R - r}cm`,
+            `${r + 2}cm`
+          ],
+          (i) => `${r + i + 2}cm`
+        );
+        return {
+          ...q,
+          question: `母線が ${R}cm、側面のおうぎ形の中心角が ${angle}° の円すいで、底面の半径は何 cm？`,
+          answer: ans,
+          choice_traps: traps,
+          hint: `「半径 ÷ 母線 ＝ 中心角 ÷ 360°」だよ！ ${angle}°/360° を母線 ${R}cm にかけよう。`,
+          meaning: `半径 ＝ 母線 × (中心角 ÷ 360°) ＝ ${R} × (${angle}/360) ＝ ${r}cm！（検算：${r}/${R} × 360° ＝ ${angle}°）`,
+          trap_note: `底面の半径は母線よりかならず短い！直径（${r * 2}cm）と間違えないよう注意。`,
+          diagram_svg: svgConeNet(r, R, { ask: "radius", angleDeg: angle }),
+          _isDynamic: true
+        };
+      }
+      if (ask === "slant") {
+        const ans = `${R}cm`;
+        const traps = makeUniqueTraps(
+          ans,
+          [
+            `${r * 2}cm`,
+            `${Math.max(r + 1, Math.round(R / 2))}cm`,
+            `${R + r}cm`,
+            `${R + 2}cm`
+          ],
+          (i) => `${R + i + 2}cm`
+        );
+        return {
+          ...q,
+          question: `底面の半径が ${r}cm、側面のおうぎ形の中心角が ${angle}° の円すいで、母線（ななめの長さ）は何 cm？`,
+          answer: ans,
+          choice_traps: traps,
+          hint: `「半径 ÷ 母線 ＝ 中心角 ÷ 360°」を逆算しよう！ ${r} ÷ (${angle}/360) ＝ ${r} × (360/${angle}) だよ。`,
+          meaning: `母線 ＝ 半径 ÷ (中心角 ÷ 360°) ＝ ${r} ÷ (${angle}/360) ＝ ${R}cm！（検算：${r}/${R} × 360° ＝ ${angle}°）`,
+          trap_note: `母線はかならず底面の半径より長い！「360 ÷ 中心角」倍すると覚えると速いよ。`,
+          diagram_svg: svgConeNet(r, R, { ask: "slant", angleDeg: angle }),
+          _isDynamic: true
+        };
+      }
+      const ans = `${angle}度`;
       const traps = makeUniqueTraps(
         ans,
         [`${Math.round(360 / r)}度`, `${Math.round((180 * r) / R)}度`, `${r * R}度`],
-        (i) => `${Math.min(350, ansVal + i * 18)}度`
+        (i) => `${Math.min(350, angle + i * 18)}度`
       );
       return {
         ...q,
@@ -4594,9 +4741,9 @@
         answer: ans,
         choice_traps: traps,
         hint: `中心角は「360° × (底面の半径 ÷ 母線)」で一発だよ！ ${r}/${R} を 360° にかけよう。`,
-        meaning: `中心角 ＝ 360° × (${r}/${R}) ＝ ${ansVal}°！展開図をかく問題ではこれを知っているだけで秒殺できるよ。`,
+        meaning: `中心角 ＝ 360° × (${r}/${R}) ＝ ${angle}°！展開図をかく問題ではこれを知っているだけで秒殺できるよ。`,
         trap_note: `「半径÷母線」の順番を逆にしない（かならず 1 より小さくなる）！`,
-        diagram_svg: svgConeNet(r, R),
+        diagram_svg: svgConeNet(r, R, { ask: "angle" }),
         _isDynamic: true
       };
     }
@@ -4615,9 +4762,91 @@
         answer: ans,
         choice_traps: traps,
         hint: `中心角は 360° より小さくなるはずだから、「小さい方 ÷ 大きい方」の分数になるよ！`,
-        meaning: `半径÷母線 ＝ ${r}/${R}！側面積＝母線×半径×3.14 とセットで覚えよう。`,
+        meaning: `半径÷母線 ＝ ${r}/${R}！側面積＝母線×半径×3.14（ぼ・はん・ぱい）とセットで覚えよう。`,
         trap_note: `「360°より大きくならない」と覚えておけば分母・分子の逆転を防げるよ！`,
-        diagram_svg: svgConeNet(r, R),
+        diagram_svg: svgConeNet(r, R, { ask: "angle" }),
+        _isDynamic: true
+      };
+    }
+
+    if (t === "fig_cone_bohanpai") {
+      const [r, R] = pickOne([
+        [2, 5], [2, 6], [2, 8],
+        [3, 5], [3, 6], [3, 8], [3, 10],
+        [4, 6], [4, 9], [4, 10],
+        [5, 8], [5, 10], [6, 10]
+      ]);
+      const sideCoeff = R * r;
+      const baseCoeff = r * r;
+      const totalCoeff = (R + r) * r;
+      if (Math.random() < 0.5) {
+        const ans = `${sideCoeff} × 3.14`;
+        const traps = makeUniqueTraps(
+          ans,
+          [
+            `${R * R} × 3.14`,
+            `${baseCoeff} × 3.14`,
+            `${sideCoeff * 2} × 3.14`,
+            `${totalCoeff} × 3.14`
+          ],
+          (i) => `${sideCoeff + i * r} × 3.14`
+        );
+        return {
+          ...q,
+          question: `底面の半径が ${r}cm、母線が ${R}cm の円すいの「側面積」を、○ × 3.14 の形で表すと？`,
+          answer: ans,
+          choice_traps: traps,
+          hint: `中心角を出さなくてもOK！「ぼ（母線）× はん（半径）× ぱい（3.14）」で一発だよ。`,
+          meaning: `側面積 ＝ 母線 × 半径 × 3.14 ＝ ${R} × ${r} × 3.14 ＝ ${sideCoeff} × 3.14cm²！（覚え方：ぼ・はん・ぱい）`,
+          trap_note: `「母線 × 母線」や「半径 × 2（直径）× 母線」にしない！かけるのは母線と半径の1回ずつ。`,
+          diagram_svg: svgConeNet(r, R, { ask: "side_area" }),
+          _isDynamic: true
+        };
+      }
+      const ans = `${totalCoeff} × 3.14`;
+      const traps = makeUniqueTraps(
+        ans,
+        [
+          `${sideCoeff} × 3.14`,
+          `${baseCoeff} × 3.14`,
+          `${R * (R + r)} × 3.14`,
+          `${(R + r * 2) * r} × 3.14`
+        ],
+        (i) => `${totalCoeff + i * r} × 3.14`
+      );
+      return {
+        ...q,
+        question: `底面の半径が ${r}cm、母線が ${R}cm の円すいの「表面積（側面＋底面）」を、○ × 3.14 の形で表すと？`,
+        answer: ans,
+        choice_traps: traps,
+        hint: `側面積（${R}×${r}×3.14）に底面積（${r}×${r}×3.14）を足すか、まとめて「(${R}＋${r}) × ${r} × 3.14」だよ！`,
+        meaning: `表面積 ＝ 側面積（${sideCoeff}×3.14）＋ 底面積（${baseCoeff}×3.14）＝ (${R}＋${r}) × ${r} × 3.14 ＝ ${totalCoeff} × 3.14cm²！`,
+        trap_note: `「表面積」では底面積（${baseCoeff}×3.14）の足し忘れに注意！側面積だけで答えない。`,
+        diagram_svg: svgConeNet(r, R, { ask: "total_area" }),
+        _isDynamic: true
+      };
+    }
+
+    if (t === "fig_basic_cone_bohanpai") {
+      const ans = "母線 × 底面の半径 × 3.14";
+      const traps = makeUniqueTraps(
+        ans,
+        [
+          "母線 × 母線 × 3.14",
+          "底面の半径 × 底面の半径 × 3.14",
+          "母線 × 底面の直径 × 3.14"
+        ],
+        () => "(母線 ＋ 底面の半径) × 3.14"
+      );
+      return {
+        ...q,
+        question: "円すいの側面積を、中心角を出さずに一発で求める公式「ぼ・はん・ぱい」はどれ？",
+        answer: ans,
+        choice_traps: traps,
+        hint: "「ぼ」はななめの長さ、「はん」は底面の円の半分、「ぱい」は円周率のことだよ！",
+        meaning: "「ぼ（母線）× はん（底面の半径）× ぱい（3.14）」！表面積を求めるときは、これに底面積（半径×半径×3.14）を足そう。",
+        trap_note: "「母線×母線」や「母線×直径」と混同しないように声に出して確認しよう！",
+        diagram_svg: svgConeNet(3, 10, { ask: "side_area" }),
         _isDynamic: true
       };
     }

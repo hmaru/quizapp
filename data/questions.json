@@ -9759,7 +9759,7 @@
         "追いつき",
         "考え方"
       ],
-      "question": "AとBの速さの比が 2：3（A②：B③）のとき、BがAの 500m うしろから同時に追いかけて追いつきました。はじめの差 500m は比のいくつ分にあたる？",
+      "question": "AとBが同時に同じ向きへ出発し、BがうしろからAに追いつきました。速さの比が A：B ＝ 2：3 のとき、図の「はじめの差 500m」は比のいくつ分？",
       "answer": "①",
       "reading": "",
       "choice_traps": [
@@ -10020,7 +10020,7 @@
         "追いつき",
         "基礎ステップ"
       ],
-      "question": "同じ時間にAが ②、Bが ③ 進むとき、BがうしろからAに追いつく問題では、縮まる距離（はじめの差）は比をどう計算する？",
+      "question": "BがうしろからAを追いかけて追いつくとき、図の「はじめの差（赤い？）」を求めるには、Bの進んだ ③ と Aの進んだ ② をどう計算する？",
       "answer": "ひき算（③ − ②＝①）",
       "reading": "",
       "choice_traps": [
@@ -13556,7 +13556,7 @@
       "trap_note": "かならず「半径÷母線」（1より小さい分数）をかける！",
       "check_mode": "oral",
       "flagged": true,
-      "priority": 1,
+      "priority": 2,
       "dynamic": {
         "type": "fig_cone_angle"
       },
@@ -13590,6 +13590,67 @@
       "priority": 1,
       "dynamic": {
         "type": "fig_basic_cone_frac"
+      }
+    },
+    {
+      "id": "sansu-fig-cone-bohanpai",
+      "subject": "sansu",
+      "category": "figure_formula",
+      "unit": "図形・計算のうっかり公式",
+      "tags": [
+        "算数",
+        "立体図形",
+        "円すい",
+        "ぼはんぱい",
+        "公式"
+      ],
+      "question": "底面の半径が 3cm、母線が 10cm の円すいの「側面積」を、○ × 3.14 の形で表すと？",
+      "answer": "30 × 3.14",
+      "reading": "",
+      "choice_traps": [
+        "100 × 3.14",
+        "9 × 3.14",
+        "60 × 3.14"
+      ],
+      "meaning": "円すいの側面積＝母線×半径×3.14（ぼ・はん・ぱい）＝10×3×3.14＝30×3.14cm²。",
+      "trap_note": "「母線（ぼ）× 半径（はん）× 3.14（ぱい）」！母線×母線や直径と混同しない。",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 2,
+      "dynamic": {
+        "type": "fig_cone_bohanpai"
+      },
+      "prereq_ids": [
+        "sansu-basic-cone-bohanpai"
+      ]
+    },
+    {
+      "id": "sansu-basic-cone-bohanpai",
+      "subject": "sansu",
+      "category": "figure_formula",
+      "unit": "図形・計算のうっかり公式",
+      "tags": [
+        "算数",
+        "立体図形",
+        "円すい",
+        "ぼはんぱい",
+        "基礎ステップ"
+      ],
+      "question": "円すいの側面積を、中心角を出さずに一発で求める公式「ぼ・はん・ぱい」はどれ？",
+      "answer": "母線 × 底面の半径 × 3.14",
+      "reading": "",
+      "choice_traps": [
+        "母線 × 母線 × 3.14",
+        "底面の半径 × 底面の半径 × 3.14",
+        "母線 × 底面の直径 × 3.14"
+      ],
+      "meaning": "「ぼ」＝母線、「はん」＝底面の半径、「ぱい」＝3.14！表面積はこれに底面積（半径×半径×3.14）を足すよ。",
+      "trap_note": "母線×母線や直径×母線にしない！",
+      "check_mode": "oral",
+      "flagged": false,
+      "priority": 1,
+      "dynamic": {
+        "type": "fig_basic_cone_bohanpai"
       }
     },
     {
