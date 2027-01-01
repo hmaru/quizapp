@@ -1453,7 +1453,7 @@
 <body>
 <div class="wrap">
   <header class="top">
-    <h1>弱点攻略がんばりドリル <span class="version-pill" id="versionPill">v4.3.2</span></h1>
+    <h1>弱点攻略がんばりドリル <span class="version-pill" id="versionPill">v4.3.3</span></h1>
     <div class="stats" id="stats">読み込み中…</div>
   </header>
   <div class="bar"><div id="prog" style="width:0%"></div></div>
@@ -1726,7 +1726,7 @@
         <p class="hint">一度オンラインで開くとアプリ本体と問題データが端末にキャッシュされ、次回から完全オフラインでも起動して解けます。オフラインや失敗時はキューに保持し、次回起動時・復帰時に自動再送＆最新状態を取得します。iPhone でホーム画面に追加する場合は、同期済みの Safari から「ホーム画面に追加する準備」を押してそのまま追加すると、アップデートやデータ整理後も自動で成績が復元されます。コピーしたリンクには合言葉が含まれるため、家族内でのみ共有してください。</p>
         <div class="toast" id="syncToast"></div>
       </div>
-      <div class="version-foot" id="versionFoot">アプリバージョン：v4.3.2</div>
+      <div class="version-foot" id="versionFoot">アプリバージョン：v4.3.3</div>
     </div>
   </details>
 </div>
@@ -1755,7 +1755,7 @@
 
 <script>
 (() => {
-  const APP_VERSION = "v4.3.2";
+  const APP_VERSION = "v4.3.3";
   const APP_COMMENT_ID = "__APP__";
   const PROGRESS_KEY = "quiz_progress_v1";
   const PREFS_KEY = "quiz_prefs_v1";
@@ -3124,6 +3124,56 @@
     </svg>`;
   }
 
+  function svgDiagSplit(a, b, c, d, opts = {}) {
+    const mode = opts.mode || "len";
+    const ghOverlay = mode === "len"
+      ? `<line x1="100" y1="74" x2="178" y2="74" stroke="#dc2626" stroke-width="4.2"/>
+         <rect x="121" y="51" width="36" height="17" rx="5" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
+         <text x="139" y="63" text-anchor="middle" font-size="10.5" font-weight="800" fill="#dc2626">？cm</text>`
+      : mode === "ratio"
+        ? `<line x1="100" y1="74" x2="178" y2="74" stroke="#dc2626" stroke-width="4.2"/>
+           <rect x="128" y="51" width="22" height="17" rx="5" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
+           <text x="139" y="63" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626">？</text>`
+        : "";
+    const bottomPill = mode === "len"
+      ? `<rect x="78" y="139" width="124" height="19" rx="5" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
+         <text x="140" y="152" text-anchor="middle" font-size="10.5" font-weight="800" fill="#dc2626">BD全体 ＝ ${opts.bdLen}cm</text>`
+      : mode === "ratio"
+        ? `<rect x="74" y="139" width="132" height="19" rx="5" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+           <text x="140" y="152" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1d4ed8">BG：GH：HD ＝ ？</text>`
+        : `<rect x="82" y="139" width="116" height="19" rx="5" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
+           <text x="140" y="152" text-anchor="middle" font-size="10.5" font-weight="800" fill="#dc2626">BD全体の比 ＝ ？</text>`;
+    return `<svg viewBox="0 0 280 162" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,'Hiragino Sans',sans-serif" aria-label="1本の線分上の2つの比を表す図">
+      <line x1="100" y1="36" x2="100" y2="74" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="3,2.5"/>
+      <line x1="178" y1="74" x2="178" y2="109" stroke="#ea580c" stroke-width="1.2" stroke-dasharray="3,2.5"/>
+      <path d="M29,43 L29,36 L98,36 L98,43" fill="none" stroke="#2563eb" stroke-width="1.6"/>
+      <path d="M102,43 L102,36 L251,36 L251,43" fill="none" stroke="#2563eb" stroke-width="1.6"/>
+      <circle cx="64" cy="21" r="10.5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+      <text x="64" y="25" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">${a}</text>
+      <circle cx="176" cy="21" r="10.5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+      <text x="176" y="25" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">${b}</text>
+      <path d="M29,102 L29,109 L176,109 L176,102" fill="none" stroke="#ea580c" stroke-width="1.6"/>
+      <path d="M180,102 L180,109 L251,109 L251,102" fill="none" stroke="#ea580c" stroke-width="1.6"/>
+      <rect x="92" y="113" width="21" height="20" rx="3" fill="#fff7ed" stroke="#ea580c" stroke-width="1.6"/>
+      <text x="102.5" y="127" text-anchor="middle" font-size="11.5" font-weight="800" fill="#c2410c">${c}</text>
+      <rect x="205" y="113" width="21" height="20" rx="3" fill="#fff7ed" stroke="#ea580c" stroke-width="1.6"/>
+      <text x="215.5" y="127" text-anchor="middle" font-size="11.5" font-weight="800" fill="#c2410c">${d}</text>
+      <line x1="28" y1="74" x2="252" y2="74" stroke="#334155" stroke-width="2.4"/>
+      ${ghOverlay}
+      <circle cx="28" cy="74" r="3.2" fill="#0f172a"/>
+      <circle cx="252" cy="74" r="3.2" fill="#0f172a"/>
+      <circle cx="100" cy="74" r="3.4" fill="#2563eb"/>
+      <circle cx="178" cy="74" r="3.4" fill="#ea580c"/>
+      <text x="20" y="78" text-anchor="end" font-size="12" font-weight="800" fill="#1e293b">B</text>
+      <text x="260" y="78" text-anchor="start" font-size="12" font-weight="800" fill="#1e293b">D</text>
+      <rect x="92" y="51" width="16" height="14" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+      <text x="100" y="62" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">G</text>
+      <rect x="170" y="82" width="16" height="14" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+      <text x="178" y="93" text-anchor="middle" font-size="11.5" font-weight="800" fill="#c2410c">H</text>
+      ${bottomPill}
+    </svg>`;
+  }
+
   function svgConeNet(r, R, opts = {}) {
     const ask = (opts && opts.ask) || "angle";
     const angleDeg = opts && opts.angleDeg !== undefined ? opts.angleDeg : null;
@@ -3669,6 +3719,8 @@
     if (t === "sim_basic_hourglass_pair") return svgHourglass(2, 3, { highlightSide: "AB" });
     if (t === "sim_trapezoid_area") return svgTrapezoidArea(2, 3, "sim");
     if (t === "sim_basic_area_vs_base") return svgAreaVsBase(true);
+    if (t === "sim_diag_split") return svgDiagSplit(2, 5, 5, 3, { mode: "len", bdLen: 56 });
+    if (t === "sim_basic_diag_unify") return svgDiagSplit(2, 5, 5, 3, { mode: "unify" });
     if (t === "fig_cone_angle" || t === "fig_basic_cone_frac") return svgConeNet(3, 12, { ask: "angle" });
     if (t === "fig_cone_bohanpai" || t === "fig_basic_cone_bohanpai") return svgConeNet(3, 10, { ask: "side_area" });
     if (t === "fig_perim_circle") return svgRectPerim(120);
@@ -4502,6 +4554,110 @@
         meaning: isSim ? "相似は底辺×高さの両方が同じ比で変わるから「2回かける（2乗）」！" : "高さが同じなら面積比は底辺の比「そのまま」だよ！",
         trap_note: "この2つの使い分けができれば台形・平行四辺形の面積比が一気に得意になるよ！",
         diagram_svg: svgAreaVsBase(isSim),
+        _isDynamic: true
+      };
+    }
+
+    if (t === "sim_diag_split" || t === "sim_basic_diag_unify") {
+      const DIAG_SPLIT_CASES = [
+        [2, 5, 5, 3, [1]],
+        [1, 2, 3, 2, [2, 3]],
+        [1, 3, 2, 1, [2, 3, 4]],
+        [1, 4, 2, 1, [2, 3, 4]],
+        [2, 3, 3, 1, [2, 3]],
+        [1, 2, 3, 1, [2, 3, 4]],
+        [1, 3, 3, 2, [2, 3]],
+        [2, 5, 2, 1, [2, 3]],
+        [1, 5, 3, 2, [1, 2]],
+        [1, 3, 5, 2, [1, 2]],
+        [1, 2, 5, 3, [1, 2]],
+        [1, 3, 5, 1, [2, 3]],
+        [1, 5, 5, 3, [1, 2]]
+      ];
+      const [a, b, c, d, mults] = pickOne(DIAG_SPLIT_CASES);
+      const s1 = a + b;
+      const s2 = c + d;
+      const lcmVal = (s1 * s2) / gcd(s1, s2);
+      const k1 = lcmVal / s1;
+      const k2 = lcmVal / s2;
+      const bgU = a * k1;
+      const bhU = c * k2;
+      const ghU = bhU - bgU;
+      const hdU = d * k2;
+
+      if (t === "sim_basic_diag_unify") {
+        const ans = `${lcmVal}`;
+        const traps = makeUniqueTraps(
+          ans,
+          [
+            `${s1 + s2}`,
+            `${s1 * s2 !== lcmVal ? s1 * s2 : lcmVal * 2}`,
+            `${Math.max(2, Math.floor(lcmVal / 2))}`,
+            `${a * c + b * d}`
+          ],
+          (i) => `${lcmVal + i * 3}`
+        );
+        return {
+          ...q,
+          question: `線分 BD 上の比 BG：GD＝${a}：${b}（合計 ${s1}）と BH：HD＝${c}：${d}（合計 ${s2}）を同じものさしにそろえるとき、全体 BD をいくつにするとよい？`,
+          answer: ans,
+          choice_traps: traps,
+          hint: `上は「${a}＋${b}＝${s1}」、下は「${c}＋${d}＝${s2}」。同じ線分 BD だから、${s1} と ${s2} の最小公倍数をえらぼう！`,
+          meaning: `${s1} と ${s2} の最小公倍数 ＝ ${lcmVal}！全体にそろえると BG＝${bgU}、BH＝${bhU}、GH＝${ghU}、HD＝${hdU} と同じものさしで比べられるよ。`,
+          trap_note: `2つの比は「丸」と「四角」で1あたりの大きさがちがう！まずは『合計どうしの最小公倍数』でそろえよう。`,
+          diagram_svg: svgDiagSplit(a, b, c, d, { mode: "unify" }),
+          _isDynamic: true
+        };
+      }
+
+      const mode = pickOne(["len", "ratio"]);
+      if (mode === "len") {
+        const mult = pickOne(mults);
+        const L = lcmVal * mult;
+        const bgLen = (L * a) / s1;
+        const bhLen = (L * c) / s2;
+        const ghLen = bhLen - bgLen;
+        const hdLen = L - bhLen;
+        const ans = `${ghLen}cm`;
+        const traps = makeUniqueTraps(
+          ans,
+          [`${bgLen}cm`, `${bhLen}cm`, `${hdLen}cm`, `${ghLen + 2}cm`],
+          (i) => `${ghLen + i + 3}cm`
+        );
+        return {
+          ...q,
+          question: `長さ ${L}cm の線分 BD 上に、BG：GD＝${a}：${b} となる点 G と、BH：HD＝${c}：${d} となる点 H がこの順にあります。間の GH の長さは何cm？`,
+          answer: ans,
+          choice_traps: traps,
+          hint: `BD＝${L}cm を基準に、BG（${L}×${a}/${s1}）と BH（${L}×${c}/${s2}）をそれぞれ出して引き算しよう！`,
+          meaning: `BG＝${L}×${a}/${s1}＝${bgLen}cm、BH＝${L}×${c}/${s2}＝${bhLen}cm なので、GH＝${bhLen}−${bgLen}＝${ghLen}cm！全体比を ${s1} と ${s2} の最小公倍数 ${lcmVal} にそろえても BG：GH：HD＝${bgU}：${ghU}：${hdU} で同じ答えになるよ。`,
+          trap_note: `「丸」と「四角」をそのまま引き算しない！BD の長さがわかっていれば「BG と BH を別々に出して引く」のが速くてミスしないよ。`,
+          diagram_svg: svgDiagSplit(a, b, c, d, { mode: "len", bdLen: L }),
+          _isDynamic: true
+        };
+      }
+
+      const ans = `${bgU}：${ghU}：${hdU}`;
+      const rawDiff = Math.max(1, Math.abs(c - a));
+      const traps = makeUniqueTraps(
+        ans,
+        [
+          `${a}：${rawDiff}：${d}`,
+          `${bgU}：${bhU}：${hdU}`,
+          `${hdU}：${ghU}：${bgU}`,
+          `${bgU}：${ghU}：${b * k1}`
+        ],
+        (i) => `${bgU}：${ghU + i}：${hdU}`
+      );
+      return {
+        ...q,
+        question: `線分 BD 上に、BG：GD＝${a}：${b} となる点 G と、BH：HD＝${c}：${d} となる点 H がこの順にあります。もっともかんたんな連比 BG：GH：HD はいくつ？`,
+        answer: ans,
+        choice_traps: traps,
+        hint: `上の合計 ${a}＋${b}＝${s1}、下の合計 ${c}＋${d}＝${s2}。全体 BD を最小公倍数 ${lcmVal} にそろえてから、GH＝BH−BG を出そう！`,
+        meaning: `全体を ${lcmVal} にそろえると BG＝${a}×${k1}＝${bgU}、BH＝${c}×${k2}＝${bhU}、HD＝${d}×${k2}＝${hdU}。よって GH＝${bhU}−${bgU}＝${ghU}、BG：GH：HD＝${ans}！`,
+        trap_note: `そのまま ${c}−${a} で引かない！まず『合計を最小公倍数 ${lcmVal} にそろえる』→『真ん中は BH−BG』の順で解こう。`,
+        diagram_svg: svgDiagSplit(a, b, c, d, { mode: "ratio" }),
         _isDynamic: true
       };
     }

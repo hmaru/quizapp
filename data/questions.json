@@ -13173,6 +13173,66 @@
       }
     },
     {
+      "id": "sansu-sim-diag-split",
+      "subject": "sansu",
+      "category": "similarity",
+      "unit": "三角形の相似（基礎ステップ）",
+      "tags": [
+        "算数",
+        "相似",
+        "比の統一",
+        "連比",
+        "線分"
+      ],
+      "question": "線分 BD の長さは 56cm。上に点 G（BG：GD＝2：5）、点 H（BH：HD＝5：3）がこの順にあるとき、間の GH の長さは何cmですか？",
+      "answer": "19cm",
+      "reading": "",
+      "choice_traps": [
+        "16cm",
+        "35cm",
+        "21cm"
+      ],
+      "meaning": "BD＝56cm を基準に BG＝56×2/7＝16cm、BH＝56×5/8＝35cm を求めると、GH＝BH−BG＝35−16＝19cm。全体比を 7 と 8 の最小公倍数 56 にそろえると BG：GH：HD＝16：19：21 になる。",
+      "trap_note": "2つの比は『1あたりの大きさ』がちがう！BG や BH をそのまま答えにせず、最後は BH−BG を忘れずに。",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 3,
+      "dynamic": {
+        "type": "sim_diag_split"
+      },
+      "prereq_ids": [
+        "sansu-basic-sim-diag-unify"
+      ]
+    },
+    {
+      "id": "sansu-basic-sim-diag-unify",
+      "subject": "sansu",
+      "category": "similarity",
+      "unit": "三角形の相似（基礎ステップ）",
+      "tags": [
+        "算数",
+        "相似",
+        "比の統一",
+        "基礎ステップ"
+      ],
+      "question": "線分 BD 上の比 BG：GD＝2：5（合計7）と BH：HD＝5：3（合計8）を同じものさしにそろえるとき、全体 BD をいくつにするとよい？",
+      "answer": "56",
+      "reading": "",
+      "choice_traps": [
+        "15",
+        "28",
+        "10"
+      ],
+      "meaning": "上の合計は 2＋5＝7、下の合計は 5＋3＝8。同じ線分 BD なので、7 と 8 の最小公倍数 56 にそろえると 1 あたりの大きさがそろう。",
+      "trap_note": "2つの比の合計（和）を出して、その『最小公倍数』にそろえるのが比の統一の第一歩！",
+      "check_mode": "oral",
+      "flagged": false,
+      "priority": 1,
+      "dynamic": {
+        "type": "sim_basic_diag_unify"
+      }
+    },
+    {
       "id": "sansu-trap-comb-div",
       "subject": "sansu",
       "category": "exam_trap",
