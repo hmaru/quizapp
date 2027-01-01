@@ -1453,7 +1453,7 @@
 <body>
 <div class="wrap">
   <header class="top">
-    <h1>弱点攻略がんばりドリル <span class="version-pill" id="versionPill">v4.2</span></h1>
+    <h1>弱点攻略がんばりドリル <span class="version-pill" id="versionPill">v4.3.2</span></h1>
     <div class="stats" id="stats">読み込み中…</div>
   </header>
   <div class="bar"><div id="prog" style="width:0%"></div></div>
@@ -1720,10 +1720,13 @@
         <div class="row" style="margin-top:4px;">
           <span id="offlineCacheStatus" style="color:var(--muted);font-size:0.78rem;">オフライン起動：確認中…</span>
         </div>
+        <div class="row" style="margin-top:6px;">
+          <button type="button" id="forceUpdateAppBtn">🔄 アプリを最新版に更新（キャッシュ再読込）</button>
+        </div>
         <p class="hint">一度オンラインで開くとアプリ本体と問題データが端末にキャッシュされ、次回から完全オフラインでも起動して解けます。オフラインや失敗時はキューに保持し、次回起動時・復帰時に自動再送＆最新状態を取得します。iPhone でホーム画面に追加する場合は、同期済みの Safari から「ホーム画面に追加する準備」を押してそのまま追加すると、アップデートやデータ整理後も自動で成績が復元されます。コピーしたリンクには合言葉が含まれるため、家族内でのみ共有してください。</p>
         <div class="toast" id="syncToast"></div>
       </div>
-      <div class="version-foot" id="versionFoot">アプリバージョン：v4.2</div>
+      <div class="version-foot" id="versionFoot">アプリバージョン：v4.3.2</div>
     </div>
   </details>
 </div>
@@ -1752,7 +1755,7 @@
 
 <script>
 (() => {
-  const APP_VERSION = "v4.3.1";
+  const APP_VERSION = "v4.3.2";
   const APP_COMMENT_ID = "__APP__";
   const PROGRESS_KEY = "quiz_progress_v1";
   const PREFS_KEY = "quiz_prefs_v1";
@@ -2091,6 +2094,7 @@
   const syncToastEl = document.getElementById("syncToast");
   const queueInfoEl = document.getElementById("queueInfo");
   const offlineCacheStatusEl = document.getElementById("offlineCacheStatus");
+  const forceUpdateAppBtnEl = document.getElementById("forceUpdateAppBtn");
   const gasUrlEl = document.getElementById("gasUrl");
   const gasTokenEl = document.getElementById("gasToken");
   const deviceLabelEl = document.getElementById("deviceLabel");
@@ -2352,6 +2356,10 @@
     if (offlineCacheStatusEl) offlineCacheStatusEl.textContent = text;
   }
 
+  let swRegistration = null;
+  let lastSwUpdateCheckMs = 0;
+  let swReloaded = false;
+
   function registerOfflineSupport() {
     const canSw =
       typeof navigator !== "undefined" &&
@@ -2363,13 +2371,23 @@
       setOfflineCacheText("オフライン起動：この環境では利用不可");
       return;
     }
-    if (navigator.serviceWorker.controller) {
+    const hadController = Boolean(navigator.serviceWorker.controller);
+    if (hadController) {
       setOfflineCacheText("オフライン起動：準備OK（電波なしでも起動できます）");
     } else {
       setOfflineCacheText("オフライン起動：初回キャッシュ準備中…");
     }
-    navigator.serviceWorker.register("./sw.js", { scope: "./" })
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (hadController && !swReloaded && (startGateOpen || (sessionResults.length === 0 && !cardDone))) {
+        swReloaded = true;
+        window.location.reload();
+      }
+    });
+    lastSwUpdateCheckMs = Date.now();
+    navigator.serviceWorker.register("./sw.js", { scope: "./", updateViaCache: "none" })
       .then((reg) => {
+        swRegistration = reg;
+        reg.update().catch(() => {});
         if (reg.active || navigator.serviceWorker.controller) {
           setOfflineCacheText("オフライン起動：準備OK（電波なしでも起動できます）");
         }
@@ -9049,9 +9067,34 @@
     window.addEventListener("offline", () => {
       updateOfflineStatus();
     });
+    if (forceUpdateAppBtnEl) {
+      forceUpdateAppBtnEl.onclick = async () => {
+        if (typeof navigator !== "undefined" && navigator.onLine === false) {
+          syncToastEl.textContent = "オフラインのため更新できません。オンライン時に押してください。";
+          return;
+        }
+        syncToastEl.textContent = "最新版を確認して再読み込み中…";
+        try {
+          if (swRegistration) {
+            await swRegistration.update().catch(() => {});
+          }
+          if ("caches" in window) {
+            const keys = await caches.keys();
+            await Promise.all(keys.map((k) => caches.delete(k)));
+          }
+        } catch {}
+        window.location.reload();
+      };
+    }
     document.addEventListener("visibilitychange", () => {
-      if (!startGateOpen && !isDemoMode && document.visibilityState === "visible" && syncConfig.url && Date.now() - lastAutoSyncMs > 15000) {
-        syncWithCloud({ silent: true, refreshSessionIfIdle: true });
+      if (document.visibilityState === "visible") {
+        if (swRegistration && navigator.onLine !== false && Date.now() - lastSwUpdateCheckMs > 60000) {
+          lastSwUpdateCheckMs = Date.now();
+          swRegistration.update().catch(() => {});
+        }
+        if (!startGateOpen && !isDemoMode && syncConfig.url && Date.now() - lastAutoSyncMs > 15000) {
+          syncWithCloud({ silent: true, refreshSessionIfIdle: true });
+        }
       }
     });
 
@@ -9079,6 +9122,10 @@
   }
 
   async function init() {
+    const versionPillEl = document.getElementById("versionPill");
+    if (versionPillEl) versionPillEl.textContent = APP_VERSION;
+    const versionFootEl = document.getElementById("versionFoot");
+    if (versionFootEl) versionFootEl.textContent = `アプリバージョン：${APP_VERSION}`;
     if (isDemoMode) {
       document.title = "[お試し] 弱点攻略がんばりドリル";
     }

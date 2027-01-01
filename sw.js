@@ -1,4 +1,4 @@
-const CACHE_NAME = "ganbari-drill-v4.3.1";
+const CACHE_NAME = "ganbari-drill-v4.3.2";
 const NETWORK_TIMEOUT_MS = 4500;
 const PRECACHE_URLS = [
   "./",
@@ -49,6 +49,12 @@ function isNavigationRequest(req, url) {
   );
 }
 
+self.addEventListener("message", (event) => {
+  if (event.data === "SKIP_WAITING") {
+    self.skipWaiting();
+  }
+});
+
 self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
@@ -76,7 +82,11 @@ self.addEventListener("fetch", (event) => {
       };
 
       const fetchAndCache = async () => {
-        const res = await fetch(req);
+        const isJson = url.pathname.endsWith(".json");
+        const netReq = (isNav || isJson)
+          ? new Request(req.url, { cache: "no-store", credentials: "same-origin" })
+          : req;
+        const res = await fetch(netReq);
         if (res && res.ok && res.type === "basic") {
           const clone1 = res.clone();
           if (isNav) {
