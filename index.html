@@ -338,6 +338,8 @@
     .badge-boss { background: linear-gradient(135deg, #fff7ed 0%, #fee2e2 100%); color: #b91c1c; border: 1.5px solid #f97316; font-weight: 800; }
     .badge-flagged-ro { background: #ffe4e6; color: #be123c; border: 1px solid #fda4af; font-weight: 700; }
     .badge-bonus-tag { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .badge-bonus-geo { background: #e0f2fe; color: #075985; border: 1px solid #7dd3fc; }
+    .badge-bonus-classic { background: #f3f4f6; color: #4b5563; border: 1px solid #d1d5db; }
 
     .result-banner.boss-clear {
       background: linear-gradient(135deg, #fef08a 0%, #bbf7d0 100%);
@@ -1468,7 +1470,7 @@
 <body>
 <div class="wrap">
   <header class="top">
-    <h1>弱点攻略がんばりドリル <span class="version-pill" id="versionPill">v4.5</span></h1>
+    <h1>弱点攻略がんばりドリル <span class="version-pill" id="versionPill">v4.6</span></h1>
     <div class="stats" id="stats">読み込み中…</div>
   </header>
   <div class="bar"><div id="prog" style="width:0%"></div></div>
@@ -1655,7 +1657,7 @@
         <div class="row" style="margin-top:8px;">
           <button type="button" id="shakaiKanjiToggleBtn">✍️ 社会の漢字ステップ：ON</button>
           <button type="button" id="motivationToggleBtn">🔥 強敵＆褒め演出：ON</button>
-          <button type="button" id="bonusQuizToggleBtn">⚽ サッカー雑学ボーナス：ON</button>
+          <button type="button" id="bonusQuizToggleBtn">⚽ サッカー×地理ボーナス：ON</button>
         </div>
         <div style="margin-top:10px;padding-top:8px;border-top:1px dashed var(--border);">
           <div style="font-size:0.8rem;font-weight:700;color:#374151;margin-bottom:6px;">学習スタイル（教育心理学プリセット）</div>
@@ -1678,7 +1680,7 @@
             <li><strong>🧪 お試しモード（記録OFF）</strong>：保護者や確認者が試す用です。ローカルにもクラウドにも記録されません。</li>
             <li><strong>👩‍🏫 保護者モード</strong>：紙に書かせた結果（○／×・原因・メモ）を登録し、A4・2ページの紙テストプリント（短縮コード入りでネタバレ防止）を作成できます。</li>
             <li><strong>📊 苦手度一覧＆相談メモ</strong>：苦手な順の理由タグ・最近のハイライト表示と、問題別／アプリ全体のメモをクラウド同期して後で振り返れます。</li>
-            <li><strong>⚽ サッカー雑学ボーナス</strong>：3問以上のセット完走時に任意で1問遊べるごほうびです（成績には混ざりません）。</li>
+            <li><strong>⚽ サッカー×地理ボーナス</strong>：3問以上のセット完走時に任意で1問遊べるごほうびです。Jリーグ全60クラブや世界貿易・気候・時差・歴史とからめたコラボ問題が中心に出題され、成績には混ざりません。</li>
             <li><strong>同期リンクをコピー</strong>：他端末で開くだけでクラウド同期設定を自動取り込みします（合言葉を含むため家族内のみ）。</li>
             <li><strong>初回移行ボタン</strong>：クラウド同期を最初に設定した端末で1回だけ、過去のローカル履歴をスプレッドシートへ統合するときに使います。</li>
           </ul>
@@ -1741,7 +1743,7 @@
         <p class="hint">一度オンラインで開くとアプリ本体と問題データが端末にキャッシュされ、次回から完全オフラインでも起動して解けます。オフラインや失敗時はキューに保持し、次回起動時・復帰時に自動再送＆最新状態を取得します。iPhone でホーム画面に追加する場合は、同期済みの Safari から「ホーム画面に追加する準備」を押してそのまま追加すると、アップデートやデータ整理後も自動で成績が復元されます。コピーしたリンクには合言葉が含まれるため、家族内でのみ共有してください。</p>
         <div class="toast" id="syncToast"></div>
       </div>
-      <div class="version-foot" id="versionFoot">アプリバージョン：v4.5</div>
+      <div class="version-foot" id="versionFoot">アプリバージョン：v4.6</div>
     </div>
   </details>
 </div>
@@ -1770,12 +1772,13 @@
 
 <script>
 (() => {
-  const APP_VERSION = "v4.5";
+  const APP_VERSION = "v4.6";
   const APP_COMMENT_ID = "__APP__";
   const PROGRESS_KEY = "quiz_progress_v1";
   const PREFS_KEY = "quiz_prefs_v1";
   const SYNC_QUEUE_KEY = "quiz_sync_queue_v1";
   const SYNC_CONFIG_KEY = "quiz_sync_config_v1";
+  const BONUS_HISTORY_KEY = "ganbari_drill_bonus_seen_v1";
 
   const FLAG_TAGS = new Set(["テスト間違い", "要復習", "印つき"]);
   const PARENT_REASONS = ["忘れた（空欄）", "同音・当て字", "字形ミス", "書き順・とめはね"];
@@ -7293,7 +7296,7 @@
     shakaiKanjiToggleBtnEl.className = prefs.shakaiKanjiStep ? "btn-primary" : "";
     motivationToggleBtnEl.textContent = `🔥 強敵＆褒め演出：${prefs.showMotivation ? "ON" : "OFF"}`;
     motivationToggleBtnEl.className = prefs.showMotivation ? "btn-primary" : "";
-    bonusQuizToggleBtnEl.textContent = `⚽ サッカー雑学ボーナス：${prefs.enableBonusQuiz ? "ON" : "OFF"}`;
+    bonusQuizToggleBtnEl.textContent = `⚽ サッカー×地理ボーナス：${prefs.enableBonusQuiz ? "ON" : "OFF"}`;
     bonusQuizToggleBtnEl.className = prefs.enableBonusQuiz ? "btn-primary" : "";
 
     const curStyle = getLearningPreset();
@@ -7638,14 +7641,21 @@
       `
       : `<div class="giveup-wrap"><button type="button" class="btn-giveup" id="bonusBackBtn">スキップして戻る</button></div>`;
 
+    const isGeoBonus = bq.group === "geo";
+    const mainBadgeText = isGeoBonus
+      ? "⚽ サッカー×社会ごほうび（成績には記録されません）"
+      : "⚽ サッカー雑学ボーナス（成績には記録されません）";
+    const tagBadgeCls = isGeoBonus ? "badge badge-bonus-geo" : "badge badge-bonus-classic";
+    const seenCount = soccerBonusQuestions.filter((q) => usedBonusIds.has(q.id)).length;
+
     cardEl.innerHTML = `
       <div>
         <div class="meta">
           <div class="badges">
-            <span class="badge badge-bonus-tag">⚽ サッカー雑学ボーナス（成績には記録されません）</span>
-            <span class="badge">${esc(bq.tag || "雑学")}</span>
+            <span class="badge badge-bonus-tag">${mainBadgeText}</span>
+            <span class="${tagBadgeCls}">${esc(bq.tag || "雑学")}</span>
           </div>
-          <span>1問ごほうび</span>
+          <span>ごほうび（${seenCount}/${soccerBonusQuestions.length}）</span>
         </div>
         <div class="q">${esc(bq.question)}</div>
         <div class="choice-grid text-wide">${optsHtml}</div>
@@ -7671,16 +7681,57 @@
     }
   }
 
+  function loadUsedBonusIds() {
+    usedBonusIds.clear();
+    try {
+      const raw = localStorage.getItem(BONUS_HISTORY_KEY);
+      if (!raw) return;
+      const arr = JSON.parse(raw);
+      if (!Array.isArray(arr)) return;
+      const validIds = new Set(soccerBonusQuestions.map((q) => q.id));
+      for (const id of arr) {
+        if (typeof id === "string" && validIds.has(id)) {
+          usedBonusIds.add(id);
+        }
+      }
+    } catch {
+      // localStorage無効環境ではメモリ履歴のみで継続
+    }
+  }
+
+  function saveUsedBonusIds() {
+    try {
+      localStorage.setItem(BONUS_HISTORY_KEY, JSON.stringify(Array.from(usedBonusIds)));
+    } catch {
+      // 保存失敗時は無視
+    }
+  }
+
+  function pickNextBonusQuestion() {
+    if (soccerBonusQuestions.length === 0) return null;
+    const isGeo = (q) => q.group === "geo";
+    let unseenGeo = soccerBonusQuestions.filter((q) => isGeo(q) && !usedBonusIds.has(q.id));
+    let unseenClassic = soccerBonusQuestions.filter((q) => !isGeo(q) && !usedBonusIds.has(q.id));
+    if (unseenGeo.length === 0 && unseenClassic.length === 0) {
+      usedBonusIds.clear();
+      unseenGeo = soccerBonusQuestions.filter(isGeo);
+      unseenClassic = soccerBonusQuestions.filter((q) => !isGeo(q));
+    }
+    let pool;
+    if (unseenGeo.length > 0 && unseenClassic.length > 0) {
+      pool = Math.random() < 0.88 ? unseenGeo : unseenClassic;
+    } else {
+      pool = unseenGeo.length > 0 ? unseenGeo : unseenClassic;
+    }
+    return pickOne(pool);
+  }
+
   function startBonusQuiz() {
     clearCardTimers();
-    if (soccerBonusQuestions.length === 0) return;
-    let candidates = soccerBonusQuestions.filter((q) => !usedBonusIds.has(q.id));
-    if (candidates.length === 0) {
-      usedBonusIds.clear();
-      candidates = soccerBonusQuestions.slice();
-    }
-    const pickedQ = pickOne(candidates);
+    const pickedQ = pickNextBonusQuestion();
+    if (!pickedQ) return;
     usedBonusIds.add(pickedQ.id);
+    saveUsedBonusIds();
     activeBonus = {
       question: pickedQ,
       options: shuffle(pickedQ.choices || []),
@@ -7825,7 +7876,7 @@
           </div>
           ${praiseHtml}
           <div class="summary-actions">
-            ${canOfferBonus ? `<button type="button" class="btn-bonus" id="startBonusBtn">⚽ 完走ごほうび！サッカー雑学クイズ（1問）</button>` : ""}
+            ${canOfferBonus ? `<button type="button" class="btn-bonus" id="startBonusBtn">⚽ 完走ごほうび！サッカー×地理クイズ（1問）</button>` : ""}
             ${retryIds.length > 0 ? `<button type="button" class="btn-primary" id="retryWeakBtn">ミス・あと少しだけやり直す（${retryIds.length}問）</button>` : ""}
             ${nextActionHtml}
             ${bossNextHtml}
@@ -9750,6 +9801,7 @@
         .then((bd) => {
           if (bd && Array.isArray(bd.questions)) {
             soccerBonusQuestions = bd.questions;
+            loadUsedBonusIds();
             if (sessionIdx >= sessionIds.length && sessionIds.length > 0) renderCard();
           }
         })
