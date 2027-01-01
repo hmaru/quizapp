@@ -13480,7 +13480,7 @@
       "trap_note": "36→10、54→15、72→20、90→25、108→30を暗記！",
       "check_mode": "oral",
       "flagged": true,
-      "priority": 2,
+      "priority": 3,
       "dynamic": {
         "type": "base_unit_speed"
       },
@@ -13538,7 +13538,7 @@
       "trap_note": "「列車の長さを足し忘れる」「逆に2回足す」に注意！通過算＝トンネル＋列車！",
       "check_mode": "oral",
       "flagged": true,
-      "priority": 2,
+      "priority": 3,
       "dynamic": {
         "type": "base_pass_tunnel"
       },
@@ -14534,6 +14534,7 @@
       "boost": 5,
       "units": [
         "三角形の相似（基礎ステップ）",
+        "速さと比・考え方ステップ",
         "公開模試・頻出ワナ攻略",
         "忘れやすい基本公式・単位",
         "図形・計算のうっかり公式",
