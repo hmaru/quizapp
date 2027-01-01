@@ -1,4 +1,4 @@
-const CACHE_NAME = "ganbari-drill-v4.0";
+const CACHE_NAME = "ganbari-drill-v4.1";
 const NETWORK_TIMEOUT_MS = 4500;
 const PRECACHE_URLS = [
   "./",

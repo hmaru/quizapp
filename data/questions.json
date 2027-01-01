@@ -13326,7 +13326,7 @@
       "trap_note": "同じ向きに動くから足さずに引き算「5.5度」！",
       "check_mode": "oral",
       "flagged": true,
-      "priority": 2,
+      "priority": 3,
       "dynamic": {
         "type": "base_clock_angle"
       },
@@ -13498,7 +13498,7 @@
       "trap_note": "あまり以下の数を混ぜない！最後に「あまり＜わる数」確認。",
       "check_mode": "oral",
       "flagged": true,
-      "priority": 2,
+      "priority": 3,
       "dynamic": {
         "type": "base_integer_rem"
       },
@@ -13556,7 +13556,7 @@
       "trap_note": "「最小公倍数÷片方」だけで終わらず、最大公約数をかけるのを忘れない！",
       "check_mode": "oral",
       "flagged": true,
-      "priority": 2,
+      "priority": 3,
       "dynamic": {
         "type": "base_gcd_lcm"
       },
@@ -13977,6 +13977,238 @@
           "八"
         ]
       ]
+    },
+    {
+      "id": "sansu-base-clock-catchup",
+      "subject": "sansu",
+      "category": "formula_unit",
+      "unit": "忘れやすい基本公式・単位",
+      "tags": [
+        "算数",
+        "時計算",
+        "公式"
+      ],
+      "question": "7時から8時までの間で、長針と短針が重なる時刻を出すとき、正しい式はどれ？",
+      "answer": "210 ÷ 5.5",
+      "reading": "",
+      "choice_traps": [
+        "210 ÷ 6",
+        "210 ÷ 6.5",
+        "42 ÷ 5.5"
+      ],
+      "meaning": "7時ちょうどの角度差 30×7＝210° を、長針が追いつく速さ 5.5°/分（＝11/2°/分）でわる。210÷11/2＝38と2/11分。",
+      "trap_note": "重なる問題は「追いつく旅人算」！距離は 30×時間、速さは 6−0.5＝5.5°/分。",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 3,
+      "dynamic": {
+        "type": "base_clock_catchup"
+      },
+      "prereq_ids": [
+        "sansu-basic-clock-catchup",
+        "sansu-base-clock-angle"
+      ]
+    },
+    {
+      "id": "sansu-basic-clock-catchup",
+      "subject": "sansu",
+      "category": "formula_unit",
+      "unit": "忘れやすい基本公式・単位",
+      "tags": [
+        "算数",
+        "時計算",
+        "基礎ステップ"
+      ],
+      "question": "時計算で「長針と短針が重なる」問題は、速さのどの考え方と同じ？",
+      "answer": "長針が短針に「追いつく」旅人算（差 ÷ 5.5°）",
+      "reading": "",
+      "choice_traps": [
+        "2本が反対から「出会う」旅人算（和 ÷ 6.5°）",
+        "長針だけの速さでわる（差 ÷ 6°）",
+        "短針だけの速さでわる（差 ÷ 0.5°）"
+      ],
+      "meaning": "長針も短針も同じ時計回りに進むので、長針（6°/分）が短針（0.5°/分）を追いかける旅人算！差の 5.5°/分 で追いつくよ。",
+      "trap_note": "同じ向き＝引き算（追いつき）、反対向き＝たし算（出会い）！",
+      "check_mode": "oral",
+      "flagged": false,
+      "priority": 1,
+      "dynamic": {
+        "type": "base_basic_clock_catchup"
+      }
+    },
+    {
+      "id": "sansu-base-int-div-vs-mul",
+      "subject": "sansu",
+      "category": "formula_unit",
+      "unit": "忘れやすい基本公式・単位",
+      "tags": [
+        "算数",
+        "整数の性質",
+        "約数・倍数"
+      ],
+      "question": "「38をわると2あまり、93をわると3あまる整数」を求めるとき、最初にやることはどれ？",
+      "answer": "36と90の公約数を考える（あまりを引いてから）",
+      "reading": "",
+      "choice_traps": [
+        "38と93の公倍数を考える",
+        "38と93のまま最大公約数を出す",
+        "36と90の公倍数を考える"
+      ],
+      "meaning": "「○をわると」＝わる数を探す＝公約数！まずあまりを引いて（38−2＝36、93−3＝90）割り切れる数に直してから最大公約数を出そう。",
+      "trap_note": "「を」か「で」かで大違い！『を→引いて公約数』『で→公倍数に出してからたす』。",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 3,
+      "dynamic": {
+        "type": "base_int_div_vs_mul"
+      },
+      "prereq_ids": [
+        "sansu-basic-int-wo-vs-de"
+      ]
+    },
+    {
+      "id": "sansu-basic-int-wo-vs-de",
+      "subject": "sansu",
+      "category": "formula_unit",
+      "unit": "忘れやすい基本公式・単位",
+      "tags": [
+        "算数",
+        "整数の性質",
+        "基礎ステップ"
+      ],
+      "question": "「Aをわるとあまりが出る」問題で使うのは公約数・公倍数のどっち？",
+      "answer": "公約数（先にあまる分を引いてから出す）",
+      "reading": "",
+      "choice_traps": [
+        "公倍数（先にあまりをたしてから出す）",
+        "公倍数（公倍数を出してからあまりをたす）",
+        "最小公倍数（先にあまる分を引いてから出す）"
+      ],
+      "meaning": "「Aをわる」→ Aの「約数」の仲間だから公約数！先にあまりを引いて割り切れる数にしてから考えよう。",
+      "trap_note": "助詞1文字をチェック：「を」＝約数（引く）、「で」＝倍数（あとでたす）！",
+      "check_mode": "oral",
+      "flagged": false,
+      "priority": 1,
+      "dynamic": {
+        "type": "base_basic_int_wo_vs_de"
+      }
+    },
+    {
+      "id": "sansu-base-int-min-divisor",
+      "subject": "sansu",
+      "category": "formula_unit",
+      "unit": "忘れやすい基本公式・単位",
+      "tags": [
+        "算数",
+        "整数の性質",
+        "公約数"
+      ],
+      "question": "あまりを引いた2数の最大公約数が 16、最大のあまりが 3 のとき、条件に合うわる数のうち「最も小さい」数は？",
+      "answer": "4",
+      "reading": "",
+      "choice_traps": [
+        "16",
+        "1",
+        "3"
+      ],
+      "meaning": "16の約数（＝公約数）は 1, 2, 4, 8, 16。あまり3より大きい最小の数は 4！",
+      "trap_note": "最大公約数（16）で止めない！その約数をならべて「最大のあまりより大きい最小の数」を選ぶ。",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 3,
+      "dynamic": {
+        "type": "base_int_min_divisor"
+      },
+      "prereq_ids": [
+        "sansu-basic-int-gcd-divisors",
+        "sansu-basic-integer-gt"
+      ]
+    },
+    {
+      "id": "sansu-basic-int-gcd-divisors",
+      "subject": "sansu",
+      "category": "formula_unit",
+      "unit": "忘れやすい基本公式・単位",
+      "tags": [
+        "算数",
+        "整数の性質",
+        "基礎ステップ"
+      ],
+      "question": "2つの数の「公約数」をぜんぶ見つける一番かんたんな方法は？",
+      "answer": "最大公約数の約数をぜんぶ出す",
+      "reading": "",
+      "choice_traps": [
+        "最大公約数の倍数をならべる",
+        "最小公倍数の約数をぜんぶ出す",
+        "2つの数をたした数の約数を出す"
+      ],
+      "meaning": "「2つの数の公約数 ＝ 最大公約数の約数」！たとえば12と18なら最大公約数6の約数（1, 2, 3, 6）がそのまま公約数だよ。",
+      "trap_note": "最大公約数を出したら、さらに「その約数」を書き出すのが鉄板ルール！",
+      "check_mode": "oral",
+      "flagged": false,
+      "priority": 1,
+      "dynamic": {
+        "type": "base_basic_int_gcd_divisors"
+      }
+    },
+    {
+      "id": "sansu-fig-sq-4quarters",
+      "subject": "sansu",
+      "category": "figure_formula",
+      "unit": "図形・計算のうっかり公式",
+      "tags": [
+        "算数",
+        "図形",
+        "面積",
+        "おうぎ形"
+      ],
+      "question": "対角線 20cm の正方形と半径 10cm の90°おうぎ形4つ。4つのおうぎ形（円1個分）から正方形を引くと、図のどの部分の面積が出る？",
+      "answer": "白いレンズ4つ分（2回重なった部分）",
+      "reading": "",
+      "choice_traps": [
+        "青の斜線4か所そのもの",
+        "おうぎ形1つ分",
+        "正方形の半分"
+      ],
+      "meaning": "おうぎ形4つ分では「青4か所×1回＋白4つ×2回」を数えている。正方形（青4か所×1回＋白4つ×1回）を引くと、白いレンズ4つ分（114cm²）が残る！最後に正方形から引いて青86cm²。",
+      "trap_note": "「引いてすぐ答え」じゃない！引いて出るのは『2回重なった白レンズ』。",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 2,
+      "dynamic": {
+        "type": "fig_sq_4quarters"
+      },
+      "prereq_ids": [
+        "sansu-basic-sq-diag-area"
+      ]
+    },
+    {
+      "id": "sansu-basic-sq-diag-area",
+      "subject": "sansu",
+      "category": "figure_formula",
+      "unit": "図形・計算のうっかり公式",
+      "tags": [
+        "算数",
+        "図形",
+        "面積",
+        "基礎ステップ"
+      ],
+      "question": "対角線が 20cm の正方形の面積を求める式は？",
+      "answer": "20 × 20 ÷ 2",
+      "reading": "",
+      "choice_traps": [
+        "20 × 20",
+        "20 × 4",
+        "10 × 10"
+      ],
+      "meaning": "正方形もひし形の仲間だから「対角線 × 対角線 ÷ 2」！20×20÷2＝200cm² だよ。",
+      "trap_note": "1辺ではなく「対角線」がわかっているときは、÷2を忘れない！",
+      "check_mode": "oral",
+      "flagged": false,
+      "priority": 1,
+      "dynamic": {
+        "type": "fig_basic_sq_diag_area"
+      }
     }
   ],
   "focus": {
