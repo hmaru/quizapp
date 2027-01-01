@@ -1424,7 +1424,7 @@
 <body>
 <div class="wrap">
   <header class="top">
-    <h1>弱点攻略がんばりドリル <span class="version-pill" id="versionPill">v3.10</span></h1>
+    <h1>弱点攻略がんばりドリル <span class="version-pill" id="versionPill">v4.0</span></h1>
     <div class="stats" id="stats">読み込み中…</div>
   </header>
   <div class="bar"><div id="prog" style="width:0%"></div></div>
@@ -1692,7 +1692,7 @@
         <p class="hint">一度オンラインで開くとアプリ本体と問題データが端末にキャッシュされ、次回から完全オフラインでも起動して解けます。オフラインや失敗時はキューに保持し、次回起動時・復帰時に自動再送＆最新状態を取得します。iPhone でホーム画面に追加する場合は、同期済みの Safari から「ホーム画面に追加する準備」を押してそのまま追加すると、アップデートやデータ整理後も自動で成績が復元されます。コピーしたリンクには合言葉が含まれるため、家族内でのみ共有してください。</p>
         <div class="toast" id="syncToast"></div>
       </div>
-      <div class="version-foot" id="versionFoot">アプリバージョン：v3.10</div>
+      <div class="version-foot" id="versionFoot">アプリバージョン：v4.0</div>
     </div>
   </details>
 </div>
@@ -1721,7 +1721,7 @@
 
 <script>
 (() => {
-  const APP_VERSION = "v3.10";
+  const APP_VERSION = "v4.0";
   const APP_COMMENT_ID = "__APP__";
   const PROGRESS_KEY = "quiz_progress_v1";
   const PREFS_KEY = "quiz_prefs_v1";
@@ -3221,6 +3221,162 @@
     </svg>`;
   }
 
+  function svgSpeedMidpoint(d, opts = {}) {
+    const hasTotal = opts.total !== undefined && opts.total !== null;
+    const xA = 20;
+    const xB = 260;
+    const xMid = 140;
+    const xMeet = 188;
+    const dTxt = `${d}m`;
+    const topLabel = hasTotal ? `AB間 ${opts.total}m（まん中まで ${opts.half}m）` : "まん中よりずれた地点で出会い";
+    return `<svg viewBox="0 0 280 156" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,'Hiragino Sans',sans-serif" aria-label="まん中よりずれて出会う線分図">
+      <defs>
+        <marker id="smArrBlue" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+          <path d="M0,0.5 L5,3 L0,5.5" fill="none" stroke="#2563eb" stroke-width="1.6"/>
+        </marker>
+        <marker id="smArrOrg" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+          <path d="M0,0.5 L5,3 L0,5.5" fill="none" stroke="#ea580c" stroke-width="1.6"/>
+        </marker>
+        <marker id="smArrRedR" markerWidth="5" markerHeight="5" refX="4.5" refY="2.5" orient="auto">
+          <path d="M0,0.5 L4.5,2.5 L0,4.5" fill="none" stroke="#dc2626" stroke-width="1.3"/>
+        </marker>
+        <marker id="smArrRedL" markerWidth="5" markerHeight="5" refX="0.5" refY="2.5" orient="auto">
+          <path d="M4.5,0.5 L0.5,2.5 L4.5,4.5" fill="none" stroke="#dc2626" stroke-width="1.3"/>
+        </marker>
+      </defs>
+      <!-- 上部タイトル -->
+      <text x="140" y="18" text-anchor="middle" font-size="10.5" font-weight="800" fill="#475569">${topLabel}</text>
+      <!-- 全体の線 -->
+      <line x1="${xA}" y1="68" x2="${xB}" y2="68" stroke="#94a3b8" stroke-width="2.5"/>
+      <line x1="${xA}" y1="60" x2="${xA}" y2="76" stroke="#334155" stroke-width="2"/>
+      <line x1="${xB}" y1="60" x2="${xB}" y2="76" stroke="#334155" stroke-width="2"/>
+      <text x="${xA}" y="90" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e40af">A</text>
+      <text x="${xB}" y="90" text-anchor="middle" font-size="10.5" font-weight="800" fill="#9a3412">B</text>
+      <!-- まん中ガイド線 -->
+      <line x1="${xMid}" y1="28" x2="${xMid}" y2="112" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,3"/>
+      <rect x="${xMid - 22}" y="99" width="44" height="16" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="${xMid}" y="110.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#475569">まん中</text>
+      <!-- 出会った点 -->
+      <line x1="${xMeet}" y1="34" x2="${xMeet}" y2="96" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="3,2"/>
+      <circle cx="${xMeet}" cy="68" r="4.5" fill="#dc2626"/>
+      <text x="${xMeet + 2}" y="90" text-anchor="middle" font-size="9.5" font-weight="800" fill="#dc2626">出会い</text>
+      <!-- まん中〜出会いの赤いずれ -->
+      <line x1="${xMid + 2}" y1="54" x2="${xMeet - 2}" y2="54" stroke="#dc2626" stroke-width="2" marker-start="url(#smArrRedL)" marker-end="url(#smArrRedR)"/>
+      <rect x="${Math.round((xMid + xMeet) / 2) - 20}" y="34" width="40" height="16" rx="4" fill="#fef2f2" stroke="#dc2626" stroke-width="1"/>
+      <text x="${Math.round((xMid + xMeet) / 2)}" y="45.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#dc2626">${dTxt}</text>
+      <!-- 速い方（A→出会い：青） -->
+      <line x1="${xA}" y1="68" x2="${xMeet - 5}" y2="68" stroke="#2563eb" stroke-width="3.2" marker-end="url(#smArrBlue)"/>
+      <text x="${Math.round((xA + xMid) / 2) - 4}" y="44" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1d4ed8">速い方</text>
+      <rect x="${Math.round((xA + xMid) / 2) - 38}" y="47" width="68" height="14" rx="3" fill="#ffffff" fill-opacity="0.9"/>
+      <text x="${Math.round((xA + xMid) / 2) - 4}" y="57.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d4ed8">まん中＋${dTxt}</text>
+      <!-- おそい方（B→出会い：オレンジ） -->
+      <line x1="${xB}" y1="68" x2="${xMeet + 5}" y2="68" stroke="#ea580c" stroke-width="3.2" marker-end="url(#smArrOrg)"/>
+      <text x="${Math.round((xMeet + xB) / 2) + 4}" y="44" text-anchor="middle" font-size="9.5" font-weight="800" fill="#c2410c">おそい方</text>
+      <rect x="${Math.round((xMeet + xB) / 2) - 30}" y="47" width="68" height="14" rx="3" fill="#ffffff" fill-opacity="0.9"/>
+      <text x="${Math.round((xMeet + xB) / 2) + 4}" y="57.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#c2410c">まん中−${dTxt}</text>
+      <!-- 下部まとめバー（ネタバレなし） -->
+      <rect x="26" y="124" width="228" height="24" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+      <text x="140" y="140" text-anchor="middle" font-size="10.2" font-weight="800" fill="#1e3a8a">${hasTotal ? "速い方・おそい方の距離はそれぞれいくつ？" : "2人の進んだ距離の差 ＝ ？"}</text>
+    </svg>`;
+  }
+
+  function svgSpeedRoundtrip(k, opts = {}) {
+    const xA = 26;
+    const xB = 254;
+    const stepsCount = Math.max(3, Math.min(4, k));
+    const pills = [];
+    for (let i = 1; i <= stepsCount; i++) {
+      const px = stepsCount === 4 ? 10 + (i - 1) * 67 : 12 + (i - 1) * 88;
+      const pw = stepsCount === 4 ? 58 : 78;
+      const isTarget = i === k;
+      const isHidden = i >= k;
+      const label = isHidden
+        ? `${i}度目：？本`
+        : `${i}度目：${2 * i - 1}本`;
+      const fill = isTarget ? "#fef2f2" : (opts.prev === i ? "#dbeafe" : "#f8fafc");
+      const stroke = isTarget ? "#dc2626" : (opts.prev === i ? "#2563eb" : "#cbd5e1");
+      const tColor = isTarget ? "#dc2626" : (isHidden ? "#94a3b8" : "#334155");
+      pills.push(`<rect x="${px}" y="120" width="${pw}" height="24" rx="6" fill="${fill}" stroke="${stroke}" stroke-width="${isTarget ? 1.5 : 1}"/>`);
+      pills.push(`<text x="${px + pw / 2}" y="135.5" text-anchor="middle" font-size="${stepsCount === 4 ? 8.8 : 9.5}" font-weight="800" fill="${tColor}">${label}</text>`);
+      if (i < stepsCount) {
+        const ax = px + pw + (stepsCount === 4 ? 4.5 : 5);
+        pills.push(`<text x="${ax}" y="135.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="#64748b">→</text>`);
+      }
+    }
+    return `<svg viewBox="0 0 280 154" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,'Hiragino Sans',sans-serif" aria-label="往復で出会う本数の図">
+      <defs>
+        <marker id="srArrBlue" markerWidth="5" markerHeight="5" refX="4.5" refY="2.5" orient="auto">
+          <path d="M0,0.5 L4.5,2.5 L0,4.5" fill="none" stroke="#2563eb" stroke-width="1.4"/>
+        </marker>
+        <marker id="srArrOrg" markerWidth="5" markerHeight="5" refX="4.5" refY="2.5" orient="auto">
+          <path d="M0,0.5 L4.5,2.5 L0,4.5" fill="none" stroke="#ea580c" stroke-width="1.4"/>
+        </marker>
+      </defs>
+      <!-- 上段: 1度目 -->
+      <text x="140" y="18" text-anchor="middle" font-size="10.5" font-weight="800" fill="#334155">1度目の出会い：2人あわせて <tspan fill="#1d4ed8">1本分</tspan></text>
+      <line x1="${xA}" y1="32" x2="${xB}" y2="32" stroke="#cbd5e1" stroke-width="2.5"/>
+      <line x1="${xA}" y1="32" x2="152" y2="32" stroke="#2563eb" stroke-width="3" marker-end="url(#srArrBlue)"/>
+      <line x1="${xB}" y1="32" x2="164" y2="32" stroke="#ea580c" stroke-width="3" marker-end="url(#srArrOrg)"/>
+      <circle cx="158" cy="32" r="4" fill="#dc2626"/>
+      <text x="${xA - 6}" y="36" text-anchor="end" font-size="10" font-weight="800" fill="#1e40af">A</text>
+      <text x="${xB + 6}" y="36" text-anchor="start" font-size="10" font-weight="800" fill="#9a3412">B</text>
+      <!-- 中段: 次の出会いまで（＋2本分） -->
+      <text x="140" y="61" text-anchor="middle" font-size="10.5" font-weight="800" fill="#334155">そのあと出会うたびに：<tspan fill="#dc2626">＋往復（2本分）ずつ</tspan></text>
+      <line x1="${xA}" y1="86" x2="${xB}" y2="86" stroke="#cbd5e1" stroke-width="2"/>
+      <!-- 青: 出会い→B端→折り返し -->
+      <path d="M158,76 L248,76 Q254,76 254,83 Q254,90 248,90 L118,90" fill="none" stroke="#2563eb" stroke-width="2.4" marker-end="url(#srArrBlue)"/>
+      <!-- オレンジ: 出会い→A端→折り返し -->
+      <path d="M158,82 L32,82 Q26,82 26,89 Q26,96 32,96 L108,96" fill="none" stroke="#ea580c" stroke-width="2.4" marker-end="url(#srArrOrg)"/>
+      <circle cx="113" cy="93" r="4" fill="#dc2626"/>
+      <text x="${xA - 6}" y="90" text-anchor="end" font-size="10" font-weight="800" fill="#334155">A</text>
+      <text x="${xB + 6}" y="90" text-anchor="start" font-size="10" font-weight="800" fill="#334155">B</text>
+      <text x="140" y="112" text-anchor="middle" font-size="9" font-weight="700" fill="#64748b">1度目から「＋2本分」ずつふえていく</text>
+      <!-- 下段: 回数ステップ（対象は？） -->
+      ${pills.join("\n      ")}
+    </svg>`;
+  }
+
+  function svgPassTunnel(train, tunnel) {
+    const trainLabel = train !== null ? `列車 ${train}m` : "列車";
+    const tunnelLabel = tunnel !== null ? `トンネル ${tunnel}m` : "トンネル";
+    return `<svg viewBox="0 0 280 144" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,'Hiragino Sans',sans-serif" aria-label="列車がトンネルを通過する図">
+      <defs>
+        <marker id="ptArrRedR" markerWidth="5" markerHeight="5" refX="4.5" refY="2.5" orient="auto">
+          <path d="M0,0.5 L4.5,2.5 L0,4.5" fill="none" stroke="#dc2626" stroke-width="1.3"/>
+        </marker>
+        <marker id="ptArrRedL" markerWidth="5" markerHeight="5" refX="0.5" refY="2.5" orient="auto">
+          <path d="M4.5,0.5 L0.5,2.5 L4.5,4.5" fill="none" stroke="#dc2626" stroke-width="1.3"/>
+        </marker>
+      </defs>
+      <!-- 先頭の移動距離（赤矢印・ネタバレなし） -->
+      <line x1="78" y1="30" x2="250" y2="30" stroke="#dc2626" stroke-width="2.2" marker-start="url(#ptArrRedL)" marker-end="url(#ptArrRedR)"/>
+      <rect x="98" y="8" width="132" height="18" rx="5" fill="#fef2f2" stroke="#dc2626" stroke-width="1.1"/>
+      <text x="164" y="20.5" text-anchor="middle" font-size="9.8" font-weight="800" fill="#dc2626">先頭が進んだ距離 ＝ ？</text>
+      <!-- 先頭ガイド破線 -->
+      <line x1="78" y1="34" x2="78" y2="96" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="3,2"/>
+      <line x1="252" y1="34" x2="252" y2="96" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="3,2"/>
+      <!-- 線路 -->
+      <line x1="12" y1="96" x2="268" y2="96" stroke="#475569" stroke-width="2.5"/>
+      <!-- トンネル本体（中央） -->
+      <rect x="78" y="56" width="118" height="40" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="1.8"/>
+      <text x="137" y="80" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e293b">${tunnelLabel}</text>
+      <!-- 入り始めの列車（左） -->
+      <rect x="22" y="68" width="56" height="28" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+      <circle cx="78" cy="76" r="3.5" fill="#dc2626"/>
+      <text x="50" y="85.5" text-anchor="middle" font-size="9" font-weight="800" fill="#1d4ed8">${trainLabel}</text>
+      <text x="50" y="114" text-anchor="middle" font-size="9.2" font-weight="800" fill="#1d4ed8">入り始め</text>
+      <text x="78" y="128" text-anchor="middle" font-size="8.5" font-weight="700" fill="#dc2626">●先頭</text>
+      <!-- 出終わりの列車（右） -->
+      <rect x="196" y="68" width="56" height="28" rx="4" fill="#ffedd5" stroke="#ea580c" stroke-width="1.8"/>
+      <circle cx="252" cy="76" r="3.5" fill="#dc2626"/>
+      <text x="224" y="85.5" text-anchor="middle" font-size="9" font-weight="800" fill="#c2410c">${trainLabel}</text>
+      <text x="224" y="114" text-anchor="middle" font-size="9.2" font-weight="800" fill="#c2410c">出終わり</text>
+      <text x="252" y="128" text-anchor="middle" font-size="8.5" font-weight="700" fill="#dc2626">●先頭</text>
+      <!-- トンネル下ラベル -->
+      <text x="137" y="114" text-anchor="middle" font-size="9" font-weight="700" fill="#475569">トンネルの端から端</text>
+    </svg>`;
+  }
+
   function getParentDiagramSvg(q) {
     const t = q && q.dynamic ? q.dynamic.type : "";
     if (t === "sim_pyramid_ratio") return svgPyramid(2, 3, "ratio");
@@ -3231,11 +3387,16 @@
     if (t === "sim_basic_area_vs_base") return svgAreaVsBase(true);
     if (t === "fig_cone_angle" || t === "fig_basic_cone_frac") return svgConeNet(3, 12, { ask: "angle" });
     if (t === "fig_cone_bohanpai" || t === "fig_basic_cone_bohanpai") return svgConeNet(3, 10, { ask: "side_area" });
-    if (t === "fig_perim_circle") return svgRollCircle(30, 2);
-    if (t === "fig_roll_area" || t === "fig_basic_roll_corner") return svgRollCorner(1);
+    if (t === "fig_perim_circle") return svgRectPerim(120);
     if (t === "fig_basic_perim_half") return svgRectPerim(null);
+    if (t === "fig_roll_length") return svgRollCircle(30, 2);
+    if (t === "fig_basic_roll_arc") return svgRollCircle(null, null);
+    if (t === "fig_roll_area" || t === "fig_basic_roll_corner") return svgRollCorner(1);
     if (t === "speed_catchup_ratio") return svgSpeedCatchup(2, 3, 500);
     if (t === "speed_basic_catchup_op") return svgSpeedCatchup(3, 4, null);
+    if (t === "speed_midpoint_diff" || t === "speed_basic_midpoint_each") return svgSpeedMidpoint(120, {});
+    if (t === "speed_roundtrip_count" || t === "speed_basic_roundtrip_step") return svgSpeedRoundtrip(3);
+    if (t === "base_pass_tunnel" || t === "base_basic_pass_tunnel") return svgPassTunnel(150, 600);
     return "";
   }
 
@@ -3268,18 +3429,15 @@
     }
 
     if (t === "ratio_compound") {
-      let a = randInt(2, 6);
-      let b = randInt(2, 6);
-      let c = randInt(2, 6);
-      let d = randInt(2, 6);
-      let guard = 0;
-      while ((a === b || c === d || b === c) && guard < 30) {
-        guard++;
-        a = randInt(2, 6);
-        b = randInt(2, 6);
-        c = randInt(2, 6);
-        d = randInt(2, 6);
-      }
+      const reducedPairs = [
+        [1, 2], [2, 1], [1, 3], [3, 1],
+        [2, 3], [3, 2], [3, 4], [4, 3],
+        [2, 5], [5, 2], [3, 5], [5, 3],
+        [4, 5], [5, 4], [5, 6], [6, 5]
+      ];
+      const [a, b] = pickOne(reducedPairs);
+      const cCands = reducedPairs.filter(([c, d]) => b !== c && !(a === d && b === c));
+      const [c, d] = pickOne(cCands);
       const xRaw = a * c;
       const yRaw = b * d;
       const g = gcd(xRaw, yRaw);
@@ -3508,12 +3666,13 @@
       );
       return {
         ...q,
-        question: `AとBが反対方向から同時に出発し、AB間のちょうどまん中より ${d}m はなれた地点で出会いました。2人の進んだ道のりの「差」は何m？（計算は1回だけ！）`,
+        question: `AとBが反対から同時に出発し、まん中より ${d}m ずれた地点で出会いました。2人の進んだ距離の「差」は何m？`,
         answer: ans,
         choice_traps: traps,
-        hint: `速い方はまん中より ${d}m 多く進み、おそい方はまん中より ${d}m 手前にいるよ！ まん中をはさんで両側をたしてみよう。`,
+        hint: `線分図を見てみよう！速い方はまん中より ＋${d}m、おそい方はまん中より −${d}m の地点にいるよ。`,
         meaning: `速い方は「まん中＋${d}m」、おそい方は「まん中−${d}m」進んでいるので、2人の差は ${d}×2＝${d * 2}m！`,
-        trap_note: `『まん中より ${d}m はなれた地点』の差は ${d}m ではなく、かならず「2倍の ${d * 2}m」！`,
+        trap_note: `『まん中より ${d}m ずれた地点』の差は ${d}m ではなく、かならず「2倍の ${d * 2}m」！`,
+        hint_svg: svgSpeedMidpoint(d),
         _isDynamic: true
       };
     }
@@ -3529,12 +3688,13 @@
       );
       return {
         ...q,
-        question: `A地とB地の間を2人が反対方向から同時に出発して何度も往復するとき、「${k}度目」に出会うまでに2人あわせてAB間を何本分進んだことになる？`,
+        question: `A・B間（片道1本）を2人が反対から同時に往復するとき、「${k}度目」に出会うまで2人あわせて何本分進む？`,
         answer: ans,
         choice_traps: traps,
-        hint: "1度目に出会うときは合計「1本分」。そのあとは、出会うたびに往復ぶん（＋2本分）ずつふえていくよ！ 1度目から順番に2ずつたしてみよう。",
+        hint: "線分図を見てみよう！1度目は合計「1本分」、そのあとは出会うたびに往復（＋2本分）ずつふえていくよ！",
         meaning: `1度目＝1本分、2度目＝3本分、3度目＝5本分、4度目＝7本分（2×${k}−1＝${totalTrips}本分）！出会うたびに2本分ずつふえるよ。`,
         trap_note: `「${k}度目＝${k}本分」と答えるミスに注意！ 1回目(1本)＋往復(2本)ずつふえるので奇数（1, 3, 5, 7…）になるよ。`,
+        hint_svg: svgSpeedRoundtrip(k),
         _isDynamic: true
       };
     }
@@ -3552,13 +3712,13 @@
       );
       return {
         ...q,
-        question: `AとBが同時に同じ向きへ出発し、BがうしろからAに追いつきました。速さの比が A：B ＝ ${a}：${b} のとき、図の「はじめの差 ${dist}m」は比のいくつ分？`,
+        question: `AとBが同時に同じ向きへ出発し、BがうしろからAに追いつきました。速さの比が A：B ＝ ${a}：${b} のとき、はじめの差 ${dist}m は比のいくつ分？`,
         answer: ans,
         choice_traps: traps,
-        hint: `図の青い線（Bの ${toCircledNum(b)}）からオレンジの線（Aの ${toCircledNum(a)}）を引いた残りが、赤い「はじめの差」だよ！`,
+        hint: `線分図を見てみよう！青い線（Bの ${toCircledNum(b)}）からオレンジの線（Aの ${toCircledNum(a)}）を引いた残りが赤い「はじめの差」だよ！`,
         meaning: `同じ時間でAは ${toCircledNum(a)}、Bは ${toCircledNum(b)} 進むので、縮まる差は ${toCircledNum(b)}−${toCircledNum(a)}＝${toCircledNum(diff)}！ 前の話は忘れて、図の赤い差 ${toCircledNum(diff)} だけ見ればOKだよ。`,
         trap_note: `追いつきは「引き算（差）」、出会いは「たし算（和）」！ 線分図の長い方−短い方を見よう。`,
-        diagram_svg: svgSpeedCatchup(a, b, dist),
+        hint_svg: svgSpeedCatchup(a, b, dist),
         _isDynamic: true
       };
     }
@@ -3762,12 +3922,13 @@
       );
       return {
         ...q,
-        question: `AB間が ${total}m（まん中まで ${half}m）のとき、まん中を ${d}m すぎた地点で出会いました。2人の進んだ距離の組み合わせは？（速い方 ／ おそい方）`,
+        question: `AB間 ${total}m（まん中まで ${half}m）で、まん中を ${d}m すぎた地点で出会いました。2人の進んだ距離は？（速い方／おそい方）`,
         answer: ans,
         choice_traps: traps,
-        hint: `速い方はまん中（${half}m）より ${d}m 多く、おそい方はまん中より ${d}m 手前にいるよ！たし算とひき算をしてみよう。`,
+        hint: `図を見てみよう！速い方はまん中（${half}m）より ＋${d}m、おそい方はまん中より −${d}m だよ。`,
         meaning: `速い方は ${half}＋${d}＝${fast}m、おそい方は ${half}−${d}＝${slow}m！だから2人の差は ${d}×2＝${d * 2}m になるよ。`,
         trap_note: `片方がまん中を +${d}m すぎると、もう片方はまん中より −${d}m 手前にいるよ！`,
+        diagram_svg: svgSpeedMidpoint(d, { total, half }),
         _isDynamic: true
       };
     }
@@ -3788,12 +3949,13 @@
       );
       return {
         ...q,
-        question: `往復で出会うたびに、2人あわせて進む距離は 2本分ずつ ふえます。${prev}度目に出会うまでが「${prevTrips}本分」なら、次の ${prev + 1}度目 に出会うまで合計何本分？（＋2本分）`,
+        question: `往復で出会うたびに合計は 2本分ずつ ふえます。${prev}度目が「${prevTrips}本分」なら、次の ${prev + 1}度目は合計何本分？`,
         answer: ans,
         choice_traps: traps,
-        hint: `さっきの「${prevTrips}本分」に、往復ぶんの「2本分」をそのまま足してみよう！`,
+        hint: `図のステップを見て、「${prevTrips}本分」に往復ぶんの「2本分」をそのまま足してみよう！`,
         meaning: `${prevTrips}本分 ＋ 2本分 ＝ ${nextTrips}本分！出会うたびに往復（＋2本分）ずつふえるから、ずっと奇数（1, 3, 5, 7…）だよ。`,
         trap_note: `「＋1本分」ではなく「＋2本分」ずつふえるよ！`,
+        diagram_svg: svgSpeedRoundtrip(prev + 1, { prev, prevTrips }),
         _isDynamic: true
       };
     }
@@ -4132,24 +4294,24 @@
 
     if (t === "trap_basic_comb_order") {
       const s = pickOne([
-        { text: "5人から「日直を2人えらぶ」（役目なし）", ans: "組み合わせ（最後に ÷2 する）", wrong: "順列（割らない）" },
-        { text: "6チームで「1回ずつ試合をする」総試合数", ans: "組み合わせ（最後に ÷2 する）", wrong: "順列（割らない）" },
-        { text: "5人から「代表を3人えらぶ」（役目なし）", ans: "組み合わせ（最後に ÷6 する）", wrong: "順列（割らない）" },
-        { text: "5人から「リレーの1走・2走を決める」", ans: "順列（割らない）", wrong: "組み合わせ（最後に ÷2 する）" },
-        { text: "4枚のカードから「2けたの整数をつくる」", ans: "順列（割らない）", wrong: "組み合わせ（最後に ÷2 する）" }
+        { text: "5人から日直を2人えらぶ（役目なし）", ans: "えらび方（組み合わせ・最後に ÷2）", wrong: "ならべ方（順列・割らない）" },
+        { text: "6チームで1回ずつ試合をする総試合数", ans: "えらび方（組み合わせ・最後に ÷2）", wrong: "ならべ方（順列・割らない）" },
+        { text: "5人から代表を3人えらぶ（役目なし）", ans: "えらび方（組み合わせ・最後に ÷6）", wrong: "ならべ方（順列・割らない）" },
+        { text: "5人からリレーの1走・2走を決める", ans: "ならべ方（順列・割らない）", wrong: "えらび方（組み合わせ・最後に ÷2）" },
+        { text: "4枚のカードから2けたの整数をつくる", ans: "ならべ方（順列・割らない）", wrong: "えらび方（組み合わせ・最後に ÷2）" }
       ]);
       const traps = makeUniqueTraps(
         s.ans,
         [s.wrong, "全部たし算する", "2倍する"],
-        () => "組み合わせ（最後に ÷3 する）"
+        () => "えらび方（組み合わせ・最後に ÷3）"
       );
       return {
         ...q,
-        question: `「${s.text}」は、順列（割らない）と組み合わせ（割る）のどっち？`,
+        question: `「${s.text}」は、ならべ方（順列・割らない）とえらび方（組み合わせ・割る）のどっち？`,
         answer: s.ans,
         choice_traps: traps,
         hint: "AとBを入れかえて「同じことになる」なら、重なりを消すために割るよ！",
-        meaning: `入れかえて同じなら「組み合わせ（割る）」、ちがうなら「順列（割らない）」！この判定がすべての土台だよ。`,
+        meaning: `入れかえて同じなら「えらび方（組み合わせ・割る）」、ちがうなら「ならべ方（順列・割らない）」！この判定がすべての土台だよ。`,
         trap_note: "計算を始める前に「これ、入れかえたら同じかな？」と1秒チェックしよう！",
         _isDynamic: true
       };
@@ -4178,13 +4340,14 @@
           [`${b}：${a}`, `${p}：${r}`, `${qd}：${s}`],
           (i) => `${a}：${b + i}`
         );
+        const eqChain = (rawA === a && rawB === b) ? ans : `${rawA}：${rawB} ＝ ${ans}`;
         return {
           ...q,
           question: `A×${p}/${qd} ＝ B×${r}/${s} が成り立つとき、最もかんたんな整数の比 A：B は？`,
           answer: ans,
           choice_traps: traps,
           hint: `「どちらも同じ 1 になる」と考えて、A＝${qd}/${p}、B＝${s}/${r} のように逆数をならべよう！`,
-          meaning: `等しい値を 1 とおくと A＝${qd}/${p}、B＝${s}/${r}。通分して整数の比になおすと A：B ＝ ${rawA}：${rawB} ＝ ${ans}！`,
+          meaning: `等しい値を 1 とおくと A＝${qd}/${p}、B＝${s}/${r}。通分して整数の比になおすと A：B ＝ ${eqChain}！`,
           trap_note: `「かけた分数が小さいほど、元の数は大きい（逆比）」！最後に ${a}×${p}/${qd}＝${b}×${r}/${s} か検算しよう。`,
           _isDynamic: true
         };
@@ -4234,27 +4397,27 @@
     if (t === "trap_mult_change_key") {
       const s = pickOne([
         {
-          q: "兄と弟の所持金の比は 3：4 でしたが、兄だけ母から 300円 もらったので比が 4：5 になりました。この問題で「変わらない量（そろえるところ）」はどれ？",
+          q: "兄と弟のお金で、兄だけ300円もらったとき、「変わらない量（そろえるところ）」はどれ？（計算しなくてOK！）",
           ans: "弟の所持金（片方が変わらない）",
           wrongs: ["2人の所持金の合計（和一定）", "2人の所持金の差（差一定）", "2人とも同じ比率で増えた"]
         },
         {
-          q: "姉と妹が持っていたおはじきの比は 4：1 でしたが、姉が妹に 5個 あげたので比が 3：1 になりました。この問題で「変わらない量（そろえるところ）」はどれ？",
+          q: "姉が妹におはじきを5個あげたとき、「変わらない量（そろえるところ）」はどれ？（計算しなくてOK！）",
           ans: "2人のおはじきの合計（和一定）",
           wrongs: ["姉のおはじきだけ不変", "2人のおはじきの差（差一定）", "妹のおはじきだけ不変"]
         },
         {
-          q: "現在、父と母の年令の比は 8：7 です。10年前の父と母の年令の比は 19：16 でした。この問題で「変わらない量（そろえるところ）」はどれ？",
+          q: "現在と10年前の父と母の年令の比をくらべるとき、「変わらない量（そろえるところ）」はどれ？（計算しなくてOK！）",
           ans: "2人の年令の差（差一定）",
           wrongs: ["2人の年令の合計（和一定）", "父の年令だけ不変", "母の年令だけ不変"]
         },
         {
-          q: "はじめに持っていたお金の比が A：B＝5：3 でしたが、2人とも同じ金額（400円）を使って本を買ったら比が 3：1 になりました。「そろえるところ」はどれ？",
+          q: "AとBが2人とも同じ400円を使ったとき、「変わらない量（そろえるところ）」はどれ？（計算しなくてOK！）",
           ans: "2人の金額の差（同じだけ減る→差一定）",
           wrongs: ["2人の金額の合計（和一定）", "Aの金額だけ不変", "Bの金額だけ不変"]
         },
         {
-          q: "兄が弟に 200円 わたした前後で比が変わる倍数変化算。「そろえるところ」はどれ？",
+          q: "兄が弟に200円わたした前後で比が変わる問題。「そろえるところ」はどれ？（計算しなくてOK！）",
           ans: "2人の合計（やり取り→和一定）",
           wrongs: ["2人の差（差一定）", "兄の金額だけ不変", "弟の金額だけ不変"]
         }
@@ -4465,7 +4628,7 @@
         { kmh: 108, ms: 30 },
         { kmh: 18, ms: 5 }
       ]);
-      const mode = pickOne(["to_ms", "to_kmh", "tunnel"]);
+      const mode = pickOne(["to_ms", "to_kmh"]);
       if (mode === "to_ms") {
         const ans = `秒速${pair.ms}m`;
         const traps = makeUniqueTraps(
@@ -4484,24 +4647,25 @@
           _isDynamic: true
         };
       }
-      if (mode === "to_kmh") {
-        const ans = `時速${pair.kmh}km`;
-        const traps = makeUniqueTraps(
-          ans,
-          [`時速${pair.ms * 3}km`, `時速${pair.ms * 6}km`, `時速${pair.kmh + 18}km`],
-          (i) => `時速${pair.kmh + i * 10}km`
-        );
-        return {
-          ...q,
-          question: `秒速 ${pair.ms}m を「時速 ○km」になおすと？`,
-          answer: ans,
-          choice_traps: traps,
-          hint: `秒速 → 時速 は「×3.6」だよ！（秒速10m＝時速36km が基準）`,
-          meaning: `${pair.ms} × 3600 ÷ 1000 ＝ ${pair.ms} × 3.6 ＝ 時速${pair.kmh}km！`,
-          trap_note: `秒速10m → 時速36km！これを覚えておけば ×1.5・×2・×3 で全部すぐ出るよ。`,
-          _isDynamic: true
-        };
-      }
+      const ans = `時速${pair.kmh}km`;
+      const traps = makeUniqueTraps(
+        ans,
+        [`時速${pair.ms * 3}km`, `時速${pair.ms * 6}km`, `時速${pair.kmh + 18}km`],
+        (i) => `時速${pair.kmh + i * 10}km`
+      );
+      return {
+        ...q,
+        question: `秒速 ${pair.ms}m を「時速 ○km」になおすと？`,
+        answer: ans,
+        choice_traps: traps,
+        hint: `秒速 → 時速 は「×3.6」だよ！（秒速10m＝時速36km が基準）`,
+        meaning: `${pair.ms} × 3600 ÷ 1000 ＝ ${pair.ms} × 3.6 ＝ 時速${pair.kmh}km！`,
+        trap_note: `秒速10m → 時速36km！これを覚えておけば ×1.5・×2・×3 で全部すぐ出るよ。`,
+        _isDynamic: true
+      };
+    }
+
+    if (t === "base_pass_tunnel") {
       const train = pickOne([120, 150, 180, 200]);
       const tunnel = pickOne([400, 500, 600, 720]);
       const ans = `${train + tunnel}m`;
@@ -4512,12 +4676,37 @@
       );
       return {
         ...q,
-        question: `長さ ${train}m の列車が、長さ ${tunnel}m のトンネルを「入り始めてから完全に出終わるまで」に進む道のりは？`,
+        question: `長さ ${train}m の列車が、長さ ${tunnel}m のトンネルに「入り始めてから完全に出終わるまで」に進む道のりは？`,
         answer: ans,
         choice_traps: traps,
-        hint: `先頭が入ってから「最後尾」が出るまでだよ！先頭がどれだけ進むか考えよう。`,
+        hint: `図の「先頭」の赤い丸を見てみよう！入口から出口をすぎて最後尾が出るまで進むよ。`,
         meaning: `トンネルの長さ ＋ 列車の長さ ＝ ${tunnel} ＋ ${train} ＝ ${train + tunnel}m！`,
         trap_note: `「列車の長さを足し忘れる」「逆に2回足す」に注意！通過算＝トンネル＋列車！`,
+        hint_svg: svgPassTunnel(train, tunnel),
+        _isDynamic: true
+      };
+    }
+
+    if (t === "base_basic_pass_tunnel") {
+      const ans = "トンネルの長さ ＋ 列車の長さ";
+      const traps = makeUniqueTraps(
+        ans,
+        [
+          "トンネルの長さだけ",
+          "トンネルの長さ − 列車の長さ",
+          "トンネルの長さ ＋ 列車の長さ×2"
+        ],
+        () => "列車の長さだけ"
+      );
+      return {
+        ...q,
+        question: "列車がトンネルに「入り始めてから完全に出終わるまで」に、先頭が進む距離はどれ？",
+        answer: ans,
+        choice_traps: traps,
+        hint: "図の赤い丸（先頭）が、左の「入り始め」から右の「出終わり」までいくつ分動くか見てみよう！",
+        meaning: "最後尾が出口を通過するまで進むので、トンネルの長さに列車1本分を足すよ。",
+        trap_note: "通過算はかならず「先頭の位置」に注目して図をかこう！",
+        diagram_svg: svgPassTunnel(null, null),
         _isDynamic: true
       };
     }
@@ -4544,32 +4733,32 @@
     }
 
     if (t === "base_integer_rem") {
-      const mode = pickOne(["rem", "gcdlcm"]);
-      if (mode === "rem") {
-        const [n, r, ansVal, wrongSmall] = pickOne([
-          [20, 4, "8、16", "1、2、4、8、16"],
-          [26, 2, "3、4、6、8、12、24", "1、2、3、4、6、8、12、24"],
-          [38, 2, "3、4、6、9、12、18、36", "1、2、3、4、6、9、12、18、36"],
-          [29, 5, "6、8、12、24", "1、2、3、4、6、8、12、24"],
-          [27, 3, "4、6、8、12、24", "1、2、3、4、6、8、12、24"]
-        ]);
-        const diff = n - r;
-        const traps = makeUniqueTraps(
-          ansVal,
-          [wrongSmall, `${diff} のみ`, `${r}、${diff}`],
-          () => `${r - 1}、${diff}`
-        );
-        return {
-          ...q,
-          question: `${n} をわると ${r} あまる整数を「すべて」選ぶとどれ？`,
-          answer: ansVal,
-          choice_traps: traps,
-          hint: `まず ${n}−${r}＝${diff} の約数を出し、その中から「あまり ${r} より大きい数」だけを残そう！`,
-          meaning: `${n}−${r}＝${diff} の約数のうち、${r} より大きいものだけ！だから答えは「${ansVal}」だよ。`,
-          trap_note: `「あまりより小さい数（${r}以下）」を入れてしまうのは超定番ミス！最後にチェックしよう。`,
-          _isDynamic: true
-        };
-      }
+      const [n, r, ansVal, wrongSmall] = pickOne([
+        [20, 4, "8、16", "1、2、4、8、16"],
+        [21, 3, "6、9、18", "1、2、3、6、9、18"],
+        [26, 2, "3、4、6、8、12、24", "1、2、3、4、6、8、12、24"],
+        [29, 5, "6、8、12、24", "1、2、3、4、6、8、12、24"],
+        [27, 3, "4、6、8、12、24", "1、2、3、4、6、8、12、24"]
+      ]);
+      const diff = n - r;
+      const traps = makeUniqueTraps(
+        ansVal,
+        [wrongSmall, `${diff} のみ`, `${r}、${diff}`],
+        () => `${r - 1}、${diff}`
+      );
+      return {
+        ...q,
+        question: `${n} をわると ${r} あまる整数を「すべて」選ぶとどれ？`,
+        answer: ansVal,
+        choice_traps: traps,
+        hint: `まず ${n}−${r}＝${diff} の約数を出し、その中から「あまり ${r} より大きい数」だけを残そう！`,
+        meaning: `${n}−${r}＝${diff} の約数のうち、${r} より大きいものだけ！だから答えは「${ansVal}」だよ。`,
+        trap_note: `「あまりより小さい数（${r}以下）」を入れてしまうのは超定番ミス！最後にチェックしよう。`,
+        _isDynamic: true
+      };
+    }
+
+    if (t === "base_gcd_lcm") {
       const pair = pickOne([
         { a: 6, g: 3, l: 54, b: 27 },
         { a: 12, g: 4, l: 60, b: 20 },
@@ -4591,6 +4780,29 @@
         hint: `公式「A × B ＝ 最大公約数 × 最小公倍数」を使おう！ ${pair.g} × ${pair.l} ÷ ${pair.a} だね。`,
         meaning: `${pair.a} × □ ＝ ${pair.g} × ${pair.l} ＝ ${pair.g * pair.l}。よって □ ＝ ${pair.g * pair.l} ÷ ${pair.a} ＝ ${pair.b}！`,
         trap_note: `「${pair.l}÷${pair.a}」だけして最大公約数 ${pair.g} をかけ忘れるミスに注意！`,
+        _isDynamic: true
+      };
+    }
+
+    if (t === "base_basic_gcd_lcm") {
+      const ans = "A × B ＝ 最大公約数 × 最小公倍数";
+      const traps = makeUniqueTraps(
+        ans,
+        [
+          "A ＋ B ＝ 最大公約数 ＋ 最小公倍数",
+          "A × B ＝ 最小公倍数 ÷ 最大公約数",
+          "A × B ＝ 最大公約数 ＋ 最小公倍数"
+        ],
+        () => "A ＋ B ＝ 最大公約数 × 最小公倍数"
+      );
+      return {
+        ...q,
+        question: "2つの数 A・B と、最大公約数・最小公倍数のあいだに成り立つ公式は？",
+        answer: ans,
+        choice_traps: traps,
+        hint: "小さな数「4 と 6」（最大公約数 2、最小公倍数 12）で、かけ算とたし算のどちらが同じになるか試してみよう！",
+        meaning: "2つの数をかけた積は、最大公約数と最小公倍数の積にピッタリ等しいよ（4×6＝2×12＝24）。",
+        trap_note: "公式をど忘れしたら「4と6」で3秒チェック！",
         _isDynamic: true
       };
     }
@@ -4852,28 +5064,42 @@
     }
 
     if (t === "fig_perim_circle") {
-      const mode = pickOne(["rect", "roll"]);
-      if (mode === "rect") {
-        const half = pickOne([20, 30, 40, 60, 100, 120]);
-        const perim = half * 2;
-        const ans = `${half}cm`;
-        const traps = makeUniqueTraps(
-          ans,
-          [`${perim}cm`, `${half / 2}cm`, `${perim * 2}cm`],
-          (i) => `${half + i * 10}cm`
-        );
-        return {
-          ...q,
-          question: `針金の長さ ${perim}cm をぜんぶ使って長方形を作るとき、「たて ＋ 横」の長さはいくつ？`,
-          answer: ans,
-          choice_traps: traps,
-          hint: `長方形のまわりには「たて」が2本、「横」が2本あるから、最後に ÷2 だよ！`,
-          meaning: `まわり ${perim}cm ＝ (たて＋横)×2 なので、たて＋横 ＝ ${perim}÷2 ＝ ${half}cm！`,
-          trap_note: `比例配分の前に「÷2」を忘れると答えが4倍にズレてしまうよ！まず ÷2！`,
-          diagram_svg: svgRectPerim(perim),
-          _isDynamic: true
-        };
-      }
+      const half = pickOne([20, 30, 40, 60, 100, 120]);
+      const perim = half * 2;
+      const ans = `${half}cm`;
+      const traps = makeUniqueTraps(
+        ans,
+        [`${perim}cm`, `${half / 2}cm`, `${perim * 2}cm`],
+        (i) => `${half + i * 10}cm`
+      );
+      return {
+        ...q,
+        question: `針金の長さ ${perim}cm をぜんぶ使って長方形を作るとき、「たて ＋ 横」の長さはいくつ？`,
+        answer: ans,
+        choice_traps: traps,
+        hint: `長方形のまわりには「たて」が2本、「横」が2本あるから、最後に ÷2 だよ！`,
+        meaning: `まわり ${perim}cm ＝ (たて＋横)×2 なので、たて＋横 ＝ ${perim}÷2 ＝ ${half}cm！`,
+        trap_note: `比例配分の前に「÷2」を忘れると答えがズレてしまうよ！まず ÷2！`,
+        diagram_svg: svgRectPerim(perim),
+        _isDynamic: true
+      };
+    }
+
+    if (t === "fig_basic_perim_half") {
+      return {
+        ...q,
+        question: "長方形の「まわりの長さ」から「たて＋横」を出すとき、最初にする計算は？",
+        answer: "2 でわる（÷2）",
+        choice_traps: ["4 でわる（÷4）", "そのまま使う", "2 をかける（×2）"],
+        hint: "長方形のまわりには「たて」が2本、「横」が2本あるよ！たて＋横の1組にするには？",
+        meaning: "まわりには「たて＋横」が2組あるので、2でわる（÷2）！",
+        trap_note: "比例配分をする前に、まず ÷2 を忘れないようにしよう！",
+        diagram_svg: svgRectPerim(null),
+        _isDynamic: true
+      };
+    }
+
+    if (t === "fig_roll_length") {
       const p = pickOne([24, 30, 36, 40]);
       const r = pickOne([1, 2]);
       const arc = Number((r * 2 * 3.14).toFixed(2));
@@ -4889,7 +5115,7 @@
         question: `まわりの長さが ${p}cm の三角形の外側を、半径 ${r}cm の円がすべらずに1周するとき、円の中心が動いた長さは？`,
         answer: ans,
         choice_traps: traps,
-        hint: `直線部分は三角形のまわり ${p}cm。角をまわるときの「おうぎ形の弧」をぜんぶ合わせると、ちょうど円1周分になるよ！`,
+        hint: `直線部分は三角形のまわり ${p}cm。角をまわるときの「おうぎ形の弧（オレンジ）」を全部合わせると、ちょうど円1周分になるよ！`,
         meaning: `直線 ${p}cm ＋ 弧の合計（直径${r * 2}×3.14＝${arc}cm） ＝ ${ansVal}cm！`,
         trap_note: `直線の ${p}cm だけで止めない！「角の弧を合わせると円1周（直径×3.14）」を忘れずに足そう！`,
         diagram_svg: svgRollCircle(p, r),
@@ -4897,20 +5123,16 @@
       };
     }
 
-    if (t === "fig_basic_perim_half") {
-      const s = pickOne([
-        { q: "長方形の「まわりの長さ」から「たて＋横」を出すとき、最初にする計算は？", ans: "2 でわる（÷2）", wrongs: ["4 でわる（÷4）", "そのまま使う", "2 をかける（×2）"], kind: "rect" },
-        { q: "多角形の外側を円が1周するとき、角でできる「おうぎ形の弧」を全部合わせると何になる？", ans: "円 1 周分（直径×3.14）", wrongs: ["半円分（半径×3.14）", "弧は 0cm", "円 2 周分"], kind: "roll" }
-      ]);
+    if (t === "fig_basic_roll_arc") {
       return {
         ...q,
-        question: s.q,
-        answer: s.ans,
-        choice_traps: s.wrongs,
-        hint: "図をかいて、何本ぶん・合わせて360°か を指でなぞってみよう！",
-        meaning: `${s.ans}！よくうっかりしやすい定番ルールだから、見たらすぐ反応できるようにしよう。`,
-        trap_note: "図形の「うっかり1手抜け」をなくすだけでテストの点が大きく安定するよ！",
-        diagram_svg: s.kind === "rect" ? svgRectPerim(null) : svgRollCircle(null, null),
+        question: "多角形の外側を円が1周するとき、角でできる「おうぎ形の弧（オレンジの線）」を全部合わせると何になる？",
+        answer: "円 1 周分（直径×3.14）",
+        choice_traps: ["半円分（半径×3.14）", "弧は 0cm", "円 2 周分"],
+        hint: "どの多角形でも、外の角（外角）をぜんぶ集めると 360° になるよ！",
+        meaning: "角の弧をぜんぶ合わせるとちょうど円 1 周分（直径×3.14）！これに直線の長さ（まわり）を足そう。",
+        trap_note: "「直線だけ」や「半径×3.14（半円分）」と間違えないように注意！",
+        diagram_svg: svgRollCircle(null, null),
         _isDynamic: true
       };
     }
@@ -4932,7 +5154,7 @@
         );
         return {
           ...q,
-          question: `半径 ${r}cm の円が多角形の外側を 1周転がるとき、円が通った部分の面積で「角のおうぎ形」をぜんぶ合わせた円 1個分の面積は？`,
+          question: `半径 ${r}cm の円が多角形の外側を1周するとき、図のオレンジ（角の通過面積）を全部あわせた円1個分の面積は？`,
           answer: ans,
           choice_traps: traps,
           hint: `角をまわるとき、コンパスの針は頂点。円の外側のフチまでの距離＝半径 ${r}cm じゃなくて「直径 ${d}cm」だよ！`,
@@ -4956,7 +5178,7 @@
       );
       return {
         ...q,
-        question: `半径 ${r}cm の円が多角形の外側を 1周転がるとき、「中心が動いた長さ」の角の弧と「通った面積」の角のおうぎ形の半径は、それぞれ何 cm？`,
+        question: `半径 ${r}cm の円が多角形の外側を1周するとき、角を回る「中心の長さ（青）」と「通った面積（オレンジ）」の半径はそれぞれ何cm？`,
         answer: ans,
         choice_traps: traps,
         hint: `頂点（針）から「円の中心」までは半径 ${r}cm、「円の一番外側のフチ」までは直径 ${d}cm だよ！`,
@@ -6248,14 +6470,14 @@
 
     if (!cardDone) {
       const hintBoxHtml = hintVisible
-        ? `<div class="hint-box"><strong>💡 ヒント：</strong>${esc(getCardHint(cur, view))}</div>`
+        ? `<div class="hint-box"><strong>💡 ヒント：</strong>${esc(getCardHint(cur, view))}${cur.hint_svg ? `<div class="diagram-box" style="margin-top:8px;">${cur.hint_svg}</div>` : ""}</div>`
         : "";
       const showNudgeNow = nudgeEnabled && !hintVisible && (performance.now() - cardShownAt) >= curStyle.slowNudgeMs;
       const helpHtml = `
         ${hintBoxHtml}
-        <div class="slow-nudge ${showNudgeNow ? "" : "hidden"}" id="slowNudge">🐢 じっくり考えててえらい！迷ったら「💡 ヒントを見る」や「🌱 考え方を見る」を使っても大丈夫だよ</div>
+        <div class="slow-nudge ${showNudgeNow ? "" : "hidden"}" id="slowNudge">🐢 じっくり考えててえらい！迷ったら「${cur.hint_svg ? "💡 ヒント・図を見る" : "💡 ヒントを見る"}」や「🌱 考え方を見る」を使っても大丈夫だよ</div>
         <div class="help-actions">
-          <button type="button" class="btn-hint ${hintVisible ? "active" : showNudgeNow ? "pulse-soft" : ""}" id="hintBtn" ${hintVisible ? "disabled" : ""}>${hintVisible ? "💡 ヒント表示中" : "💡 ヒントを見る"}</button>
+          <button type="button" class="btn-hint ${hintVisible ? "active" : showNudgeNow ? "pulse-soft" : ""}" id="hintBtn" ${hintVisible ? "disabled" : ""}>${hintVisible ? "💡 ヒント表示中" : (cur.hint_svg ? "💡 ヒント・図を見る" : "💡 ヒントを見る")}</button>
           <button type="button" class="btn-giveup-kind" id="giveUpBtn">🌱 考え方を見る（わからなくてもOK！）</button>
         </div>
       `;
@@ -6422,6 +6644,7 @@
             <span class="word">${esc(view.answerMain)}</span>
             ${view.answerReading ? `<span class="yomi">（${esc(view.answerReading)}）</span>` : ""}
           </div>
+          ${cur.hint_svg ? `<div class="diagram-box" style="margin:8px 0;">${cur.hint_svg}</div>` : ""}
           ${view.answerMeaning ? `<div class="meaning">${esc(view.answerMeaning)}</div>` : ""}
           ${cur.trap_note ? `<div class="trap"><strong>チェックポイント：</strong>${esc(cur.trap_note)}</div>` : ""}
           ${kuushoHtml}
@@ -6643,6 +6866,7 @@
             <span class="word">${esc(view.answerMain)}</span>
             ${view.answerReading ? `<span class="yomi">（${esc(view.answerReading)}）</span>` : ""}
           </div>
+          ${cur.hint_svg ? `<div class="diagram-box" style="margin:8px 0;">${cur.hint_svg}</div>` : ""}
           ${view.answerMeaning ? `<div class="meaning">${esc(view.answerMeaning)}</div>` : ""}
           ${cur.trap_note ? `<div class="trap"><strong>チェックポイント：</strong>${esc(cur.trap_note)}</div>` : ""}
         </div>

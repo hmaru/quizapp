@@ -13420,6 +13420,63 @@
       }
     },
     {
+      "id": "sansu-base-pass-tunnel",
+      "subject": "sansu",
+      "category": "formula_unit",
+      "unit": "忘れやすい基本公式・単位",
+      "tags": [
+        "算数",
+        "通過算",
+        "道のり"
+      ],
+      "question": "長さ 150m の列車が、長さ 600m のトンネルに「入り始めてから完全に出終わるまで」に進む道のりは？",
+      "answer": "750m",
+      "reading": "",
+      "choice_traps": [
+        "600m",
+        "450m",
+        "900m"
+      ],
+      "meaning": "先頭がトンネルに入ってから最後尾が出終わるまで進むので、トンネル＋列車＝600＋150＝750m。",
+      "trap_note": "「列車の長さを足し忘れる」「逆に2回足す」に注意！通過算＝トンネル＋列車！",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 2,
+      "dynamic": {
+        "type": "base_pass_tunnel"
+      },
+      "prereq_ids": [
+        "sansu-basic-pass-tunnel"
+      ]
+    },
+    {
+      "id": "sansu-basic-pass-tunnel",
+      "subject": "sansu",
+      "category": "formula_unit",
+      "unit": "忘れやすい基本公式・単位",
+      "tags": [
+        "算数",
+        "通過算",
+        "基礎ステップ"
+      ],
+      "question": "列車がトンネルに「入り始めてから完全に出終わるまで」に、先頭が進む距離はどれ？",
+      "answer": "トンネルの長さ ＋ 列車の長さ",
+      "reading": "",
+      "choice_traps": [
+        "トンネルの長さだけ",
+        "トンネルの長さ − 列車の長さ",
+        "トンネルの長さ ＋ 列車の長さ×2"
+      ],
+      "meaning": "最後尾がトンネルの出口を通過するまで進むので、トンネルの長さに列車1本分を足すよ。",
+      "trap_note": "図の「先頭」の位置を入口から出口の右端まで追いかけてみよう！",
+      "check_mode": "oral",
+      "flagged": false,
+      "priority": 1,
+      "dynamic": {
+        "type": "base_basic_pass_tunnel"
+      }
+    },
+    {
       "id": "sansu-base-integer-rem",
       "subject": "sansu",
       "category": "formula_unit",
@@ -13474,6 +13531,64 @@
       "priority": 1,
       "dynamic": {
         "type": "base_basic_integer_gt"
+      }
+    },
+    {
+      "id": "sansu-base-gcd-lcm",
+      "subject": "sansu",
+      "category": "formula_unit",
+      "unit": "忘れやすい基本公式・単位",
+      "tags": [
+        "算数",
+        "整数の性質",
+        "最大公約数",
+        "最小公倍数"
+      ],
+      "question": "12 と □ の最大公約数が 6、最小公倍数が 36 のとき、□ はいくつ？",
+      "answer": "18",
+      "reading": "",
+      "choice_traps": [
+        "3",
+        "6",
+        "12"
+      ],
+      "meaning": "公式「A × B ＝ 最大公約数 × 最小公倍数」より、□＝6×36÷12＝18。",
+      "trap_note": "「最小公倍数÷片方」だけで終わらず、最大公約数をかけるのを忘れない！",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 2,
+      "dynamic": {
+        "type": "base_gcd_lcm"
+      },
+      "prereq_ids": [
+        "sansu-basic-gcd-lcm"
+      ]
+    },
+    {
+      "id": "sansu-basic-gcd-lcm",
+      "subject": "sansu",
+      "category": "formula_unit",
+      "unit": "忘れやすい基本公式・単位",
+      "tags": [
+        "算数",
+        "整数の性質",
+        "基礎ステップ"
+      ],
+      "question": "2つの数 A・B と、最大公約数・最小公倍数のあいだに成り立つ公式は？",
+      "answer": "A × B ＝ 最大公約数 × 最小公倍数",
+      "reading": "",
+      "choice_traps": [
+        "A ＋ B ＝ 最大公約数 ＋ 最小公倍数",
+        "A × B ＝ 最小公倍数 ÷ 最大公約数",
+        "A × B ＝ 最大公約数 ＋ 最小公倍数"
+      ],
+      "meaning": "2つの数をかけた積は、その2数の最大公約数と最小公倍数の積にピッタリ等しくなるよ。",
+      "trap_note": "たとえば 4 と 6 で試すと、4×6＝24 と 最大公約数2×最小公倍数12＝24 で同じ！",
+      "check_mode": "oral",
+      "flagged": false,
+      "priority": 1,
+      "dynamic": {
+        "type": "base_basic_gcd_lcm"
       }
     },
     {
@@ -13672,7 +13787,7 @@
         "480cm"
       ],
       "meaning": "長方形のまわり＝(たて＋横)×2 なので、÷2して120cm。",
-      "trap_note": "周囲→「÷2」忘れ・円の移動→「＋円1周」忘れに注意！",
+      "trap_note": "比例配分の前に「÷2」を忘れない！",
       "check_mode": "oral",
       "flagged": true,
       "priority": 1,
@@ -13708,6 +13823,64 @@
       "priority": 1,
       "dynamic": {
         "type": "fig_basic_perim_half"
+      }
+    },
+    {
+      "id": "sansu-fig-roll-length",
+      "subject": "sansu",
+      "category": "figure_formula",
+      "unit": "図形・計算のうっかり公式",
+      "tags": [
+        "算数",
+        "図形",
+        "円の移動"
+      ],
+      "question": "まわりの長さが 30cm の三角形の外側を、半径 2cm の円がすべらずに1周するとき、円の中心が動いた長さは？",
+      "answer": "42.56cm",
+      "reading": "",
+      "choice_traps": [
+        "30cm",
+        "36.28cm",
+        "55.12cm"
+      ],
+      "meaning": "直線 30cm ＋ 角の弧の合計（円1周分＝直径4×3.14＝12.56cm）＝42.56cm。",
+      "trap_note": "直線だけで止めず、角の弧を合わせた「円1周（直径×3.14）」を忘れずに足そう！",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 2,
+      "dynamic": {
+        "type": "fig_roll_length"
+      },
+      "prereq_ids": [
+        "sansu-basic-roll-arc"
+      ]
+    },
+    {
+      "id": "sansu-basic-roll-arc",
+      "subject": "sansu",
+      "category": "figure_formula",
+      "unit": "図形・計算のうっかり公式",
+      "tags": [
+        "算数",
+        "図形",
+        "円の移動",
+        "基礎ステップ"
+      ],
+      "question": "多角形の外側を円が1周するとき、角でできる「おうぎ形の弧（オレンジの線）」を全部合わせると何になる？",
+      "answer": "円 1 周分（直径×3.14）",
+      "reading": "",
+      "choice_traps": [
+        "半円分（半径×3.14）",
+        "弧は 0cm",
+        "円 2 周分"
+      ],
+      "meaning": "どんな多角形でも、外角の和は360°なので、角の弧を全部集めるとちょうど円1周分になるよ。",
+      "trap_note": "円の中心が通る弧は、半径 r の円1周（直径×3.14）！",
+      "check_mode": "oral",
+      "flagged": false,
+      "priority": 1,
+      "dynamic": {
+        "type": "fig_basic_roll_arc"
       }
     },
     {
