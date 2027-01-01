@@ -14546,6 +14546,177 @@
       "dynamic": {
         "type": "rika_sol_basic_cool_diff"
       }
+    },
+    {
+      "id": "sansu-base-pass-train-len",
+      "subject": "sansu",
+      "category": "math_base",
+      "unit": "忘れやすい基本公式・単位",
+      "tags": [
+        "算数",
+        "通過算",
+        "基本公式",
+        "公開模試対策"
+      ],
+      "question": "秒速 20m の列車が、長さ 500m のトンネルに入り始めてから完全に出終わるまでに 32秒 かかりました。この列車の長さは何mですか？",
+      "answer": "140m",
+      "choice_traps": [
+        "640m",
+        "280m",
+        "70m"
+      ],
+      "meaning": "32秒で進んだ距離は 20×32＝640m（トンネル＋列車）。ここからトンネル 500m を引くと、列車の長さは 640−500＝140m！",
+      "trap_note": "「速さ×時間」で出るのは「トンネル＋列車」の合計！最後にトンネルの長さを引き忘れないこと。",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 3,
+      "dynamic": {
+        "type": "base_pass_train_len"
+      },
+      "prereq_ids": [
+        "sansu-basic-pass-train-len",
+        "sansu-base-pass-tunnel"
+      ]
+    },
+    {
+      "id": "sansu-basic-pass-train-len",
+      "subject": "sansu",
+      "category": "math_base",
+      "unit": "忘れやすい基本公式・単位",
+      "tags": [
+        "算数",
+        "通過算",
+        "基礎ステップ"
+      ],
+      "question": "列車がトンネルを通りぬけるとき、「列車の長さ」を求める正しい式はどれ？",
+      "answer": "進んだ距離（速さ×時間） − トンネルの長さ",
+      "choice_traps": [
+        "進んだ距離（速さ×時間） ＋ トンネルの長さ",
+        "トンネルの長さ − 進んだ距離（速さ×時間）",
+        "進んだ距離（速さ×時間） ÷ 2"
+      ],
+      "meaning": "先頭が進んだ距離は「トンネル＋列車」。だから、進んだ距離からトンネルの長さを引けば列車の長さが出るよ！",
+      "trap_note": "合計からわかっている片方を引く＝列車長！",
+      "check_mode": "oral",
+      "flagged": false,
+      "priority": 1,
+      "dynamic": {
+        "type": "base_basic_pass_train_len"
+      }
+    },
+    {
+      "id": "sansu-base-clock-right-angle",
+      "subject": "sansu",
+      "category": "math_base",
+      "unit": "忘れやすい基本公式・単位",
+      "tags": [
+        "算数",
+        "時計算",
+        "基本公式",
+        "公開模試対策"
+      ],
+      "question": "7時から8時までの間で、長針と短針が「はじめて」直角（90°）になる時刻を出すとき、正しい式はどれ？",
+      "answer": "(210 − 90) ÷ 5.5",
+      "choice_traps": [
+        "(210 ＋ 90) ÷ 5.5",
+        "210 ÷ 5.5",
+        "(210 − 90) ÷ 6"
+      ],
+      "meaning": "7時ちょうどの角度差は 30×7＝210°。「はじめて直角」は差が 90° まで縮まったときなので、(210−90)＝120° を 5.5°/分でわるよ！（2回目は通りすぎて (210＋90)÷5.5）",
+      "trap_note": "1回目（手前で90°）は「元の差 − 90°」、2回目（通りすぎて90°）は「元の差 ＋ 90°」！",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 3,
+      "dynamic": {
+        "type": "base_clock_right_angle"
+      },
+      "prereq_ids": [
+        "sansu-basic-clock-right-angle",
+        "sansu-base-clock-catchup"
+      ]
+    },
+    {
+      "id": "sansu-basic-clock-right-angle",
+      "subject": "sansu",
+      "category": "math_base",
+      "unit": "忘れやすい基本公式・単位",
+      "tags": [
+        "算数",
+        "時計算",
+        "基礎ステップ"
+      ],
+      "question": "7時ちょうど（2本の針の差 210°）から、「はじめて」直角（90°）になるまで、長針は短針に何度追いつけばよい？",
+      "answer": "210 − 90 ＝ 120°",
+      "choice_traps": [
+        "210 ＋ 90 ＝ 300°",
+        "210° そのまま（重なるとき）",
+        "90° そのまま"
+      ],
+      "meaning": "はじめ 210° はなれていて、差が 90° に縮まった瞬間が1回目の直角。だから 210−90＝120° だけ追いつけばOK！",
+      "trap_note": "重なる＝差0°、1回目の直角＝手前で差90°、2回目の直角＝追いこして差90°！",
+      "check_mode": "oral",
+      "flagged": false,
+      "priority": 1,
+      "dynamic": {
+        "type": "base_basic_clock_right_angle"
+      }
+    },
+    {
+      "id": "sansu-base-broken-clock",
+      "subject": "sansu",
+      "category": "math_base",
+      "unit": "忘れやすい基本公式・単位",
+      "tags": [
+        "算数",
+        "時計算",
+        "くるった時計",
+        "公開模試対策"
+      ],
+      "question": "正午に正しく合わせた時計が、1時間で 2分 おくれます。その日の午後 3時23分 をさしていたとき、正しい時刻は午後何時何分ですか？",
+      "answer": "午後3時30分",
+      "choice_traps": [
+        "午後3時16分",
+        "午後3時29分",
+        "午後3時25分"
+      ],
+      "meaning": "1時間で2分おくれるので、正しい：くるった ＝ 60：58 ＝ 30：29。午後3時23分は正午から 203分（29×7）なので、正しい時間は 30×7＝210分＝3時間30分 → 午後3時30分！",
+      "trap_note": "くるった時計は「正しい60分：くるった(60±ズレ)分」の比で解く！おくれる時計なら正しい時刻はもっと進んでいるよ。",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 3,
+      "dynamic": {
+        "type": "base_broken_clock"
+      },
+      "prereq_ids": [
+        "sansu-basic-broken-clock"
+      ]
+    },
+    {
+      "id": "sansu-basic-broken-clock",
+      "subject": "sansu",
+      "category": "math_base",
+      "unit": "忘れやすい基本公式・単位",
+      "tags": [
+        "算数",
+        "時計算",
+        "くるった時計",
+        "基礎ステップ"
+      ],
+      "question": "1時間で 2分 おくれる時計で正しい時刻を求めるとき、「正しい時計：くるった時計」の進む時間の比はどれ？",
+      "answer": "60：58（＝ 30：29）",
+      "choice_traps": [
+        "60：62（＝ 30：31）",
+        "58：60（＝ 29：30）",
+        "60：2（＝ 30：1）"
+      ],
+      "meaning": "正しい時計が 60分 進むあいだに、2分おくれる時計は 60−2＝58分 しか進まないよ。だから 正しい：くるった ＝ 60：58 ＝ 30：29！",
+      "trap_note": "「おくれる」は 60−ズレ、「すすむ」は 60＋ズレ。左右の順番（正しい：くるった）にも注意！",
+      "check_mode": "oral",
+      "flagged": false,
+      "priority": 1,
+      "dynamic": {
+        "type": "base_basic_broken_clock"
+      }
     }
   ],
   "focus": {

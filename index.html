@@ -1468,7 +1468,7 @@
 <body>
 <div class="wrap">
   <header class="top">
-    <h1>弱点攻略がんばりドリル <span class="version-pill" id="versionPill">v4.4</span></h1>
+    <h1>弱点攻略がんばりドリル <span class="version-pill" id="versionPill">v4.5</span></h1>
     <div class="stats" id="stats">読み込み中…</div>
   </header>
   <div class="bar"><div id="prog" style="width:0%"></div></div>
@@ -1741,7 +1741,7 @@
         <p class="hint">一度オンラインで開くとアプリ本体と問題データが端末にキャッシュされ、次回から完全オフラインでも起動して解けます。オフラインや失敗時はキューに保持し、次回起動時・復帰時に自動再送＆最新状態を取得します。iPhone でホーム画面に追加する場合は、同期済みの Safari から「ホーム画面に追加する準備」を押してそのまま追加すると、アップデートやデータ整理後も自動で成績が復元されます。コピーしたリンクには合言葉が含まれるため、家族内でのみ共有してください。</p>
         <div class="toast" id="syncToast"></div>
       </div>
-      <div class="version-foot" id="versionFoot">アプリバージョン：v4.4</div>
+      <div class="version-foot" id="versionFoot">アプリバージョン：v4.5</div>
     </div>
   </details>
 </div>
@@ -1770,7 +1770,7 @@
 
 <script>
 (() => {
-  const APP_VERSION = "v4.4";
+  const APP_VERSION = "v4.5";
   const APP_COMMENT_ID = "__APP__";
   const PROGRESS_KEY = "quiz_progress_v1";
   const PREFS_KEY = "quiz_prefs_v1";
@@ -3566,9 +3566,18 @@
     </svg>`;
   }
 
-  function svgPassTunnel(train, tunnel) {
-    const trainLabel = train !== null ? `列車 ${train}m` : "列車";
+  function svgPassTunnel(train, tunnel, opts) {
+    const opt = opts || {};
+    const askTrain = Boolean(opt.askTrain);
+    const trainLabel = askTrain
+      ? (tunnel !== null ? "列車 ？m" : "列車 ？")
+      : (train !== null ? `列車 ${train}m` : "列車");
     const tunnelLabel = tunnel !== null ? `トンネル ${tunnel}m` : "トンネル";
+    const topLabel = askTrain
+      ? (opt.totalExpr || "先頭が進んだ距離 ＝ 速さ×時間")
+      : "先頭が進んだ距離 ＝ ？";
+    const topBoxW = askTrain ? 168 : 132;
+    const topBoxX = (164 - topBoxW / 2).toFixed(1);
     return `<svg viewBox="0 0 280 144" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,'Hiragino Sans',sans-serif" aria-label="列車がトンネルを通過する図">
       <defs>
         <marker id="ptArrRedR" markerWidth="5" markerHeight="5" refX="4.5" refY="2.5" orient="auto">
@@ -3580,8 +3589,8 @@
       </defs>
       <!-- 先頭の移動距離（赤矢印・ネタバレなし） -->
       <line x1="78" y1="30" x2="250" y2="30" stroke="#dc2626" stroke-width="2.2" marker-start="url(#ptArrRedL)" marker-end="url(#ptArrRedR)"/>
-      <rect x="98" y="8" width="132" height="18" rx="5" fill="#fef2f2" stroke="#dc2626" stroke-width="1.1"/>
-      <text x="164" y="20.5" text-anchor="middle" font-size="9.8" font-weight="800" fill="#dc2626">先頭が進んだ距離 ＝ ？</text>
+      <rect x="${topBoxX}" y="8" width="${topBoxW}" height="18" rx="5" fill="#fef2f2" stroke="#dc2626" stroke-width="1.1"/>
+      <text x="164" y="20.5" text-anchor="middle" font-size="9.4" font-weight="800" fill="#dc2626">${topLabel}</text>
       <!-- 先頭ガイド破線 -->
       <line x1="78" y1="34" x2="78" y2="96" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="3,2"/>
       <line x1="252" y1="34" x2="252" y2="96" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="3,2"/>
@@ -3657,6 +3666,107 @@
       <text x="172" y="83" font-size="8.8" font-weight="700" fill="#1d4ed8">長針（速）</text>
       <line x1="150" y1="98" x2="167" y2="98" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round"/>
       <text x="172" y="101" font-size="8.8" font-weight="700" fill="#dc2626">短針（遅）</text>
+    </svg>`;
+  }
+
+  function svgClockRightAngle(h, order) {
+    const hr = Number(h) || 7;
+    const isSecond = Number(order) === 2;
+    const cx = 74;
+    const cy = 75;
+    const r = 50;
+    const shortDeg = (hr % 12) * 30;
+    const goalDeg = isSecond ? shortDeg + 90 : shortDeg - 90;
+    const toXY = (deg, len) => {
+      const rad = (deg - 90) * Math.PI / 180;
+      return [cx + Math.cos(rad) * len, cy + Math.sin(rad) * len];
+    };
+    const [sx, sy] = toXY(shortDeg, 30);
+    const [gx, gy] = toXY(goalDeg, 40);
+    const ar = 27;
+    const [ax, ay] = toXY(goalDeg, ar);
+    const largeArc = goalDeg > 180 ? 1 : 0;
+    const midDeg = (shortDeg + goalDeg) / 2;
+    const [lx, ly] = toXY(midDeg, 22);
+    const hTicks = [12, 3, 6, 9];
+    const hPos = [
+      [cx, cy - r + 10.5],
+      [cx + r - 9.5, cy + 4],
+      [cx, cy + r - 5],
+      [cx - r + 9.5, cy + 4]
+    ];
+    let ticks = "";
+    for (let i = 0; i < 4; i++) {
+      ticks += `<text x="${hPos[i][0]}" y="${hPos[i][1]}" text-anchor="middle" font-size="9.6" font-weight="700" fill="#475569">${hTicks[i]}</text>`;
+    }
+    const [r1x, r1y] = toXY(shortDeg, 11);
+    const [r2x, r2y] = toXY(goalDeg, 11);
+    const [rcx, rcy] = [r1x + r2x - cx, r1y + r2y - cy];
+    return `<svg viewBox="0 0 246 150" width="100%" style="max-width:270px;display:block;margin:8px auto 4px;" aria-label="時計算の直角イメージ図">
+      <defs>
+        <marker id="clkRaArr" markerWidth="6" markerHeight="6" refX="4.5" refY="3" orient="auto">
+          <path d="M0,0.6 L5,3 L0,5.4" fill="none" stroke="#2563eb" stroke-width="1.4"/>
+        </marker>
+      </defs>
+      <circle cx="${cx}" cy="${cy}" r="${r}" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+      ${ticks}
+      <path d="M ${r1x.toFixed(1)} ${r1y.toFixed(1)} L ${rcx.toFixed(1)} ${rcy.toFixed(1)} L ${r2x.toFixed(1)} ${r2y.toFixed(1)}" fill="none" stroke="#16a34a" stroke-width="1.3"/>
+      <path d="M ${cx} ${cy - ar} A ${ar} ${ar} 0 ${largeArc} 1 ${ax.toFixed(1)} ${ay.toFixed(1)}" fill="none" stroke="#2563eb" stroke-width="1.7" stroke-dasharray="3.5,2" marker-end="url(#clkRaArr)"/>
+      <line x1="${cx}" y1="${cy}" x2="${gx.toFixed(1)}" y2="${gy.toFixed(1)}" stroke="#16a34a" stroke-width="2.2" stroke-dasharray="4,2.5" stroke-linecap="round"/>
+      <line x1="${cx}" y1="${cy}" x2="${sx.toFixed(1)}" y2="${sy.toFixed(1)}" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round"/>
+      <line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy - 39}" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="${cx}" cy="${cy}" r="3.4" fill="#1e293b"/>
+      <rect x="${(lx - 13).toFixed(1)}" y="${(ly - 7).toFixed(1)}" width="26" height="12.5" rx="3" fill="rgba(255,255,255,0.92)" stroke="#86efac" stroke-width="0.9"/>
+      <text x="${lx.toFixed(1)}" y="${(ly + 2.5).toFixed(1)}" text-anchor="middle" font-size="8.2" font-weight="800" fill="#15803d">90°</text>
+      <rect x="136" y="24" width="102" height="102" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+      <text x="187" y="42" text-anchor="middle" font-size="9" font-weight="800" fill="#0f172a">スタート：${hr}時ちょうど</text>
+      <text x="187" y="58" text-anchor="middle" font-size="8.8" font-weight="800" fill="#15803d">目標：${isSecond ? "2回目の直角" : "はじめて直角"}</text>
+      <text x="187" y="72" text-anchor="middle" font-size="8.4" font-weight="700" fill="#334155">${isSecond ? "通りすぎて 90°" : "手前で 90°"}</text>
+      <line x1="145" y1="88" x2="162" y2="88" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round"/>
+      <text x="167" y="91" font-size="8.3" font-weight="700" fill="#1d4ed8">長針（6°/分）</text>
+      <line x1="145" y1="104" x2="162" y2="104" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/>
+      <text x="167" y="107" font-size="8.3" font-weight="700" fill="#dc2626">短針（0.5°/分）</text>
+      <line x1="145" y1="118" x2="162" y2="118" stroke="#16a34a" stroke-width="2" stroke-dasharray="3.5,2"/>
+      <text x="167" y="121" font-size="8" font-weight="700" fill="#15803d">目標のめやす</text>
+    </svg>`;
+  }
+
+  function svgBrokenClock(d, dir, brokenDurText) {
+    const isSlow = dir === "slow";
+    const brokenUnit = isSlow ? 60 - d : 60 + d;
+    const rightBottom = brokenDurText || "さしている時間";
+    const subNote = `1時間で${d}分${isSlow ? "おくれ" : "すすみ"}`;
+    return `<svg viewBox="0 0 280 132" width="100%" style="max-width:300px;display:block;margin:8px auto 4px;" font-family="system-ui,-apple-system,'Hiragino Sans',sans-serif" aria-label="くるった時計の比例対応図">
+      <defs>
+        <marker id="bcArrB" markerWidth="6" markerHeight="6" refX="4.5" refY="3" orient="auto">
+          <path d="M0,0.6 L5,3 L0,5.4" fill="none" stroke="#2563eb" stroke-width="1.4"/>
+        </marker>
+        <marker id="bcArrO" markerWidth="6" markerHeight="6" refX="4.5" refY="3" orient="auto">
+          <path d="M0,0.6 L5,3 L0,5.4" fill="none" stroke="#ea580c" stroke-width="1.4"/>
+        </marker>
+      </defs>
+      <!-- 縦の対応ガイド破線 -->
+      <line x1="66" y1="54" x2="66" y2="74" stroke="#64748b" stroke-width="1.3" stroke-dasharray="3,2"/>
+      <line x1="212" y1="54" x2="212" y2="74" stroke="#64748b" stroke-width="1.3" stroke-dasharray="3,2"/>
+      <rect x="86" y="55" width="108" height="16" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+      <text x="140" y="66.2" text-anchor="middle" font-size="8.2" font-weight="800" fill="#475569">同じ倍率（比で解く！）</text>
+      <!-- 上段：正しい時計 -->
+      <rect x="10" y="16" width="112" height="38" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+      <text x="66" y="32" text-anchor="middle" font-size="8.8" font-weight="700" fill="#1e40af">正しい時計</text>
+      <text x="66" y="46.5" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">60分</text>
+      <line x1="126" y1="35" x2="149" y2="35" stroke="#2563eb" stroke-width="2" marker-end="url(#bcArrB)"/>
+      <rect x="154" y="16" width="116" height="38" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="4,2"/>
+      <text x="212" y="32" text-anchor="middle" font-size="8.6" font-weight="700" fill="#1e40af">正しい時間</text>
+      <text x="212" y="46.5" text-anchor="middle" font-size="11.5" font-weight="800" fill="#dc2626">＝ ？</text>
+      <!-- 下段：くるった時計 -->
+      <rect x="10" y="74" width="112" height="48" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
+      <text x="66" y="89.5" text-anchor="middle" font-size="8.8" font-weight="700" fill="#9a3412">くるった時計</text>
+      <text x="66" y="104" text-anchor="middle" font-size="11.5" font-weight="800" fill="#c2410c">${brokenUnit}分</text>
+      <text x="66" y="116.5" text-anchor="middle" font-size="7.6" font-weight="700" fill="#9a3412">（${subNote}）</text>
+      <line x1="126" y1="98" x2="149" y2="98" stroke="#ea580c" stroke-width="2" marker-end="url(#bcArrO)"/>
+      <rect x="154" y="74" width="116" height="48" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.6"/>
+      <text x="212" y="92" text-anchor="middle" font-size="8.6" font-weight="700" fill="#9a3412">くるった時計の経過</text>
+      <text x="212" y="108" text-anchor="middle" font-size="9.4" font-weight="800" fill="#c2410c">${rightBottom}</text>
     </svg>`;
   }
 
@@ -3811,7 +3921,12 @@
     if (t === "speed_midpoint_diff" || t === "speed_basic_midpoint_each") return svgSpeedMidpoint(120, {});
     if (t === "speed_roundtrip_count" || t === "speed_basic_roundtrip_step") return svgSpeedRoundtrip(3);
     if (t === "base_pass_tunnel" || t === "base_basic_pass_tunnel") return svgPassTunnel(150, 600);
+    if (t === "base_pass_train_len") return svgPassTunnel(null, 500, { askTrain: true, totalExpr: "進んだ距離 ＝ 20m/秒 × 32秒" });
+    if (t === "base_basic_pass_train_len") return svgPassTunnel(null, null, { askTrain: true });
     if (t === "base_clock_catchup" || t === "base_basic_clock_catchup") return svgClockCatchup(7);
+    if (t === "base_clock_right_angle" || t === "base_basic_clock_right_angle") return svgClockRightAngle(7, 1);
+    if (t === "base_broken_clock") return svgBrokenClock(2, "slow", "3時間23分（203分）");
+    if (t === "base_basic_broken_clock") return svgBrokenClock(2, "slow", null);
     if (t === "fig_sq_4quarters") return svgSq4Quarters(10);
     if (t === "fig_basic_sq_diag_area") return svgSqDiag(20);
     if (t === "rika_sol_add_water") return svgSolWaterBlocks(50, 2.4, 100, 12, { mode: "add" });
@@ -5800,6 +5915,201 @@
         meaning: "同じ向きに回るから、長針（6°/分）が短針（0.5°/分）を追いかける旅人算！差の 5.5°/分 で追いつくよ。",
         trap_note: "同じ向き＝引き算（追いつき）、反対向き＝たし算（出会い）！",
         diagram_svg: svgClockCatchup(7),
+        _isDynamic: true
+      };
+    }
+
+    if (t === "base_pass_train_len") {
+      const p = pickOne([
+        { v: 15, sec: 40, tunnel: 480 },
+        { v: 18, sec: 35, tunnel: 530 },
+        { v: 20, sec: 32, tunnel: 500 },
+        { v: 16, sec: 45, tunnel: 600 },
+        { v: 25, sec: 30, tunnel: 570 },
+        { v: 12, sec: 50, tunnel: 440 },
+        { v: 20, sec: 40, tunnel: 650 },
+        { v: 15, sec: 44, tunnel: 580 }
+      ]);
+      const total = p.v * p.sec;
+      const train = total - p.tunnel;
+      const ans = `${train}m`;
+      const traps = makeUniqueTraps(
+        ans,
+        [`${total}m`, `${train * 2}m`, `${train / 2}m`],
+        (i) => `${train + i * 20}m`
+      );
+      return {
+        ...q,
+        question: `秒速 ${p.v}m の列車が、長さ ${p.tunnel}m のトンネルに入り始めてから完全に出終わるまでに ${p.sec}秒 かかりました。この列車の長さは何mですか？`,
+        answer: ans,
+        choice_traps: traps,
+        hint: `まず「速さ ${p.v} × ${p.sec}秒」で先頭が進んだ距離（トンネル＋列車）を出してから、トンネル ${p.tunnel}m を引こう！`,
+        meaning: `${p.sec}秒で進んだ距離は ${p.v}×${p.sec}＝${total}m（トンネル＋列車）。トンネル ${p.tunnel}m を引くと、列車の長さは ${total}−${p.tunnel}＝${train}m！`,
+        trap_note: `「速さ×時間」で出るのは「トンネル＋列車」の合計！最後にトンネルの長さを引き忘れないこと。`,
+        hint_svg: svgPassTunnel(null, p.tunnel, { askTrain: true, totalExpr: `進んだ距離 ＝ 秒速${p.v}m × ${p.sec}秒` }),
+        _isDynamic: true
+      };
+    }
+
+    if (t === "base_basic_pass_train_len") {
+      const ans = "進んだ距離（速さ×時間） − トンネルの長さ";
+      const traps = makeUniqueTraps(
+        ans,
+        [
+          "進んだ距離（速さ×時間） ＋ トンネルの長さ",
+          "トンネルの長さ − 進んだ距離（速さ×時間）",
+          "進んだ距離（速さ×時間） ÷ 2"
+        ],
+        () => "トンネルの長さだけ"
+      );
+      return {
+        ...q,
+        question: "列車がトンネルを通りぬけるとき、「列車の長さ」を求める正しい式はどれ？",
+        answer: ans,
+        choice_traps: traps,
+        hint: "図の先頭（赤い丸）が進んだ距離は「トンネル＋列車」だよ。ここから「列車」だけを残すには？",
+        meaning: "先頭が進んだ距離は「トンネル＋列車」。だから、進んだ距離からトンネルの長さを引けば列車の長さが出るよ！",
+        trap_note: "合計からわかっている片方を引く＝列車長！",
+        diagram_svg: svgPassTunnel(null, null, { askTrain: true }),
+        _isDynamic: true
+      };
+    }
+
+    if (t === "base_clock_right_angle") {
+      const order = Math.random() < 0.5 ? 1 : 2;
+      const h = order === 1 ? pickOne([4, 5, 6, 7, 8]) : pickOne([4, 5, 6, 7]);
+      const gap = h * 30;
+      const sign = order === 1 ? "−" : "＋";
+      const otherSign = order === 1 ? "＋" : "−";
+      const targetDeg = order === 1 ? gap - 90 : gap + 90;
+      const orderWord = order === 1 ? "はじめて" : "2回目に";
+      const ans = `(${gap} ${sign} 90) ÷ 5.5`;
+      const traps = makeUniqueTraps(
+        ans,
+        [`(${gap} ${otherSign} 90) ÷ 5.5`, `${gap} ÷ 5.5`, `(${gap} ${sign} 90) ÷ 6`],
+        (i) => `(${gap} ${sign} ${90 + i * 30}) ÷ 5.5`
+      );
+      return {
+        ...q,
+        question: `${h}時から${h + 1}時までの間で、長針と短針が「${orderWord}」直角（90°）になる時刻を出すとき、正しい式はどれ？`,
+        answer: ans,
+        choice_traps: traps,
+        hint: `${h}時ちょうどの角度差は 30×${h}＝${gap}°。図を見て、${order === 1 ? "短針の手前で 90°（差が縮まる）" : "短針を通りすぎて 90°（差がひらく）"}になるまでに追いつく角度を考えよう！`,
+        meaning: `${h}時ちょうどの差は ${gap}°。「${orderWord}直角」は${order === 1 ? "差が 90° まで縮まったとき" : "追いついてさらに 90° 追いこしたとき"}なので、追いつく角度は ${gap} ${sign} 90 ＝ ${targetDeg}°。これを 5.5°/分でわるよ！`,
+        trap_note: `1回目（手前で90°）は「元の差 − 90°」、2回目（通りすぎて90°）は「元の差 ＋ 90°」！`,
+        hint_svg: svgClockRightAngle(h, order),
+        _isDynamic: true
+      };
+    }
+
+    if (t === "base_basic_clock_right_angle") {
+      const order = Math.random() < 0.5 ? 1 : 2;
+      const h = order === 1 ? pickOne([4, 5, 6, 7, 8]) : pickOne([4, 5, 6, 7]);
+      const gap = h * 30;
+      const orderWord = order === 1 ? "はじめて" : "2回目に";
+      const ans = order === 1 ? `${gap} − 90 ＝ ${gap - 90}°` : `${gap} ＋ 90 ＝ ${gap + 90}°`;
+      const otherOpt = order === 1 ? `${gap} ＋ 90 ＝ ${gap + 90}°` : `${gap} − 90 ＝ ${gap - 90}°`;
+      const traps = makeUniqueTraps(
+        ans,
+        [otherOpt, `${gap}° そのまま（重なるとき）`, "90° そのまま"],
+        (i) => `${gap + (i + 1) * 30}°`
+      );
+      return {
+        ...q,
+        question: `${h}時ちょうど（2本の針の差 ${gap}°）から、「${orderWord}」直角（90°）になるまで、長針は短針に何度追いつけばよい？`,
+        answer: ans,
+        choice_traps: traps,
+        hint: `図の緑の破線が目標だよ。${order === 1 ? "まだ短針に追いつく手前なので、90° の分だけ少なく追いつくよ。" : "いったん短針と重なってから、さらに 90° 追いこすよ。"}`,
+        meaning: order === 1
+          ? `はじめ ${gap}° はなれていて、差が 90° に縮まった瞬間が1回目の直角。だから ${gap}−90＝${gap - 90}° だけ追いつけばOK！`
+          : `はじめの差 ${gap}° を追いついて重なったあと、さらに 90° 引きはなすから ${gap}＋90＝${gap + 90}° 追いつくよ！`,
+        trap_note: "重なる＝差0°、1回目の直角＝手前で差90°、2回目の直角＝追いこして差90°！",
+        diagram_svg: svgClockRightAngle(h, order),
+        _isDynamic: true
+      };
+    }
+
+    if (t === "base_broken_clock") {
+      const fmtPmTime = (mins) => {
+        const hh = Math.floor(mins / 60);
+        const mm = mins % 60;
+        return mm === 0 ? `午後${hh}時ちょうど` : `午後${hh}時${mm}分`;
+      };
+      const fmtDur = (mins) => {
+        const hh = Math.floor(mins / 60);
+        const mm = mins % 60;
+        return mm === 0 ? `${hh}時間（${mins}分）` : `${hh}時間${mm}分（${mins}分）`;
+      };
+      const p = pickOne([
+        { dir: "slow", d: 2, k: 7 },
+        { dir: "slow", d: 2, k: 4 },
+        { dir: "slow", d: 3, k: 5 },
+        { dir: "slow", d: 3, k: 8 },
+        { dir: "slow", d: 4, k: 6 },
+        { dir: "slow", d: 5, k: 6 },
+        { dir: "fast", d: 2, k: 5 },
+        { dir: "fast", d: 3, k: 6 },
+        { dir: "fast", d: 4, k: 5 },
+        { dir: "fast", d: 5, k: 6 }
+      ]);
+      const isSlow = p.dir === "slow";
+      const brokenUnit = isSlow ? 60 - p.d : 60 + p.d;
+      const g = gcd(60, brokenUnit);
+      const rTrue = 60 / g;
+      const rBroken = brokenUnit / g;
+      const brokenMins = rBroken * p.k;
+      const trueMins = rTrue * p.k;
+      const diff = Math.abs(trueMins - brokenMins);
+      const wrongReverse = isSlow ? brokenMins - diff : brokenMins + diff;
+      const wrongOff1 = isSlow ? trueMins - 1 : trueMins + 1;
+      const wrongOffD = isSlow ? brokenMins + p.d : brokenMins - p.d;
+      const ans = fmtPmTime(trueMins);
+      const traps = makeUniqueTraps(
+        ans,
+        [fmtPmTime(wrongReverse), fmtPmTime(wrongOffD), fmtPmTime(wrongOff1)],
+        (i) => fmtPmTime(trueMins + (i + 1) * 3)
+      );
+      const verb = isSlow ? "おくれます" : "すすみます";
+      const bStr = fmtPmTime(brokenMins);
+      return {
+        ...q,
+        question: `正午に正しく合わせた時計が、1時間で ${p.d}分 ${verb}。その日の${bStr}をさしていたとき、正しい時刻は午後何時何分ですか？`,
+        answer: ans,
+        choice_traps: traps,
+        hint: `「正しい時計 60分：くるった時計 ${brokenUnit}分」の比で考えよう！正午〜${bStr}は ${brokenMins}分 だよ。`,
+        meaning: `1時間で${p.d}分${isSlow ? "おくれる" : "すすむ"}ので、正しい：くるった ＝ 60：${brokenUnit} ＝ ${rTrue}：${rBroken}。正午から ${brokenMins}分（${rBroken}×${p.k}）なので、正しい時間は ${rTrue}×${p.k}＝${trueMins}分 → ${ans}！`,
+        trap_note: `くるった時計は「正しい60分：くるった(60±ズレ)分」の比で解く！${isSlow ? "おくれる時計なら正しい時刻はもっと進んでいるよ。" : "すすむ時計なら正しい時刻はもっと手前だよ。"}`,
+        hint_svg: svgBrokenClock(p.d, p.dir, fmtDur(brokenMins)),
+        _isDynamic: true
+      };
+    }
+
+    if (t === "base_basic_broken_clock") {
+      const ratioPairStr = (a, b) => {
+        const g = gcd(a, b);
+        return `${a}：${b}（＝ ${a / g}：${b / g}）`;
+      };
+      const dir = Math.random() < 0.5 ? "slow" : "fast";
+      const isSlow = dir === "slow";
+      const d = pickOne([2, 3, 4, 5]);
+      const brokenUnit = isSlow ? 60 - d : 60 + d;
+      const oppUnit = isSlow ? 60 + d : 60 - d;
+      const ans = ratioPairStr(60, brokenUnit);
+      const traps = makeUniqueTraps(
+        ans,
+        [ratioPairStr(60, oppUnit), ratioPairStr(brokenUnit, 60), ratioPairStr(60, d)],
+        (i) => ratioPairStr(60, brokenUnit + i)
+      );
+      const verb = isSlow ? "おくれる" : "すすむ";
+      return {
+        ...q,
+        question: `1時間で ${d}分 ${verb}時計で正しい時刻を求めるとき、「正しい時計：くるった時計」の進む時間の比はどれ？`,
+        answer: ans,
+        choice_traps: traps,
+        hint: `正しい時計が 60分 進むあいだに、${d}分${verb}時計は何分進むかな？「正しい：くるった」の順番に気をつけよう！`,
+        meaning: `正しい時計が 60分 進むあいだに、${d}分${verb}時計は 60${isSlow ? "−" : "＋"}${d}＝${brokenUnit}分 進むよ。だから 正しい：くるった ＝ ${ans}！`,
+        trap_note: "「おくれる」は 60−ズレ、「すすむ」は 60＋ズレ。左右の順番（正しい：くるった）にも注意！",
+        diagram_svg: svgBrokenClock(d, dir, null),
         _isDynamic: true
       };
     }
