@@ -1752,7 +1752,7 @@
 
 <script>
 (() => {
-  const APP_VERSION = "v4.2";
+  const APP_VERSION = "v4.3";
   const APP_COMMENT_ID = "__APP__";
   const PROGRESS_KEY = "quiz_progress_v1";
   const PREFS_KEY = "quiz_prefs_v1";
@@ -2888,6 +2888,10 @@
     return out;
   }
 
+  function fmtDec(n) {
+    return String(Number(Number(n).toFixed(2)));
+  }
+
   function toCircledNum(n) {
     const k = Math.round(Number(n));
     if (k >= 1 && k <= 20) return String.fromCharCode(0x2460 + k - 1);
@@ -3566,6 +3570,79 @@
     </svg>`;
   }
 
+  function svgSolWaterBlocks(baseW, baseS, curW, totalS, opts) {
+    const o = opts || {};
+    const mode = o.mode || "add";
+    const bw = fmtDec(baseW);
+    const bs = fmtDec(baseS);
+    const cw = fmtDec(curW);
+    const ts = fmtDec(totalS);
+    if (mode === "need") {
+      return `<svg viewBox="0 0 280 120" width="100%" style="max-width:300px;display:block;margin:8px auto 4px;" aria-label="必要な水の量モデル">
+        <rect x="20" y="10" width="240" height="32" rx="7" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.6"/>
+        <text x="140" y="30" text-anchor="middle" font-size="11" font-weight="800" fill="#1d4ed8">基準：水 ${bw}g → ${bs}g までとける</text>
+        <text x="140" y="55" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">▼ ${ts}g ぜんぶとかすには？</text>
+        <rect x="24" y="64" width="232" height="44" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="2" stroke-dasharray="5,3"/>
+        <text x="140" y="84" text-anchor="middle" font-size="12" font-weight="800" fill="#c2410c">全体で必要な水 ＝ ？g</text>
+        <text x="140" y="100" text-anchor="middle" font-size="9.2" font-weight="700" fill="#9a3412">まず「${ts} ÷ ${bs} ＝ 何倍か」を出そう</text>
+      </svg>`;
+    }
+    return `<svg viewBox="0 0 280 128" width="100%" style="max-width:300px;display:block;margin:8px auto 4px;" aria-label="追加する水の量モデル">
+      <rect x="18" y="8" width="244" height="30" rx="7" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.6"/>
+      <text x="140" y="27" text-anchor="middle" font-size="10.8" font-weight="800" fill="#1d4ed8">基準：水 ${bw}g → ${bs}g までとける</text>
+      <rect x="18" y="50" width="108" height="48" rx="7" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+      <text x="72" y="72" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e40af">今ある水</text>
+      <text x="72" y="88" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a">${cw}g</text>
+      <text x="140" y="80" text-anchor="middle" font-size="16" font-weight="800" fill="#475569">＋</text>
+      <rect x="154" y="50" width="108" height="48" rx="7" fill="#fff7ed" stroke="#ea580c" stroke-width="2" stroke-dasharray="5,3"/>
+      <text x="208" y="72" text-anchor="middle" font-size="10.5" font-weight="800" fill="#c2410c">追加する水</text>
+      <text x="208" y="88" text-anchor="middle" font-size="12" font-weight="800" fill="#9a3412">＝ ？g</text>
+      <line x1="18" y1="106" x2="262" y2="106" stroke="#64748b" stroke-width="1.2"/>
+      <line x1="18" y1="102" x2="18" y2="110" stroke="#64748b" stroke-width="1.2"/>
+      <line x1="262" y1="102" x2="262" y2="110" stroke="#64748b" stroke-width="1.2"/>
+      <rect x="52" y="109" width="176" height="16" rx="4" fill="#f1f5f9"/>
+      <text x="140" y="120.5" text-anchor="middle" font-size="9.2" font-weight="700" fill="#334155">合計で ${ts}g をぜんぶとかす水</text>
+    </svg>`;
+  }
+
+  function svgSolCoolBars(baseW, actW, tHigh, dissolved, tLow, limitAtAct, opts) {
+    const o = opts || {};
+    const showLimitNum = o.showLimitNum !== false;
+    const isDiffWater = Number(baseW) !== Number(actW);
+    const baseY = 132;
+    const maxH = 88;
+    const dVal = Number(dissolved) || 1;
+    const lVal = Math.max(0, Math.min(dVal, Number(limitAtAct) || 0));
+    const ratioLow = lVal / dVal;
+    const topH = Math.max(30, Math.min(58, Math.round(maxH * (1 - ratioLow))));
+    const botH = maxH - topH;
+    const splitY = baseY - botH;
+    const topY = splitY - topH;
+    const badgeFill = isDiffWater ? "#ffe4e6" : "#eff6ff";
+    const badgeStroke = isDiffWater ? "#e11d48" : "#3b82f6";
+    const badgeTextCol = isDiffWater ? "#be123c" : "#1d4ed8";
+    const badgeText = isDiffWater
+      ? `表は水${fmtDec(baseW)}g基準 → 水${fmtDec(actW)}gに換算！`
+      : `実際の水の量：${fmtDec(actW)}g（表とそのまま同じ）`;
+    const lowLabel = showLimitNum ? `${fmtDec(lVal)}g` : "？g";
+    return `<svg viewBox="0 0 280 164" width="100%" style="max-width:300px;display:block;margin:8px auto 4px;" aria-label="冷却して出る結晶の棒グラフ比較">
+      <rect x="16" y="7" width="248" height="24" rx="12" fill="${badgeFill}" stroke="${badgeStroke}" stroke-width="1.4"/>
+      <text x="140" y="22.8" text-anchor="middle" font-size="10" font-weight="800" fill="${badgeTextCol}">${badgeText}</text>
+      <line x1="28" y1="132" x2="252" y2="132" stroke="#334155" stroke-width="1.8"/>
+      <rect x="52" y="${splitY}" width="60" height="${botH}" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.6"/>
+      <rect x="52" y="${topY}" width="60" height="${topH}" fill="#ffedd5" stroke="#ea580c" stroke-width="1.9" stroke-dasharray="4,2"/>
+      <text x="82" y="${topY + topH / 2 + 3.5}" text-anchor="middle" font-size="9.6" font-weight="800" fill="#c2410c">結晶 ？g</text>
+      <text x="82" y="${topY - 5}" text-anchor="middle" font-size="9.6" font-weight="800" fill="#0f172a">計 ${fmtDec(dVal)}g</text>
+      <line x1="112" y1="${splitY}" x2="168" y2="${splitY}" stroke="#2563eb" stroke-width="1.3" stroke-dasharray="4,3"/>
+      <rect x="168" y="${splitY}" width="60" height="${botH}" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.6"/>
+      <text x="198" y="${splitY + botH / 2 + 4}" text-anchor="middle" font-size="10.2" font-weight="800" fill="#1e40af">${lowLabel}</text>
+      <text x="82" y="147" text-anchor="middle" font-size="9.6" font-weight="700" fill="#334155">${tHigh}℃で入れた量</text>
+      <text x="198" y="147" text-anchor="middle" font-size="9.6" font-weight="700" fill="#334155">${tLow}℃の限界量</text>
+      <text x="82" y="159" text-anchor="middle" font-size="8.4" font-weight="600" fill="#64748b">（青＝とけている分）</text>
+      <text x="198" y="159" text-anchor="middle" font-size="8.4" font-weight="600" fill="#64748b">（水${fmtDec(actW)}gあたり）</text>
+    </svg>`;
+  }
+
   function getParentDiagramSvg(q) {
     const t = q && q.dynamic ? q.dynamic.type : "";
     if (t === "sim_pyramid_ratio") return svgPyramid(2, 3, "ratio");
@@ -3589,6 +3666,10 @@
     if (t === "base_clock_catchup" || t === "base_basic_clock_catchup") return svgClockCatchup(7);
     if (t === "fig_sq_4quarters") return svgSq4Quarters(10);
     if (t === "fig_basic_sq_diag_area") return svgSqDiag(20);
+    if (t === "rika_sol_add_water") return svgSolWaterBlocks(50, 2.4, 100, 12, { mode: "add" });
+    if (t === "rika_sol_basic_need_water") return svgSolWaterBlocks(50, 2.4, 0, 12, { mode: "need" });
+    if (t === "rika_sol_cool_crystal") return svgSolCoolBars(100, 50, 60, 7.5, 20, 2.5, { showLimitNum: false });
+    if (t === "rika_sol_basic_cool_diff") return svgSolCoolBars(50, 50, 60, 7.4, 20, 2.4, { showLimitNum: true });
     return "";
   }
 
@@ -5688,6 +5769,304 @@
         meaning: `ひし形の公式と同じ「対角線 × 対角線 ÷ 2」＝ ${d} × ${d} ÷ 2 ＝ ${(d * d) / 2}cm²！`,
         trap_note: "1辺ではなく「対角線」が与えられたら、÷2 を忘れずに！",
         diagram_svg: svgSqDiag(d),
+        _isDynamic: true
+      };
+    }
+
+    // --- v4.3 理科：溶解度・計算 動的テンプレート（3ペア6問） ---
+    if (t === "rika_sol_water_rem") {
+      if (Math.random() < 0.6) {
+        const s = pickOne([
+          { name: "ホウ酸", temp: 20, baseW: 50, baseS: 2.4, actW: 100, put: 12 },
+          { name: "ホウ酸", temp: 40, baseW: 50, baseS: 4.4, actW: 100, put: 12 },
+          { name: "ホウ酸", temp: 60, baseW: 50, baseS: 7.4, actW: 100, put: 20 },
+          { name: "ホウ酸", temp: 20, baseW: 50, baseS: 2.4, actW: 200, put: 15 },
+          { name: "ミョウバン", temp: 20, baseW: 100, baseS: 12, actW: 50, put: 10 },
+          { name: "食塩", temp: 20, baseW: 100, baseS: 36, actW: 50, put: 25 }
+        ]);
+        const limit = Number(((s.baseS * s.actW) / s.baseW).toFixed(2));
+        const rem = Number((s.put - limit).toFixed(2));
+        const noScaleRem = Number(Math.abs(s.put - s.baseS).toFixed(2));
+        const factorText = s.actW > s.baseW
+          ? `${fmtDec(s.actW / s.baseW)}倍`
+          : `1/${fmtDec(s.baseW / s.actW)}`;
+        const ans = `${fmtDec(rem)}g`;
+        const traps = makeUniqueTraps(
+          ans,
+          [
+            `${fmtDec(noScaleRem)}g`,
+            `${fmtDec(limit)}g`,
+            `${fmtDec(s.baseS)}g`
+          ],
+          (i) => `${fmtDec(Math.max(0.5, rem + i * 1.2))}g`
+        );
+        return {
+          ...q,
+          question: `${s.temp}℃の水${s.baseW}gに ${fmtDec(s.baseS)}g までとける${s.name}があります。${s.temp}℃の水${s.actW}gに ${s.put}g 入れてよくかき混ぜると、何gとけ残りますか？`,
+          answer: ans,
+          choice_traps: traps,
+          hint: `水${s.baseW}g → 水${s.actW}g（${factorText}）だから、とける限界量も「${factorText}」にしてから ${s.put}g から引こう！`,
+          meaning: `水${s.actW}gにとける限界量は ${fmtDec(s.baseS)} × ${s.actW} ÷ ${s.baseW} ＝ ${fmtDec(limit)}g。とけ残りは ${s.put} − ${fmtDec(limit)} ＝ ${fmtDec(rem)}g！`,
+          trap_note: `基準の水の量（${s.baseW}g）のまま引いて ${fmtDec(noScaleRem)}g と答えるミスに超注意！`,
+          _isDynamic: true
+        };
+      }
+      const s = pickOne([
+        { name: "ホウ酸", temp: 20, baseW: 50, baseS: 2.4, actW: 100 },
+        { name: "ホウ酸", temp: 20, baseW: 50, baseS: 2.4, actW: 200 },
+        { name: "ホウ酸", temp: 60, baseW: 50, baseS: 7.4, actW: 100 },
+        { name: "ミョウバン", temp: 20, baseW: 100, baseS: 12, actW: 50 },
+        { name: "ミョウバン", temp: 40, baseW: 100, baseS: 24, actW: 25 },
+        { name: "食塩", temp: 20, baseW: 100, baseS: 36, actW: 50 },
+        { name: "食塩", temp: 20, baseW: 100, baseS: 36, actW: 25 }
+      ]);
+      const limit = Number(((s.baseS * s.actW) / s.baseW).toFixed(2));
+      const revLimit = Number(((s.baseS * s.baseW) / s.actW).toFixed(2));
+      const factor = s.actW / s.baseW;
+      const ans = `${fmtDec(limit)}g`;
+      const traps = makeUniqueTraps(
+        ans,
+        [
+          `${fmtDec(s.baseS)}g`,
+          `${fmtDec(revLimit)}g`,
+          `${fmtDec(limit * 2)}g`
+        ],
+        (i) => `${fmtDec(Math.max(0.6, limit + i * 2))}g`
+      );
+      return {
+        ...q,
+        question: `${s.temp}℃の水${s.baseW}gに ${fmtDec(s.baseS)}g までとける${s.name}があります。同じ温度の水${s.actW}gには、何gまでとけますか？`,
+        answer: ans,
+        choice_traps: traps,
+        hint: `水が ${s.baseW}g から ${s.actW}g になると、水の量は何倍（または何分の1）になったかな？`,
+        meaning: `水の量が ${s.baseW}g → ${s.actW}g（×${fmtDec(factor)}）になったので、とける限界量も ${fmtDec(s.baseS)} × ${fmtDec(factor)} ＝ ${fmtDec(limit)}g！`,
+        trap_note: `2倍と半分を逆にしない！水が減ればとける量も減り、増えれば増えるよ。`,
+        _isDynamic: true
+      };
+    }
+
+    if (t === "rika_sol_basic_scale") {
+      const p = pickOne([
+        { baseW: 50, actW: 100, ans: "2倍（×2）にする", wrong: ["半分（÷2）にする", "そのまま使う", "4倍（×4）にする"] },
+        { baseW: 50, actW: 200, ans: "4倍（×4）にする", wrong: ["2倍（×2）にする", "4分の1（÷4）にする", "そのまま使う"] },
+        { baseW: 100, actW: 50, ans: "半分（÷2）にする", wrong: ["2倍（×2）にする", "そのまま使う", "4分の1（÷4）にする"] },
+        { baseW: 100, actW: 25, ans: "4分の1（÷4）にする", wrong: ["半分（÷2）にする", "4倍（×4）にする", "そのまま使う"] },
+        { baseW: 100, actW: 200, ans: "2倍（×2）にする", wrong: ["半分（÷2）にする", "そのまま使う", "100をたす"] },
+        { baseW: 50, actW: 25, ans: "半分（÷2）にする", wrong: ["2倍（×2）にする", "4分の1（÷4）にする", "そのまま使う"] }
+      ]);
+      return {
+        ...q,
+        question: `表が「水${p.baseW}gにとける限界量」のとき、「水${p.actW}gにとける限界量」を出すには表の数字をどうしますか？`,
+        answer: p.ans,
+        choice_traps: makeUniqueTraps(p.ans, p.wrong, () => "50をひく"),
+        hint: `水の量だけを比べてみよう。${p.baseW}g が ${p.actW}g に変わるのは何倍かな？`,
+        meaning: `とける限界量は水の量に比例するよ。水 ${p.baseW}g → ${p.actW}g なので、表の数字を「${p.ans}」だけ！`,
+        trap_note: "計算の前に「表の基準水量」と「問題の水量」を両方とも丸で囲むクセをつけよう！",
+        _isDynamic: true
+      };
+    }
+
+    if (t === "rika_sol_add_water") {
+      const s = pickOne([
+        { name: "ホウ酸", temp: 20, baseW: 50, baseS: 2.4, curW: 100, totalS: 12 },
+        { name: "ホウ酸", temp: 20, baseW: 50, baseS: 2.4, curW: 100, totalS: 9.6 },
+        { name: "ホウ酸", temp: 20, baseW: 50, baseS: 2.4, curW: 50, totalS: 7.2 },
+        { name: "ホウ酸", temp: 40, baseW: 50, baseS: 4.4, curW: 100, totalS: 13.2 },
+        { name: "ホウ酸", temp: 60, baseW: 50, baseS: 7.4, curW: 50, totalS: 22.2 },
+        { name: "ミョウバン", temp: 20, baseW: 100, baseS: 12, curW: 100, totalS: 30 },
+        { name: "食塩", temp: 20, baseW: 100, baseS: 36, curW: 50, totalS: 54 }
+      ]);
+      const mult = Number((s.totalS / s.baseS).toFixed(2));
+      const needW = Number((s.baseW * mult).toFixed(2));
+      const addW = Number((needW - s.curW).toFixed(2));
+      const curLimit = Number(((s.baseS * s.curW) / s.baseW).toFixed(2));
+      const rem = Number((s.totalS - curLimit).toFixed(2));
+      const ans = `${fmtDec(addW)}g`;
+      const traps = makeUniqueTraps(
+        ans,
+        [
+          `${fmtDec(needW)}g`,
+          `${fmtDec(s.curW)}g`,
+          `${fmtDec(Math.abs(addW - s.baseW) || addW + s.baseW)}g`
+        ],
+        (i) => `${fmtDec(addW + i * 25)}g`
+      );
+      return {
+        ...q,
+        question: `${s.temp}℃の水${s.baseW}gに ${fmtDec(s.baseS)}g までとける${s.name}があります。水${s.curW}gに ${fmtDec(s.totalS)}g 入れてとけ残ったとき、同じ温度の水をあと何g「加える」と全部とけますか？`,
+        answer: ans,
+        choice_traps: traps,
+        hint: `まず ${fmtDec(s.totalS)}g を全部とかすのに必要な「水の合計」を出そう（${fmtDec(s.totalS)} ÷ ${fmtDec(s.baseS)} ＝ ${fmtDec(mult)}倍）。そのあと今ある ${s.curW}g を引くと「追加分」が出るよ！`,
+        meaning: `必要な水の合計＝${s.baseW}×${fmtDec(mult)}＝${fmtDec(needW)}g。今${s.curW}gあるので、追加は ${fmtDec(needW)}−${s.curW}＝${fmtDec(addW)}g！（別解：とけ残り${fmtDec(rem)}g÷${fmtDec(s.baseS)}＝${fmtDec(rem / s.baseS)}倍→${s.baseW}×${fmtDec(rem / s.baseS)}＝${fmtDec(addW)}g）`,
+        trap_note: `「何g加えるか」のひっかけ！合計の ${fmtDec(needW)}g をそのまま選ばないよう超注意！`,
+        hint_svg: svgSolWaterBlocks(s.baseW, s.baseS, s.curW, s.totalS, { mode: "add" }),
+        _isDynamic: true
+      };
+    }
+
+    if (t === "rika_sol_basic_need_water") {
+      const s = pickOne([
+        { name: "ホウ酸", temp: 20, baseW: 50, baseS: 2.4, totalS: 12 },
+        { name: "ホウ酸", temp: 20, baseW: 50, baseS: 2.4, totalS: 9.6 },
+        { name: "ホウ酸", temp: 20, baseW: 50, baseS: 2.4, totalS: 7.2 },
+        { name: "ホウ酸", temp: 40, baseW: 50, baseS: 4.4, totalS: 13.2 },
+        { name: "ミョウバン", temp: 20, baseW: 100, baseS: 12, totalS: 36 },
+        { name: "食塩", temp: 20, baseW: 100, baseS: 36, totalS: 72 }
+      ]);
+      const mult = Number((s.totalS / s.baseS).toFixed(2));
+      const needW = Number((s.baseW * mult).toFixed(2));
+      const ans = `${fmtDec(needW)}g`;
+      const traps = makeUniqueTraps(
+        ans,
+        [
+          `${fmtDec(needW - s.baseW)}g`,
+          `${fmtDec(s.baseW * (mult + 1))}g`,
+          `${fmtDec(needW * 2)}g`
+        ],
+        (i) => `${fmtDec(needW + i * s.baseW)}g`
+      );
+      return {
+        ...q,
+        question: `${s.temp}℃の水${s.baseW}gに ${fmtDec(s.baseS)}g とける${s.name}を、${fmtDec(s.totalS)}g ぜんぶとかすには水は全部で何g必要ですか？`,
+        answer: ans,
+        choice_traps: traps,
+        hint: `${fmtDec(s.totalS)}g は基準の ${fmtDec(s.baseS)}g の何倍かな？（${fmtDec(s.totalS)} ÷ ${fmtDec(s.baseS)}） その倍率を水 ${s.baseW}g にかけよう！`,
+        meaning: `${fmtDec(s.totalS)} ÷ ${fmtDec(s.baseS)} ＝ ${fmtDec(mult)}倍。だから必要な水も ${s.baseW}g × ${fmtDec(mult)} ＝ ${fmtDec(needW)}g！`,
+        trap_note: `「とかしたい量 ÷ 基準の量 ＝ 何倍」→ それを「基準の水の量」にかける2ステップ！`,
+        diagram_svg: svgSolWaterBlocks(s.baseW, s.baseS, 0, s.totalS, { mode: "need" }),
+        _isDynamic: true
+      };
+    }
+
+    if (t === "rika_sol_cool_crystal") {
+      const kind = pickOne(["scale", "scale", "same", "unsat"]);
+      if (kind === "scale") {
+        const s = pickOne([
+          { name: "ホウ酸", baseW: 100, actW: 50, tHigh: 60, hBase: 15, tLow: 20, lBase: 5 },
+          { name: "ホウ酸", baseW: 100, actW: 50, tHigh: 80, hBase: 25, tLow: 20, lBase: 5 },
+          { name: "ミョウバン", baseW: 100, actW: 50, tHigh: 60, hBase: 56, tLow: 20, lBase: 12 },
+          { name: "ホウ酸", baseW: 100, actW: 200, tHigh: 60, hBase: 15, tLow: 20, lBase: 5 },
+          { name: "ホウ酸", baseW: 50, actW: 100, tHigh: 60, hBase: 7.4, tLow: 20, lBase: 2.4 },
+          { name: "ホウ酸", baseW: 50, actW: 100, tHigh: 80, hBase: 12.5, tLow: 20, lBase: 2.4 }
+        ]);
+        const scale = s.actW / s.baseW;
+        const hAct = Number((s.hBase * scale).toFixed(2));
+        const lAct = Number((s.lBase * scale).toFixed(2));
+        const diffBase = Number((s.hBase - s.lBase).toFixed(2));
+        const diffAct = Number((hAct - lAct).toFixed(2));
+        const factorStr = scale < 1 ? `1/${fmtDec(1 / scale)}` : `${fmtDec(scale)}倍`;
+        const ans = `${fmtDec(diffAct)}g`;
+        const traps = makeUniqueTraps(
+          ans,
+          [
+            `${fmtDec(diffBase)}g`,
+            `${fmtDec(lAct)}g`,
+            `${fmtDec(hAct)}g`
+          ],
+          (i) => `${fmtDec(Math.max(0.5, diffAct + i * 2))}g`
+        );
+        return {
+          ...q,
+          question: `水${s.baseW}gに ${s.tHigh}℃で ${fmtDec(s.hBase)}g、${s.tLow}℃で ${fmtDec(s.lBase)}g とける${s.name}があります。${s.tHigh}℃の水${s.actW}gに限界までとかして ${s.tLow}℃に冷やすと、結晶は何g出ますか？`,
+          answer: ans,
+          choice_traps: traps,
+          hint: `表は「水${s.baseW}g基準」、問題は「水${s.actW}g（${factorStr}）」！まずは引き算の差を ${factorStr} にするか、両方の数を ${factorStr} にしてから引こう！`,
+          meaning: `水${s.actW}gでは、${s.tHigh}℃で ${fmtDec(hAct)}g、${s.tLow}℃の限界は ${fmtDec(lAct)}g。出る結晶は ${fmtDec(hAct)} − ${fmtDec(lAct)} ＝ ${fmtDec(diffAct)}g！（表の差 ${fmtDec(diffBase)}g × ${fmtDec(scale)} でも同じ）`,
+          trap_note: `水${s.baseW}gのまま引いた「${fmtDec(diffBase)}g」が超定番のワナ！最初に水の量を丸で囲もう。`,
+          hint_svg: svgSolCoolBars(s.baseW, s.actW, s.tHigh, hAct, s.tLow, lAct, { showLimitNum: false }),
+          _isDynamic: true
+        };
+      }
+      if (kind === "unsat") {
+        const s = pickOne([
+          { name: "ホウ酸", actW: 50, tHigh: 80, hLimit: 12.5, put: 7.4, tLow: 20, lLimit: 2.4 },
+          { name: "ホウ酸", actW: 50, tHigh: 80, hLimit: 12.5, put: 9.4, tLow: 20, lLimit: 2.4 },
+          { name: "ホウ酸", actW: 50, tHigh: 60, hLimit: 7.4, put: 5.4, tLow: 20, lLimit: 2.4 },
+          { name: "ミョウバン", actW: 100, tHigh: 60, hLimit: 56, put: 32, tLow: 20, lLimit: 12 }
+        ]);
+        const crystal = Number((s.put - s.lLimit).toFixed(2));
+        const fromLimit = Number((s.hLimit - s.lLimit).toFixed(2));
+        const moreCan = Number((s.hLimit - s.put).toFixed(2));
+        const ans = `${fmtDec(crystal)}g`;
+        const traps = makeUniqueTraps(
+          ans,
+          [
+            `${fmtDec(fromLimit)}g`,
+            `${fmtDec(moreCan)}g`,
+            `${fmtDec(s.lLimit)}g`
+          ],
+          (i) => `${fmtDec(crystal + i * 1.5)}g`
+        );
+        return {
+          ...q,
+          question: `水${s.actW}gに ${s.tHigh}℃で ${fmtDec(s.hLimit)}g、${s.tLow}℃で ${fmtDec(s.lLimit)}g とける${s.name}があります。${s.tHigh}℃の水${s.actW}gに ${fmtDec(s.put)}g だけとかしてから ${s.tLow}℃に冷やすと、結晶は何g出ますか？`,
+          answer: ans,
+          choice_traps: traps,
+          hint: `${s.tHigh}℃の限界（${fmtDec(s.hLimit)}g）ではなく、「実際にとけている ${fmtDec(s.put)}g」から ${s.tLow}℃の限界を引こう！`,
+          meaning: `実際にとけていたのは ${fmtDec(s.put)}g。${s.tLow}℃では ${fmtDec(s.lLimit)}g までしかとけられないので、結晶は ${fmtDec(s.put)} − ${fmtDec(s.lLimit)} ＝ ${fmtDec(crystal)}g！`,
+          trap_note: `限界どうしの差（${fmtDec(fromLimit)}g）や、さらにとける量（${fmtDec(moreCan)}g）と混同しない！`,
+          hint_svg: svgSolCoolBars(s.actW, s.actW, s.tHigh, s.put, s.tLow, s.lLimit, { showLimitNum: true }),
+          _isDynamic: true
+        };
+      }
+      const s = pickOne([
+        { name: "ホウ酸", actW: 50, tHigh: 60, hLimit: 7.4, tLow: 20, lLimit: 2.4 },
+        { name: "ホウ酸", actW: 50, tHigh: 80, hLimit: 12.5, tLow: 20, lLimit: 2.4 },
+        { name: "ミョウバン", actW: 100, tHigh: 60, hLimit: 56, tLow: 20, lLimit: 12 },
+        { name: "ホウ酸", actW: 100, tHigh: 60, hLimit: 15, tLow: 20, lLimit: 5 }
+      ]);
+      const crystal = Number((s.hLimit - s.lLimit).toFixed(2));
+      const ans = `${fmtDec(crystal)}g`;
+      const traps = makeUniqueTraps(
+        ans,
+        [
+          `${fmtDec(s.lLimit)}g`,
+          `${fmtDec(s.hLimit + s.lLimit)}g`,
+          `${fmtDec(crystal / 2)}g`
+        ],
+        (i) => `${fmtDec(crystal + i * 2)}g`
+      );
+      return {
+        ...q,
+        question: `水${s.actW}gに ${s.tHigh}℃で ${fmtDec(s.hLimit)}g、${s.tLow}℃で ${fmtDec(s.lLimit)}g とける${s.name}があります。${s.tHigh}℃の水${s.actW}gに限界までとかして ${s.tLow}℃に冷やすと、結晶は何g出ますか？`,
+        answer: ans,
+        choice_traps: traps,
+        hint: `水の量はどちらも ${s.actW}g で同じ！とけていた量から、冷やしたあとの限界量を引こう。`,
+        meaning: `水の量が同じ ${s.actW}g なので、そのまま ${fmtDec(s.hLimit)} − ${fmtDec(s.lLimit)} ＝ ${fmtDec(crystal)}g が結晶として出てくるよ！`,
+        trap_note: `「結晶の量＝高温でとけていた量 − 低温の限界量」。水の量が同じかどうかも毎回チェック！`,
+        hint_svg: svgSolCoolBars(s.actW, s.actW, s.tHigh, s.hLimit, s.tLow, s.lLimit, { showLimitNum: true }),
+        _isDynamic: true
+      };
+    }
+
+    if (t === "rika_sol_basic_cool_diff") {
+      const s = pickOne([
+        { name: "ホウ酸", actW: 50, tHigh: 60, put: 7.4, tLow: 20, lowL: 2.4 },
+        { name: "ホウ酸", actW: 50, tHigh: 80, put: 12.5, tLow: 20, lowL: 2.4 },
+        { name: "ホウ酸", actW: 50, tHigh: 40, put: 4.4, tLow: 20, lowL: 2.4 },
+        { name: "ミョウバン", actW: 100, tHigh: 40, put: 24, tLow: 20, lowL: 12 },
+        { name: "ホウ酸", actW: 100, tHigh: 60, put: 15, tLow: 20, lowL: 5 }
+      ]);
+      const crystal = Number((s.put - s.lowL).toFixed(2));
+      const ans = `${fmtDec(crystal)}g`;
+      const traps = makeUniqueTraps(
+        ans,
+        [
+          `${fmtDec(s.put + s.lowL)}g`,
+          `${fmtDec(s.lowL)}g`,
+          `${fmtDec(s.put)}g`
+        ],
+        (i) => `${fmtDec(crystal + i * 2)}g`
+      );
+      return {
+        ...q,
+        question: `${s.tHigh}℃の水${s.actW}gに ${fmtDec(s.put)}g の${s.name}がとけています。${s.tLow}℃の水${s.actW}gにとける限界が ${fmtDec(s.lowL)}g のとき、${s.tLow}℃に冷やすと結晶は何g出ますか？`,
+        answer: ans,
+        choice_traps: traps,
+        hint: `左の棒（${fmtDec(s.put)}g）から、右の棒（${fmtDec(s.lowL)}g）よりはみ出たオレンジの部分を求めよう！`,
+        meaning: `とけていた ${fmtDec(s.put)}g から、${s.tLow}℃でとけていられる ${fmtDec(s.lowL)}g を引いた残り（${fmtDec(s.put)} − ${fmtDec(s.lowL)} ＝ ${fmtDec(crystal)}g）が結晶になるよ！`,
+        trap_note: `冷やしたあとの限界量（${fmtDec(s.lowL)}g）は「まだとけている量」。出る結晶は引き算の差だよ！`,
+        diagram_svg: svgSolCoolBars(s.actW, s.actW, s.tHigh, s.put, s.tLow, s.lowL, { showLimitNum: true }),
         _isDynamic: true
       };
     }

@@ -77,12 +77,14 @@
         "表記注意",
         "202612_復習テスト"
       ],
-      "question": "世間から見たようす。〜を気にしすぎるのはよくない。",
+      "question": "【　　】を気にしすぎて、本当にやりたいことをあきらめるのはもったいない。\n（意味：世間からどう見られるかという体面や見栄）",
       "answer": "世間体",
       "reading": "せけんてい",
       "meaning": "世間に対する体面や見栄。",
       "trap_note": "「てい」は「体」。「世間」＋「体（見た目・体面）」。",
-      "check_mode": "write"
+      "check_mode": "write",
+      "priority": 1,
+      "flagged": true
     },
     {
       "id": "kokugo-sanji-shakai-zengosaku",
@@ -155,12 +157,14 @@
         "表記注意",
         "202612_復習テスト"
       ],
-      "question": "手順を踏まずに、いきなり行動を起こすこと。とても急ぐこと。",
+      "question": "よく調べもせずに【　　】に結論を出してしまい、あとで失敗した。\n（意味：手順を踏まずに、いきなり行動を起こすこと。とても急ぐこと）",
       "answer": "短兵急",
       "reading": "たんぺいきゅう",
       "meaning": "前後の準備なしに、あわただしく事を運ぶようす。",
       "trap_note": "「短・兵・急」。「兵」を「平」と書き間違えやすい。",
-      "check_mode": "write"
+      "check_mode": "write",
+      "priority": 1,
+      "flagged": true
     },
     {
       "id": "kokugo-sanji-shakai-dogaishi",
@@ -395,11 +399,12 @@
         "慣用句",
         "語句の知識1"
       ],
-      "question": "「考えや行動をいっしょにするときの調子がうまく合う」ことを表す『息』の慣用句は？",
+      "question": "「考えや行動をいっしょにするとき、二人の調子がぴったりそろう」ことを表す『息』の慣用句は？",
       "answer": "息が合う",
       "reading": "いきがあう",
       "meaning": "考えや行動をいっしょにするときの調子がうまく合う。",
-      "check_mode": "recall"
+      "check_mode": "recall",
+      "priority": 1
     },
     {
       "id": "kokugo-kanyo-iki-nomu",
@@ -415,7 +420,8 @@
       "reading": "いきをのむ",
       "meaning": "おどろきや感動などで、思わず息を止める。",
       "trap_note": "「息をのむ」とひらがなで書いてもOK。",
-      "check_mode": "recall"
+      "check_mode": "recall",
+      "priority": 1
     },
     {
       "id": "kokugo-kanyo-iki-hikitoru",
@@ -430,7 +436,8 @@
       "answer": "息を引き取る",
       "reading": "いきをひきとる",
       "meaning": "亡くなる。死ぬ。",
-      "check_mode": "recall"
+      "check_mode": "recall",
+      "priority": 1
     },
     {
       "id": "kokugo-kanyo-iki-tsuku",
@@ -446,7 +453,8 @@
       "reading": "いきをつく",
       "meaning": "一休みする。緊張が解けてほっとする。",
       "trap_note": "「息を抜く」（仕事の合間に休みを入れる）とのニュアンスの違いに注意。",
-      "check_mode": "recall"
+      "check_mode": "recall",
+      "priority": 1
     },
     {
       "id": "kokugo-kanyo-iki-nuku",
@@ -462,7 +470,8 @@
       "reading": "いきをぬく",
       "meaning": "仕事の合間に、ときどき休みを入れる。",
       "trap_note": "「息抜き」の名詞形で覚えるとイメージしやすい。",
-      "check_mode": "recall"
+      "check_mode": "recall",
+      "priority": 1
     },
     {
       "id": "kokugo-kanyo-iki-kireru",
@@ -477,7 +486,8 @@
       "answer": "息が切れる",
       "reading": "いきがきれる",
       "meaning": "走ったりして、息をするのが苦しくなる。物事が途中で続かなくなる。",
-      "check_mode": "recall"
+      "check_mode": "recall",
+      "priority": 1
     },
     {
       "id": "kokugo-kanyo-iki-tsumaru",
@@ -492,7 +502,8 @@
       "answer": "息が詰まる",
       "reading": "いきがつまる",
       "meaning": "呼吸が苦しくなる。緊張しすぎて、きゅうくつである。",
-      "check_mode": "recall"
+      "check_mode": "recall",
+      "priority": 1
     },
     {
       "id": "kokugo-kanyo-iki-korosu",
@@ -507,7 +518,8 @@
       "answer": "息を殺す",
       "reading": "いきをころす",
       "meaning": "呼吸を止めてじっとしている。",
-      "check_mode": "recall"
+      "check_mode": "recall",
+      "priority": 1
     },
     {
       "id": "kokugo-kanyo-iki-ne-tomeru",
@@ -522,7 +534,8 @@
       "answer": "息の根を止める",
       "reading": "いきのねをとめる",
       "meaning": "相手を動けないように痛めつける。殺す。",
-      "check_mode": "recall"
+      "check_mode": "recall",
+      "priority": 1
     },
     {
       "id": "kokugo-kanyo-inochi-kakeru",
@@ -537,7 +550,8 @@
       "answer": "命をかける",
       "reading": "いのちをかける",
       "meaning": "死ぬ覚悟で一生懸命に物事を行う。",
-      "check_mode": "recall"
+      "check_mode": "recall",
+      "priority": 1
     },
     {
       "id": "kokugo-kanyo-inochi-biroi",
@@ -552,7 +566,8 @@
       "answer": "命拾いする",
       "reading": "いのちびろいする",
       "meaning": "危ないところで、助かる。",
-      "check_mode": "recall"
+      "check_mode": "recall",
+      "priority": 1
     },
     {
       "id": "kokugo-kanyo-inochi-monodane",
@@ -567,7 +582,8 @@
       "answer": "命あっての物種",
       "reading": "いのちあってのものだね",
       "meaning": "命が一番大切であって、死んでしまえば何にもならない。",
-      "check_mode": "recall"
+      "check_mode": "recall",
+      "priority": 1
     },
     {
       "id": "kokugo-kanyo-chi-sawagu",
@@ -583,7 +599,8 @@
       "reading": "ちがさわぐ",
       "meaning": "興奮して、気持ちが高ぶる。",
       "trap_note": "ワクワク興奮する意味。「血がのぼる」（怒って逆上）と逆のイメージで区別。",
-      "check_mode": "recall"
+      "check_mode": "recall",
+      "priority": 1
     },
     {
       "id": "kokugo-kanyo-chi-noboru",
@@ -594,11 +611,12 @@
         "慣用句",
         "語句の知識1"
       ],
-      "question": "「頭に血が上る。逆上する。」ことを表す『血』の慣用句は？",
+      "question": "「ひどく怒って冷静さを失う。逆上（ぎゃくじょう）する。」ことを表す『血』の慣用句は？",
       "answer": "血がのぼる",
       "reading": "ちがのぼる",
       "meaning": "頭に血が上る。逆上する。",
-      "check_mode": "recall"
+      "check_mode": "recall",
+      "priority": 1
     },
     {
       "id": "kokugo-kanyo-chi-namida-nai",
@@ -613,7 +631,8 @@
       "answer": "血も涙もない",
       "reading": "ちもなみだもない",
       "meaning": "思いやりが少しもなくて、冷酷である。",
-      "check_mode": "recall"
+      "check_mode": "recall",
+      "priority": 1
     },
     {
       "id": "kokugo-kanyo-chi-nijimu",
@@ -625,10 +644,11 @@
         "語句の知識1"
       ],
       "question": "「たいへんな努力や苦労をする。」ことを表す『血』の慣用句は？",
-      "answer": "血にじむ（ような）",
-      "reading": "ちにじむような",
+      "answer": "血のにじむ（ような）",
+      "reading": "ちのにじむような",
       "meaning": "たいへんな努力や苦労をする。",
-      "check_mode": "recall"
+      "check_mode": "recall",
+      "priority": 1
     },
     {
       "id": "kokugo-kanyo-chi-arau",
@@ -643,7 +663,8 @@
       "answer": "血で血を洗う",
       "reading": "ちでちをあらう",
       "meaning": "身内どうしがみにくく争うこと。",
-      "check_mode": "recall"
+      "check_mode": "recall",
+      "priority": 1
     },
     {
       "id": "shakai-geo-suisan-engan",
@@ -1053,7 +1074,8 @@
         "惑星",
         "衛星",
         "すい星"
-      ]
+      ],
+      "priority": 1
     },
     {
       "id": "rika-earth-star-wakusei",
@@ -1073,7 +1095,8 @@
         "恒星",
         "衛星",
         "流星"
-      ]
+      ],
+      "priority": 1
     },
     {
       "id": "rika-earth-star-eisei",
@@ -1093,7 +1116,8 @@
         "惑星",
         "恒星",
         "小惑星"
-      ]
+      ],
+      "priority": 1
     },
     {
       "id": "rika-earth-star-mag-diff",
@@ -1113,7 +1137,8 @@
         "10倍",
         "25倍",
         "1000倍"
-      ]
+      ],
+      "priority": 1
     },
     {
       "id": "rika-earth-star-mag-order",
@@ -1133,7 +1158,8 @@
         "暗い",
         "明るさは変わらない",
         "色だけで明るさが決まる"
-      ]
+      ],
+      "priority": 1
     },
     {
       "id": "rika-earth-star-color-hot",
@@ -1154,7 +1180,8 @@
         "赤",
         "黄",
         "オレンジ"
-      ]
+      ],
+      "priority": 1
     },
     {
       "id": "rika-earth-star-color-red",
@@ -1174,7 +1201,8 @@
         "青白",
         "白",
         "黄"
-      ]
+      ],
+      "priority": 1
     },
     {
       "id": "rika-earth-star-summer-tri",
@@ -1194,7 +1222,8 @@
         "シリウス（おおいぬ座）、プロキオン（こいぬ座）、ベテルギウス（オリオン座）",
         "アークトゥルス（うしかい座）、スピカ（おとめ座）、デネボラ（しし座）",
         "ベガ（はくちょう座）、アルタイル（こと座）、デネブ（わし座）"
-      ]
+      ],
+      "priority": 1
     },
     {
       "id": "rika-earth-star-orion",
@@ -1213,7 +1242,8 @@
         "さそり座",
         "はくちょう座",
         "カシオペヤ座"
-      ]
+      ],
+      "priority": 1
     },
     {
       "id": "rika-earth-star-sirius",
@@ -1233,7 +1263,8 @@
         "ベテルギウス",
         "ベガ",
         "北極星（ポラリス）"
-      ]
+      ],
+      "priority": 1
     },
     {
       "id": "kokugo-kanyo-karada-atama-kakaeru",
@@ -1249,7 +1280,8 @@
       "answer": "頭をかかえる",
       "reading": "あたまをかかえる",
       "meaning": "困り果てて考えこむ、途方に暮れるようす。",
-      "check_mode": "recall"
+      "check_mode": "recall",
+      "priority": 1
     },
     {
       "id": "kokugo-kanyo-karada-ashi-nobasu",
@@ -1265,7 +1297,8 @@
       "answer": "足をのばす",
       "reading": "あしをのばす",
       "meaning": "ついでにもう少し遠くまで足を運ぶこと。くつろぐ意味もある。",
-      "check_mode": "recall"
+      "check_mode": "recall",
+      "priority": 1
     },
     {
       "id": "kokugo-kanyo-karada-hana-ashirau",
@@ -1277,12 +1310,13 @@
         "体",
         "復習リスト"
       ],
-      "question": "「相手をばかにして、冷たくあしらう」ことを表す『鼻』の慣用句は？",
+      "question": "「相手をばかにして、冷たくいいかげんに相手をする」ことを表す『鼻』の慣用句は？",
       "answer": "鼻であしらう",
       "reading": "はなであしらう",
       "meaning": "相手を軽く見て、いいかげんに応対すること。",
       "trap_note": "「あしらう＝対応する」。鼻で笑うイメージ。",
-      "check_mode": "recall"
+      "check_mode": "recall",
+      "priority": 1
     },
     {
       "id": "kokugo-kanyo-karada-hara-kukuru",
@@ -1299,7 +1333,8 @@
       "reading": "はらをくくる",
       "meaning": "心を決めて覚悟すること。",
       "trap_note": "「腹を据える」と似た意味。「腹を割る」（本音を話す）と区別。",
-      "check_mode": "recall"
+      "check_mode": "recall",
+      "priority": 1
     },
     {
       "id": "kokugo-kanyo-karada-hiza-majieru",
@@ -1315,7 +1350,8 @@
       "answer": "ひざを交える",
       "reading": "ひざをまじえる",
       "meaning": "親しく向かい合って語り合うこと。",
-      "check_mode": "recall"
+      "check_mode": "recall",
+      "priority": 1
     },
     {
       "id": "kokugo-kanyo-karada-kimo-hiyasu",
@@ -1332,7 +1368,8 @@
       "reading": "きもをひやす",
       "meaning": "はっとして非常に恐ろしい思いをすること。",
       "trap_note": "「きもをつぶす」（ひどく驚く）とあわせて覚えると便利。",
-      "check_mode": "recall"
+      "check_mode": "recall",
+      "priority": 1
     },
     {
       "id": "kokugo-kanyo-karada-kata-motsu",
@@ -1348,7 +1385,8 @@
       "answer": "肩を持つ",
       "reading": "かたをもつ",
       "meaning": "ある人の側について応援・擁護すること。",
-      "check_mode": "recall"
+      "check_mode": "recall",
+      "priority": 1
     },
     {
       "id": "kokugo-kanyo-karada-hara-watte",
@@ -1388,7 +1426,8 @@
       "reading": "むねをかりる",
       "meaning": "自分よりすぐれた人に稽古・勝負の相手をお願いすること。",
       "trap_note": "相撲で上の力士の胸を借りてぶつかるイメージ。",
-      "check_mode": "recall"
+      "check_mode": "recall",
+      "priority": 1
     },
     {
       "id": "kokugo-kanyo-karada-ha-tatanai",
@@ -1404,7 +1443,8 @@
       "answer": "歯が立たない",
       "reading": "はがたたない",
       "meaning": "硬くてかめないことから、到底かなわないこと。",
-      "check_mode": "recall"
+      "check_mode": "recall",
+      "priority": 1
     },
     {
       "id": "kokugo-kanyo-karada-sune-kajiru",
@@ -1420,7 +1460,8 @@
       "answer": "すねをかじる",
       "reading": "すねをかじる",
       "meaning": "親や他人の収入にたよって生活すること。",
-      "check_mode": "recall"
+      "check_mode": "recall",
+      "priority": 1
     },
     {
       "id": "kokugo-kanyo-karada-hara-kuroi",
@@ -1436,7 +1477,8 @@
       "answer": "腹が黒い",
       "reading": "はらがくろい",
       "meaning": "心がねじけていて、悪だくみをしているようす。",
-      "check_mode": "recall"
+      "check_mode": "recall",
+      "priority": 1
     },
     {
       "id": "kokugo-kanyo-karada-me-takai",
@@ -1452,7 +1494,8 @@
       "answer": "目が高い",
       "reading": "めがたかい",
       "meaning": "すぐれた目利きである、価値を見分ける能力が高いこと。",
-      "check_mode": "recall"
+      "check_mode": "recall",
+      "priority": 1
     },
     {
       "id": "kokugo-kanyo-karada-me-hana-nukeru",
@@ -1469,7 +1512,8 @@
       "reading": "めからはなにぬける",
       "meaning": "非常に利口ですばしこいようす。",
       "trap_note": "「かしこい」という良い意味（抜け目ない・すばやい）でよく出る。",
-      "check_mode": "recall"
+      "check_mode": "recall",
+      "priority": 1
     },
     {
       "id": "kokugo-kanyo-karada-ha-kinu-kisenu",
@@ -1486,7 +1530,8 @@
       "reading": "はにきぬきせぬ",
       "meaning": "言葉を飾ったり遠慮したりせず、ずばりと言うようす。",
       "trap_note": "「衣（ころも）を着せる＝オブラートに包む」の逆で、そのまま言う。",
-      "check_mode": "recall"
+      "check_mode": "recall",
+      "priority": 1
     },
     {
       "id": "kokugo-vocab-negirau",
@@ -1503,7 +1548,8 @@
       "answer": "苦労や働きに対して、感謝や思いやりを示すこと",
       "reading": "ねぎらう",
       "meaning": "例：大会をやりきった選手の労をねぎらう。「おつかれさま」と声をかけること。",
-      "check_mode": "recall"
+      "check_mode": "recall",
+      "priority": 1
     },
     {
       "id": "kokugo-vocab-sashitsukaeru",
@@ -1520,7 +1566,8 @@
       "answer": "都合が悪くなったり、じゃま・支障になったりすること",
       "reading": "さしつかえる",
       "meaning": "例：試合の予定にさしつかえる。「さしつかえなければ（困らなければ）」。",
-      "check_mode": "recall"
+      "check_mode": "recall",
+      "priority": 1
     },
     {
       "id": "kokugo-vocab-tsuiyasu",
@@ -1537,7 +1584,8 @@
       "answer": "時間やお金、努力などをたくさん使うこと",
       "reading": "ついやす",
       "meaning": "例：問題をとくのに1時間をついやす。「費用」の「費」と同じ漢字。",
-      "check_mode": "recall"
+      "check_mode": "recall",
+      "priority": 1
     },
     {
       "id": "kokugo-vocab-ninau",
@@ -1554,7 +1602,8 @@
       "answer": "大切な役割や責任を引き受けること（肩にかつぐ）",
       "reading": "になう",
       "meaning": "例：チームの未来をになう。「担当」の「担」。",
-      "check_mode": "recall"
+      "check_mode": "recall",
+      "priority": 1
     },
     {
       "id": "kokugo-vocab-sappukei",
@@ -1571,7 +1620,8 @@
       "answer": "うるおいや楽しさ、おもむきがなく味気ないようす",
       "reading": "さっぷうけい",
       "meaning": "例：家具もかざりもない殺風景なへや。「殺」はそぐ・けずるの意味。",
-      "check_mode": "recall"
+      "check_mode": "recall",
+      "priority": 1
     },
     {
       "id": "kokugo-vocab-hitozute",
@@ -1588,7 +1638,8 @@
       "answer": "ほかの人を通して間接的に聞く・伝えること",
       "reading": "ひとづて",
       "meaning": "例：人づてにそのニュースを聞いた。「伝」に「づ」と書く点にも注意。",
-      "check_mode": "recall"
+      "check_mode": "recall",
+      "priority": 1
     },
     {
       "id": "kokugo-vocab-imaimashii",
@@ -1605,7 +1656,8 @@
       "answer": "腹立たしく、しゃくにさわっていやな感じであること",
       "reading": "いまいましい",
       "meaning": "例：あと一歩で負けたのがいまいましい。くやしさや怒りがまじった気持ち。",
-      "check_mode": "recall"
+      "check_mode": "recall",
+      "priority": 1
     },
     {
       "id": "kokugo-vocab-adokenai",
@@ -1622,7 +1674,8 @@
       "answer": "子どもらしく、無邪気（むじゃき）でかわいらしいようす",
       "reading": "あどけない",
       "meaning": "例：幼い妹のあどけない笑顔。",
-      "check_mode": "recall"
+      "check_mode": "recall",
+      "priority": 1
     },
     {
       "id": "kokugo-vocab-kokoromotonai",
@@ -1639,7 +1692,8 @@
       "answer": "たよりなくて不安な気持ちであること",
       "reading": "こころもとない",
       "meaning": "例：この準備だけでは少し心もとない。待ち遠しく落ち着かない意味もある。",
-      "check_mode": "recall"
+      "check_mode": "recall",
+      "priority": 1
     },
     {
       "id": "kokugo-vocab-shirajirashii",
@@ -1656,7 +1710,8 @@
       "answer": "うそや言いわけが見えすいていて、わざとらしいようす",
       "reading": "しらじらしい",
       "meaning": "例：何も知らないふりをするしらじらしい態度。",
-      "check_mode": "recall"
+      "check_mode": "recall",
+      "priority": 1
     },
     {
       "id": "kokugo-vocab-dashinuke",
@@ -1673,7 +1728,8 @@
       "answer": "何の前ぶれもなく、突然（とつぜん）・ふいに起こること",
       "reading": "だしぬけ",
       "meaning": "例：だしぬけに大きな声をかけられて驚いた。",
-      "check_mode": "recall"
+      "check_mode": "recall",
+      "priority": 1
     },
     {
       "id": "kokugo-vocab-narawashi",
@@ -1690,7 +1746,8 @@
       "answer": "昔からくり返され、受け継がれてきた決まりや風習",
       "reading": "ならわし",
       "meaning": "例：正月にぞうにを食べるならわし。「習慣」「しきたり」と言い換えられる。",
-      "check_mode": "recall"
+      "check_mode": "recall",
+      "priority": 1
     },
     {
       "id": "kokugo-vocab-monomonoshii",
@@ -1707,7 +1764,8 @@
       "answer": "大げさで、張りつめたように重々しいようす",
       "reading": "ものものしい",
       "meaning": "例：試合前のロッカーはものものしい空気だった。",
-      "check_mode": "recall"
+      "check_mode": "recall",
+      "priority": 1
     },
     {
       "id": "kokugo-vocab-isagiyoi",
@@ -1724,7 +1782,8 @@
       "answer": "未練（みれん）を残さず、思い切りがよくてさっぱりしているようす",
       "reading": "いさぎよい",
       "meaning": "例：負けをいさぎよく認める。さわやかな決断・態度に使う。",
-      "check_mode": "recall"
+      "check_mode": "recall",
+      "priority": 1
     },
     {
       "id": "kokugo-vocab-sewashinai",
@@ -1741,7 +1800,8 @@
       "answer": "やることが多くて忙しく、落ち着くひまがないようす",
       "reading": "せわしない",
       "meaning": "例：出発前のせわしない朝。「あわただしい」「せかせかしている」。",
-      "check_mode": "recall"
+      "check_mode": "recall",
+      "priority": 1
     },
     {
       "id": "kokugo-kanji-shibutoi-hakuai",
@@ -1775,7 +1835,8 @@
           "合",
           "哀"
         ]
-      ]
+      ],
+      "priority": 2
     },
     {
       "id": "kokugo-kanji-shibutoi-motomeru",
@@ -1798,7 +1859,8 @@
         "求る",
         "求とめる",
         "球める"
-      ]
+      ],
+      "priority": 2
     },
     {
       "id": "kokugo-kanji-shibutoi-wa",
@@ -1811,7 +1873,7 @@
         "復習リスト"
       ],
       "error_type": "writing",
-      "question": "車『ワ』や一『リン』の『ワ』。（カタカナを漢字に）",
+      "question": "指『ワ』や車『リン』に共通して使う漢字は？（カタカナを漢字に）",
       "answer": "輪",
       "reading": "わ・りん",
       "meaning": "丸い形のもの、タイヤ。",
@@ -1826,7 +1888,8 @@
           "話",
           "環"
         ]
-      ]
+      ],
+      "priority": 2
     },
     {
       "id": "kokugo-kanji-shibutoi-tango",
@@ -1860,7 +1923,8 @@
           "後",
           "誤"
         ]
-      ]
+      ],
+      "priority": 2
     },
     {
       "id": "kokugo-kanji-shibutoi-furusu",
@@ -1894,7 +1958,8 @@
           "州",
           "数"
         ]
-      ]
+      ],
+      "priority": 2
     },
     {
       "id": "kokugo-kanji-shibutoi-tantochokunyu",
@@ -1940,7 +2005,8 @@
           "柔",
           "人"
         ]
-      ]
+      ],
+      "priority": 2
     },
     {
       "id": "kokugo-kanji-shibutoi-sonawaru",
@@ -1963,7 +2029,8 @@
         "備る",
         "備なわる",
         "供わる"
-      ]
+      ],
+      "priority": 2
     },
     {
       "id": "kokugo-kanji-shibutoi-nihonshi",
@@ -1980,7 +2047,7 @@
       "answer": "日本史",
       "reading": "にほんし",
       "meaning": "日本の歴史。",
-      "trap_note": "『史』は『口』を縦の棒（ノ）がつらぬいて左右にはらう形。中央と区別。",
+      "trap_note": "『史』は『口』を左払い（ノ）がつらぬいて右にはらう形。『央』（中央の央）と混同しない。",
       "check_mode": "write",
       "char_readings": [
         "に",
@@ -2003,7 +2070,8 @@
           "市",
           "士"
         ]
-      ]
+      ],
+      "priority": 2
     },
     {
       "id": "kokugo-kanji-shibutoi-shoten",
@@ -2037,7 +2105,8 @@
           "転",
           "天"
         ]
-      ]
+      ],
+      "priority": 2
     },
     {
       "id": "kokugo-kanji-shibutoi-haitatsu",
@@ -2071,7 +2140,8 @@
           "建",
           "発"
         ]
-      ]
+      ],
+      "priority": 2
     },
     {
       "id": "kokugo-kanji-shibutoi-kikai",
@@ -2105,7 +2175,8 @@
           "会",
           "開"
         ]
-      ]
+      ],
+      "priority": 2
     },
     {
       "id": "kokugo-kanji-shibutoi-shurui",
@@ -2122,7 +2193,7 @@
       "answer": "種類",
       "reading": "しゅるい",
       "meaning": "性質や特徴による区別・グループ。",
-      "trap_note": "『類』は『米＋大＋頁』。左下の『犬』にしない（点はいらない）。",
+      "trap_note": "『類』は『米＋大＋頁』。左下を『犬』にしない（点はいらない）！",
       "check_mode": "write",
       "char_readings": [
         "しゅ",
@@ -2139,7 +2210,8 @@
           "涙",
           "頭"
         ]
-      ]
+      ],
+      "priority": 2
     },
     {
       "id": "kokugo-kanji-shibutoi-kadai",
@@ -2173,7 +2245,8 @@
           "台",
           "第"
         ]
-      ]
+      ],
+      "priority": 2
     },
     {
       "id": "kokugo-kanji-shibutoi-arasou",
@@ -2196,7 +2269,8 @@
         "争そう",
         "争ぐ",
         "戦う"
-      ]
+      ],
+      "priority": 2
     },
     {
       "id": "kokugo-kanji-shibutoi-chirasu",
@@ -2219,7 +2293,8 @@
         "散す",
         "散らます",
         "散るす"
-      ]
+      ],
+      "priority": 2
     },
     {
       "id": "kokugo-kanji-shibutoi-kanarazu",
@@ -2242,7 +2317,8 @@
         "必らず",
         "必す",
         "必っず"
-      ]
+      ],
+      "priority": 2
     },
     {
       "id": "kokugo-kanji-shibutoi-shizukana",
@@ -2265,7 +2341,8 @@
         "静な",
         "静ずかな",
         "清かな"
-      ]
+      ],
+      "priority": 2
     },
     {
       "id": "kokugo-kanji-shibutoi-ushinau",
@@ -2288,7 +2365,8 @@
         "失なう",
         "失わう",
         "矢う"
-      ]
+      ],
+      "priority": 2
     },
     {
       "id": "kokugo-kanji-shibutoi-nenbutsu",
@@ -2322,7 +2400,8 @@
           "払",
           "沸"
         ]
-      ]
+      ],
+      "priority": 2
     },
     {
       "id": "kokugo-kanji-shibutoi-rodosha",
@@ -2362,7 +2441,8 @@
           "車",
           "写"
         ]
-      ]
+      ],
+      "priority": 2
     },
     {
       "id": "kokugo-kanji-shibutoi-hofu",
@@ -2396,7 +2476,8 @@
           "布",
           "負"
         ]
-      ]
+      ],
+      "priority": 2
     },
     {
       "id": "kokugo-kanji-shibutoi-tsugu",
@@ -2419,7 +2500,8 @@
         "次つぐ",
         "継ぐ",
         "告ぐ"
-      ]
+      ],
+      "priority": 2
     },
     {
       "id": "kokugo-kanji-shibutoi-kiten",
@@ -2453,7 +2535,8 @@
           "天",
           "店"
         ]
-      ]
+      ],
+      "priority": 2
     },
     {
       "id": "kokugo-kanji-shibutoi-hyakkajiten",
@@ -2499,7 +2582,8 @@
           "天",
           "店"
         ]
-      ]
+      ],
+      "priority": 2
     },
     {
       "id": "kokugo-kanji-shibutoi-kokugojiten",
@@ -2545,7 +2629,8 @@
           "天",
           "店"
         ]
-      ]
+      ],
+      "priority": 2
     },
     {
       "id": "kokugo-kanji-shibutoi-shinpen",
@@ -2579,7 +2664,8 @@
           "返",
           "変"
         ]
-      ]
+      ],
+      "priority": 2
     },
     {
       "id": "kokugo-kanji-shibutoi-hoboku",
@@ -2613,7 +2699,8 @@
           "僕",
           "墨"
         ]
-      ]
+      ],
+      "priority": 2
     },
     {
       "id": "kokugo-kanji-shibutoi-fukohei",
@@ -2652,7 +2739,8 @@
           "閉",
           "並"
         ]
-      ]
+      ],
+      "priority": 2
     },
     {
       "id": "kokugo-kanji-shibutoi-burei",
@@ -2669,7 +2757,7 @@
       "answer": "無礼",
       "reading": "ぶれい",
       "meaning": "礼儀がなく失礼なこと。",
-      "trap_note": "『礼』のへんはしめすへん（礻）。点を2つにしない。",
+      "trap_note": "『礼』のへんはしめすへん（礻）。ころもへん（衤・右の点が2つ）と間違えない！",
       "check_mode": "write",
       "char_readings": [
         "ぶ",
@@ -2686,7 +2774,8 @@
           "令",
           "冷"
         ]
-      ]
+      ],
+      "priority": 2
     },
     {
       "id": "kokugo-kanji-shibutoi-hyoshiki",
@@ -2732,7 +2821,8 @@
           "色",
           "織"
         ]
-      ]
+      ],
+      "priority": 2
     },
     {
       "id": "kokugo-kanji-shibutoi-choin",
@@ -2791,7 +2881,8 @@
         "富とむ",
         "富ぬ",
         "留む"
-      ]
+      ],
+      "priority": 2
     },
     {
       "id": "kokugo-kanji-shibutoi-eisai",
@@ -2825,7 +2916,8 @@
           "最",
           "際"
         ]
-      ]
+      ],
+      "priority": 2
     },
     {
       "id": "kokugo-kanji-shibutoi-seiryu",
@@ -2859,7 +2951,8 @@
           "粒",
           "龍"
         ]
-      ]
+      ],
+      "priority": 2
     },
     {
       "id": "kokugo-kanji-shibutoi-kokoromiru",
@@ -2882,7 +2975,8 @@
         "試る",
         "試ろみる",
         "心みる"
-      ]
+      ],
+      "priority": 2
     },
     {
       "id": "kokugo-kanji-shibutoi-shukuji",
@@ -2905,7 +2999,8 @@
         "しゅくし",
         "いわいじ",
         "じゅくじ"
-      ]
+      ],
+      "priority": 2
     },
     {
       "id": "kokugo-kanji-shibutoi-rakkanteki",
@@ -2928,7 +3023,8 @@
         "らくかんてき",
         "がっかんてき",
         "らっきんてき"
-      ]
+      ],
+      "priority": 2
     },
     {
       "id": "kokugo-kanji-shibutoi-tooasa",
@@ -2951,7 +3047,8 @@
         "えんせん",
         "とおせん",
         "えんあさ"
-      ]
+      ],
+      "priority": 2
     },
     {
       "id": "kokugo-kanji-t94-ishou",
@@ -3305,7 +3402,7 @@
       "answer": "視線",
       "reading": "しせん",
       "meaning": "ものを見るときの目の向き・目線。",
-      "trap_note": "『眼』ではなく『見る（視）＋線（線）』。『軽視』の『視』と同じ漢字（しめすへん『礻』）！",
+      "trap_note": "『眼』ではなく『見る（視）＋線（せん）』。『軽視』の『視』と同じ漢字（しめすへん『礻』）！",
       "check_mode": "write",
       "flagged": true,
       "char_readings": [
@@ -3438,7 +3535,7 @@
       ],
       "error_type": "writing",
       "priority": 3,
-      "question": "彼女は【コウキ】な家からの生まれらしい。\n（意味：身分や品格が高くすぐれていること）",
+      "question": "彼女は【コウキ】な家の生まれらしい。\n（意味：身分や品格が高くすぐれていること）",
       "answer": "高貴",
       "reading": "こうき",
       "meaning": "身分が高く気品があること。上品で価値が高いこと。",
@@ -3626,7 +3723,7 @@
       "answer": "降誕祭",
       "reading": "こうたんさい",
       "meaning": "神仏や偉人などの誕生を祝う祭り。特にクリスマス。",
-      "trap_note": "『降』（こざとへん）＋『誕』（ごんべん＋延！えんにょうの下は正）＋『祭』。『誕』の右側『延』の字形に注意！",
+      "trap_note": "『降』（こざとへん）＋『誕』（ごんべん＋延！えんにょうの上に『ノ＋止』）＋『祭』。『誕』の右側『延』の字形に注意！",
       "check_mode": "write",
       "flagged": true,
       "char_readings": [
@@ -3664,7 +3761,7 @@
       ],
       "error_type": "writing",
       "priority": 1,
-      "question": "長い話し合いのすえ、ようやく【ケツロン】を急ぐことにした。\n（意味：考えや話し合いの最後にたどりつく答え）",
+      "question": "長い話し合いのすえ、ようやく【ケツロン】が出た。\n（意味：考えや話し合いの最後にたどりつく答え）",
       "answer": "結論",
       "reading": "けつろん",
       "meaning": "物事や議論のしめくくりとして出した最終の考え・判断。",
@@ -5101,7 +5198,7 @@
         "社会2"
       ],
       "priority": 1,
-      "question": "ルールが【　　】のようにすぐ変わるので、みんな困っている。\n（意味：規則や命令が出されてもすぐ変わって、あてにならないこと）",
+      "question": "ルールが【　　】でころころ変わるので、みんな困っている。\n（意味：規則や命令が出されてもすぐ変わって、あてにならないこと）",
       "answer": "朝令暮改",
       "reading": "ちょうれいぼかい",
       "meaning": "朝に出した命令を夕暮れには改めるように、方針がころころ変わること。",
@@ -10293,7 +10390,7 @@
         "田",
         "由"
       ],
-      "question": "『田』と『由』で、外枠（左縦・横折れ）のすぐ次（3画目）に書くのはどっち？",
+      "question": "『田』と『由』では、どちらも外枠（左縦・横折れ）のすぐ次（3画目）にどの画を書く？",
       "answer": "真ん中の「縦棒」（そのあと中の横棒 → 底の横棒）",
       "reading": "",
       "choice_traps": [
@@ -10383,8 +10480,8 @@
         "上の横棒を1本だけ書いてすぐ2画目に縦棒を書く"
       ],
       "hint": "下に突き抜けていないので「つらぬく縦（最後）」じゃないよ！ 底の横棒は最後にどっしり引くよ。",
-      "meaning": "『王』は「横 → 横 → 3画目：縦 → 4画目：底の横」の順！ 『土』も「横 → 縦 → 底の横」で底が最後だよ。",
-      "trap_note": "『王・土』は底の横棒が最後！ 一方、下に突き抜ける『干・牛』はつらぬく縦棒が最後になるよ。",
+      "meaning": "『王』も『玉』も「横 → 横 → 3画目：縦 → 4画目：底の横」（『玉』はそのあと5画目に点）の順だよ！ 『土』も「横 → 縦 → 底の横」で底が最後。",
+      "trap_note": "『王・玉』は横2本→縦→底の横（『玉』は最後に点）！ 一方、下に突き抜ける『干・牛』はつらぬく縦棒が最後になるよ。",
       "check_mode": "oral",
       "flagged": true,
       "priority": 2
@@ -11349,7 +11446,7 @@
       "answer": "下降",
       "reading": "かこう",
       "meaning": "下へくだること。気温や成績、順位などが下がること。",
-      "trap_note": "『降』はこざとへん＋「夂（ふゆがしら）」＋「牛」に似た形（最後の縦棒は突きぬけない）。",
+      "trap_note": "『降』はこざとへん＋「夂（ふゆがしら）」＋「牛」に似た形（ただし最後の縦棒は上に突き抜けない）。",
       "check_mode": "write",
       "flagged": true,
       "char_readings": [
@@ -11382,7 +11479,7 @@
       ],
       "error_type": "writing",
       "priority": 2,
-      "question": "台風で道にふさいだ倒木を、作業員が重機で【ジョキョ】した。\n（意味：じゃまなものや不要なものをとり除くこと）",
+      "question": "台風で道をふさいだ倒木を、作業員が重機で【ジョキョ】した。\n（意味：じゃまなものや不要なものをとり除くこと）",
       "answer": "除去",
       "reading": "じょきょ",
       "meaning": "じゃまなものや危険なものをとりのぞいて消すこと。",
@@ -11571,7 +11668,7 @@
       "answer": "改革",
       "reading": "かいかく",
       "meaning": "古い制度や習慣をあらためて、新しく作りかえること。",
-      "trap_note": "『革』は「廿（くさかんむり風の形）」＋「口」＋「十」（一番下の縦棒は口の中まで突き通す）。",
+      "trap_note": "『革』は「廿（くさかんむり風の形）」＋「口」＋「十」（真ん中の縦棒は口の上から下までつらぬく）。",
       "check_mode": "write",
       "flagged": true,
       "char_readings": [
@@ -11702,7 +11799,7 @@
         "漢字語句テスト99"
       ],
       "priority": 1,
-      "question": "係の人を通さず、社長にじかに【　　】して新しい企画を認めてもらった。\n（意味：人を間に入れず、本人どうしで話し合って決めようとすること）",
+      "question": "係の人を通さず、社長に【　　】して新しい企画を認めてもらった。\n（意味：人を間に入れず、本人どうしで話し合って決めようとすること）",
       "answer": "直談判",
       "reading": "じかだんぱん",
       "meaning": "取り次ぎを入れずに、当人と直接かけ合って話し合うこと。",
@@ -11778,7 +11875,7 @@
         "漢字語句テスト99"
       ],
       "priority": 1,
-      "question": "さいふを落としたうえに自転車までこわれて、すっかり【　　】だ。\n（意味：お金をまったく持っていないこと）",
+      "question": "おこづかいを全部使ってしまい、さいふの中がすっかり【　　】だ。\n（意味：お金をまったく持っていないこと）",
       "answer": "素寒貧",
       "reading": "すかんぴん",
       "meaning": "お金や持ち物がまったくなく、とても貧しい状態。",
@@ -11876,7 +11973,7 @@
         "漢字語句テスト99"
       ],
       "priority": 1,
-      "question": "セミの声が聞こえてくると、いよいよ夏らしい【　　】だと感じる。\n（意味：その季節らしさをよく表しているもの）",
+      "question": "セミの声や花火は、日本の夏の【　　】だ。\n（意味：その季節らしさをよく表しているもの）",
       "answer": "風物詩",
       "reading": "ふうぶつし",
       "meaning": "季節ごとの景色や行事など、その時季を感じさせるもの。",
@@ -14208,6 +14305,186 @@
       "priority": 1,
       "dynamic": {
         "type": "fig_basic_sq_diag_area"
+      }
+    },
+    {
+      "id": "rika-yokaido-dyn-water-rem",
+      "subject": "rika",
+      "category": "chemistry",
+      "unit": "溶解度・濃度（考え方）",
+      "tags": [
+        "理科",
+        "水溶液",
+        "溶解度",
+        "計算",
+        "公開模試対策"
+      ],
+      "question": "20℃の水50gに2.4gとけるホウ酸を、20℃の水100gに12g入れると何gとけ残りますか？",
+      "answer": "7.2g",
+      "reading": "",
+      "choice_traps": [
+        "9.6g",
+        "4.8g",
+        "2.4g"
+      ],
+      "meaning": "水が50g→100g（2倍）なので、とける限界量も2.4×2＝4.8g。よってとけ残りは12−4.8＝7.2g。",
+      "trap_note": "まず「表の水の量」と「問題の水の量」を丸で囲んで何倍か確認！",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 3,
+      "dynamic": {
+        "type": "rika_sol_water_rem"
+      },
+      "prereq_ids": [
+        "rika-yokaido-basic-water-scale"
+      ]
+    },
+    {
+      "id": "rika-yokaido-basic-water-scale",
+      "subject": "rika",
+      "category": "chemistry",
+      "unit": "溶解度・濃度（考え方）",
+      "tags": [
+        "理科",
+        "水溶液",
+        "溶解度",
+        "基礎ステップ"
+      ],
+      "question": "表が「水50gにとける限界量」のとき、「水100gにとける限界量」を出すには表の数字をどうしますか？",
+      "answer": "2倍（×2）にする",
+      "reading": "",
+      "choice_traps": [
+        "半分（÷2）にする",
+        "そのまま使う",
+        "4倍（×4）にする"
+      ],
+      "meaning": "水の量が50g→100g（2倍）になるので、とける限界量も比例して2倍（×2）になるよ。",
+      "trap_note": "基準水量と問題の水量を並べて「何倍かな？」と1秒チェック！",
+      "check_mode": "oral",
+      "flagged": false,
+      "priority": 1,
+      "dynamic": {
+        "type": "rika_sol_basic_scale"
+      }
+    },
+    {
+      "id": "rika-yokaido-dyn-add-water",
+      "subject": "rika",
+      "category": "chemistry",
+      "unit": "溶解度・濃度（考え方）",
+      "tags": [
+        "理科",
+        "水溶液",
+        "溶解度",
+        "計算",
+        "公開模試対策"
+      ],
+      "question": "20℃の水50gに2.4gとけるホウ酸を、水100gに12g入れてとけ残りました。同じ温度の水をあと何g「加える」と全部とけますか？",
+      "answer": "150g",
+      "reading": "",
+      "choice_traps": [
+        "250g",
+        "100g",
+        "50g"
+      ],
+      "meaning": "12gを全部とかす水は12÷2.4＝5倍で50×5＝250g必要。今100gあるので、追加は250−100＝150g！（別解：とけ残り7.2g÷2.4＝3倍→50×3＝150g）",
+      "trap_note": "「何g加えるか」と聞かれたのに、合計の250gを答えないよう超注意！",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 3,
+      "dynamic": {
+        "type": "rika_sol_add_water"
+      },
+      "prereq_ids": [
+        "rika-yokaido-basic-need-water"
+      ]
+    },
+    {
+      "id": "rika-yokaido-basic-need-water",
+      "subject": "rika",
+      "category": "chemistry",
+      "unit": "溶解度・濃度（考え方）",
+      "tags": [
+        "理科",
+        "水溶液",
+        "溶解度",
+        "基礎ステップ"
+      ],
+      "question": "20℃の水50gに2.4gとけるホウ酸を、12gぜんぶとかすには水は全部で何g必要ですか？",
+      "answer": "250g",
+      "reading": "",
+      "choice_traps": [
+        "150g",
+        "200g",
+        "500g"
+      ],
+      "meaning": "とかしたい量12gは2.4gの5倍（12÷2.4＝5）。だから必要な水も50gの5倍＝250g！",
+      "trap_note": "まずは「とかしたい量÷基準の量＝何倍」を出して、基準の水の量にかけよう！",
+      "check_mode": "oral",
+      "flagged": false,
+      "priority": 1,
+      "dynamic": {
+        "type": "rika_sol_basic_need_water"
+      }
+    },
+    {
+      "id": "rika-yokaido-dyn-cool-crystal",
+      "subject": "rika",
+      "category": "chemistry",
+      "unit": "溶解度・濃度（考え方）",
+      "tags": [
+        "理科",
+        "水溶液",
+        "溶解度",
+        "計算",
+        "公開模試対策"
+      ],
+      "question": "水100gに60℃で15g、20℃で5gとけるホウ酸があります。60℃の水50gに限界までとかして20℃に冷やすと、結晶は何g出ますか？",
+      "answer": "5g",
+      "reading": "",
+      "choice_traps": [
+        "10g",
+        "20g",
+        "2.5g"
+      ],
+      "meaning": "水50g（半分）なので、60℃で7.5gとけ、20℃の限界は2.5g。出る結晶は7.5−2.5＝5g！（100gの差10gを半分にしても同じ5g）",
+      "trap_note": "表が「水100g基準」なのに、そのまま引いて10gと答えるワナに注意！",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 3,
+      "dynamic": {
+        "type": "rika_sol_cool_crystal"
+      },
+      "prereq_ids": [
+        "rika-yokaido-basic-cool-diff"
+      ]
+    },
+    {
+      "id": "rika-yokaido-basic-cool-diff",
+      "subject": "rika",
+      "category": "chemistry",
+      "unit": "溶解度・濃度（考え方）",
+      "tags": [
+        "理科",
+        "水溶液",
+        "溶解度",
+        "基礎ステップ"
+      ],
+      "question": "60℃の水50gに7.4gのホウ酸がとけています。20℃の水50gにとける限界が2.4gのとき、20℃に冷やすと結晶は何g出ますか？",
+      "answer": "5g",
+      "reading": "",
+      "choice_traps": [
+        "9.8g",
+        "2.4g",
+        "7.4g"
+      ],
+      "meaning": "とけていた量7.4gから、20℃でもとけていられる限界2.4gを引いた残り（7.4−2.4＝5g）が結晶として出てくるよ！",
+      "trap_note": "冷やしたときの結晶 ＝「とけていた量 − 冷やした後の限界量」の引き算！",
+      "check_mode": "oral",
+      "flagged": false,
+      "priority": 1,
+      "dynamic": {
+        "type": "rika_sol_basic_cool_diff"
       }
     }
   ],
