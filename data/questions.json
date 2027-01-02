@@ -13857,7 +13857,7 @@
       "trap_note": "かならず「半径÷母線」（1より小さい分数）をかける！",
       "check_mode": "oral",
       "flagged": true,
-      "priority": 2,
+      "priority": 3,
       "dynamic": {
         "type": "fig_cone_angle"
       },
@@ -14970,6 +14970,175 @@
       "dynamic": {
         "type": "word_basic_soto_eq"
       }
+    },
+    {
+      "id": "sansu-word-shokyo-sub",
+      "subject": "sansu",
+      "category": "math_word",
+      "unit": "文章題の型（消去・分配・相当）",
+      "tags": [
+        "算数",
+        "消去算",
+        "代入",
+        "文章題の型",
+        "公開模試対策"
+      ],
+      "question": "ノート2冊＋えんぴつ3本＋消しゴム1個＝740円、ノート1冊＋えんぴつ1本＋消しゴム1個＝340円、えんぴつ1本＝消しゴム2個 のとき、えんぴつ1本はいくらですか？",
+      "answer": "120円",
+      "choice_traps": [
+        "60円",
+        "160円",
+        "180円"
+      ],
+      "meaning": "下の式を2倍して「ノート2＋えんぴつ2＋消しゴム2＝680円」にして上の式から引くと、ノートが消えて「えんぴつ1−消しゴム1＝60円」。ここに「えんぴつ1＝消しゴム2」を入れると、消しゴム1＝60円。よって、えんぴつ1＝60×2＝120円！",
+      "trap_note": "消去算で引き算するときは「消しゴム1−消しゴム2＝−消しゴム1」と符号に注意！最後に関係式で求める品物へ戻そう。",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 3,
+      "prereq_ids": [
+        "sansu-basic-shokyo-sub"
+      ],
+      "dynamic": {
+        "type": "word_shokyo_sub"
+      }
+    },
+    {
+      "id": "sansu-basic-shokyo-sub",
+      "subject": "sansu",
+      "category": "math_word",
+      "unit": "文章題の型（消去・分配・相当）",
+      "tags": [
+        "算数",
+        "消去算",
+        "基礎ステップ"
+      ],
+      "question": "ノート2冊＋えんぴつ3本＋消しゴム1個＝740円、ノート1冊＋えんぴつ1本＋消しゴム1個＝340円 のとき、下の式を2倍して上から引くと残るのはどれ？",
+      "answer": "えんぴつ1 − 消しゴム1 ＝ 60円",
+      "choice_traps": [
+        "えんぴつ1 ＋ 消しゴム1 ＝ 60円",
+        "えんぴつ1 − 消しゴム1 ＝ 400円",
+        "えんぴつ2 ＝ 400円"
+      ],
+      "meaning": "下の式を2倍すると「ノート2＋えんぴつ2＋消しゴム2＝680円」。上の式から引くと、ノートは 2−2＝0、えんぴつは 3−2＝1、消しゴムは 1−2＝−1、合計は 740−680＝60円。だから「えんぴつ1 − 消しゴム1 ＝ 60円」！",
+      "trap_note": "「1個 − 2個」は足し算ではなく引き算（−1個）！合計も2倍した 680円 を引こう。",
+      "check_mode": "oral",
+      "flagged": false,
+      "priority": 1,
+      "dynamic": {
+        "type": "word_basic_shokyo_sub"
+      }
+    },
+    {
+      "id": "sansu-word-work-rest",
+      "subject": "sansu",
+      "category": "math_work",
+      "unit": "仕事算・ニュートン算",
+      "tags": [
+        "算数",
+        "仕事算",
+        "文章題の型",
+        "公開模試対策"
+      ],
+      "question": "A 1人では 18日、B 1人では 24日 かかる仕事を、2人で一緒に始めましたが、途中で B が休んだので全部で 12日 かかりました。B は何日休みましたか？",
+      "answer": "4日",
+      "choice_traps": [
+        "8日",
+        "3日",
+        "6日"
+      ],
+      "meaning": "全体の仕事量を18と24の最小公倍数 72 とすると、Aは1日に 4、Bは1日に 3。Aは休まず12日間働いたので 4×12＝48。残りの 72−48＝24 をBがやったので、Bが働いたのは 24÷3＝8日。よって B が休んだのは 12−8＝4日！",
+      "trap_note": "途中休みの仕事算は「休んでいない人の分を先に引いて、残りを休んだ人でわる → 最後にかかった日数から引く」！",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 3,
+      "prereq_ids": [
+        "sansu-basic-work-rest"
+      ],
+      "dynamic": {
+        "type": "word_work_rest"
+      }
+    },
+    {
+      "id": "sansu-basic-work-rest",
+      "subject": "sansu",
+      "category": "math_work",
+      "unit": "仕事算・ニュートン算",
+      "tags": [
+        "算数",
+        "仕事算",
+        "基礎ステップ"
+      ],
+      "question": "全体の仕事量を 72（A：1日4、B：1日3）とし、休んでいないAが 12日間ずっと働いたとき、Bがやった残りの仕事量はいくつですか？",
+      "answer": "24",
+      "choice_traps": [
+        "48",
+        "36",
+        "12"
+      ],
+      "meaning": "Aが12日間でやった仕事は 4×12＝48。残りは 72−48＝24！これがBが働いた分の仕事量だよ。",
+      "trap_note": "まず「ずっと働いた人の仕事量＝1日分×日数」を出して、全体から引こう！",
+      "check_mode": "oral",
+      "flagged": false,
+      "priority": 1,
+      "dynamic": {
+        "type": "word_basic_work_rest"
+      }
+    },
+    {
+      "id": "sansu-word-newton",
+      "subject": "sansu",
+      "category": "math_work",
+      "unit": "仕事算・ニュートン算",
+      "tags": [
+        "算数",
+        "ニュートン算",
+        "文章題の型",
+        "公開模試対策"
+      ],
+      "question": "一定量わき出る井戸の水を、毎分 8L ずつくみ出すと 40分、毎分 14L ずつくみ出すと 20分 でからになります。はじめにたまっていた水は何Lですか？",
+      "answer": "240L",
+      "choice_traps": [
+        "320L",
+        "280L",
+        "200L"
+      ],
+      "meaning": "40分でくみ出した水は 8×40＝320L、20分では 14×20＝280L。差の 320−280＝40L は、40−20＝20分間にわき出た水なので、1分間のわき出しは 40÷20＝2L。よってははじめの水は 320−2×40＝240L！",
+      "trap_note": "ニュートン算は必ず①「くみ出し合計の差÷時間の差」で1分わき出し量を出す → ②はじめの水＝合計−わき出し合計！",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 3,
+      "prereq_ids": [
+        "sansu-basic-newton"
+      ],
+      "dynamic": {
+        "type": "word_newton"
+      }
+    },
+    {
+      "id": "sansu-basic-newton",
+      "subject": "sansu",
+      "category": "math_work",
+      "unit": "仕事算・ニュートン算",
+      "tags": [
+        "算数",
+        "ニュートン算",
+        "基礎ステップ"
+      ],
+      "question": "一定量わき出る井戸で、毎分 8L で 40分（計 320L）、毎分 14L で 20分（計 280L）でからになります。1分間にわき出る水の量は何Lですか？",
+      "answer": "2L",
+      "choice_traps": [
+        "40L",
+        "6L",
+        "4L"
+      ],
+      "meaning": "2回のちがいは「はじめの水」ではなく「わき出た時間の差」！(320−280)÷(40−20)＝40÷20＝2L が1分間にわき出る量だよ。",
+      "trap_note": "必ず「水の合計の差 ÷ 時間の差」で1分間あたりを出そう！",
+      "check_mode": "oral",
+      "flagged": false,
+      "priority": 1,
+      "dynamic": {
+        "type": "word_basic_newton"
+      }
     }
   ],
   "focus": {
@@ -15119,7 +15288,8 @@
           "公開模試・頻出ワナ攻略",
           "忘れやすい基本公式・単位",
           "図形・計算のうっかり公式",
-          "文章題の型（消去・分配・相当）"
+          "文章題の型（消去・分配・相当）",
+          "仕事算・ニュートン算"
         ]
       }
     ]

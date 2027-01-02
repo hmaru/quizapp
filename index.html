@@ -1512,7 +1512,7 @@
 <body>
 <div class="wrap">
   <header class="top">
-    <h1>弱点攻略がんばりドリル <span class="version-pill" id="versionPill">v4.8.1</span></h1>
+    <h1>弱点攻略がんばりドリル <span class="version-pill" id="versionPill">v4.10</span></h1>
     <div class="stats" id="stats">読み込み中…</div>
   </header>
   <div class="bar"><div id="prog" style="width:0%"></div></div>
@@ -1786,7 +1786,7 @@
         <p class="hint">一度オンラインで開くとアプリ本体と問題データが端末にキャッシュされ、次回から完全オフラインでも起動して解けます。オフラインや失敗時はキューに保持し、次回起動時・復帰時に自動再送＆最新状態を取得します。iPhone でホーム画面に追加する場合は、同期済みの Safari から「ホーム画面に追加する準備」を押してそのまま追加すると、アップデートやデータ整理後も自動で成績が復元されます。コピーしたリンクには合言葉が含まれるため、家族内でのみ共有してください。</p>
         <div class="toast" id="syncToast"></div>
       </div>
-      <div class="version-foot" id="versionFoot">アプリバージョン：v4.8.1</div>
+      <div class="version-foot" id="versionFoot">アプリバージョン：v4.10</div>
     </div>
   </details>
 </div>
@@ -1815,7 +1815,7 @@
 
 <script>
 (() => {
-  const APP_VERSION = "v4.9";
+  const APP_VERSION = "v4.10";
   const APP_COMMENT_ID = "__APP__";
   const PROGRESS_KEY = "quiz_progress_v1";
   const PREFS_KEY = "quiz_prefs_v1";
@@ -4219,6 +4219,99 @@
     </svg>`;
   }
 
+  function svgShokyoSub(A, B, C, s1, s2, k, opts = {}) {
+    const mode = opts.mode || "main";
+    const aBoxW = Math.round(A.length * 8.5 + 12);
+    const expr1 = `${A}2 ＋ ${B}3 ＋ ${C}1 ＝ ${s1}円`;
+    const expr2 = `${A}2 ＋ ${B}2 ＋ ${C}2 ＝ ${s2 * 2}円`;
+    const footer = mode === "basic"
+      ? `<rect x="20" y="114" width="240" height="24" rx="7" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>
+         <text x="140" y="130" text-anchor="middle" font-size="8.6" font-weight="800" fill="#c2410c">上から下を引くと残りは？（${C}に注意）</text>`
+      : `<rect x="20" y="114" width="240" height="24" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+         <text x="140" y="130" text-anchor="middle" font-size="8.8" font-weight="800" fill="#1d4ed8">関係式：${B}1 ＝ ${C}${k} を代入！</text>`;
+    return `<svg viewBox="0 0 280 156" width="280" height="156" aria-label="代入消去算の式そろえ図">
+      <rect x="6" y="6" width="268" height="144" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+      <text x="140" y="24" text-anchor="middle" font-size="9.6" font-weight="700" fill="#334155">消去算：${A}の数をそろえて引こう！</text>
+      <rect x="14" y="34" width="252" height="28" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4"/>
+      <text x="32" y="52" text-anchor="middle" font-size="8.8" font-weight="800" fill="#1e40af">式①</text>
+      <text x="52" y="52" font-size="8.4" font-weight="800" fill="#0f172a">${expr1}</text>
+      <rect x="14" y="74" width="252" height="28" rx="6" fill="#dcfce7" stroke="#059669" stroke-width="1.4"/>
+      <text x="32" y="92" text-anchor="middle" font-size="7.6" font-weight="800" fill="#065f46">②×2</text>
+      <text x="52" y="92" font-size="8.4" font-weight="800" fill="#0f172a">${expr2}</text>
+      <rect x="48" y="36" width="${aBoxW}" height="64" rx="5" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3,2"/>
+      <rect x="${Math.round(48 + aBoxW / 2 - 21)}" y="61" width="42" height="14" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
+      <text x="${Math.round(48 + aBoxW / 2)}" y="71" text-anchor="middle" font-size="7.5" font-weight="800" fill="#b91c1c">消える！</text>
+      ${footer}
+    </svg>`;
+  }
+
+  function svgWorkRest(da, db, D, opts = {}) {
+    const mode = opts.mode || "main";
+    const total = opts.total != null ? opts.total : (da / gcd(da, db)) * db;
+    const pa = opts.pa != null ? opts.pa : total / da;
+    const pb = opts.pb != null ? opts.pb : total / db;
+    const bRight = mode === "basic"
+      ? `<rect x="188" y="80" width="70" height="28" rx="5" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2"/>
+         <text x="223" y="98" text-anchor="middle" font-size="8.5" font-weight="700" fill="#64748b">休み</text>`
+      : `<rect x="188" y="80" width="70" height="28" rx="5" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4" stroke-dasharray="4,2"/>
+         <text x="223" y="98" text-anchor="middle" font-size="8.6" font-weight="800" fill="#c2410c">休み ＝ ？日</text>`;
+    const bLeftText = mode === "basic" ? "残りの仕事 ＝ ？" : `働いた分（残り ÷ ${pb}）`;
+    const note = mode === "basic"
+      ? "全体 − Aの仕事 ＝ Bの残り仕事！"
+      : `休んだ日数 ＝ 全体${D}日 − Bが働いた日数！`;
+    return `<svg viewBox="0 0 280 156" width="280" height="156" aria-label="途中休みのある仕事算の図">
+      <rect x="6" y="6" width="268" height="144" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+      <text x="140" y="25" text-anchor="middle" font-size="9.5" font-weight="800" fill="#334155">全体の仕事量 ＝ ${total}（A：1日${pa} ／ B：1日${pb}）</text>
+      <text x="26" y="58" text-anchor="middle" font-size="11" font-weight="800" fill="#1d4ed8">A</text>
+      <rect x="46" y="40" width="212" height="28" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="152" y="58" text-anchor="middle" font-size="9.4" font-weight="800" fill="#1e40af">ずっと働いた（${D}日間）</text>
+      <text x="26" y="98" text-anchor="middle" font-size="11" font-weight="800" fill="#047857">B</text>
+      <rect x="46" y="80" width="138" height="28" rx="5" fill="#dcfce7" stroke="#059669" stroke-width="1.5"/>
+      <text x="115" y="98" text-anchor="middle" font-size="8.6" font-weight="800" fill="#065f46">${bLeftText}</text>
+      ${bRight}
+      <line x1="18" y1="119" x2="262" y2="119" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="140" y="136" text-anchor="middle" font-size="9.0" font-weight="700" fill="#475569">${note}</text>
+    </svg>`;
+  }
+
+  function svgNewton(r1, t1, r2, t2, opts = {}) {
+    const mode = opts.mode || "init";
+    const tot1 = r1 * t1;
+    const tot2 = r2 * t2;
+    const dt = t1 - t2;
+    const dTot = tot1 - tot2;
+    const note = mode === "basic"
+      ? "1分間のわき出し ＝ 差 ÷ 時間の差 ＝ ？L"
+      : (mode === "time"
+        ? `毎分${opts.r3}Lくむと 1分で(${opts.r3} − わき出し)減る！`
+        : "1分わき出しを出したら、はじめの水 ＝ ？L");
+    return `<svg viewBox="0 0 280 158" width="280" height="158" aria-label="ニュートン算の線分比較図">
+      <rect x="6" y="6" width="268" height="146" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+      <text x="140" y="24" text-anchor="middle" font-size="9.2" font-weight="700" fill="#334155">同じ「はじめの水」にわき出しを足して比べる</text>
+      <rect x="16" y="36" width="76" height="26" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="54" y="53" text-anchor="middle" font-size="8.8" font-weight="800" fill="#1d4ed8">はじめの水</text>
+      <rect x="92" y="36" width="106" height="26" rx="4" fill="#dcfce7" stroke="#059669" stroke-width="1.5"/>
+      <text x="145" y="53" text-anchor="middle" font-size="8.6" font-weight="800" fill="#047857">わき出し（${t1}分）</text>
+      <rect x="204" y="36" width="62" height="26" rx="5" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+      <text x="235" y="48" text-anchor="middle" font-size="8.8" font-weight="800" fill="#b45309">計 ${tot1}L</text>
+      <text x="235" y="58" text-anchor="middle" font-size="7.1" font-weight="700" fill="#92400e">(${r1}×${t1})</text>
+      <rect x="16" y="72" width="76" height="26" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="54" y="89" text-anchor="middle" font-size="8.8" font-weight="800" fill="#1d4ed8">はじめの水</text>
+      <rect x="92" y="72" width="54" height="26" rx="4" fill="#dcfce7" stroke="#059669" stroke-width="1.5"/>
+      <text x="119" y="89" text-anchor="middle" font-size="8.0" font-weight="800" fill="#047857">わき(${t2}分)</text>
+      <rect x="204" y="72" width="62" height="26" rx="5" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+      <text x="235" y="84" text-anchor="middle" font-size="8.8" font-weight="800" fill="#b45309">計 ${tot2}L</text>
+      <text x="235" y="94" text-anchor="middle" font-size="7.1" font-weight="700" fill="#92400e">(${r2}×${t2})</text>
+      <line x1="146" y1="62" x2="146" y2="103" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="3,2"/>
+      <line x1="198" y1="62" x2="198" y2="103" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="3,2"/>
+      <path d="M146 103 L146 109 L198 109 L198 103" fill="none" stroke="#dc2626" stroke-width="1.5"/>
+      <text x="172" y="122" text-anchor="middle" font-size="8.6" font-weight="800" fill="#b91c1c">${dt}分 ＝ ${dTot}L</text>
+      <text x="135" y="122" text-anchor="end" font-size="7.6" font-weight="700" fill="#64748b">飛び出した差：</text>
+      <line x1="18" y1="129" x2="262" y2="129" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="140" y="144" text-anchor="middle" font-size="8.6" font-weight="700" fill="#475569">${note}</text>
+    </svg>`;
+  }
+
   function getParentDiagramSvg(q) {
     const t = q && q.dynamic ? q.dynamic.type : "";
     if (t === "sim_pyramid_ratio") return svgPyramid(2, 3, "ratio");
@@ -4262,6 +4355,12 @@
     if (t === "word_basic_bunpai_shift") return svgBunpaiLine({ kind: "two", multStr: "①×1.4", sign: "more", diff: 3, total: 39, unit: "個" });
     if (t === "word_soto_eq") return svgSotoEq({ mode: "eq", d1: 2, d2: 3, k: 5, total: 62 });
     if (t === "word_basic_soto_eq") return svgSotoEq({ mode: "eq_basic", d1: 2, d2: 3, k: 5 });
+    if (t === "word_shokyo_sub") return svgShokyoSub("ノート", "えんぴつ", "消しゴム", 740, 340, 2, { mode: "main" });
+    if (t === "word_basic_shokyo_sub") return svgShokyoSub("ノート", "えんぴつ", "消しゴム", 740, 340, 2, { mode: "basic" });
+    if (t === "word_work_rest") return svgWorkRest(18, 24, 12, { mode: "main", total: 72, pa: 4, pb: 3 });
+    if (t === "word_basic_work_rest") return svgWorkRest(18, 24, 12, { mode: "basic", total: 72, pa: 4, pb: 3 });
+    if (t === "word_newton") return svgNewton(8, 40, 14, 20, { mode: "init" });
+    if (t === "word_basic_newton") return svgNewton(8, 40, 14, 20, { mode: "basic" });
     return "";
   }
 
@@ -6820,6 +6919,243 @@
         meaning: `−${p.d1}の逆は「＋${p.d1}」、＋${p.d2}の逆は「−${p.d2}」、÷${p.k}の逆は「×${p.k}」。だから ${ans}！`,
         trap_note: "元の数に戻す＝ぜんぶ逆の記号（−⇔＋、÷⇔×）！",
         diagram_svg: svgSotoEq({ mode: "eq_basic", d1: p.d1, d2: p.d2, k: p.k }),
+        _isDynamic: true
+      };
+    }
+
+    if (t === "word_shokyo_sub") {
+      const p = pickOne([
+        { A: "ノート", B: "えんぴつ", C: "消しゴム", a: 160, c: 60, k: 2 },
+        { A: "ノート", B: "えんぴつ", C: "消しゴム", a: 180, c: 50, k: 2 },
+        { A: "ノート", B: "えんぴつ", C: "消しゴム", a: 200, c: 70, k: 2 },
+        { A: "ノート", B: "えんぴつ", C: "消しゴム", a: 150, c: 40, k: 3 },
+        { A: "ファイル", B: "ペン", C: "消しゴム", a: 240, c: 80, k: 2 },
+        { A: "ファイル", B: "ペン", C: "消しゴム", a: 220, c: 50, k: 3 },
+        { A: "ケーキ", B: "プリン", C: "クッキー", a: 320, c: 80, k: 2 },
+        { A: "ケーキ", B: "プリン", C: "クッキー", a: 350, c: 60, k: 3 }
+      ]);
+      const b = p.c * p.k;
+      const s1 = 2 * p.a + 3 * b + p.c;
+      const s2 = p.a + b + p.c;
+      const diff = s1 - 2 * s2;
+      const ask = Math.random() < 0.65 ? "B" : "C";
+      const askName = ask === "B" ? p.B : p.C;
+      const ansNum = ask === "B" ? b : p.c;
+      const otherNum = ask === "B" ? p.c : b;
+      const ans = `${ansNum}円`;
+      const traps = makeUniqueTraps(
+        ans,
+        [`${otherNum}円`, `${diff}円`, `${p.a}円`],
+        (i) => `${ansNum + (i + 1) * 20}円`
+      );
+      return {
+        ...q,
+        question: `${p.A}2＋${p.B}3＋${p.C}1＝${s1}円、${p.A}1＋${p.B}1＋${p.C}1＝${s2}円、${p.B}1＝${p.C}${p.k} のとき、${askName}1つはいくらですか？`,
+        answer: ans,
+        choice_traps: traps,
+        hint: `下の式を2倍して上から引くと、${p.A}が消えて「${p.B}1 − ${p.C}1 ＝ ${diff}円」。ここに「${p.B}1＝${p.C}${p.k}」を入れよう！`,
+        meaning: `下の式×2＝「${p.A}2＋${p.B}2＋${p.C}2＝${s2 * 2}円」。上の式から引くと「${p.B}1−${p.C}1＝${diff}円」。${p.B}1＝${p.C}${p.k} を代入すると ${p.C}${p.k - 1}＝${diff}円 → ${p.C}1＝${p.c}円、${p.B}1＝${b}円。よって ${askName}1＝${ans}！`,
+        trap_note: "引き算で「1−2＝−1」の符号に注意！最後に関係式から求める品物へ戻そう。",
+        hint_svg: svgShokyoSub(p.A, p.B, p.C, s1, s2, p.k, { mode: "main" }),
+        _isDynamic: true
+      };
+    }
+
+    if (t === "word_basic_shokyo_sub") {
+      const p = pickOne([
+        { A: "ノート", B: "えんぴつ", C: "消しゴム", a: 160, c: 60, k: 2 },
+        { A: "ノート", B: "えんぴつ", C: "消しゴム", a: 180, c: 50, k: 2 },
+        { A: "ノート", B: "えんぴつ", C: "消しゴム", a: 200, c: 70, k: 2 },
+        { A: "ノート", B: "えんぴつ", C: "消しゴム", a: 150, c: 40, k: 3 },
+        { A: "ファイル", B: "ペン", C: "消しゴム", a: 240, c: 80, k: 2 },
+        { A: "ファイル", B: "ペン", C: "消しゴム", a: 220, c: 50, k: 3 },
+        { A: "ケーキ", B: "プリン", C: "クッキー", a: 320, c: 80, k: 2 },
+        { A: "ケーキ", B: "プリン", C: "クッキー", a: 350, c: 60, k: 3 }
+      ]);
+      const b = p.c * p.k;
+      const s1 = 2 * p.a + 3 * b + p.c;
+      const s2 = p.a + b + p.c;
+      const diff = s1 - 2 * s2;
+      const ans = `${p.B}1 − ${p.C}1 ＝ ${diff}円`;
+      const traps = makeUniqueTraps(
+        ans,
+        [
+          `${p.B}1 ＋ ${p.C}1 ＝ ${diff}円`,
+          `${p.B}1 − ${p.C}1 ＝ ${s1 - s2}円`,
+          `${p.B}2 ＝ ${s1 - s2}円`
+        ],
+        (i) => `${p.B}1 − ${p.C}1 ＝ ${diff + (i + 1) * 20}円`
+      );
+      return {
+        ...q,
+        question: `${p.A}2＋${p.B}3＋${p.C}1＝${s1}円、${p.A}1＋${p.B}1＋${p.C}1＝${s2}円 のとき、下の式を2倍して上から引くと残るのはどれ？`,
+        answer: ans,
+        choice_traps: traps,
+        hint: `下の式を2倍した「${p.A}2＋${p.B}2＋${p.C}2＝${s2 * 2}円」を上の式からそれぞれの品物ごとに引こう！`,
+        meaning: `${p.A}は 2−2＝0、${p.B}は 3−2＝1、${p.C}は 1−2＝−1、金額は ${s1}−${s2 * 2}＝${diff}円。だから「${ans}」！`,
+        trap_note: "「1個 − 2個」は足し算ではなく引き算（−1個）！合計も2倍した金額を引こう。",
+        diagram_svg: svgShokyoSub(p.A, p.B, p.C, s1, s2, p.k, { mode: "basic" }),
+        _isDynamic: true
+      };
+    }
+
+    if (t === "word_work_rest") {
+      const p = pickOne([
+        { da: 18, db: 24, D: 12 },
+        { da: 12, db: 18, D: 10 },
+        { da: 12, db: 18, D: 8 },
+        { da: 15, db: 20, D: 12 },
+        { da: 10, db: 15, D: 8 },
+        { da: 12, db: 20, D: 9 },
+        { da: 14, db: 21, D: 10 },
+        { da: 15, db: 30, D: 11 }
+      ]);
+      const total = (p.da / gcd(p.da, p.db)) * p.db;
+      const pa = total / p.da;
+      const pb = total / p.db;
+      const aWork = pa * p.D;
+      const rem = total - aWork;
+      const workB = rem / pb;
+      const restB = p.D - workB;
+      const ans = `${restB}日`;
+      const traps = makeUniqueTraps(
+        ans,
+        [`${workB}日`, `${Math.max(1, restB - 1)}日`, `${restB + 2}日`],
+        (i) => `${restB + i + 3}日`
+      );
+      return {
+        ...q,
+        question: `A 1人では ${p.da}日、B 1人では ${p.db}日 かかる仕事を、2人で一緒に始めましたが、途中で B が休んだので全部で ${p.D}日 かかりました。B は何日休みましたか？`,
+        answer: ans,
+        choice_traps: traps,
+        hint: `全体の仕事を ${total}（A：1日${pa}、B：1日${pb}）とすると、ずっと働いたAの仕事は ${pa}×${p.D}。残りをBの1日分でわろう！`,
+        meaning: `Aの仕事＝${pa}×${p.D}＝${aWork}。Bの残り仕事＝${total}−${aWork}＝${rem} なので、Bが働いた日数は ${rem}÷${pb}＝${workB}日。よって B が休んだのは ${p.D}−${workB}＝${ans}！`,
+        trap_note: "「Bが働いた日数」で止めず、最後に「全体の日数 − Bが働いた日数」で休み日数を出そう！",
+        hint_svg: svgWorkRest(p.da, p.db, p.D, { mode: "main", total, pa, pb }),
+        _isDynamic: true
+      };
+    }
+
+    if (t === "word_basic_work_rest") {
+      const p = pickOne([
+        { da: 18, db: 24, D: 12 },
+        { da: 12, db: 18, D: 10 },
+        { da: 12, db: 18, D: 8 },
+        { da: 15, db: 20, D: 12 },
+        { da: 10, db: 15, D: 8 },
+        { da: 12, db: 20, D: 9 },
+        { da: 14, db: 21, D: 10 },
+        { da: 15, db: 30, D: 11 }
+      ]);
+      const total = (p.da / gcd(p.da, p.db)) * p.db;
+      const pa = total / p.da;
+      const pb = total / p.db;
+      const aWork = pa * p.D;
+      const rem = total - aWork;
+      const workB = rem / pb;
+      const ans = `${rem}`;
+      const traps = makeUniqueTraps(
+        ans,
+        [`${aWork}`, `${workB}`, `${rem + pb * 2}`],
+        (i) => `${rem + (i + 1) * 3}`
+      );
+      return {
+        ...q,
+        question: `全体の仕事量を ${total}（A：1日${pa}、B：1日${pb}）とし、休んでいないAが ${p.D}日間ずっと働いたとき、Bがやった残りの仕事量はいくつですか？`,
+        answer: ans,
+        choice_traps: traps,
+        hint: `まずAが ${p.D}日間で進めた仕事量（${pa}×${p.D}）を出し、全体（${total}）から引こう！`,
+        meaning: `Aの仕事量＝${pa}×${p.D}＝${aWork}。だからBがやった残りは ${total}−${aWork}＝${ans}！（これをBの1日分 ${pb} でわると働いた日数 ${workB}日 が出るよ）`,
+        trap_note: "「Aの仕事量」そのものを答えずに、全体から引いた『残り』を答えよう！",
+        diagram_svg: svgWorkRest(p.da, p.db, p.D, { mode: "basic", total, pa, pb }),
+        _isDynamic: true
+      };
+    }
+
+    if (t === "word_newton") {
+      const p = pickOne([
+        { w: 2, init: 240, r1: 8, t1: 40, r2: 14, t2: 20, r3: 18, t3: 15 },
+        { w: 3, init: 180, r1: 9, t1: 30, r2: 15, t2: 15, r3: 21, t3: 10 },
+        { w: 2, init: 120, r1: 6, t1: 30, r2: 10, t2: 15, r3: 14, t3: 10 },
+        { w: 4, init: 200, r1: 9, t1: 40, r2: 14, t2: 20, r3: 24, t3: 10 },
+        { w: 3, init: 240, r1: 11, t1: 30, r2: 15, t2: 20, r3: 19, t3: 15 },
+        { w: 5, init: 300, r1: 15, t1: 30, r2: 20, t2: 20, r3: 25, t3: 15 },
+        { w: 4, init: 180, r1: 10, t1: 30, r2: 16, t2: 15, r3: 22, t3: 10 },
+        { w: 2, init: 160, r1: 6, t1: 40, r2: 10, t2: 20, r3: 18, t3: 10 }
+      ]);
+      const tot1 = p.r1 * p.t1;
+      const tot2 = p.r2 * p.t2;
+      const dt = p.t1 - p.t2;
+      const dTot = tot1 - tot2;
+      if (Math.random() < 0.5) {
+        const ans = `${p.init}L`;
+        const traps = makeUniqueTraps(
+          ans,
+          [`${tot1}L`, `${tot2}L`, `${p.init - dTot}L`],
+          (i) => `${p.init + (i + 1) * 20}L`
+        );
+        return {
+          ...q,
+          question: `一定量わき出る井戸の水を、毎分 ${p.r1}L ずつくみ出すと ${p.t1}分、毎分 ${p.r2}L ずつくみ出すと ${p.t2}分 でからになります。はじめにたまっていた水は何Lですか？`,
+          answer: ans,
+          choice_traps: traps,
+          hint: `${p.t1}分では ${tot1}L、${p.t2}分では ${tot2}L。差の ${dTot}L が ${dt}分間のわき出し量だよ！`,
+          meaning: `1分間のわき出し＝(${tot1}−${tot2})÷(${p.t1}−${p.t2})＝${dTot}÷${dt}＝${p.w}L。よってははじめの水＝${tot1}−${p.w}×${p.t1}＝${ans}！`,
+          trap_note: "くみ出し合計から「わき出した合計（1分わき出し×時間）」を引き忘れないこと！",
+          hint_svg: svgNewton(p.r1, p.t1, p.r2, p.t2, { mode: "init" }),
+          _isDynamic: true
+        };
+      }
+      const net = p.r3 - p.w;
+      const ans = `${p.t3}分`;
+      const traps = makeUniqueTraps(
+        ans,
+        [`${Math.round(p.init / p.r3)}分`, `${p.t3 + 5}分`, `${Math.max(1, p.t3 - 4)}分`],
+        (i) => `${p.t3 + i + 2}分`
+      );
+      return {
+        ...q,
+        question: `一定量わき出る井戸の水を、毎分 ${p.r1}L ずつくみ出すと ${p.t1}分、毎分 ${p.r2}L ずつくみ出すと ${p.t2}分 でからになります。毎分 ${p.r3}L ずつくみ出すと何分でからになりますか？`,
+        answer: ans,
+        choice_traps: traps,
+        hint: `まず1分のわき出しとはじめの水を出そう。毎分 ${p.r3}L くみ出すと、1分で（${p.r3}−わき出し）Lずつ減るよ！`,
+        meaning: `1分わき出し＝(${tot1}−${tot2})÷(${p.t1}−${p.t2})＝${p.w}L、はじめの水＝${tot1}−${p.w}×${p.t1}＝${p.init}L。1分で実際に減るのは ${p.r3}−${p.w}＝${net}L だから、${p.init}÷${net}＝${ans}！`,
+        trap_note: "「はじめの水 ÷ くみ出し量」だけだとわき出しを無視してしまう！必ず「くみ出し − わき出し」でわろう。",
+        hint_svg: svgNewton(p.r1, p.t1, p.r2, p.t2, { mode: "time", r3: p.r3 }),
+        _isDynamic: true
+      };
+    }
+
+    if (t === "word_basic_newton") {
+      const p = pickOne([
+        { w: 2, init: 240, r1: 8, t1: 40, r2: 14, t2: 20, r3: 18, t3: 15 },
+        { w: 3, init: 180, r1: 9, t1: 30, r2: 15, t2: 15, r3: 21, t3: 10 },
+        { w: 2, init: 120, r1: 6, t1: 30, r2: 10, t2: 15, r3: 14, t3: 10 },
+        { w: 4, init: 200, r1: 9, t1: 40, r2: 14, t2: 20, r3: 24, t3: 10 },
+        { w: 3, init: 240, r1: 11, t1: 30, r2: 15, t2: 20, r3: 19, t3: 15 },
+        { w: 5, init: 300, r1: 15, t1: 30, r2: 20, t2: 20, r3: 25, t3: 15 },
+        { w: 4, init: 180, r1: 10, t1: 30, r2: 16, t2: 15, r3: 22, t3: 10 },
+        { w: 2, init: 160, r1: 6, t1: 40, r2: 10, t2: 20, r3: 18, t3: 10 }
+      ]);
+      const tot1 = p.r1 * p.t1;
+      const tot2 = p.r2 * p.t2;
+      const dt = p.t1 - p.t2;
+      const dTot = tot1 - tot2;
+      const ans = `${p.w}L`;
+      const traps = makeUniqueTraps(
+        ans,
+        [`${dTot}L`, `${p.r2 - p.r1}L`, `${p.w * 2}L`],
+        (i) => `${p.w + i + 3}L`
+      );
+      return {
+        ...q,
+        question: `一定量わき出る井戸で、毎分 ${p.r1}L で ${p.t1}分（計 ${tot1}L）、毎分 ${p.r2}L で ${p.t2}分（計 ${tot2}L）でからになります。1分間にわき出る水の量は何Lですか？`,
+        answer: ans,
+        choice_traps: traps,
+        hint: `2つの合計の差（${tot1}−${tot2}）は、時間の差（${p.t1}−${p.t2}）のあいだにわき出た水の量だよ！`,
+        meaning: `(${tot1}−${tot2})÷(${p.t1}−${p.t2})＝${dTot}÷${dt}＝${ans}！`,
+        trap_note: "必ず「水の合計の差 ÷ 時間の差」で1分間あたりを出そう！",
+        diagram_svg: svgNewton(p.r1, p.t1, p.r2, p.t2, { mode: "basic" }),
         _isDynamic: true
       };
     }
