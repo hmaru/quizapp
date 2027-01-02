@@ -1509,7 +1509,7 @@
 <body>
 <div class="wrap">
   <header class="top">
-    <h1>弱点攻略がんばりドリル <span class="version-pill" id="versionPill">v4.8</span></h1>
+    <h1>弱点攻略がんばりドリル <span class="version-pill" id="versionPill">v4.8.1</span></h1>
     <div class="stats" id="stats">読み込み中…</div>
   </header>
   <div class="bar"><div id="prog" style="width:0%"></div></div>
@@ -1783,7 +1783,7 @@
         <p class="hint">一度オンラインで開くとアプリ本体と問題データが端末にキャッシュされ、次回から完全オフラインでも起動して解けます。オフラインや失敗時はキューに保持し、次回起動時・復帰時に自動再送＆最新状態を取得します。iPhone でホーム画面に追加する場合は、同期済みの Safari から「ホーム画面に追加する準備」を押してそのまま追加すると、アップデートやデータ整理後も自動で成績が復元されます。コピーしたリンクには合言葉が含まれるため、家族内でのみ共有してください。</p>
         <div class="toast" id="syncToast"></div>
       </div>
-      <div class="version-foot" id="versionFoot">アプリバージョン：v4.8</div>
+      <div class="version-foot" id="versionFoot">アプリバージョン：v4.8.1</div>
     </div>
   </details>
 </div>
@@ -1812,7 +1812,7 @@
 
 <script>
 (() => {
-  const APP_VERSION = "v4.8";
+  const APP_VERSION = "v4.8.1";
   const APP_COMMENT_ID = "__APP__";
   const PROGRESS_KEY = "quiz_progress_v1";
   const PREFS_KEY = "quiz_prefs_v1";
@@ -3274,50 +3274,87 @@
 
   function svgDiagSplit(a, b, c, d, opts = {}) {
     const mode = opts.mode || "len";
-    const ghOverlay = mode === "len"
-      ? `<line x1="100" y1="74" x2="178" y2="74" stroke="#dc2626" stroke-width="4.2"/>
-         <rect x="121" y="51" width="36" height="17" rx="5" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
-         <text x="139" y="63" text-anchor="middle" font-size="10.5" font-weight="800" fill="#dc2626">？cm</text>`
-      : mode === "ratio"
-        ? `<line x1="100" y1="74" x2="178" y2="74" stroke="#dc2626" stroke-width="4.2"/>
-           <rect x="128" y="51" width="22" height="17" rx="5" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
-           <text x="139" y="63" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626">？</text>`
-        : "";
-    const bottomPill = mode === "len"
-      ? `<rect x="78" y="139" width="124" height="19" rx="5" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
-         <text x="140" y="152" text-anchor="middle" font-size="10.5" font-weight="800" fill="#dc2626">BD全体 ＝ ${opts.bdLen}cm</text>`
-      : mode === "ratio"
-        ? `<rect x="74" y="139" width="132" height="19" rx="5" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
-           <text x="140" y="152" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1d4ed8">BG：GH：HD ＝ ？</text>`
-        : `<rect x="82" y="139" width="116" height="19" rx="5" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
-           <text x="140" y="152" text-anchor="middle" font-size="10.5" font-weight="800" fill="#dc2626">BD全体の比 ＝ ？</text>`;
-    return `<svg viewBox="0 0 280 162" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,'Hiragino Sans',sans-serif" aria-label="1本の線分上の2つの比を表す図">
-      <line x1="100" y1="36" x2="100" y2="74" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="3,2.5"/>
-      <line x1="178" y1="74" x2="178" y2="109" stroke="#ea580c" stroke-width="1.2" stroke-dasharray="3,2.5"/>
-      <path d="M29,43 L29,36 L98,36 L98,43" fill="none" stroke="#2563eb" stroke-width="1.6"/>
-      <path d="M102,43 L102,36 L251,36 L251,43" fill="none" stroke="#2563eb" stroke-width="1.6"/>
-      <circle cx="64" cy="21" r="10.5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
-      <text x="64" y="25" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">${a}</text>
-      <circle cx="176" cy="21" r="10.5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
-      <text x="176" y="25" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">${b}</text>
-      <path d="M29,102 L29,109 L176,109 L176,102" fill="none" stroke="#ea580c" stroke-width="1.6"/>
-      <path d="M180,102 L180,109 L251,109 L251,102" fill="none" stroke="#ea580c" stroke-width="1.6"/>
-      <rect x="92" y="113" width="21" height="20" rx="3" fill="#fff7ed" stroke="#ea580c" stroke-width="1.6"/>
-      <text x="102.5" y="127" text-anchor="middle" font-size="11.5" font-weight="800" fill="#c2410c">${c}</text>
-      <rect x="205" y="113" width="21" height="20" rx="3" fill="#fff7ed" stroke="#ea580c" stroke-width="1.6"/>
-      <text x="215.5" y="127" text-anchor="middle" font-size="11.5" font-weight="800" fill="#c2410c">${d}</text>
-      <line x1="28" y1="74" x2="252" y2="74" stroke="#334155" stroke-width="2.4"/>
-      ${ghOverlay}
-      <circle cx="28" cy="74" r="3.2" fill="#0f172a"/>
-      <circle cx="252" cy="74" r="3.2" fill="#0f172a"/>
-      <circle cx="100" cy="74" r="3.4" fill="#2563eb"/>
-      <circle cx="178" cy="74" r="3.4" fill="#ea580c"/>
-      <text x="20" y="78" text-anchor="end" font-size="12" font-weight="800" fill="#1e293b">B</text>
-      <text x="260" y="78" text-anchor="start" font-size="12" font-weight="800" fill="#1e293b">D</text>
-      <rect x="92" y="51" width="16" height="14" rx="3" fill="#ffffff" fill-opacity="0.92"/>
-      <text x="100" y="62" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">G</text>
-      <rect x="170" y="82" width="16" height="14" rx="3" fill="#ffffff" fill-opacity="0.92"/>
-      <text x="178" y="93" text-anchor="middle" font-size="11.5" font-weight="800" fill="#c2410c">H</text>
+    let highlightOverlay = "";
+    if (mode === "len") {
+      highlightOverlay = `<line x1="100" y1="98" x2="180" y2="98" stroke="#dc2626" stroke-width="4.4"/>
+         <rect x="122" y="74" width="36" height="17" rx="5" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
+         <text x="140" y="86" text-anchor="middle" font-size="10.5" font-weight="800" fill="#dc2626">？cm</text>`;
+    } else if (mode === "ratio" || mode === "align_diff") {
+      highlightOverlay = `<line x1="100" y1="98" x2="180" y2="98" stroke="#dc2626" stroke-width="4.4"/>
+         <rect x="129" y="74" width="22" height="17" rx="5" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
+         <text x="140" y="86" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626">？</text>`;
+    } else if (mode === "align_part") {
+      highlightOverlay = `<line x1="28" y1="98" x2="100" y2="98" stroke="#dc2626" stroke-width="4.4"/>
+         <rect x="53" y="74" width="22" height="17" rx="5" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
+         <text x="64" y="86" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626">？</text>`;
+    }
+
+    let bottomPill = "";
+    if (mode === "len") {
+      bottomPill = `<rect x="76" y="175" width="128" height="19" rx="5" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
+         <text x="140" y="188" text-anchor="middle" font-size="10.5" font-weight="800" fill="#dc2626">BD全体 ＝ ${opts.bdLen}cm</text>`;
+    } else if (mode === "ratio") {
+      bottomPill = `<rect x="74" y="175" width="132" height="19" rx="5" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+         <text x="140" y="188" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1d4ed8">BG：GH：HD ＝ ？</text>`;
+    } else if (mode === "align_part") {
+      bottomPill = `<rect x="34" y="175" width="212" height="19" rx="5" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
+         <text x="140" y="188" text-anchor="middle" font-size="10" font-weight="800" fill="#dc2626">BD全体 ＝ ${opts.lcmVal} にそろえたとき BG ＝ ？</text>`;
+    } else if (mode === "align_diff") {
+      bottomPill = `<rect x="34" y="175" width="212" height="19" rx="5" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
+         <text x="140" y="188" text-anchor="middle" font-size="10" font-weight="800" fill="#dc2626">BD全体 ＝ ${opts.lcmVal}（BG=${opts.bgU}, BH=${opts.bhU}）</text>`;
+    } else {
+      bottomPill = `<rect x="82" y="175" width="116" height="19" rx="5" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
+         <text x="140" y="188" text-anchor="middle" font-size="10.5" font-weight="800" fill="#dc2626">BD全体の比 ＝ ？</text>`;
+    }
+
+    return `<svg viewBox="0 0 280 198" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,'Hiragino Sans',sans-serif" aria-label="平行四辺形ABCDの対角線BD上の2つの比を表す図">
+      <rect x="24" y="2" width="232" height="16" rx="8" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="0.9"/>
+      <text x="140" y="13.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">平行四辺形ABCDの対角線（2つの相似の仕上げ）</text>
+
+      <!-- 背景の平行四辺形 ABCD シルエットと2つの砂時計型相似ライン -->
+      <polygon points="130,28 28,98 150,168 252,98" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="4,3"/>
+      <line x1="130" y1="28" x2="86" y2="131" stroke="#bfdbfe" stroke-width="1.5" stroke-dasharray="3,2.5"/>
+      <line x1="130" y1="28" x2="204" y2="131" stroke="#fed7aa" stroke-width="1.5" stroke-dasharray="3,2.5"/>
+      <circle cx="130" cy="28" r="2.2" fill="#94a3b8"/>
+      <circle cx="150" cy="168" r="2.2" fill="#94a3b8"/>
+      <circle cx="86" cy="131" r="2.3" fill="#60a5fa"/>
+      <circle cx="204" cy="131" r="2.3" fill="#fb923c"/>
+      <text x="139" y="28" text-anchor="start" font-size="9.5" font-weight="700" fill="#64748b">A</text>
+      <text x="150" y="163" text-anchor="middle" font-size="9.5" font-weight="700" fill="#64748b">C</text>
+      <text x="77" y="128" text-anchor="end" font-size="9.5" font-weight="700" fill="#64748b">E</text>
+      <text x="213" y="128" text-anchor="start" font-size="9.5" font-weight="700" fill="#64748b">F</text>
+
+      <!-- 上側：BG：GD（青・丸バッジ） -->
+      <line x1="100" y1="58" x2="100" y2="98" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="3,2.5"/>
+      <path d="M29,65 L29,58 L98,58 L98,65" fill="none" stroke="#2563eb" stroke-width="1.6"/>
+      <path d="M102,65 L102,58 L251,58 L251,65" fill="none" stroke="#2563eb" stroke-width="1.6"/>
+      <circle cx="64" cy="43" r="10.5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+      <text x="64" y="47" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">${a}</text>
+      <circle cx="176" cy="43" r="10.5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+      <text x="176" y="47" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">${b}</text>
+
+      <!-- 下側：BH：HD（オレンジ・四角バッジ） -->
+      <line x1="180" y1="98" x2="180" y2="134" stroke="#ea580c" stroke-width="1.2" stroke-dasharray="3,2.5"/>
+      <path d="M29,127 L29,134 L178,134 L178,127" fill="none" stroke="#ea580c" stroke-width="1.6"/>
+      <path d="M182,127 L182,134 L251,134 L251,127" fill="none" stroke="#ea580c" stroke-width="1.6"/>
+      <rect x="94" y="138" width="21" height="20" rx="3" fill="#fff7ed" stroke="#ea580c" stroke-width="1.6"/>
+      <text x="104.5" y="152" text-anchor="middle" font-size="11.5" font-weight="800" fill="#c2410c">${c}</text>
+      <rect x="206" y="138" width="21" height="20" rx="3" fill="#fff7ed" stroke="#ea580c" stroke-width="1.6"/>
+      <text x="216.5" y="152" text-anchor="middle" font-size="11.5" font-weight="800" fill="#c2410c">${d}</text>
+
+      <!-- 主役の対角線 BD -->
+      <line x1="28" y1="98" x2="252" y2="98" stroke="#334155" stroke-width="2.4"/>
+      ${highlightOverlay}
+      <circle cx="28" cy="98" r="3.2" fill="#0f172a"/>
+      <circle cx="252" cy="98" r="3.2" fill="#0f172a"/>
+      <circle cx="100" cy="98" r="3.4" fill="#2563eb"/>
+      <circle cx="180" cy="98" r="3.4" fill="#ea580c"/>
+      <text x="20" y="102" text-anchor="end" font-size="12" font-weight="800" fill="#1e293b">B</text>
+      <text x="260" y="102" text-anchor="start" font-size="12" font-weight="800" fill="#1e293b">D</text>
+      <rect x="92" y="75" width="16" height="14" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+      <text x="100" y="86" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">G</text>
+      <rect x="172" y="106" width="16" height="14" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+      <text x="180" y="117" text-anchor="middle" font-size="11.5" font-weight="800" fill="#c2410c">H</text>
       ${bottomPill}
     </svg>`;
   }
@@ -4178,6 +4215,7 @@
     if (t === "sim_basic_area_vs_base") return svgAreaVsBase(true);
     if (t === "sim_diag_split") return svgDiagSplit(2, 5, 5, 3, { mode: "len", bdLen: 56 });
     if (t === "sim_basic_diag_unify") return svgDiagSplit(2, 5, 5, 3, { mode: "unify" });
+    if (t === "sim_basic_diag_align") return svgDiagSplit(1, 2, 3, 1, { mode: "align_part", lcmVal: 12 });
     if (t === "fig_cone_angle" || t === "fig_basic_cone_frac") return svgConeNet(3, 12, { ask: "angle" });
     if (t === "fig_cone_bohanpai" || t === "fig_basic_cone_bohanpai") return svgConeNet(3, 10, { ask: "side_area" });
     if (t === "fig_perim_circle") return svgRectPerim(120);
@@ -5028,34 +5066,38 @@
       };
     }
 
-    if (t === "sim_diag_split" || t === "sim_basic_diag_unify") {
-      const DIAG_SPLIT_CASES = [
-        [2, 5, 5, 3, [1]],
-        [1, 2, 3, 2, [2, 3]],
+    if (t === "sim_diag_split" || t === "sim_basic_diag_unify" || t === "sim_basic_diag_align") {
+      // 暗算しやすい最小公倍数 12〜24（すべて ghU > 0・gcd(bgU, ghU, hdU) === 1）
+      const RATIO_CASES = [
+        [1, 2, 3, 1, [2, 3, 4]],
         [1, 3, 2, 1, [2, 3, 4]],
+        [1, 2, 3, 2, [2, 3]],
         [1, 4, 2, 1, [2, 3, 4]],
         [2, 3, 3, 1, [2, 3]],
-        [1, 2, 3, 1, [2, 3, 4]],
         [1, 3, 3, 2, [2, 3]],
-        [2, 5, 2, 1, [2, 3]],
-        [1, 5, 3, 2, [1, 2]],
-        [1, 3, 5, 2, [1, 2]],
         [1, 2, 5, 3, [1, 2]],
-        [1, 3, 5, 1, [2, 3]],
-        [1, 5, 5, 3, [1, 2]]
+        [1, 5, 5, 3, [1, 2]],
+        [1, 3, 5, 1, [2, 3]]
       ];
-      const [a, b, c, d, mults] = pickOne(DIAG_SPLIT_CASES);
-      const s1 = a + b;
-      const s2 = c + d;
-      const lcmVal = (s1 * s2) / gcd(s1, s2);
-      const k1 = lcmVal / s1;
-      const k2 = lcmVal / s2;
-      const bgU = a * k1;
-      const bhU = c * k2;
-      const ghU = bhU - bgU;
-      const hdU = d * k2;
+      // 長さモード用は定番の 56cm ケースも追加
+      const LEN_CASES = [...RATIO_CASES, [2, 5, 5, 3, [1]]];
+
+      const calcDiag = (a, b, c, d) => {
+        const s1 = a + b;
+        const s2 = c + d;
+        const lcmVal = (s1 * s2) / gcd(s1, s2);
+        const k1 = lcmVal / s1;
+        const k2 = lcmVal / s2;
+        const bgU = a * k1;
+        const bhU = c * k2;
+        const ghU = bhU - bgU;
+        const hdU = d * k2;
+        return { s1, s2, lcmVal, k1, k2, bgU, bhU, ghU, hdU };
+      };
 
       if (t === "sim_basic_diag_unify") {
+        const [a, b, c, d] = pickOne(LEN_CASES);
+        const { s1, s2, lcmVal, bgU, bhU, ghU, hdU } = calcDiag(a, b, c, d);
         const ans = `${lcmVal}`;
         const traps = makeUniqueTraps(
           ans,
@@ -5069,10 +5111,10 @@
         );
         return {
           ...q,
-          question: `線分 BD 上の比 BG：GD＝${a}：${b}（合計 ${s1}）と BH：HD＝${c}：${d}（合計 ${s2}）を同じものさしにそろえるとき、全体 BD をいくつにするとよい？`,
+          question: `平行四辺形 ABCD の対角線 BD 上の比 BG：GD＝${a}：${b}（合計 ${s1}）と BH：HD＝${c}：${d}（合計 ${s2}）を同じものさしにそろえるとき、全体 BD をいくつにするとよい？`,
           answer: ans,
           choice_traps: traps,
-          hint: `上は「${a}＋${b}＝${s1}」、下は「${c}＋${d}＝${s2}」。同じ線分 BD だから、${s1} と ${s2} の最小公倍数をえらぼう！`,
+          hint: `上は「${a}＋${b}＝${s1}」、下は「${c}＋${d}＝${s2}」。同じ対角線 BD だから、${s1} と ${s2} の最小公倍数をえらぼう！`,
           meaning: `${s1} と ${s2} の最小公倍数 ＝ ${lcmVal}！全体にそろえると BG＝${bgU}、BH＝${bhU}、GH＝${ghU}、HD＝${hdU} と同じものさしで比べられるよ。`,
           trap_note: `2つの比は「丸」と「四角」で1あたりの大きさがちがう！まずは『合計どうしの最小公倍数』でそろえよう。`,
           diagram_svg: svgDiagSplit(a, b, c, d, { mode: "unify" }),
@@ -5080,8 +5122,52 @@
         };
       }
 
+      if (t === "sim_basic_diag_align") {
+        const [a, b, c, d] = pickOne(RATIO_CASES);
+        const { s1, s2, lcmVal, k1, k2, bgU, bhU, ghU, hdU } = calcDiag(a, b, c, d);
+        const subMode = pickOne(["align_part", "align_diff"]);
+        if (subMode === "align_part") {
+          const ans = `${bgU}`;
+          const traps = makeUniqueTraps(
+            ans,
+            [`${a}`, `${k1}`, `${b * k1}`, `${bgU + 1}`],
+            (i) => `${bgU + i + 1}`
+          );
+          return {
+            ...q,
+            question: `平行四辺形 ABCD の対角線 BD 全体を ${lcmVal} にそろえました。上の比 BG：GD＝${a}：${b}（合計 ${s1}）のとき、そろえたあとの BG はいくつ？`,
+            answer: ans,
+            choice_traps: traps,
+            hint: `合計 ${s1} を全体 ${lcmVal} にするには何倍すればいい？（${lcmVal}÷${s1}）→ BG も同じだけかけよう！`,
+            meaning: `${lcmVal} ÷ ${s1} ＝ ${k1} 倍なので、BG ＝ ${a} × ${k1} ＝ ${bgU}！（同じように GD ＝ ${b} × ${k1} ＝ ${b * k1} になるよ）`,
+            trap_note: `全体が何倍になったかを先に見つけて、BG も同じ倍率をかける1ステップだけ集中しよう！`,
+            diagram_svg: svgDiagSplit(a, b, c, d, { mode: "align_part", lcmVal }),
+            _isDynamic: true
+          };
+        }
+        const ans = `${ghU}`;
+        const traps = makeUniqueTraps(
+          ans,
+          [`${bgU}`, `${bhU}`, `${hdU}`, `${Math.max(1, ghU - 1)}`],
+          (i) => `${ghU + i + 2}`
+        );
+        return {
+          ...q,
+          question: `平行四辺形 ABCD の対角線 BD 全体を ${lcmVal} にそろえたら、BG＝${bgU}、BH＝${bhU} になりました。間の GH はいくつ？`,
+          answer: ans,
+          choice_traps: traps,
+          hint: `点 B・G・H がこの順にならんでいるから、長い BH から短い BG を引き算するだけだよ！`,
+          meaning: `GH ＝ BH − BG ＝ ${bhU} − ${bgU} ＝ ${ghU}！（残り HD ＝ ${hdU} で、BG：GH：HD ＝ ${bgU}：${ghU}：${hdU} と完成！）`,
+          trap_note: `同じものさしにそろえたあとは「長い BH − 短い BG」の引き算だけで真ん中が出るよ！`,
+          diagram_svg: svgDiagSplit(a, b, c, d, { mode: "align_diff", lcmVal, bgU, bhU }),
+          _isDynamic: true
+        };
+      }
+
       const mode = pickOne(["len", "ratio"]);
       if (mode === "len") {
+        const [a, b, c, d, mults] = pickOne(LEN_CASES);
+        const { s1, s2, lcmVal, bgU, ghU, hdU } = calcDiag(a, b, c, d);
         const mult = pickOne(mults);
         const L = lcmVal * mult;
         const bgLen = (L * a) / s1;
@@ -5096,17 +5182,19 @@
         );
         return {
           ...q,
-          question: `長さ ${L}cm の線分 BD 上に、BG：GD＝${a}：${b} となる点 G と、BH：HD＝${c}：${d} となる点 H がこの順にあります。間の GH の長さは何cm？`,
+          question: `平行四辺形 ABCD の対角線 BD 上に、2つの相似から BG：GD＝${a}：${b}、BH：HD＝${c}：${d} となる点 G、H がこの順にあります。BD＝${L}cm のとき、間の GH の長さは何cm？`,
           answer: ans,
           choice_traps: traps,
-          hint: `BD＝${L}cm を基準に、BG（${L}×${a}/${s1}）と BH（${L}×${c}/${s2}）をそれぞれ出して引き算しよう！`,
+          hint: `BD＝${L}cm を基準に、①BG＝${L}×${a}/${s1}＝${bgLen}cm、②BH＝${L}×${c}/${s2}＝${bhLen}cm。あとは間の GH＝BH−BG を引き算しよう！`,
           meaning: `BG＝${L}×${a}/${s1}＝${bgLen}cm、BH＝${L}×${c}/${s2}＝${bhLen}cm なので、GH＝${bhLen}−${bgLen}＝${ghLen}cm！全体比を ${s1} と ${s2} の最小公倍数 ${lcmVal} にそろえても BG：GH：HD＝${bgU}：${ghU}：${hdU} で同じ答えになるよ。`,
-          trap_note: `「丸」と「四角」をそのまま引き算しない！BD の長さがわかっていれば「BG と BH を別々に出して引く」のが速くてミスしないよ。`,
+          trap_note: `平行四辺形の2つの砂時計型相似で比を出したあとの「仕上げの1手」！BD の長さがわかっていれば「BG と BH を別々に出して引く」のが速くてミスしないよ。`,
           diagram_svg: svgDiagSplit(a, b, c, d, { mode: "len", bdLen: L }),
           _isDynamic: true
         };
       }
 
+      const [a, b, c, d] = pickOne(RATIO_CASES);
+      const { s1, s2, lcmVal, k1, k2, bgU, bhU, ghU, hdU } = calcDiag(a, b, c, d);
       const ans = `${bgU}：${ghU}：${hdU}`;
       const rawDiff = Math.max(1, Math.abs(c - a));
       const traps = makeUniqueTraps(
@@ -5121,12 +5209,12 @@
       );
       return {
         ...q,
-        question: `線分 BD 上に、BG：GD＝${a}：${b} となる点 G と、BH：HD＝${c}：${d} となる点 H がこの順にあります。もっともかんたんな連比 BG：GH：HD はいくつ？`,
+        question: `平行四辺形 ABCD の対角線 BD 上に、2つの相似から BG：GD＝${a}：${b}、BH：HD＝${c}：${d} となる点 G、H がこの順にあります。もっともかんたんな連比 BG：GH：HD はいくつ？`,
         answer: ans,
         choice_traps: traps,
-        hint: `上の合計 ${a}＋${b}＝${s1}、下の合計 ${c}＋${d}＝${s2}。全体 BD を最小公倍数 ${lcmVal} にそろえてから、GH＝BH−BG を出そう！`,
+        hint: `①全体 BD を ${s1} と ${s2} の最小公倍数 ${lcmVal} にそろえるよ。②上を ${k1}倍（BG＝${bgU}）、下を ${k2}倍（BH＝${bhU}、HD＝${hdU}）。③あとは真ん中 GH＝BH−BG を出そう！`,
         meaning: `全体を ${lcmVal} にそろえると BG＝${a}×${k1}＝${bgU}、BH＝${c}×${k2}＝${bhU}、HD＝${d}×${k2}＝${hdU}。よって GH＝${bhU}−${bgU}＝${ghU}、BG：GH：HD＝${ans}！`,
-        trap_note: `そのまま ${c}−${a} で引かない！まず『合計を最小公倍数 ${lcmVal} にそろえる』→『真ん中は BH−BG』の順で解こう。`,
+        trap_note: `平行四辺形の2つの砂時計型相似で出した比を1本につなぐ仕上げ！そのまま ${c}−${a} で引かず、『全体 ${lcmVal} にそろえる → GH＝BH−BG』の順で解こう。`,
         diagram_svg: svgDiagSplit(a, b, c, d, { mode: "ratio" }),
         _isDynamic: true
       };

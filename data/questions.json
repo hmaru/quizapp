@@ -13184,7 +13184,7 @@
         "連比",
         "線分"
       ],
-      "question": "線分 BD の長さは 56cm。上に点 G（BG：GD＝2：5）、点 H（BH：HD＝5：3）がこの順にあるとき、間の GH の長さは何cmですか？",
+      "question": "平行四辺形 ABCD の対角線 BD 上に、2つの相似から BG：GD＝2：5、BH：HD＝5：3 となる点 G、H がこの順にあります。BD＝56cm のとき、間の GH の長さは何cmですか？",
       "answer": "19cm",
       "reading": "",
       "choice_traps": [
@@ -13201,7 +13201,8 @@
         "type": "sim_diag_split"
       },
       "prereq_ids": [
-        "sansu-basic-sim-diag-unify"
+        "sansu-basic-sim-diag-unify",
+        "sansu-basic-sim-diag-align"
       ]
     },
     {
@@ -13215,7 +13216,7 @@
         "比の統一",
         "基礎ステップ"
       ],
-      "question": "線分 BD 上の比 BG：GD＝2：5（合計7）と BH：HD＝5：3（合計8）を同じものさしにそろえるとき、全体 BD をいくつにするとよい？",
+      "question": "平行四辺形 ABCD の対角線 BD 上の比 BG：GD＝2：5（合計7）と BH：HD＝5：3（合計8）を同じものさしにそろえるとき、全体 BD をいくつにするとよい？",
       "answer": "56",
       "reading": "",
       "choice_traps": [
@@ -13230,6 +13231,34 @@
       "priority": 1,
       "dynamic": {
         "type": "sim_basic_diag_unify"
+      }
+    },
+    {
+      "id": "sansu-basic-sim-diag-align",
+      "subject": "sansu",
+      "category": "similarity",
+      "unit": "三角形の相似（基礎ステップ）",
+      "tags": [
+        "算数",
+        "相似",
+        "比の統一",
+        "基礎ステップ"
+      ],
+      "question": "平行四辺形 ABCD の対角線 BD 全体を 12 にそろえました。BG：GD＝1：2（合計 3）のとき、そろえたあとの BG はいくつ？",
+      "answer": "4",
+      "reading": "",
+      "choice_traps": [
+        "1",
+        "3",
+        "8"
+      ],
+      "meaning": "合計 3 を全体 12 にそろえるには 4 倍するよ。だから BG＝1×4＝4！",
+      "trap_note": "全体が何倍になったか（12÷3＝4倍）を先に見つければ、BG も同じ4倍にするだけ！",
+      "check_mode": "oral",
+      "flagged": false,
+      "priority": 1,
+      "dynamic": {
+        "type": "sim_basic_diag_align"
       }
     },
     {
