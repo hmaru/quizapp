@@ -338,6 +338,7 @@
     .badge-boss { background: linear-gradient(135deg, #fff7ed 0%, #fee2e2 100%); color: #b91c1c; border: 1.5px solid #f97316; font-weight: 800; }
     .badge-flagged-ro { background: #ffe4e6; color: #be123c; border: 1px solid #fda4af; font-weight: 700; }
     .badge-bonus-tag { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .badge-bonus-soccer { background: #dcfce7; color: #065f46; border: 1px solid #34d399; font-weight: 700; }
     .badge-bonus-geo { background: #e0f2fe; color: #075985; border: 1px solid #7dd3fc; }
     .badge-bonus-classic { background: #f3f4f6; color: #4b5563; border: 1px solid #d1d5db; }
 
@@ -408,6 +409,8 @@
       font-weight: 800;
     }
     .btn-bonus:hover { background: #a7f3d0; }
+    .btn-bonus-inline { margin-top: 8px; width: 100%; }
+    .bonus-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
     .bonus-explain {
       margin-top: 10px;
       padding: 10px 12px;
@@ -1696,7 +1699,7 @@
         <div class="row" style="margin-top:8px;">
           <button type="button" id="shakaiKanjiToggleBtn">✍️ 社会の漢字ステップ：ON</button>
           <button type="button" id="motivationToggleBtn">🔥 強敵＆褒め演出：ON</button>
-          <button type="button" id="bonusQuizToggleBtn">⚽ サッカー×地理ボーナス：ON</button>
+          <button type="button" id="bonusQuizToggleBtn">⚽ ごほうびクイズ：サッカー中心</button>
         </div>
         <div style="margin-top:10px;padding-top:8px;border-top:1px dashed var(--border);">
           <div style="font-size:0.8rem;font-weight:700;color:#374151;margin-bottom:6px;">学習スタイル（教育心理学プリセット）</div>
@@ -1720,7 +1723,7 @@
             <li><strong>👩‍🏫 保護者モード</strong>：紙に書かせた結果（○／×・原因・メモ）を登録し、A4・2ページの紙テストプリント（短縮コード入りでネタバレ防止）を作成できます。</li>
             <li><strong>📊 苦手度一覧＆相談メモ</strong>：苦手な順の理由タグ・最近のハイライト表示と、問題別／アプリ全体のメモをクラウド同期して後で振り返れます。</li>
             <li><strong>科目別プリリード（ぼかし）</strong>：国語・社会・理科・算数の超基礎ステップは文字数に合わせて少しぼかします（タップですぐ表示可）。算数メインは「👀 答えがうかんだ！選択肢を見る」ボタンで自分のタイミングで開けます（実戦クール型は待ちなし）。</li>
-            <li><strong>⚽ サッカー×地理ボーナス</strong>：3問以上のセット完走時に任意で1問遊べるごほうびです。Jリーグ全60クラブや世界貿易・気候・時差・歴史とからめたコラボ問題が中心に出題され、成績には混ざりません。</li>
+            <li><strong>⚽ ごほうびクイズ（全200問）</strong>：2問以上のセット完走で1〜4問連続（全問1発クリアでおかわり+1問）、さらに5問クリアごとのハーフタイムでも遊べます。設定ボタンで「サッカー中心／地理コラボ多め／OFF」を切り替えでき、成績には混ざりません。</li>
             <li><strong>同期リンクをコピー</strong>：他端末で開くだけでクラウド同期設定を自動取り込みします（合言葉を含むため家族内のみ）。</li>
             <li><strong>初回移行ボタン</strong>：クラウド同期を最初に設定した端末で1回だけ、過去のローカル履歴をスプレッドシートへ統合するときに使います。</li>
           </ul>
@@ -1812,7 +1815,7 @@
 
 <script>
 (() => {
-  const APP_VERSION = "v4.8.1";
+  const APP_VERSION = "v4.9";
   const APP_COMMENT_ID = "__APP__";
   const PROGRESS_KEY = "quiz_progress_v1";
   const PREFS_KEY = "quiz_prefs_v1";
@@ -2029,8 +2032,9 @@
   let shortCodeMap = new Map();
   let soccerBonusQuestions = [];
   let usedBonusIds = new Set();
-  let activeBonus = null; // { question, options, picked, done }
-  let bonusPlayedInSession = false;
+  let activeBonus = null; // { question, options, picked, done, source, quota, milestone }
+  let bonusPlayedAtSummary = 0;
+  let bonusHalftimePlayed = new Set();
 
   let progress = loadProgress();
   let prefs = loadPrefs();
@@ -2220,14 +2224,24 @@
     const data = loadJson(PREFS_KEY, null);
     const rawStyle = data && typeof data.learningStyle === "string" ? data.learningStyle : "balanced";
     const validStyle = LEARNING_PRESETS[rawStyle] ? rawStyle : "balanced";
+    const rawBonusMode = data && typeof data.bonusMode === "string" ? data.bonusMode : null;
+    const legacyEnableBonus = data && typeof data.enableBonusQuiz === "boolean" ? data.enableBonusQuiz : true;
+    const validBonusMode = (rawBonusMode === "soccer" || rawBonusMode === "geo" || rawBonusMode === "off")
+      ? rawBonusMode
+      : (legacyEnableBonus ? "soccer" : "off");
     return {
       reverseVocab: data && typeof data.reverseVocab === "boolean" ? data.reverseVocab : false,
       advancedMode: data && typeof data.advancedMode === "boolean" ? data.advancedMode : false,
       shakaiKanjiStep: data && typeof data.shakaiKanjiStep === "boolean" ? data.shakaiKanjiStep : true,
       showMotivation: data && typeof data.showMotivation === "boolean" ? data.showMotivation : true,
-      enableBonusQuiz: data && typeof data.enableBonusQuiz === "boolean" ? data.enableBonusQuiz : true,
+      bonusMode: validBonusMode,
+      enableBonusQuiz: validBonusMode !== "off",
       learningStyle: validStyle
     };
+  }
+
+  function isBonusEnabled() {
+    return prefs.bonusMode !== "off";
   }
 
   function getLearningPreset() {
@@ -7732,7 +7746,8 @@
     delayedRetryQueued = new Set();
     delayedRetryCount = 0;
     activeBonus = null;
-    bonusPlayedInSession = false;
+    bonusPlayedAtSummary = 0;
+    bonusHalftimePlayed = new Set();
     resetCardState();
     renderAll();
   }
@@ -7995,8 +8010,13 @@
     shakaiKanjiToggleBtnEl.className = prefs.shakaiKanjiStep ? "btn-primary" : "";
     motivationToggleBtnEl.textContent = `🔥 強敵＆褒め演出：${prefs.showMotivation ? "ON" : "OFF"}`;
     motivationToggleBtnEl.className = prefs.showMotivation ? "btn-primary" : "";
-    bonusQuizToggleBtnEl.textContent = `⚽ サッカー×地理ボーナス：${prefs.enableBonusQuiz ? "ON" : "OFF"}`;
-    bonusQuizToggleBtnEl.className = prefs.enableBonusQuiz ? "btn-primary" : "";
+    const bonusLabelMap = {
+      soccer: "⚽ ごほうびクイズ：サッカー中心",
+      geo: "⚽ ごほうびクイズ：地理コラボ多め",
+      off: "⚽ ごほうびクイズ：OFF"
+    };
+    bonusQuizToggleBtnEl.textContent = bonusLabelMap[prefs.bonusMode] || bonusLabelMap.soccer;
+    bonusQuizToggleBtnEl.className = isBonusEnabled() ? "btn-primary" : "";
 
     const curStyle = getLearningPreset();
     styleGentleBtnEl.className = curStyle.id === "gentle" ? "btn-primary" : "";
@@ -8330,21 +8350,41 @@
       return `<button type="button" class="${cls}" data-bonus-idx="${idx}" ${activeBonus.done ? "disabled" : ""}>${esc(opt)}</button>`;
     }).join("");
 
-    const resultHtml = activeBonus.done
-      ? `
+    let resultHtml;
+    if (activeBonus.done) {
+      let actionsHtml;
+      if (activeBonus.source === "halftime") {
+        actionsHtml = `<button type="button" class="btn-next" id="bonusBackBtn">学習にもどる（つぎへ →）</button>`;
+      } else {
+        const remainAfter = Math.max(0, (activeBonus.quota || 1) - bonusPlayedAtSummary);
+        actionsHtml = `
+          ${remainAfter > 0 ? `<button type="button" class="btn-bonus" id="bonusMoreBtn">⚽ もう1問！サッカークイズ（あと${remainAfter}問）</button>` : ""}
+          <button type="button" class="btn-next" id="bonusBackBtn">結果画面に戻る</button>
+        `;
+      }
+      resultHtml = `
         <div class="result-banner ${activeBonus.picked === bq.answer ? "ok" : "mid"}">
           ${activeBonus.picked === bq.answer ? "⚽ ナイスゴール！正解！" : `⚽ おしい！正解は「${esc(bq.answer)}」`}
         </div>
         <div class="bonus-explain"><strong>豆知識：</strong>${esc(bq.explanation || "")}</div>
-        <button type="button" class="btn-next" id="bonusBackBtn">結果画面に戻る</button>
-      `
-      : `<div class="giveup-wrap"><button type="button" class="btn-giveup" id="bonusBackBtn">スキップして戻る</button></div>`;
+        <div class="bonus-actions">${actionsHtml}</div>
+      `;
+    } else {
+      resultHtml = `<div class="giveup-wrap"><button type="button" class="btn-giveup" id="bonusBackBtn">スキップして戻る</button></div>`;
+    }
 
+    const isSoccerBonus = bq.group === "soccer";
     const isGeoBonus = bq.group === "geo";
-    const mainBadgeText = isGeoBonus
-      ? "⚽ サッカー×社会ごほうび（成績には記録されません）"
-      : "⚽ サッカー雑学ボーナス（成績には記録されません）";
-    const tagBadgeCls = isGeoBonus ? "badge badge-bonus-geo" : "badge badge-bonus-classic";
+    const mainBadgeText = isSoccerBonus
+      ? "⚽ サッカーごほうび（成績には記録されません）"
+      : isGeoBonus
+        ? "⚽ サッカー×社会ごほうび（成績には記録されません）"
+        : "⚽ サッカー雑学ボーナス（成績には記録されません）";
+    const tagBadgeCls = isSoccerBonus
+      ? "badge badge-bonus-soccer"
+      : isGeoBonus
+        ? "badge badge-bonus-geo"
+        : "badge badge-bonus-classic";
     const seenCount = soccerBonusQuestions.filter((q) => usedBonusIds.has(q.id)).length;
 
     cardEl.innerHTML = `
@@ -8367,15 +8407,25 @@
         const idx = Number(btn.getAttribute("data-bonus-idx"));
         activeBonus.picked = activeBonus.options[idx];
         activeBonus.done = true;
-        bonusPlayedInSession = true;
+        if (activeBonus.source === "summary") {
+          bonusPlayedAtSummary += 1;
+        } else if (activeBonus.source === "halftime" && activeBonus.milestone != null) {
+          bonusHalftimePlayed.add(activeBonus.milestone);
+        }
         renderBonusQuizView();
       };
     });
+    const moreBtn = document.getElementById("bonusMoreBtn");
+    if (moreBtn) {
+      moreBtn.onclick = () => startBonusQuiz("summary", activeBonus.quota || 1);
+    }
     const backBtn = document.getElementById("bonusBackBtn");
     if (backBtn) {
       backBtn.onclick = () => {
+        const wasHalftimeDone = activeBonus.done && activeBonus.source === "halftime";
         activeBonus = null;
-        renderCard();
+        if (wasHalftimeDone) advanceNext();
+        else renderCard();
       };
     }
   }
@@ -8406,26 +8456,47 @@
     }
   }
 
-  function pickNextBonusQuestion() {
-    if (soccerBonusQuestions.length === 0) return null;
-    const isGeo = (q) => q.group === "geo";
-    let unseenGeo = soccerBonusQuestions.filter((q) => isGeo(q) && !usedBonusIds.has(q.id));
-    let unseenClassic = soccerBonusQuestions.filter((q) => !isGeo(q) && !usedBonusIds.has(q.id));
-    if (unseenGeo.length === 0 && unseenClassic.length === 0) {
-      usedBonusIds.clear();
-      unseenGeo = soccerBonusQuestions.filter(isGeo);
-      unseenClassic = soccerBonusQuestions.filter((q) => !isGeo(q));
-    }
-    let pool;
-    if (unseenGeo.length > 0 && unseenClassic.length > 0) {
-      pool = Math.random() < 0.88 ? unseenGeo : unseenClassic;
-    } else {
-      pool = unseenGeo.length > 0 ? unseenGeo : unseenClassic;
-    }
-    return pickOne(pool);
+  function getSummaryBonusQuota(totalCount, okCount) {
+    if (totalCount < 2) return 0;
+    let base = totalCount >= 10 ? 3 : (totalCount >= 5 ? 2 : 1);
+    if (totalCount >= 3 && okCount === totalCount) base += 1;
+    return base;
   }
 
-  function startBonusQuiz() {
+  function pickNextBonusQuestion() {
+    if (soccerBonusQuestions.length === 0) return null;
+    const grpOf = (q) => (q.group === "soccer" ? "soccer" : q.group === "geo" ? "geo" : "classic");
+    let pools = {
+      soccer: soccerBonusQuestions.filter((q) => grpOf(q) === "soccer" && !usedBonusIds.has(q.id)),
+      geo: soccerBonusQuestions.filter((q) => grpOf(q) === "geo" && !usedBonusIds.has(q.id)),
+      classic: soccerBonusQuestions.filter((q) => grpOf(q) === "classic" && !usedBonusIds.has(q.id))
+    };
+    if (pools.soccer.length === 0 && pools.geo.length === 0 && pools.classic.length === 0) {
+      usedBonusIds.clear();
+      pools = {
+        soccer: soccerBonusQuestions.filter((q) => grpOf(q) === "soccer"),
+        geo: soccerBonusQuestions.filter((q) => grpOf(q) === "geo"),
+        classic: soccerBonusQuestions.filter((q) => grpOf(q) === "classic")
+      };
+    }
+    const weights = prefs.bonusMode === "geo"
+      ? { soccer: 30, geo: 65, classic: 5 }
+      : { soccer: 75, geo: 20, classic: 5 };
+    const candidates = ["soccer", "geo", "classic"].filter((k) => pools[k].length > 0);
+    const totalWeight = candidates.reduce((acc, k) => acc + weights[k], 0);
+    let r = Math.random() * totalWeight;
+    let chosenKey = candidates[candidates.length - 1];
+    for (const k of candidates) {
+      r -= weights[k];
+      if (r < 0) {
+        chosenKey = k;
+        break;
+      }
+    }
+    return pickOne(pools[chosenKey]);
+  }
+
+  function startBonusQuiz(source = "summary", quota = 1, milestone = null) {
     clearCardTimers();
     const pickedQ = pickNextBonusQuestion();
     if (!pickedQ) return;
@@ -8435,7 +8506,10 @@
       question: pickedQ,
       options: shuffle(pickedQ.choices || []),
       picked: "",
-      done: false
+      done: false,
+      source,
+      quota,
+      milestone
     };
     renderBonusQuizView();
   }
@@ -8555,7 +8629,15 @@
         }
       }
 
-      const canOfferBonus = !isParentMode() && prefs.enableBonusQuiz && soccerBonusQuestions.length > 0 && sessionIds.length >= 3 && !bonusPlayedInSession;
+      const bonusQuota = getSummaryBonusQuota(sessionIds.length, okN);
+      const remainBonus = Math.max(0, bonusQuota - bonusPlayedAtSummary);
+      const canOfferBonus = !isParentMode() && isBonusEnabled() && soccerBonusQuestions.length > 0 && remainBonus > 0;
+      const isPerfectBonus = sessionIds.length >= 3 && okN === sessionIds.length;
+      const bonusBtnLabel = bonusPlayedAtSummary > 0
+        ? `⚽ ごほうびのつづき！サッカークイズ（あと${remainBonus}問）`
+        : isPerfectBonus
+          ? `⚽ パーフェクト！サッカークイズ（${remainBonus}問！）`
+          : `⚽ 完走ごほうび！サッカークイズ（${remainBonus}問！）`;
       const nextActionHtml = isUnitCleared
         ? `<button type="button" class="btn-primary" id="goOtherUnitBtn">${esc(remainInSubject > 0 ? `別の単元へ進む（${subjName}の残り ${remainInSubject}問）` : `${subjName}はぜんぶクリア！全問を見直す`)}</button>`
         : `<button type="button" class="${retryIds.length === 0 ? "btn-primary" : ""}" id="nextSetBtn">⚡ 次の標準セットへ</button>`;
@@ -8575,7 +8657,7 @@
           </div>
           ${praiseHtml}
           <div class="summary-actions">
-            ${canOfferBonus ? `<button type="button" class="btn-bonus" id="startBonusBtn">⚽ 完走ごほうび！サッカー×地理クイズ（1問）</button>` : ""}
+            ${canOfferBonus ? `<button type="button" class="btn-bonus" id="startBonusBtn">${bonusBtnLabel}</button>` : ""}
             ${retryIds.length > 0 ? `<button type="button" class="btn-primary" id="retryWeakBtn">ミス・あと少しだけやり直す（${retryIds.length}問）</button>` : ""}
             ${nextActionHtml}
             ${bossNextHtml}
@@ -8584,7 +8666,7 @@
         </div>
       `;
       const bonusBtn = document.getElementById("startBonusBtn");
-      if (bonusBtn) bonusBtn.onclick = () => startBonusQuiz();
+      if (bonusBtn) bonusBtn.onclick = () => startBonusQuiz("summary", bonusQuota);
       const retryBtn = document.getElementById("retryWeakBtn");
       if (retryBtn) retryBtn.onclick = () => startNewSession(retryIds);
       const goOtherBtn = document.getElementById("goOtherUnitBtn");
@@ -8820,6 +8902,9 @@
         }
       }
 
+      const curStepNum = sessionIdx + 1;
+      const canOfferHalftimeBonus = !isParentMode() && isBonusEnabled() && soccerBonusQuestions.length > 0 && curStepNum < sessionIds.length && curStepNum % 5 === 0 && !bonusHalftimePlayed.has(curStepNum);
+
       bodyHtml = `
         <div class="result-banner ${bannerCls}">${esc(bannerText)}</div>
         ${motivationHtml}
@@ -8837,6 +8922,7 @@
           ${cur.trap_note ? `<div class="trap"><strong>チェックポイント：</strong>${esc(cur.trap_note)}</div>` : ""}
           ${kuushoHtml}
           <button type="button" class="btn-next" id="nextBtn">つぎへ →</button>
+          ${canOfferHalftimeBonus ? `<button type="button" class="btn-bonus btn-bonus-inline" id="halftimeBonusBtn">⚽ 5問クリア！ハーフタイム・サッカークイズ（1問）</button>` : ""}
         </div>
       `;
     }
@@ -8943,6 +9029,11 @@
 
     const nextBtn = document.getElementById("nextBtn");
     if (nextBtn) nextBtn.onclick = () => advanceNext();
+    const halftimeBonusBtn = document.getElementById("halftimeBonusBtn");
+    if (halftimeBonusBtn) {
+      const milestoneNum = sessionIdx + 1;
+      halftimeBonusBtn.onclick = () => startBonusQuiz("halftime", 1, milestoneNum);
+    }
 
     const triggerWrongTap = (picked, isContextFocus) => {
       if (inWrongCooldown || preReadPending) return;
@@ -10185,7 +10276,9 @@
       renderCard();
     };
     bonusQuizToggleBtnEl.onclick = () => {
-      prefs.enableBonusQuiz = !prefs.enableBonusQuiz;
+      const cycle = { soccer: "geo", geo: "off", off: "soccer" };
+      prefs.bonusMode = cycle[prefs.bonusMode] || "soccer";
+      prefs.enableBonusQuiz = prefs.bonusMode !== "off";
       savePrefs();
       renderFilters();
       renderCard();
