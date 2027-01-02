@@ -14717,6 +14717,230 @@
       "dynamic": {
         "type": "base_basic_broken_clock"
       }
+    },
+    {
+      "id": "sansu-word-tsurukame3",
+      "subject": "sansu",
+      "category": "math_word",
+      "unit": "文章題の型（消去・分配・相当）",
+      "tags": [
+        "算数",
+        "つるかめ算",
+        "文章題の型",
+        "公開模試対策"
+      ],
+      "question": "1個につき A=100円、B=80円、C=60円 の品物を合わせて 50個 買って 3860円 払いました。BとCは同じ個数のとき、Aは何個買いましたか？",
+      "answer": "12個",
+      "choice_traps": [
+        "38個",
+        "19個",
+        "16個"
+      ],
+      "meaning": "同じ個数のB(80円)とC(60円)は、1個あたり (80＋60)÷2＝70円 とみなせます。あとは100円と70円のつるかめ算！(50×100−3860)÷(100−70)＝38個（BとCの合計）→ Aは 50−38＝12個！",
+      "trap_note": "3種類のつるかめ算は「同じ個数の2種類を平均で1つに合体」していつもの2種類に持ちこもう！",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 3,
+      "dynamic": {
+        "type": "word_tsurukame3"
+      },
+      "prereq_ids": [
+        "sansu-basic-tsurukame3"
+      ]
+    },
+    {
+      "id": "sansu-basic-tsurukame3",
+      "subject": "sansu",
+      "category": "math_word",
+      "unit": "文章題の型（消去・分配・相当）",
+      "tags": [
+        "算数",
+        "つるかめ算",
+        "基礎ステップ"
+      ],
+      "question": "1個 80円 のBと、1個 60円 のCを「同じ個数ずつ」買うとき、まとめて1個あたり何円とみなせますか？",
+      "answer": "70円",
+      "choice_traps": [
+        "140円",
+        "20円",
+        "80円"
+      ],
+      "meaning": "BとCを1個ずつセットにすると 80＋60＝140円（2個分）。だから1個あたりは 140÷2＝70円（2つの平均）！",
+      "trap_note": "同じ個数の2種類は「(値段＋値段)÷2」で1つの値段にまとめられるよ！",
+      "check_mode": "oral",
+      "flagged": false,
+      "priority": 1,
+      "dynamic": {
+        "type": "word_basic_tsurukame3"
+      }
+    },
+    {
+      "id": "sansu-word-shokyo-sum",
+      "subject": "sansu",
+      "category": "math_word",
+      "unit": "文章題の型（消去・分配・相当）",
+      "tags": [
+        "算数",
+        "消去算",
+        "文章題の型",
+        "公開模試対策"
+      ],
+      "question": "A＋B＝850円、B＋C＝720円、C＋A＝830円 のとき、Aはいくら持っていますか？",
+      "answer": "480円",
+      "choice_traps": [
+        "1200円",
+        "370円",
+        "350円"
+      ],
+      "meaning": "3つの式を全部足すと 2×(A＋B＋C)＝2400円 なので、A＋B＋C＝1200円。ここから B＋C＝720円 を引くと、A＝1200−720＝480円！",
+      "trap_note": "A・B・Cの輪になった消去算は「全部足して ÷2 → 持っていない2人の和を引く」の2ステップ！",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 3,
+      "dynamic": {
+        "type": "word_shokyo_sum"
+      },
+      "prereq_ids": [
+        "sansu-basic-shokyo-sum"
+      ]
+    },
+    {
+      "id": "sansu-basic-shokyo-sum",
+      "subject": "sansu",
+      "category": "math_word",
+      "unit": "文章題の型（消去・分配・相当）",
+      "tags": [
+        "算数",
+        "消去算",
+        "基礎ステップ"
+      ],
+      "question": "A＋B＝850円、B＋C＝720円、C＋A＝830円 のとき、A＋B＋C（3人の合計）はいくらですか？",
+      "answer": "1200円",
+      "choice_traps": [
+        "2400円",
+        "800円",
+        "1570円"
+      ],
+      "meaning": "3つの式を全部足すと、AもBもCも2回ずつ出てくるので 850＋720＋830＝2400円（2セット分）。これを 2でわって A＋B＋C＝1200円！",
+      "trap_note": "「全部足す」と2セット分になるから、必ず「÷2」を忘れないこと！",
+      "check_mode": "oral",
+      "flagged": false,
+      "priority": 1,
+      "dynamic": {
+        "type": "word_basic_shokyo_sum"
+      }
+    },
+    {
+      "id": "sansu-word-bunpai-shift",
+      "subject": "sansu",
+      "category": "math_word",
+      "unit": "文章題の型（消去・分配・相当）",
+      "tags": [
+        "算数",
+        "分配算",
+        "文章題の型",
+        "公開模試対策"
+      ],
+      "question": "39個のみかんを姉と妹で分けるとき、姉が妹の 1.4倍 より 3個 多くなりました。姉は何個ですか？",
+      "answer": "24個",
+      "choice_traps": [
+        "15個",
+        "18個",
+        "21個"
+      ],
+      "meaning": "妹を ① とすると姉は ①×1.4 ＋ 3個。合計 2.4まる＋3個＝39個 なので、2.4まる＝36個 → ①＝15個（妹）。姉は 39−15＝24個！",
+      "trap_note": "「○個多い」は先に合計から引く、「○個少ない」は先に合計に足してから「まるの合計」でわる！最後に聞く人を確認しよう。",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 3,
+      "dynamic": {
+        "type": "word_bunpai_shift"
+      },
+      "prereq_ids": [
+        "sansu-basic-bunpai-shift"
+      ]
+    },
+    {
+      "id": "sansu-basic-bunpai-shift",
+      "subject": "sansu",
+      "category": "math_word",
+      "unit": "文章題の型（消去・分配・相当）",
+      "tags": [
+        "算数",
+        "分配算",
+        "基礎ステップ"
+      ],
+      "question": "合計 39個 を姉と妹で分け、姉が妹の 1.4倍 より 3個 多いとき、①（妹）を求める正しい式はどれ？",
+      "answer": "(39 − 3) ÷ 2.4",
+      "choice_traps": [
+        "(39 ＋ 3) ÷ 2.4",
+        "(39 − 3) ÷ 1.4",
+        "39 ÷ 2.4"
+      ],
+      "meaning": "妹が ①、姉が ①×1.4＋3 なので、まるの合計は 1＋1.4＝2.4。余分な 3個 を先に引いてから 2.4 でわると ① が出るよ！",
+      "trap_note": "「多い」は引く、「少ない」は足す！基準の「妹の ①」をわすれずに 1＋倍率 でわろう。",
+      "check_mode": "oral",
+      "flagged": false,
+      "priority": 1,
+      "dynamic": {
+        "type": "word_basic_bunpai_shift"
+      }
+    },
+    {
+      "id": "sansu-word-soto-eq",
+      "subject": "sansu",
+      "category": "math_word",
+      "unit": "文章題の型（消去・分配・相当）",
+      "tags": [
+        "算数",
+        "相当算",
+        "文章題の型",
+        "公開模試対策"
+      ],
+      "question": "A−2 ＝ B＋3 ＝ C÷5 がすべて等しく、A＋B＋C＝62 のとき、Cはいくつですか？",
+      "answer": "45",
+      "choice_traps": [
+        "9",
+        "11",
+        "50"
+      ],
+      "meaning": "3つの式をすべて ① とおくと、A＝①＋2、B＝①−3、C＝①×5。合計 7まる−1＝62 なので、7まる＝63 → ①＝9。よって C＝9×5＝45！",
+      "trap_note": "「等しい＝①」とおいたら、逆の計算で A・B・C を表して合計に当てはめる！（①そのものを答えないよう注意）",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 3,
+      "dynamic": {
+        "type": "word_soto_eq"
+      },
+      "prereq_ids": [
+        "sansu-basic-soto-eq"
+      ]
+    },
+    {
+      "id": "sansu-basic-soto-eq",
+      "subject": "sansu",
+      "category": "math_word",
+      "unit": "文章題の型（消去・分配・相当）",
+      "tags": [
+        "算数",
+        "相当算",
+        "基礎ステップ"
+      ],
+      "question": "A−2 ＝ B＋3 ＝ C÷5 をすべて ① とおいたとき、A・B・C の正しい表し方はどれ？",
+      "answer": "A＝①＋2、B＝①−3、C＝①×5",
+      "choice_traps": [
+        "A＝①−2、B＝①＋3、C＝①÷5",
+        "A＝①＋2、B＝①−3、C＝①÷5",
+        "A＝①−2、B＝①＋3、C＝①×5"
+      ],
+      "meaning": "①は「計算したあとの数」だから、元の数にもどすときは逆算！−2は「＋2」、＋3は「−3」、÷5は「×5」にするよ。",
+      "trap_note": "元の数に戻す＝ぜんぶ逆の記号（−⇔＋、÷⇔×）！",
+      "check_mode": "oral",
+      "flagged": false,
+      "priority": 1,
+      "dynamic": {
+        "type": "word_basic_soto_eq"
+      }
     }
   ],
   "focus": {
@@ -14865,7 +15089,8 @@
           "速さと比・考え方ステップ",
           "公開模試・頻出ワナ攻略",
           "忘れやすい基本公式・単位",
-          "図形・計算のうっかり公式"
+          "図形・計算のうっかり公式",
+          "文章題の型（消去・分配・相当）"
         ]
       }
     ]
