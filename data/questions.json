@@ -15139,6 +15139,294 @@
       "dynamic": {
         "type": "word_basic_newton"
       }
+    },
+    {
+      "id": "sansu-rate-convert",
+      "subject": "sansu",
+      "category": "ratio",
+      "unit": "割合・売買損益（基礎〜連続割引）",
+      "tags": [
+        "算数",
+        "割合",
+        "歩合",
+        "百分率",
+        "公開模試対策"
+      ],
+      "question": "3割5分 は何％ですか？",
+      "answer": "35％",
+      "choice_traps": [
+        "3.5％",
+        "350％",
+        "30.5％"
+      ],
+      "meaning": "1割＝10％、1分＝1％なので、3割5分＝30％＋5％＝35％！",
+      "trap_note": "「1分＝1％」「1割＝10％」の位取りに注意しよう！",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 2,
+      "prereq_ids": [
+        "sansu-basic-rate-unit"
+      ],
+      "dynamic": {
+        "type": "rate_convert"
+      }
+    },
+    {
+      "id": "sansu-basic-rate-unit",
+      "subject": "sansu",
+      "category": "ratio",
+      "unit": "割合・売買損益（基礎〜連続割引）",
+      "tags": [
+        "算数",
+        "割合",
+        "歩合",
+        "基礎ステップ"
+      ],
+      "question": "1割 は、百分率（％）と小数で表すとどれですか？",
+      "answer": "10％（0.1）",
+      "choice_traps": [
+        "1％（0.01）",
+        "100％（1）",
+        "0.1％（0.001）"
+      ],
+      "meaning": "もとにする量（1）を10こに分けた1こ分が「1割」＝10％＝0.1！",
+      "trap_note": "1割＝10％（0.1）、1分＝1％（0.01）、1厘＝0.1％（0.001）をセットで覚えよう。",
+      "check_mode": "oral",
+      "flagged": false,
+      "priority": 1,
+      "dynamic": {
+        "type": "rate_basic_unit"
+      }
+    },
+    {
+      "id": "sansu-rate-markup",
+      "subject": "sansu",
+      "category": "ratio",
+      "unit": "割合・売買損益（基礎〜連続割引）",
+      "tags": [
+        "算数",
+        "割合",
+        "売買",
+        "公開模試対策"
+      ],
+      "question": "原価 800円 の品物に、2割5分の利益を見込んで定価をつけると、定価はいくらですか？",
+      "answer": "1000円",
+      "choice_traps": [
+        "200円",
+        "600円",
+        "1200円"
+      ],
+      "meaning": "2割5分の利益を見込むと、定価は原価の 1＋0.25＝1.25倍。800×1.25＝1000円！",
+      "trap_note": "利益額そのもの（200円）を答えない！定価＝原価×（1＋利益の割合）。",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 2,
+      "prereq_ids": [
+        "sansu-basic-rate-markup-mult"
+      ],
+      "dynamic": {
+        "type": "rate_markup"
+      }
+    },
+    {
+      "id": "sansu-basic-rate-markup-mult",
+      "subject": "sansu",
+      "category": "ratio",
+      "unit": "割合・売買損益（基礎〜連続割引）",
+      "tags": [
+        "算数",
+        "割合",
+        "売買",
+        "基礎ステップ"
+      ],
+      "question": "原価に 2割5分（25％） の利益を見込んで定価をつけるとき、定価は原価の何倍ですか？",
+      "answer": "1.25倍",
+      "choice_traps": [
+        "0.25倍",
+        "0.75倍",
+        "2.5倍"
+      ],
+      "meaning": "もとの原価は 1。そこに 0.25 をたすので、定価は 1＋0.25＝1.25倍 だよ！",
+      "trap_note": "「利益を見込む（〇割増し）」は 1 にたす、「割引」は 1 からひく！",
+      "check_mode": "oral",
+      "flagged": false,
+      "priority": 1,
+      "dynamic": {
+        "type": "rate_basic_markup_mult"
+      }
+    },
+    {
+      "id": "sansu-rate-find-base",
+      "subject": "sansu",
+      "category": "ratio",
+      "unit": "割合・売買損益（基礎〜連続割引）",
+      "tags": [
+        "算数",
+        "割合",
+        "もとにする量",
+        "公開模試対策"
+      ],
+      "question": "定価の 30％引きで買ったら 1400円 でした。もとの定価はいくらですか？",
+      "answer": "2000円",
+      "choice_traps": [
+        "1820円",
+        "980円",
+        "2100円"
+      ],
+      "meaning": "30％引きで払った1400円は、もとの定価の 100−30＝70％（0.7）。もとにする量＝1400÷0.7＝2000円！",
+      "trap_note": "もとにする量（定価）を出すときは必ず「わり算」！1400×1.3＝1820円 のワナに注意。",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 3,
+      "prereq_ids": [
+        "sansu-basic-rate-find-base"
+      ],
+      "dynamic": {
+        "type": "rate_find_base"
+      }
+    },
+    {
+      "id": "sansu-basic-rate-find-base",
+      "subject": "sansu",
+      "category": "ratio",
+      "unit": "割合・売買損益（基礎〜連続割引）",
+      "tags": [
+        "算数",
+        "割合",
+        "もとにする量",
+        "基礎ステップ"
+      ],
+      "question": "定価の 30％引きで買ったら 1400円 でした。この 1400円 は、もとの定価の何％にあたりますか？",
+      "answer": "70％",
+      "choice_traps": [
+        "30％",
+        "130％",
+        "60％"
+      ],
+      "meaning": "もとの定価は 100％。そこから 30％ 引かれたので、払った 1400円 は 100−30＝70％ にあたるよ！",
+      "trap_note": "値引きされた割合（30％）と、実際に払った残りの割合（70％）を区別しよう。",
+      "check_mode": "oral",
+      "flagged": false,
+      "priority": 1,
+      "dynamic": {
+        "type": "rate_basic_find_base"
+      }
+    },
+    {
+      "id": "sansu-rate-double-discount",
+      "subject": "sansu",
+      "category": "ratio",
+      "unit": "割合・売買損益（基礎〜連続割引）",
+      "tags": [
+        "算数",
+        "割合",
+        "売買",
+        "連続割引",
+        "公開模試対策"
+      ],
+      "question": "半額（5割引き）の品物を、タイムセールでさらに 2割引き にしました。元の値段の何割引きですか？",
+      "answer": "6割引き",
+      "choice_traps": [
+        "7割引き",
+        "4割引き",
+        "3割引き"
+      ],
+      "meaning": "半額で払うのは 0.5倍。さらに2割引き（×0.8倍）するので、実際に払うのは 0.5×0.8＝0.4（4割）。よって元の値段から 1−0.4＝0.6＝6割引き！",
+      "trap_note": "「5割＋2割＝7割引き」の足し算ワナと、「0.4＝4割引き」の逆転ワナに要注意！",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 3,
+      "prereq_ids": [
+        "sansu-basic-rate-double-pay"
+      ],
+      "dynamic": {
+        "type": "rate_double_discount"
+      }
+    },
+    {
+      "id": "sansu-basic-rate-double-pay",
+      "subject": "sansu",
+      "category": "ratio",
+      "unit": "割合・売買損益（基礎〜連続割引）",
+      "tags": [
+        "算数",
+        "割合",
+        "連続割引",
+        "基礎ステップ"
+      ],
+      "question": "半額（5割引き）の品物を、さらに 2割引き で買うとき、実際に払う代金はもとの値段の何倍ですか？（0.5 × 0.8）",
+      "answer": "0.4倍",
+      "choice_traps": [
+        "0.3倍",
+        "0.6倍",
+        "0.7倍"
+      ],
+      "meaning": "「払う割合」をかけ算するよ！半額＝0.5倍、2割引き＝0.8倍 なので、0.5×0.8＝0.4倍。",
+      "trap_note": "「引き率」ではなく「残りの払う割合」をかけ合わせよう！",
+      "check_mode": "oral",
+      "flagged": false,
+      "priority": 1,
+      "dynamic": {
+        "type": "rate_basic_double_pay"
+      }
+    },
+    {
+      "id": "sansu-rate-up-down",
+      "subject": "sansu",
+      "category": "ratio",
+      "unit": "割合・売買損益（基礎〜連続割引）",
+      "tags": [
+        "算数",
+        "割合",
+        "売買",
+        "損益",
+        "公開模試対策"
+      ],
+      "question": "原価に 2割（20％）の利益を見込んで定価をつけ、売れなかったので定価の 2割引き で売りました。原価とくらべてどうなりますか？",
+      "answer": "4％の損",
+      "choice_traps": [
+        "損も利益もなし（0％）",
+        "4％の利益",
+        "10％の損"
+      ],
+      "meaning": "原価を 1 とすると、定価は 1.2、売価は 1.2×0.8＝0.96。原価1より 0.04 小さいので、4％の損になるよ！",
+      "trap_note": "2割増して2割引きしても「元通り（0％）」にはならない！高くなった定価からの2割引きは大きく減るよ。",
+      "check_mode": "oral",
+      "flagged": true,
+      "priority": 3,
+      "prereq_ids": [
+        "sansu-basic-rate-up-down-mult"
+      ],
+      "dynamic": {
+        "type": "rate_up_down"
+      }
+    },
+    {
+      "id": "sansu-basic-rate-up-down-mult",
+      "subject": "sansu",
+      "category": "ratio",
+      "unit": "割合・売買損益（基礎〜連続割引）",
+      "tags": [
+        "算数",
+        "割合",
+        "損益",
+        "基礎ステップ"
+      ],
+      "question": "原価を 1 として、2割（20％）増しの定価をつけ、そこから 2割（20％）引きで売りました。売った値段は原価の何倍ですか？（1.2 × 0.8）",
+      "answer": "0.96倍",
+      "choice_traps": [
+        "1倍",
+        "1.04倍",
+        "0.8倍"
+      ],
+      "meaning": "1.2 × 0.8 ＝ 0.96倍！原価1より 0.04 小さくなっているので、4％の損とわかるよ。",
+      "trap_note": "2割増し（×1.2）と2割引き（×0.8）をかけ算してくらべよう！",
+      "check_mode": "oral",
+      "flagged": false,
+      "priority": 1,
+      "dynamic": {
+        "type": "rate_basic_up_down_mult"
+      }
     }
   ],
   "focus": {
@@ -15289,7 +15577,8 @@
           "忘れやすい基本公式・単位",
           "図形・計算のうっかり公式",
           "文章題の型（消去・分配・相当）",
-          "仕事算・ニュートン算"
+          "仕事算・ニュートン算",
+          "割合・売買損益（基礎〜連続割引）"
         ]
       }
     ]

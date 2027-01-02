@@ -1512,7 +1512,7 @@
 <body>
 <div class="wrap">
   <header class="top">
-    <h1>弱点攻略がんばりドリル <span class="version-pill" id="versionPill">v4.10</span></h1>
+    <h1>弱点攻略がんばりドリル <span class="version-pill" id="versionPill">v4.11</span></h1>
     <div class="stats" id="stats">読み込み中…</div>
   </header>
   <div class="bar"><div id="prog" style="width:0%"></div></div>
@@ -1786,7 +1786,7 @@
         <p class="hint">一度オンラインで開くとアプリ本体と問題データが端末にキャッシュされ、次回から完全オフラインでも起動して解けます。オフラインや失敗時はキューに保持し、次回起動時・復帰時に自動再送＆最新状態を取得します。iPhone でホーム画面に追加する場合は、同期済みの Safari から「ホーム画面に追加する準備」を押してそのまま追加すると、アップデートやデータ整理後も自動で成績が復元されます。コピーしたリンクには合言葉が含まれるため、家族内でのみ共有してください。</p>
         <div class="toast" id="syncToast"></div>
       </div>
-      <div class="version-foot" id="versionFoot">アプリバージョン：v4.10</div>
+      <div class="version-foot" id="versionFoot">アプリバージョン：v4.11</div>
     </div>
   </details>
 </div>
@@ -1815,7 +1815,7 @@
 
 <script>
 (() => {
-  const APP_VERSION = "v4.10";
+  const APP_VERSION = "v4.11";
   const APP_COMMENT_ID = "__APP__";
   const PROGRESS_KEY = "quiz_progress_v1";
   const PREFS_KEY = "quiz_prefs_v1";
@@ -4312,6 +4312,122 @@
     </svg>`;
   }
 
+  function svgRateFindBase(opts = {}) {
+    const mode = opts.mode || "discount";
+    const hintMode = opts.hintMode || "main";
+    if (mode === "part") {
+      const partLabel = `${opts.part}人`;
+      const pStr = `${opts.p}％`;
+      return `<svg viewBox="0 0 280 154" width="280" height="154" aria-label="もとにする量を求める線分図">
+        <rect x="6" y="6" width="268" height="142" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+        <text x="140" y="24" text-anchor="middle" font-size="9.4" font-weight="700" fill="#334155">全体（100％＝1）を線分図で見てみよう</text>
+        <rect x="16" y="38" width="248" height="28" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+        <text x="140" y="56" text-anchor="middle" font-size="9.8" font-weight="800" fill="#1d4ed8">全体（100％＝1） ＝ ？人</text>
+        <rect x="16" y="78" width="118" height="32" rx="5" fill="#dcfce7" stroke="#059669" stroke-width="1.6"/>
+        <text x="75" y="92" text-anchor="middle" font-size="9.2" font-weight="800" fill="#047857">${partLabel}</text>
+        <text x="75" y="104" text-anchor="middle" font-size="8.2" font-weight="700" fill="#065f46">（${pStr}）</text>
+        <rect x="134" y="78" width="130" height="32" rx="5" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4,3"/>
+        <text x="199" y="98" text-anchor="middle" font-size="9.0" font-weight="700" fill="#64748b">残り</text>
+        <line x1="18" y1="122" x2="262" y2="122" stroke="#cbd5e1" stroke-width="1"/>
+        <text x="140" y="138" text-anchor="middle" font-size="8.8" font-weight="700" fill="#475569">もとにする量 ＝ くらべる量 ÷ 割合</text>
+      </svg>`;
+    }
+    const remPct = 100 - opts.d;
+    const remDec = String(Math.round(remPct) / 100);
+    const subGreen = hintMode === "basic_pct" ? "？％" : `${remPct}％（${remDec}）`;
+    const note = hintMode === "basic_pct"
+      ? "100％ から値引きの％を引こう！"
+      : (hintMode === "basic_expr"
+        ? "もと（1）を出すには かけ算？ わり算？"
+        : "もとにする量 ＝ くらべる量 ÷ 割合");
+    return `<svg viewBox="0 0 280 154" width="280" height="154" aria-label="値引きから定価を逆算する線分図">
+      <rect x="6" y="6" width="268" height="142" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+      <text x="140" y="24" text-anchor="middle" font-size="9.4" font-weight="700" fill="#334155">もとの定価（100％＝1）を線分図でくらべる</text>
+      <rect x="16" y="38" width="248" height="28" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+      <text x="140" y="56" text-anchor="middle" font-size="9.8" font-weight="800" fill="#1d4ed8">もとの定価（100％＝1） ＝ ？円</text>
+      <rect x="16" y="78" width="166" height="32" rx="5" fill="#dcfce7" stroke="#059669" stroke-width="1.6"/>
+      <text x="99" y="92" text-anchor="middle" font-size="9.1" font-weight="800" fill="#047857">払った額 ${opts.paid}円</text>
+      <text x="99" y="104" text-anchor="middle" font-size="8.2" font-weight="700" fill="#065f46">${subGreen}</text>
+      <rect x="182" y="78" width="82" height="32" rx="5" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="4,3"/>
+      <text x="223" y="98" text-anchor="middle" font-size="8.9" font-weight="800" fill="#b91c1c">${opts.d}％引き</text>
+      <line x1="18" y1="122" x2="262" y2="122" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="140" y="138" text-anchor="middle" font-size="8.8" font-weight="700" fill="#475569">${note}</text>
+    </svg>`;
+  }
+
+  function svgDoubleDiscount(d1, d2, opts = {}) {
+    const mode = opts.mode || "main";
+    const r1 = 100 - d1;
+    const r2 = 100 - d2;
+    const r1Str = String(r1 / 100);
+    const r2Str = String(r2 / 100);
+    const d1Label = d1 === 50 ? "半額(50％引)" : `${d1}％引き`;
+    const d2Top = d2 === 50 ? "残りの" : "2回目";
+    const d2Bot = d2 === 50 ? "半額引" : `−${d2}％`;
+    const note = mode === "basic"
+      ? `実際に払う分 ＝ ${r1Str} × ${r2Str} ＝ ？倍`
+      : `払う分(${r1Str}×${r2Str})を出して、1 − 払う分 ＝ ？引き！`;
+    return `<svg viewBox="0 0 280 162" width="280" height="162" aria-label="連続割引の2段バー図">
+      <rect x="6" y="6" width="268" height="150" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+      <text x="140" y="23" text-anchor="middle" font-size="9.2" font-weight="700" fill="#334155">2回目は「1回目の残り」を基準に引くよ</text>
+      <text x="18" y="39" font-size="8.0" font-weight="700" fill="#475569">① 元の値段 ＝ 1（100％）</text>
+      <rect x="16" y="44" width="150" height="28" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+      <text x="91" y="56" text-anchor="middle" font-size="8.4" font-weight="800" fill="#1d4ed8">1回目後の残り</text>
+      <text x="91" y="67" text-anchor="middle" font-size="7.8" font-weight="700" fill="#1e40af">×${r1Str}（${r1}％）</text>
+      <rect x="166" y="44" width="98" height="28" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="4,3"/>
+      <text x="215" y="61" text-anchor="middle" font-size="8.5" font-weight="800" fill="#b91c1c">${d1Label}</text>
+      <line x1="16" y1="72" x2="16" y2="91" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="3,2"/>
+      <line x1="166" y1="72" x2="166" y2="91" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="3,2"/>
+      <text x="18" y="87" font-size="8.0" font-weight="700" fill="#1d4ed8">② この残りをさらに割引</text>
+      <rect x="16" y="92" width="96" height="30" rx="4" fill="#dcfce7" stroke="#059669" stroke-width="1.6"/>
+      <text x="64" y="105" text-anchor="middle" font-size="8.4" font-weight="800" fill="#047857">払う分</text>
+      <text x="64" y="116" text-anchor="middle" font-size="7.7" font-weight="700" fill="#065f46">残りの×${r2Str}</text>
+      <rect x="112" y="92" width="54" height="30" rx="4" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4" stroke-dasharray="3,2"/>
+      <text x="139" y="105" text-anchor="middle" font-size="7.6" font-weight="800" fill="#c2410c">${d2Top}</text>
+      <text x="139" y="116" text-anchor="middle" font-size="7.8" font-weight="800" fill="#c2410c">${d2Bot}</text>
+      <rect x="174" y="92" width="90" height="30" rx="5" fill="#fffbeb" stroke="#d97706" stroke-width="1.2"/>
+      <text x="219" y="105" text-anchor="middle" font-size="7.6" font-weight="700" fill="#92400e">元の値段の何倍？</text>
+      <text x="219" y="117" text-anchor="middle" font-size="8.4" font-weight="800" fill="#b45309">${r1Str} × ${r2Str} ＝ ？</text>
+      <line x1="18" y1="131" x2="262" y2="131" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="140" y="146" text-anchor="middle" font-size="8.3" font-weight="700" fill="#475569">${note}</text>
+    </svg>`;
+  }
+
+  function svgUpDownProfit(upPct, downPct, opts = {}) {
+    const mode = opts.mode || "main";
+    const upMultStr = String((100 + upPct) / 100);
+    const downMultStr = String((100 - downPct) / 100);
+    const note = mode === "basic"
+      ? `計算しよう：${upMultStr} × ${downMultStr} ＝ ？倍`
+      : `売価＝${upMultStr}×${downMultStr}＝？ → 原価1とくらべて得？損？`;
+    return `<svg viewBox="0 0 280 154" width="280" height="154" aria-label="値上げから値下げの割合フロー図">
+      <rect x="6" y="6" width="268" height="142" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+      <text x="140" y="25" text-anchor="middle" font-size="9.2" font-weight="700" fill="#334155">原価を 1 として、かけ算を2回たどろう</text>
+      <rect x="14" y="54" width="64" height="54" rx="7" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+      <text x="46" y="72" text-anchor="middle" font-size="9.2" font-weight="800" fill="#1d4ed8">原価</text>
+      <text x="46" y="88" text-anchor="middle" font-size="11.0" font-weight="800" fill="#1e3a8a">1</text>
+      <text x="46" y="101" text-anchor="middle" font-size="7.4" font-weight="700" fill="#1e40af">(100％)</text>
+      <line x1="79" y1="81" x2="102" y2="81" stroke="#ea580c" stroke-width="2"/>
+      <polygon points="107,81 100,77 100,85" fill="#ea580c"/>
+      <text x="93" y="61" text-anchor="middle" font-size="7.8" font-weight="800" fill="#c2410c">＋${upPct}％</text>
+      <text x="93" y="72" text-anchor="middle" font-size="7.8" font-weight="800" fill="#c2410c">×${upMultStr}</text>
+      <rect x="108" y="54" width="64" height="54" rx="7" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
+      <text x="140" y="72" text-anchor="middle" font-size="9.2" font-weight="800" fill="#c2410c">定価</text>
+      <text x="140" y="88" text-anchor="middle" font-size="10.2" font-weight="800" fill="#9a3412">${upMultStr}</text>
+      <text x="140" y="101" text-anchor="middle" font-size="7.4" font-weight="700" fill="#9a3412">(${100 + upPct}％)</text>
+      <line x1="173" y1="81" x2="196" y2="81" stroke="#059669" stroke-width="2"/>
+      <polygon points="201,81 194,77 194,85" fill="#059669"/>
+      <text x="187" y="61" text-anchor="middle" font-size="7.8" font-weight="800" fill="#047857">−${downPct}％</text>
+      <text x="187" y="72" text-anchor="middle" font-size="7.8" font-weight="800" fill="#047857">×${downMultStr}</text>
+      <rect x="202" y="54" width="64" height="54" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6" stroke-dasharray="4,3"/>
+      <text x="234" y="72" text-anchor="middle" font-size="9.2" font-weight="800" fill="#334155">売価</text>
+      <text x="234" y="88" text-anchor="middle" font-size="10.6" font-weight="800" fill="#475569">？倍</text>
+      <text x="234" y="101" text-anchor="middle" font-size="7.4" font-weight="700" fill="#64748b">(？％)</text>
+      <line x1="18" y1="122" x2="262" y2="122" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="140" y="138" text-anchor="middle" font-size="8.4" font-weight="700" fill="#475569">${note}</text>
+    </svg>`;
+  }
+
   function getParentDiagramSvg(q) {
     const t = q && q.dynamic ? q.dynamic.type : "";
     if (t === "sim_pyramid_ratio") return svgPyramid(2, 3, "ratio");
@@ -4361,6 +4477,12 @@
     if (t === "word_basic_work_rest") return svgWorkRest(18, 24, 12, { mode: "basic", total: 72, pa: 4, pb: 3 });
     if (t === "word_newton") return svgNewton(8, 40, 14, 20, { mode: "init" });
     if (t === "word_basic_newton") return svgNewton(8, 40, 14, 20, { mode: "basic" });
+    if (t === "rate_find_base") return svgRateFindBase({ mode: "discount", d: 30, paid: 1400, hintMode: "main" });
+    if (t === "rate_basic_find_base") return svgRateFindBase({ mode: "discount", d: 30, paid: 1400, hintMode: "basic_pct" });
+    if (t === "rate_double_discount") return svgDoubleDiscount(50, 20, { mode: "main" });
+    if (t === "rate_basic_double_pay") return svgDoubleDiscount(50, 20, { mode: "basic" });
+    if (t === "rate_up_down") return svgUpDownProfit(20, 20, { mode: "main" });
+    if (t === "rate_basic_up_down_mult") return svgUpDownProfit(20, 20, { mode: "basic" });
     return "";
   }
 
@@ -7156,6 +7278,472 @@
         meaning: `(${tot1}−${tot2})÷(${p.t1}−${p.t2})＝${dTot}÷${dt}＝${ans}！`,
         trap_note: "必ず「水の合計の差 ÷ 時間の差」で1分間あたりを出そう！",
         diagram_svg: svgNewton(p.r1, p.t1, p.r2, p.t2, { mode: "basic" }),
+        _isDynamic: true
+      };
+    }
+
+    if (t === "rate_convert") {
+      const sub = pickOne(["buai_to_pct", "pct_to_dec", "buai_to_dec"]);
+      if (sub === "buai_to_pct") {
+        const p = pickOne([
+          { label: "3割5分", ans: "35％", traps: ["3.5％", "350％", "30.5％"], ex: "30％＋5％＝35％" },
+          { label: "2割4分", ans: "24％", traps: ["2.4％", "240％", "20.4％"], ex: "20％＋4％＝24％" },
+          { label: "6割5分", ans: "65％", traps: ["6.5％", "650％", "60.5％"], ex: "60％＋5％＝65％" },
+          { label: "8分", ans: "8％", traps: ["80％", "0.8％", "18％"], ex: "1分＝1％なので8％" },
+          { label: "5分", ans: "5％", traps: ["50％", "0.5％", "15％"], ex: "1分＝1％なので5％" },
+          { label: "1割2分5厘", ans: "12.5％", traps: ["1.25％", "125％", "12.05％"], ex: "10％＋2％＋0.5％＝12.5％" },
+          { label: "4割2分", ans: "42％", traps: ["4.2％", "420％", "24％"], ex: "40％＋2％＝42％" },
+          { label: "7分", ans: "7％", traps: ["70％", "0.7％", "17％"], ex: "1分＝1％なので7％" }
+        ]);
+        return {
+          ...q,
+          question: `${p.label} は何％ですか？`,
+          answer: p.ans,
+          choice_traps: makeUniqueTraps(p.ans, p.traps, (i) => `${i + 1}％`),
+          hint: "「1割＝10％」「1分＝1％」「1厘＝0.1％」を思い出して足し合わせよう！",
+          meaning: `${p.label}＝${p.ex}。`,
+          trap_note: "「〇分」を「〇0％」とまちがえる位取りミスに注意しよう！",
+          _isDynamic: true
+        };
+      }
+      if (sub === "pct_to_dec") {
+        const p = pickOne([
+          { label: "8％", ans: "0.08", traps: ["0.8", "0.008", "8"], ex: "8÷100＝0.08" },
+          { label: "5％", ans: "0.05", traps: ["0.5", "0.005", "5"], ex: "5÷100＝0.05" },
+          { label: "4％", ans: "0.04", traps: ["0.4", "0.004", "1.04"], ex: "4÷100＝0.04" },
+          { label: "25％", ans: "0.25", traps: ["2.5", "0.025", "1.25"], ex: "25÷100＝0.25" },
+          { label: "12.5％", ans: "0.125", traps: ["1.25", "0.0125", "12.5"], ex: "12.5÷100＝0.125" },
+          { label: "35％", ans: "0.35", traps: ["3.5", "0.035", "1.35"], ex: "35÷100＝0.35" },
+          { label: "120％", ans: "1.2", traps: ["0.12", "12", "1.02"], ex: "120÷100＝1.2" },
+          { label: "15％", ans: "0.15", traps: ["1.5", "0.015", "0.51"], ex: "15÷100＝0.15" }
+        ]);
+        return {
+          ...q,
+          question: `${p.label} を小数で表すといくつですか？`,
+          answer: p.ans,
+          choice_traps: makeUniqueTraps(p.ans, p.traps, (i) => `0.0${i + 1}`),
+          hint: "％（百分率）を小数にするときは、小数点を左へ「2けた」ずらす（÷100）よ！",
+          meaning: `${p.label}＝${p.ex}。`,
+          trap_note: "1けたの％（8％など）は 0.8 ではなく 0.08！必ず小数点を2けた左へ。",
+          _isDynamic: true
+        };
+      }
+      const p = pickOne([
+        { label: "2割5分", ans: "0.25", traps: ["2.5", "0.025", "0.52"], ex: "0.2＋0.05＝0.25" },
+        { label: "6分", ans: "0.06", traps: ["0.6", "0.006", "6"], ex: "1分＝0.01なので0.06" },
+        { label: "3分", ans: "0.03", traps: ["0.3", "0.003", "3"], ex: "1分＝0.01なので0.03" },
+        { label: "4割8分", ans: "0.48", traps: ["4.8", "0.048", "0.84"], ex: "0.4＋0.08＝0.48" },
+        { label: "7割5分", ans: "0.75", traps: ["7.5", "0.075", "0.57"], ex: "0.7＋0.05＝0.75" },
+        { label: "1割5分", ans: "0.15", traps: ["1.5", "0.015", "0.51"], ex: "0.1＋0.05＝0.15" },
+        { label: "9分", ans: "0.09", traps: ["0.9", "0.009", "9"], ex: "1分＝0.01なので0.09" }
+      ]);
+      return {
+        ...q,
+        question: `${p.label} を小数で表すといくつですか？`,
+        answer: p.ans,
+        choice_traps: makeUniqueTraps(p.ans, p.traps, (i) => `0.0${i + 1}`),
+        hint: "「1割＝0.1（小数第1位）」「1分＝0.01（小数第2位）」だよ！",
+        meaning: `${p.label}＝${p.ex}。`,
+        trap_note: "「〇分」は小数第2位！0.6 と 0.06 を混同しないようにしよう。",
+        _isDynamic: true
+      };
+    }
+
+    if (t === "rate_basic_unit") {
+      const p = pickOne([
+        {
+          q: "1割 は、百分率（％）と小数で表すとどれですか？",
+          ans: "10％（0.1）",
+          traps: ["1％（0.01）", "100％（1）", "0.1％（0.001）"],
+          hint: "もとにする量（100％＝1）を10こに分けた1こ分だよ。",
+          mean: "1割 ＝ 10％ ＝ 0.1！"
+        },
+        {
+          q: "1分 は、百分率（％）と小数で表すとどれですか？",
+          ans: "1％（0.01）",
+          traps: ["10％（0.1）", "0.1％（0.001）", "100％（1）"],
+          hint: "1分は「1割のさらに10分の1」だよ。",
+          mean: "1分 ＝ 1％ ＝ 0.01！"
+        },
+        {
+          q: "1厘 は、百分率（％）と小数で表すとどれですか？",
+          ans: "0.1％（0.001）",
+          traps: ["1％（0.01）", "10％（0.1）", "0.01％（0.0001）"],
+          hint: "1厘は「1分のさらに10分の1」だよ。",
+          mean: "1厘 ＝ 0.1％ ＝ 0.001！"
+        },
+        {
+          q: "10割（100％）は、もとにする量（小数・整数）で表すといくつですか？",
+          ans: "1",
+          traps: ["10", "100", "0.1"],
+          hint: "割合では「全体・もとの量」をいくつと見るかな？",
+          mean: "10割 ＝ 100％ ＝ 1（もとにする量そのもの）！"
+        }
+      ]);
+      return {
+        ...q,
+        question: p.q,
+        answer: p.ans,
+        choice_traps: makeUniqueTraps(p.ans, p.traps, (i) => `${i + 2}`),
+        hint: p.hint,
+        meaning: p.mean,
+        trap_note: "1割＝10％（0.1）、1分＝1％（0.01）、1厘＝0.1％（0.001）の3段を覚えておこう。",
+        _isDynamic: true
+      };
+    }
+
+    if (t === "rate_markup") {
+      const p = pickOne([
+        { base: 800, label: "2割5分", pct: 25, multStr: "1.25", ans: 1000, profit: 200 },
+        { base: 1200, label: "3割", pct: 30, multStr: "1.3", ans: 1560, profit: 360 },
+        { base: 600, label: "2割", pct: 20, multStr: "1.2", ans: 720, profit: 120 },
+        { base: 2000, label: "1割5分", pct: 15, multStr: "1.15", ans: 2300, profit: 300 },
+        { base: 1500, label: "4割", pct: 40, multStr: "1.4", ans: 2100, profit: 600 },
+        { base: 1600, label: "2割5分", pct: 25, multStr: "1.25", ans: 2000, profit: 400 },
+        { base: 1000, label: "3割5分", pct: 35, multStr: "1.35", ans: 1350, profit: 350 },
+        { base: 2400, label: "2割5分", pct: 25, multStr: "1.25", ans: 3000, profit: 600 },
+        { base: 500, label: "4割", pct: 40, multStr: "1.4", ans: 700, profit: 200 },
+        { base: 400, label: "1割5分", pct: 15, multStr: "1.15", ans: 460, profit: 60 }
+      ]);
+      const ans = `${p.ans}円`;
+      const traps = makeUniqueTraps(
+        ans,
+        [`${p.profit}円`, `${p.base - p.profit}円`, `${p.ans + 100}円`],
+        (i) => `${p.ans + (i + 2) * 50}円`
+      );
+      return {
+        ...q,
+        question: `原価 ${p.base}円 の品物に、${p.label}の利益を見込んで定価をつけると、定価はいくらですか？`,
+        answer: ans,
+        choice_traps: traps,
+        hint: `${p.label}の利益を見込むと、定価は原価の「${p.multStr}倍」だよ！ ${p.base}×${p.multStr} を計算しよう。`,
+        meaning: `定価＝原価×（1＋${p.pct / 100}）＝${p.base}×${p.multStr}＝${ans}（利益は ${p.profit}円）。`,
+        trap_note: `利益額（${p.profit}円）だけや、引き算ミス（${p.base - p.profit}円）を選ばないよう注意！`,
+        _isDynamic: true
+      };
+    }
+
+    if (t === "rate_basic_markup_mult") {
+      const p = pickOne([
+        { label: "2割（20％）", ans: "1.2倍", traps: ["0.2倍", "0.8倍", "2.0倍"], dec: "0.2" },
+        { label: "2割5分（25％）", ans: "1.25倍", traps: ["0.25倍", "0.75倍", "2.5倍"], dec: "0.25" },
+        { label: "3割（30％）", ans: "1.3倍", traps: ["0.3倍", "0.7倍", "3.0倍"], dec: "0.3" },
+        { label: "1割5分（15％）", ans: "1.15倍", traps: ["0.15倍", "0.85倍", "1.5倍"], dec: "0.15" },
+        { label: "4割（40％）", ans: "1.4倍", traps: ["0.4倍", "0.6倍", "1.04倍"], dec: "0.4" },
+        { label: "5分（5％）", ans: "1.05倍", traps: ["1.5倍", "0.05倍", "0.95倍"], dec: "0.05" }
+      ]);
+      return {
+        ...q,
+        question: `原価に ${p.label} の利益を見込んで定価をつけるとき、定価は原価の何倍ですか？`,
+        answer: p.ans,
+        choice_traps: makeUniqueTraps(p.ans, p.traps, (i) => `1.${i + 6}倍`),
+        hint: `もとの原価を「1」として、そこに利益の「${p.dec}」をたしてみよう！`,
+        meaning: `1 ＋ ${p.dec} ＝ ${p.ans}！`,
+        trap_note: "「〇割増し・利益を見込む」は 1 にたす、「〇割引き」は 1 からひく！",
+        _isDynamic: true
+      };
+    }
+
+    if (t === "rate_find_base") {
+      if (Math.random() < 0.5) {
+        const p = pickOne([
+          { base: 2000, d: 30, paid: 1400 },
+          { base: 1500, d: 20, paid: 1200 },
+          { base: 800, d: 25, paid: 600 },
+          { base: 1200, d: 25, paid: 900 },
+          { base: 2500, d: 20, paid: 2000 },
+          { base: 1000, d: 35, paid: 650 },
+          { base: 3000, d: 40, paid: 1800 },
+          { base: 1600, d: 25, paid: 1200 }
+        ]);
+        const remPct = 100 - p.d;
+        const remDec = String(remPct / 100);
+        const addMult = Math.round(p.paid * (100 + p.d) / 100);
+        const mulRem = Math.round(p.paid * remPct / 100);
+        const ans = `${p.base}円`;
+        const traps = makeUniqueTraps(
+          ans,
+          [`${addMult}円`, `${mulRem}円`, `${p.base + 200}円`],
+          (i) => `${p.base + (i + 2) * 100}円`
+        );
+        return {
+          ...q,
+          question: `定価の ${p.d}％引きで買ったら ${p.paid}円 でした。もとの定価はいくらですか？`,
+          answer: ans,
+          choice_traps: traps,
+          hint: `${p.paid}円はもとの定価の ${remPct}％（${remDec}）。もとにする量（1）を出すにはわり算しよう！`,
+          meaning: `払った ${p.paid}円 は定価の 100−${p.d}＝${remPct}％（${remDec}）。定価＝${p.paid}÷${remDec}＝${ans}！`,
+          trap_note: `「${p.paid}×${(100 + p.d) / 100}＝${addMult}円」のかけ算ワナに注意！値引き前の定価はわり算で戻す。`,
+          hint_svg: svgRateFindBase({ mode: "discount", d: p.d, paid: p.paid, hintMode: "main" }),
+          _isDynamic: true
+        };
+      }
+      const p = pickOne([
+        { base: 60, p: 40, part: 24 },
+        { base: 80, p: 25, part: 20 },
+        { base: 120, p: 30, part: 36 },
+        { base: 50, p: 60, part: 30 },
+        { base: 150, p: 20, part: 30 },
+        { base: 200, p: 35, part: 70 },
+        { base: 40, p: 75, part: 30 }
+      ]);
+      const pDec = String(p.p / 100);
+      const ans = `${p.base}人`;
+      const wrongMul = Math.round(p.part * p.p / 100);
+      const traps = makeUniqueTraps(
+        ans,
+        [`${p.part + p.p}人`, `${wrongMul > 0 ? wrongMul : p.base - 10}人`, `${p.base + 10}人`],
+        (i) => `${p.base + (i + 2) * 5}人`
+      );
+      return {
+        ...q,
+        question: `あるクラスの全体の ${p.p}％ が ${p.part}人 のとき、全体は何人ですか？`,
+        answer: ans,
+        choice_traps: traps,
+        hint: `${p.part}人 が全体の「${pDec}」にあたるよ。全体（1）を出すにはわり算しよう！`,
+        meaning: `もとにする量（全体）＝ ${p.part} ÷ ${pDec} ＝ ${ans}！`,
+        trap_note: "部分から全体を求めるときは「くらべる量 ÷ 割合」！かけ算と逆にならないよう注意。",
+        hint_svg: svgRateFindBase({ mode: "part", p: p.p, part: p.part, hintMode: "main" }),
+        _isDynamic: true
+      };
+    }
+
+    if (t === "rate_basic_find_base") {
+      const p = pickOne([
+        { base: 2000, d: 30, paid: 1400 },
+        { base: 1500, d: 20, paid: 1200 },
+        { base: 800, d: 25, paid: 600 },
+        { base: 1200, d: 25, paid: 900 },
+        { base: 2500, d: 20, paid: 2000 },
+        { base: 1000, d: 35, paid: 650 },
+        { base: 3000, d: 40, paid: 1800 },
+        { base: 1600, d: 25, paid: 1200 }
+      ]);
+      const remPct = 100 - p.d;
+      const remDec = String(remPct / 100);
+      const dDec = String(p.d / 100);
+      const addDec = String((100 + p.d) / 100);
+      if (Math.random() < 0.5) {
+        const ans = `${remPct}％`;
+        const traps = makeUniqueTraps(
+          ans,
+          [`${p.d}％`, `${100 + p.d}％`, `${Math.max(10, remPct - 10)}％`],
+          (i) => `${remPct + (i + 1) * 5}％`
+        );
+        return {
+          ...q,
+          question: `定価の ${p.d}％引きで買ったら ${p.paid}円 でした。この ${p.paid}円 は、もとの定価の何％にあたりますか？`,
+          answer: ans,
+          choice_traps: traps,
+          hint: `もとの定価は「100％」。そこから ${p.d}％ 引いた残りを考えよう！`,
+          meaning: `100 − ${p.d} ＝ ${ans}！この ${ans}（${remDec}）でわり算すればもとの定価が出るよ。`,
+          trap_note: `値引きされた分（${p.d}％）ではなく、実際に払った残りの割合を答えよう！`,
+          diagram_svg: svgRateFindBase({ mode: "discount", d: p.d, paid: p.paid, hintMode: "basic_pct" }),
+          _isDynamic: true
+        };
+      }
+      const ans = `${p.paid} ÷ ${remDec}`;
+      const traps = makeUniqueTraps(
+        ans,
+        [`${p.paid} × ${remDec}`, `${p.paid} ÷ ${dDec}`, `${p.paid} × ${addDec}`],
+        (i) => `${p.paid} × ${addDec}`
+      );
+      return {
+        ...q,
+        question: `定価の ${p.d}％引きで買ったら ${p.paid}円（定価の ${remPct}％）でした。もとの定価を出す正しい式はどれですか？`,
+        answer: ans,
+        choice_traps: traps,
+        hint: "「定価 × 割合 ＝ 払った額」を逆算して、もとの定価を求めよう！",
+        meaning: `もとにする量（定価）＝ くらべる量 ÷ 割合 ＝ ${ans}（答えは ${p.base}円）！`,
+        trap_note: `もとの定価を出すときは必ず「残りの割合 ${remDec}」でわろう！`,
+        diagram_svg: svgRateFindBase({ mode: "discount", d: p.d, paid: p.paid, hintMode: "basic_expr" }),
+        _isDynamic: true
+      };
+    }
+
+    if (t === "rate_double_discount") {
+      const p = pickOne([
+        { fmt: "wari", d1: 50, d2: 20 },
+        { fmt: "wari", d1: 50, d2: 40 },
+        { fmt: "wari", d1: 50, d2: 60 },
+        { fmt: "wari", d1: 20, d2: 50 },
+        { fmt: "wari", d1: 40, d2: 50 },
+        { fmt: "pct", d1: 20, d2: 20 },
+        { fmt: "pct", d1: 20, d2: 30 },
+        { fmt: "pct", d1: 30, d2: 20 },
+        { fmt: "pct", d1: 20, d2: 25 },
+        { fmt: "pct", d1: 10, d2: 10 }
+      ]);
+      const r1 = 100 - p.d1;
+      const r2 = 100 - p.d2;
+      const payPct = Math.round(r1 * r2 / 100);
+      const discPct = 100 - payPct;
+      const r1Str = String(r1 / 100);
+      const r2Str = String(r2 / 100);
+      const payDec = String(payPct / 100);
+      const sumD = p.d1 + p.d2;
+      const isWari = p.fmt === "wari";
+      const d1Text = p.d1 === 50 ? (isWari ? "半額（5割引き）の品物を" : "半額（50％引き）の品物を") : (isWari ? `${p.d1 / 10}割引きの品物を` : `${p.d1}％引きの品物を`);
+      const d2Text = p.d2 === 50 ? (isWari ? "さらに半額（5割引き）" : "さらに半額（50％引き）") : (isWari ? `さらに ${p.d2 / 10}割引き` : `さらに ${p.d2}％引き`);
+      const ans = isWari ? `${discPct / 10}割引き` : `${discPct}％引き`;
+      const trapCands = [];
+      if (sumD < 100) trapCands.push(isWari ? `${sumD / 10}割引き` : `${sumD}％引き`);
+      trapCands.push(isWari ? `${payPct / 10}割引き` : `${payPct}％引き`);
+      trapCands.push(isWari ? `${Math.max(1, discPct / 10 - 1)}割引き` : `${Math.max(5, discPct - 6)}％引き`);
+      trapCands.push(isWari ? `${Math.min(9, discPct / 10 + 2)}割引き` : `${Math.min(95, discPct + 8)}％引き`);
+      const traps = makeUniqueTraps(
+        ans,
+        trapCands,
+        (i) => isWari ? `${Math.max(1, Math.min(9, discPct / 10 + i - 2))}割引き` : `${Math.max(1, discPct + i * 3)}％引き`
+      );
+      return {
+        ...q,
+        question: `${d1Text}、タイムセールで${d2Text}にしました。元の値段の何${isWari ? "割" : "％"}引きですか？`,
+        answer: ans,
+        choice_traps: traps,
+        hint: `「払う割合」をかけ算しよう！1回目後は ×${r1Str}、2回目後はさらに ×${r2Str}。最後に 1 − 払う割合 で「何引き」か出せるよ！`,
+        meaning: `払う代金は ${r1Str}×${r2Str}＝${payDec}（${isWari ? `${payPct / 10}割` : `${payPct}％`}）。よって値引きは 1−${payDec}＝${discPct / 100}＝${ans}！`,
+        trap_note: sumD < 100
+          ? `足し算ワナ（${isWari ? `${sumD / 10}割引き` : `${sumD}％引き`}）と、払う割合との逆転ワナ（${isWari ? `${payPct / 10}割引き` : `${payPct}％引き`}）に要注意！`
+          : `残りの払う分（${isWari ? `${payPct / 10}割` : `${payPct}％`}）を出して、1 から引くのを忘れずに！`,
+        hint_svg: svgDoubleDiscount(p.d1, p.d2, { mode: "main" }),
+        _isDynamic: true
+      };
+    }
+
+    if (t === "rate_basic_double_pay") {
+      const p = pickOne([
+        { fmt: "wari", d1: 50, d2: 20 },
+        { fmt: "wari", d1: 50, d2: 40 },
+        { fmt: "wari", d1: 50, d2: 60 },
+        { fmt: "wari", d1: 20, d2: 50 },
+        { fmt: "wari", d1: 40, d2: 50 },
+        { fmt: "pct", d1: 20, d2: 20 },
+        { fmt: "pct", d1: 20, d2: 30 },
+        { fmt: "pct", d1: 30, d2: 20 },
+        { fmt: "pct", d1: 20, d2: 25 },
+        { fmt: "pct", d1: 10, d2: 10 }
+      ]);
+      const r1 = 100 - p.d1;
+      const r2 = 100 - p.d2;
+      const payPct = Math.round(r1 * r2 / 100);
+      const discPct = 100 - payPct;
+      const r1Str = String(r1 / 100);
+      const r2Str = String(r2 / 100);
+      const payDec = String(payPct / 100);
+      const discDec = String(discPct / 100);
+      const sumRemPct = 100 - (p.d1 + p.d2);
+      const isWari = p.fmt === "wari";
+      const d1Text = p.d1 === 50 ? (isWari ? "半額（5割引き）" : "半額（50％引き）") : (isWari ? `${p.d1 / 10}割引き` : `${p.d1}％引き`);
+      const d2Text = p.d2 === 50 ? (isWari ? "半額（5割引き）" : "半額（50％引き）") : (isWari ? `${p.d2 / 10}割引き` : `${p.d2}％引き`);
+      const ans = `${payDec}倍`;
+      const trapCands = [`${discDec}倍`];
+      if (sumRemPct > 0) trapCands.push(`${sumRemPct / 100}倍`);
+      trapCands.push(`${Math.round((payPct + 10)) / 100}倍`);
+      trapCands.push(`${Math.max(1, Math.round((payPct - 10))) / 100}倍`);
+      const traps = makeUniqueTraps(ans, trapCands, (i) => `${(payPct + (i + 1) * 5) / 100}倍`);
+      return {
+        ...q,
+        question: `${d1Text}の品物を、さらに ${d2Text} で買うとき、実際に払う代金はもとの値段の何倍ですか？（${r1Str} × ${r2Str}）`,
+        answer: ans,
+        choice_traps: traps,
+        hint: `残りの払う割合どうしをかけ算しよう：${r1Str} × ${r2Str} ＝ ？`,
+        meaning: `${r1Str} × ${r2Str} ＝ ${ans}！つまり元の値段から ${discDec}（${isWari ? `${discPct / 10}割` : `${discPct}％`}）引きになるよ。`,
+        trap_note: "「引き率」ではなく「残りの払う割合」をかけ合わせよう！",
+        diagram_svg: svgDoubleDiscount(p.d1, p.d2, { mode: "basic" }),
+        _isDynamic: true
+      };
+    }
+
+    if (t === "rate_up_down") {
+      const p = pickOne([
+        { up: 20, down: 20 },
+        { up: 30, down: 30 },
+        { up: 10, down: 10 },
+        { up: 30, down: 20 },
+        { up: 40, down: 20 },
+        { up: 50, down: 20 },
+        { up: 25, down: 20 },
+        { up: 20, down: 25 },
+        { up: 40, down: 30 }
+      ]);
+      const upMultStr = String((100 + p.up) / 100);
+      const downMultStr = String((100 - p.down) / 100);
+      const finalPct = Math.round((100 + p.up) * (100 - p.down) / 100);
+      const diff = finalPct - 100;
+      const absDiff = Math.abs(diff);
+      const finalDec = String(finalPct / 100);
+      const ans = diff === 0 ? "損も利益もなし（0％）" : (diff > 0 ? `${absDiff}％の利益` : `${absDiff}％の損`);
+      const trapCands = [];
+      if (diff !== 0) {
+        trapCands.push("損も利益もなし（0％）");
+        trapCands.push(diff > 0 ? `${absDiff}％の損` : `${absDiff}％の利益`);
+      } else {
+        trapCands.push("5％の利益");
+        trapCands.push("5％の損");
+      }
+      const naiveDiff = p.up - p.down;
+      if (naiveDiff !== 0 && naiveDiff !== diff) {
+        trapCands.push(naiveDiff > 0 ? `${Math.abs(naiveDiff)}％の利益` : `${Math.abs(naiveDiff)}％の損`);
+      }
+      trapCands.push(`${absDiff + 6}％の損`);
+      const traps = makeUniqueTraps(ans, trapCands, (i) => `${i + 2}％の損`);
+      const upText = p.up % 10 === 0 ? `${p.up / 10}割（${p.up}％）` : `${p.up}％`;
+      const downText = p.down % 10 === 0 ? `${p.down / 10}割` : `${p.down}％`;
+      return {
+        ...q,
+        question: `原価に ${upText} の利益を見込んで定価をつけ、売れなかったので定価の ${downText}引き で売りました。原価とくらべてどうなりますか？`,
+        answer: ans,
+        choice_traps: traps,
+        hint: `原価を 1 として、${upMultStr} × ${downMultStr} を計算してみよう！ 1 より大きければ利益、小さければ損だよ。`,
+        meaning: `原価 1 × ${upMultStr} × ${downMultStr} ＝ ${finalDec}。原価 1 とくらべて ${diff === 0 ? "ぴったり同じ（0％）" : `${absDiff}％${diff > 0 ? "大きいので利益" : "小さいので損"}`}！`,
+        trap_note: "「＋20％してから−20％」のように単純な足し引きで考えず、必ずかけ算でくらべよう！",
+        hint_svg: svgUpDownProfit(p.up, p.down, { mode: "main" }),
+        _isDynamic: true
+      };
+    }
+
+    if (t === "rate_basic_up_down_mult") {
+      const p = pickOne([
+        { up: 20, down: 20 },
+        { up: 30, down: 30 },
+        { up: 10, down: 10 },
+        { up: 30, down: 20 },
+        { up: 40, down: 20 },
+        { up: 50, down: 20 },
+        { up: 25, down: 20 },
+        { up: 20, down: 25 },
+        { up: 40, down: 30 }
+      ]);
+      const upMultStr = String((100 + p.up) / 100);
+      const downMultStr = String((100 - p.down) / 100);
+      const finalPct = Math.round((100 + p.up) * (100 - p.down) / 100);
+      const finalDec = String(finalPct / 100);
+      const diff = finalPct - 100;
+      const ans = `${finalDec}倍`;
+      const revPct = 200 - finalPct;
+      const trapCands = [];
+      if (finalPct !== 100) {
+        trapCands.push("1倍");
+        trapCands.push(`${revPct / 100}倍`);
+      } else {
+        trapCands.push("0.95倍");
+        trapCands.push("1.05倍");
+      }
+      trapCands.push(`${(100 - p.down) / 100}倍`);
+      trapCands.push(`${(100 + p.up - p.down) / 100}倍`);
+      const traps = makeUniqueTraps(ans, trapCands, (i) => `${(finalPct + (i + 1) * 2) / 100}倍`);
+      const upText = p.up % 10 === 0 ? `${p.up / 10}割（${p.up}％）` : `${p.up}％`;
+      const downText = p.down % 10 === 0 ? `${p.down / 10}割（${p.down}％）` : `${p.down}％`;
+      return {
+        ...q,
+        question: `原価を 1 として、${upText}増しの定価をつけ、そこから ${downText}引きで売りました。売った値段は原価の何倍ですか？（${upMultStr} × ${downMultStr}）`,
+        answer: ans,
+        choice_traps: traps,
+        hint: `定価（×${upMultStr}）に、割引後（×${downMultStr}）をかけ算しよう！`,
+        meaning: `${upMultStr} × ${downMultStr} ＝ ${ans}！原価 1 とくらべて ${diff === 0 ? "損も利益もなし" : `${Math.abs(diff)}％の${diff > 0 ? "利益" : "損"}`}になるよ。`,
+        trap_note: `「×${upMultStr}」と「×${downMultStr}」をかけ算して、原価 1 とくらべよう！`,
+        diagram_svg: svgUpDownProfit(p.up, p.down, { mode: "basic" }),
         _isDynamic: true
       };
     }
