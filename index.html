@@ -91,7 +91,17 @@
       background: #fff;
     }
 
+    body.demo-mode {
+      background: #fffbeb;
+    }
+    body.demo-mode .card {
+      border: 2px dashed #f59e0b;
+      box-shadow: 0 4px 16px rgba(245, 158, 11, 0.14);
+    }
     .demo-banner {
+      position: sticky;
+      top: 6px;
+      z-index: 60;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -100,19 +110,24 @@
       margin-bottom: 12px;
       padding: 10px 14px;
       border-radius: 12px;
-      background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
-      border: 1.5px dashed #4f46e5;
-      color: #312e81;
-      font-size: 0.88rem;
-      font-weight: 700;
+      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+      border: 2px solid #d97706;
+      color: #92400e;
+      font-size: 0.9rem;
+      font-weight: 800;
+      box-shadow: 0 4px 14px rgba(217, 119, 6, 0.28);
     }
     .demo-banner button {
-      font-size: 0.8rem;
-      padding: 4px 10px;
-      border-color: #4f46e5;
-      color: #312e81;
-      background: #fff;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 6px 12px;
+      border: 1.5px solid #92400e;
+      border-radius: 999px;
+      color: #fff;
+      background: #b45309;
+      white-space: nowrap;
     }
+    .demo-banner button:hover { background: #92400e; }
 
     .demo-entry-bar {
       display: flex;
@@ -335,6 +350,7 @@
     .badge-class-write { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
     .badge-class-focus { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
     .badge-focus { background: #fce7f3; color: #9d174d; border: 1px solid #f9a8d4; font-weight: 800; }
+    .badge-demo-warn { background: #fef3c7; color: #92400e; border: 1.5px solid #f59e0b; font-weight: 800; }
     .badge-boss { background: linear-gradient(135deg, #fff7ed 0%, #fee2e2 100%); color: #b91c1c; border: 1.5px solid #f97316; font-weight: 800; }
     .badge-flagged-ro { background: #ffe4e6; color: #be123c; border: 1px solid #fda4af; font-weight: 700; }
     .badge-bonus-tag { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
@@ -1512,7 +1528,7 @@
 <body>
 <div class="wrap">
   <header class="top">
-    <h1>弱点攻略がんばりドリル <span class="version-pill" id="versionPill">v4.11</span></h1>
+    <h1>弱点攻略がんばりドリル <span class="version-pill" id="versionPill">v4.11.1</span></h1>
     <div class="stats" id="stats">読み込み中…</div>
   </header>
   <div class="bar"><div id="prog" style="width:0%"></div></div>
@@ -1522,9 +1538,9 @@
     <button type="button" id="enterDemoTopBtn">🧪 お試しモード（記録OFF）</button>
   </div>
 
-  <div class="demo-banner hidden" id="demoBanner">
-    <span>🧪 お試しモード（記録OFF：ローカルにもクラウドにも保存されません）</span>
-    <button type="button" id="exitDemoBtn">通常モードに戻る</button>
+  <div class="demo-banner hidden" id="demoBanner" role="status" aria-live="polite">
+    <span>⚠️ お試し中（記録OFF・保存されません）</span>
+    <button type="button" id="exitDemoBtn">生徒モードに切替</button>
   </div>
 
   <div class="pin-banner hidden" id="pinBanner">
@@ -1786,7 +1802,7 @@
         <p class="hint">一度オンラインで開くとアプリ本体と問題データが端末にキャッシュされ、次回から完全オフラインでも起動して解けます。オフラインや失敗時はキューに保持し、次回起動時・復帰時に自動再送＆最新状態を取得します。iPhone でホーム画面に追加する場合は、同期済みの Safari から「ホーム画面に追加する準備」を押してそのまま追加すると、アップデートやデータ整理後も自動で成績が復元されます。コピーしたリンクには合言葉が含まれるため、家族内でのみ共有してください。</p>
         <div class="toast" id="syncToast"></div>
       </div>
-      <div class="version-foot" id="versionFoot">アプリバージョン：v4.11</div>
+      <div class="version-foot" id="versionFoot">アプリバージョン：v4.11.1</div>
     </div>
   </details>
 </div>
@@ -1815,7 +1831,7 @@
 
 <script>
 (() => {
-  const APP_VERSION = "v4.11";
+  const APP_VERSION = "v4.11.1";
   const APP_COMMENT_ID = "__APP__";
   const PROGRESS_KEY = "quiz_progress_v1";
   const PREFS_KEY = "quiz_prefs_v1";
@@ -2254,6 +2270,21 @@
     else nextParams.delete("demo");
     const q = nextParams.toString();
     window.location.href = window.location.pathname + (q ? `?${q}` : "");
+  }
+
+  function switchFromDemoToStudent() {
+    try {
+      const nextParams = new URLSearchParams(window.location.search);
+      if (nextParams.has("demo")) {
+        nextParams.delete("demo");
+        const q = nextParams.toString();
+        const cleanUrl = window.location.pathname + (q ? `?${q}` : "") + (window.location.hash || "");
+        window.history.replaceState(null, "", cleanUrl);
+      }
+    } catch {}
+    progress = loadProgress();
+    prefs = loadPrefs();
+    selectStartMode("student");
   }
 
   function savePrefs() {
@@ -8799,6 +8830,7 @@
     const showSubjects = !simple || simpleSubjects.length >= 2;
     demoEntryBarEl.classList.toggle("hidden", isDemoMode);
     demoBannerEl.classList.toggle("hidden", !isDemoMode);
+    document.body.classList.toggle("demo-mode", isDemoMode);
     updateSyncBanners();
     parentBannerEl.classList.toggle("hidden", !parent);
     if (simple) {
@@ -9862,6 +9894,7 @@
       <div>
         <div class="meta">
           <div class="badges">
+            ${isDemoMode ? `<span class="badge badge-demo-warn">🧪 お試し中（記録OFF）</span>` : ""}
             <span class="badge ${subjectBadgeClass}">${esc(SUBJECT_LABELS[cur.subject] || cur.subject)}</span>
             <span class="badge">${esc(cur.unit)}</span>
             ${cur.group ? `<span class="badge badge-group"># ${esc(cur.group)}</span>` : ""}
@@ -10070,6 +10103,7 @@
       <div>
         <div class="meta">
           <div class="badges">
+            ${isDemoMode ? `<span class="badge badge-demo-warn">🧪 お試し中（記録OFF）</span>` : ""}
             <span class="badge ${subjectBadgeClass}">${esc(SUBJECT_LABELS[cur.subject] || cur.subject)}</span>
             <span class="badge">${esc(cur.unit)}</span>
             ${cur.group ? `<span class="badge badge-group"># ${esc(cur.group)}</span>` : ""}
@@ -11129,7 +11163,7 @@
 
   function bindStaticEvents() {
     enterDemoTopBtnEl.onclick = () => navigateWithDemo(true);
-    exitDemoBtnEl.onclick = () => navigateWithDemo(false);
+    exitDemoBtnEl.onclick = () => switchFromDemoToStudent();
     gateStudentBtnEl.onclick = () => selectStartMode("student");
     gateDemoBtnEl.onclick = () => selectStartMode("demo");
     gateParentBtnEl.onclick = () => selectStartMode("parent");
@@ -11149,7 +11183,7 @@
       if (settingsDetailsEl) settingsDetailsEl.open = true;
       if (syncSettingGroupEl) syncSettingGroupEl.scrollIntoView({ behavior: "smooth", block: "start" });
     };
-    demoModeBtnEl.onclick = () => navigateWithDemo(!isDemoMode);
+    demoModeBtnEl.onclick = () => (isDemoMode ? switchFromDemoToStudent() : navigateWithDemo(true));
     exitParentBtnEl.onclick = () => switchAppMode("student");
     appModeBtnEl.onclick = () => switchAppMode(isParentMode() ? "student" : "parent");
 
